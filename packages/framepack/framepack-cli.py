@@ -717,6 +717,10 @@ EXECUTION_LOG = os.environ.get(
     "FRAMEPACK_EXECUTION_LOG",
     os.path.join(INVOCATION_DIR, "framepack-execution.log"),
 )
+OOM_TRACE_LOG = os.environ.get(
+    "FRAMEPACK_OOM_TRACE_LOG",
+    os.path.join(INVOCATION_DIR, "framepack-oom-trace.log"),
+)
 FORCE_VAE_CPU = False
 
 
@@ -745,6 +749,41 @@ def log_execution(message):
         os.makedirs(os.path.dirname(EXECUTION_LOG), exist_ok=True)
         with open(EXECUTION_LOG, "a", encoding="utf-8") as handle:
             handle.write(f"{datetime.datetime.now().isoformat()} {message} [{memory_summary()}]\n")
+    except Exception:
+        pass
+
+
+def log_oom_trace(context):
+    try:
+        os.makedirs(os.path.dirname(OOM_TRACE_LOG), exist_ok=True)
+        lines = [f"{datetime.datetime.now().isoformat()} OOM TRACE: {context}"]
+        try:
+            import gc
+            from collections import Counter
+            counts = Counter(type(obj).__name__ for obj in gc.get_objects())
+            lines.append("Top object counts:")
+            for name, count in counts.most_common(15):
+                lines.append(f"  {name}: {count}")
+        except Exception as e:
+            lines.append(f"gc trace failed: {e}")
+        try:
+            import torch
+            if torch.cuda.is_available():
+                lines.append("CUDA memory summary:")
+                lines.append(torch.cuda.memory_summary())
+        except Exception as e:
+            lines.append(f"torch memory summary failed: {e}")
+        try:
+            import tracemalloc
+            if tracemalloc.is_tracing():
+                snap = tracemalloc.take_snapshot()
+                lines.append("Top allocations:")
+                for stat in snap.statistics("lineno")[:15]:
+                    lines.append(f"  {stat.traceback.format()[-1]}: {stat.size / (1024 ** 2):.1f} MB")
+        except Exception as e:
+            lines.append(f"tracemalloc failed: {e}")
+        with open(OOM_TRACE_LOG, "a", encoding="utf-8") as handle:
+            handle.write("\n".join(lines) + "\n\n")
     except Exception:
         pass
 
@@ -1109,7 +1148,7 @@ def run_generation(
 ):
     global vae
     vae_force_cpu = FORCE_VAE_CPU
-    vae_decode_on_cpu = True
+    vae_decode_on_cpu = False
     if vae_force_cpu:
         print("Repeated GPU crashes detected in execution log; forcing VAE to CPU.", flush=True)
     total_latent_sections = (total_second_length * 30) / (latent_window_size * 4)
@@ -1267,6 +1306,7 @@ def run_generation(
                     raise
                 print("VAE encode OOM on GPU; falling back to CPU.", flush=True)
                 log_execution("GPU_CRASH: VAE encode OOM; falling back to CPU")
+                log_oom_trace("VAE encode")
                 vae_force_cpu = True
                 try:
                     vae = vae.to("cpu")
@@ -1296,12 +1336,27 @@ def run_generation(
             _ckpt_state["image_encoder_last_hidden_state"] = image_encoder_last_hidden_state
             _save_generation_checkpoint("clip_vision")
 
-        # Dtype
-        llama_vec = llama_vec.to(transformer.dtype)
-        llama_vec_n = llama_vec_n.to(transformer.dtype)
-        clip_l_pooler = clip_l_pooler.to(transformer.dtype)
-        clip_l_pooler_n = clip_l_pooler_n.to(transformer.dtype)
-        image_encoder_last_hidden_state = image_encoder_last_hidden_state.to(transformer.dtype)
+        # Dtype/device
+        llama_vec = llama_vec.to(device=gpu, dtype=transformer.dtype)
+        llama_vec_n = llama_vec_n.to(device=gpu, dtype=transformer.dtype)
+        llama_attention_mask = llama_attention_mask.to(device=gpu)
+        llama_attention_mask_n = llama_attention_mask_n.to(device=gpu)
+        clip_l_pooler = clip_l_pooler.to(device=gpu, dtype=transformer.dtype)
+        clip_l_pooler_n = clip_l_pooler_n.to(device=gpu, dtype=transformer.dtype)
+        image_encoder_last_hidden_state = image_encoder_last_hidden_state.to(device=gpu, dtype=transformer.dtype)
+
+        # Text and image encoders are no longer needed after their outputs are
+        # materialized; unload them to free memory for sampling/VAE work.
+        if dynamic_swap:
+            unload_complete_models(text_encoder, text_encoder_2, image_encoder)
+        else:
+            text_encoder.to("cpu")
+            text_encoder_2.to("cpu")
+            image_encoder.to("cpu")
+        import gc
+        gc.collect()
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
 
         set_status_stage("Sampling")
         log_execution("STAGE: Sampling")
@@ -1505,6 +1560,7 @@ def run_generation(
                             raise
                         print("VAE decode OOM on GPU; falling back to CPU.", flush=True)
                         log_execution("GPU_CRASH: VAE decode OOM; falling back to CPU")
+                        log_oom_trace("VAE decode")
                         vae_force_cpu = True
                         try:
                             vae = vae.to("cpu")
@@ -1526,6 +1582,7 @@ def run_generation(
                             raise
                         print("VAE decode OOM on GPU; falling back to CPU.", flush=True)
                         log_execution("GPU_CRASH: VAE decode OOM; falling back to CPU")
+                        log_oom_trace("VAE decode")
                         vae_force_cpu = True
                         try:
                             vae = vae.to("cpu")
@@ -1596,6 +1653,7 @@ def run_generation(
         message = str(e)
         if "out of memory" in message.lower() or "hip" in message.lower():
             log_execution(f"GPU_CRASH: {type(e).__name__}: {message[:300]}")
+            log_oom_trace(f"run_generation: {type(e).__name__}")
         else:
             log_execution(f"ERROR: {type(e).__name__}: {message[:300]}")
         if dynamic_swap:
@@ -1743,6 +1801,7 @@ def main():
             except RuntimeError as e:
                 if "out of memory" in str(e).lower() and _attempt < 2:
                     print("Out of memory during generation; cleaning up and resuming from checkpoint.", flush=True)
+                    log_oom_trace("main OOM retry")
                     import gc
                     gc.collect()
                     if torch.cuda.is_available():
@@ -1755,6 +1814,8 @@ def main():
 
 if __name__ == "__main__":
     import signal
+    import tracemalloc
+    tracemalloc.start(25)
 
     def _force_exit(signum, frame):
         try:
