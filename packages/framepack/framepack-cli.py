@@ -38,38 +38,97 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 # this to resolve user-supplied relative image paths against the current folder.
 INVOCATION_DIR = os.getcwd()
 
-# ROCm / WSL2 environment must be set before any torch import/subprocess.
-os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "11.0.0")
-os.environ.setdefault("ROCPROFILER_REGISTER_ENABLED", "0")
-os.environ.setdefault("HIP_VISIBLE_DEVICES", "0")
-os.environ.setdefault("MIOPEN_FIND_MODE", "FAST")
+def detect_backend():
+    """Pick the accelerator backend whose PyTorch build should be installed.
 
-
-def is_tpu_backend():
-    """Whether this interpreter sees PyTorch's native `tpu` accelerator.
-
-    CLI_AI_BACKEND=tpu/native-tpu forces the TPU path; cuda/rocm/cpu forces the
-    original CUDA path.
+    CLI_AI_BACKEND=tpu/native-tpu, cuda/nvidia, rocm or cpu forces a choice.
+    Otherwise use the hardware tools first (so an NVIDIA box never gets ROCm
+    wheels and vice versa), then the current torch build as a fallback.
     """
-    backend = os.environ.get("CLI_AI_BACKEND", "").lower()
-    if backend in ("tpu", "native-tpu", "torch-tpu"):
-        return True
-    if backend in ("cuda", "rocm", "cpu", "nvidia"):
-        return False
+    override = os.environ.get("CLI_AI_BACKEND", "").lower()
+    if override in ("tpu", "native-tpu", "torch-tpu"):
+        return "tpu"
+    if override in ("cuda", "nvidia"):
+        return "cuda"
+    if override == "rocm":
+        return "rocm"
+    if override == "cpu":
+        return "cpu"
+    if shutil.which("nvidia-smi"):
+        return "cuda"
+    if shutil.which("rocm-smi") or os.path.exists("/dev/kfd"):
+        return "rocm"
     try:
         import torch
         if hasattr(torch, "accelerator") and torch.accelerator.is_available():
             accelerator = torch.accelerator.current_accelerator()
-            return accelerator is not None and accelerator.type == "tpu"
+            if accelerator is not None and accelerator.type == "tpu":
+                return "tpu"
+        if getattr(torch.version, "hip", None):
+            return "rocm"
+        if getattr(torch.version, "cuda", None):
+            return "cuda"
     except Exception:
         pass
-    return False
+    # PyPI's default Linux torch wheel is a CUDA build.
+    return "cuda"
 
 
-TPU_AVAILABLE = is_tpu_backend()
+BACKEND = detect_backend()
+TPU_AVAILABLE = BACKEND == "tpu"
+ROCM_AVAILABLE = BACKEND == "rocm"
+# Keep the choice stable across the os.execv() re-launch into the dedicated env.
+os.environ["CLI_AI_BACKEND"] = BACKEND
+
+if ROCM_AVAILABLE:
+    # ROCm / WSL2 environment must be set before any torch import/subprocess.
+    os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "11.0.0")
+    os.environ.setdefault("ROCPROFILER_REGISTER_ENABLED", "0")
+    os.environ.setdefault("HIP_VISIBLE_DEVICES", "0")
+    os.environ.setdefault("MIOPEN_FIND_MODE", "FAST")
+
 if TPU_AVAILABLE:
     # Use the pre-installed torch_tpu stack instead of building a CUDA venv.
     os.environ["FRAMEPACK_CLI_SKIP_VENV"] = "1"
+
+TORCH_INDEX_URL = {
+    "cuda": "https://download.pytorch.org/whl/cu128",
+    "rocm": "https://download.pytorch.org/whl/rocm7.2",
+    "cpu": "https://download.pytorch.org/whl/cpu",
+}.get(BACKEND)
+
+
+def _torch_check_args(python):
+    """Probe command that checks the selected torch build in `python`."""
+    imports = "import torch, torchvision, diffusers, transformers; "
+    if BACKEND == "cuda":
+        probe = imports + "assert torch.version.cuda"
+    elif BACKEND == "rocm":
+        probe = imports + "assert getattr(torch.version, 'hip', None)"
+    else:
+        probe = imports
+    return [python, "-c", probe]
+
+
+def _ensure_torch_build(python):
+    """Install a torch/torchvision build matching BACKEND when needed."""
+    if BACKEND == "tpu":
+        return
+    try:
+        subprocess.run(
+            _torch_check_args(python), check=True,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        return
+    except Exception:
+        pass
+    print(f"Installing {BACKEND} PyTorch build into {python} ...", flush=True)
+    subprocess.run(
+        [python, "-m", "pip", "install", "--force-reinstall", "--no-deps",
+         "torch", "torchvision", "--index-url", TORCH_INDEX_URL],
+        check=True,
+    )
+
 
 # Set to torch.bfloat16 on TPU once torch has been imported below.
 INFERENCE_DTYPE = None
@@ -122,7 +181,7 @@ def _venv_site_packages(prefix):
 def _venv_ok(python):
     try:
         subprocess.run(
-            [python, "-c", "import torch, diffusers, transformers; import sys; sys.exit(0 if getattr(torch.version, 'hip', None) else 1)"],
+            _torch_check_args(python),
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             check=True,
@@ -143,22 +202,10 @@ def _install_requirements(python):
             try:
                 subprocess.run(
                     [python, "-m", "pip", "install", "-r", req,
-                     "--extra-index-url", "https://download.pytorch.org/whl/rocm7.2"],
+                     "--extra-index-url", TORCH_INDEX_URL],
                     check=True,
                 )
-                # Ensure a ROCm build of torch/torchvision is present.
-                try:
-                    subprocess.run(
-                        [python, "-c", "import torch,sys; sys.exit(0 if getattr(torch.version,'hip',None) else 1)"],
-                        check=True,
-                    )
-                except Exception:
-                    subprocess.run(
-                        [python, "-m", "pip", "install", "--force-reinstall", "--no-deps",
-                         "torch", "torchvision",
-                         "--index-url", "https://download.pytorch.org/whl/rocm7.2"],
-                        check=True,
-                    )
+                _ensure_torch_build(python)
             except Exception as e:
                 print(f"pip install failed: {e}", flush=True)
             return
@@ -241,12 +288,10 @@ def ensure_framepack_venv():
 # Bootstrap when the current interpreter does not already provide the deps.
 if os.environ.get("FRAMEPACK_CLI_SKIP_VENV") != "1":
     try:
-        import torch  # noqa: F401
-        import diffusers  # noqa: F401
-        import transformers  # noqa: F401
-        if not getattr(torch.version, "hip", None):
-            raise RuntimeError("not a ROCm build")
-
+        subprocess.run(
+            _torch_check_args(sys.executable), check=True,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
         _framepack_deps_present = True
     except Exception:
         _framepack_deps_present = False

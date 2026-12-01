@@ -22,28 +22,54 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 INVOCATION_DIR = os.getcwd()
 
 
-def is_tpu_backend():
-    """Whether this interpreter sees PyTorch's native `tpu` accelerator.
+def detect_backend():
+    """Pick the accelerator backend whose PyTorch build should be installed.
 
-    Set CLI_AI_BACKEND=tpu/native-tpu to force the TPU path, or
-    CLI_AI_BACKEND=cuda/rocm/cpu to force the original path.
+    CLI_AI_BACKEND=tpu/native-tpu, cuda/nvidia, rocm or cpu forces a choice.
+    Otherwise use the hardware tools first (so an NVIDIA box never gets ROCm
+    wheels and vice versa), then the current torch build as a fallback.
     """
-    backend = os.environ.get("CLI_AI_BACKEND", "").lower()
-    if backend in ("tpu", "native-tpu", "torch-tpu"):
-        return True
-    if backend in ("cuda", "rocm", "cpu", "nvidia"):
-        return False
+    override = os.environ.get("CLI_AI_BACKEND", "").lower()
+    if override in ("tpu", "native-tpu", "torch-tpu"):
+        return "tpu"
+    if override in ("cuda", "nvidia"):
+        return "cuda"
+    if override == "rocm":
+        return "rocm"
+    if override == "cpu":
+        return "cpu"
+    if shutil.which("nvidia-smi"):
+        return "cuda"
+    if shutil.which("rocm-smi") or os.path.exists("/dev/kfd"):
+        return "rocm"
     try:
         import torch
         if hasattr(torch, "accelerator") and torch.accelerator.is_available():
             accelerator = torch.accelerator.current_accelerator()
-            return accelerator is not None and accelerator.type == "tpu"
+            if accelerator is not None and accelerator.type == "tpu":
+                return "tpu"
+        if getattr(torch.version, "hip", None):
+            return "rocm"
+        if getattr(torch.version, "cuda", None):
+            return "cuda"
     except Exception:
         pass
-    return False
+    # PyPI's default Linux torch wheel is a CUDA build.
+    return "cuda"
 
 
-TPU_AVAILABLE = is_tpu_backend()
+BACKEND = detect_backend()
+TPU_AVAILABLE = BACKEND == "tpu"
+ROCM_AVAILABLE = BACKEND == "rocm"
+# Keep the choice stable across the os.execv() re-launch into the dedicated env.
+os.environ["CLI_AI_BACKEND"] = BACKEND
+
+TORCH_INDEX_URL = {
+    "cuda": "https://download.pytorch.org/whl/cu128",
+    "rocm": "https://download.pytorch.org/whl/rocm7.2",
+    "cpu": "https://download.pytorch.org/whl/cpu",
+}.get(BACKEND)
+
 if TPU_AVAILABLE:
     # The TPU VM already ships a working torch/torch_tpu stack. Do not create
     # a CUDA/ROCm venv or install the CUDA-era Fooocus requirements over it.
@@ -52,6 +78,39 @@ if TPU_AVAILABLE:
 
 # Ensure a dedicated env exists for this CLI (prefer Miniforge/conda/mamba).
 VENV_DIR = os.path.expanduser("~/cli-ai/fooocus-cli")
+
+
+def _torch_check_args(python):
+    """Probe command that checks the torch build inside `python`."""
+    if BACKEND == "cuda":
+        probe = "import torch, torchvision; assert torch.version.cuda"
+    elif BACKEND == "rocm":
+        probe = "import torch, torchvision; assert getattr(torch.version, 'hip', None)"
+    else:
+        probe = "import torch, torchvision"
+    return [python, "-c", probe]
+
+
+def _ensure_torch_build(python):
+    """Install a torch/torchvision build matching BACKEND when needed."""
+    if BACKEND == "tpu":
+        return
+    try:
+        subprocess.run(
+            _torch_check_args(python), check=True,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        return
+    except Exception:
+        pass
+    print(f"Installing {BACKEND} PyTorch build into {python} ...", flush=True)
+    subprocess.run(
+        [python, "-m", "pip", "install", "--force-reinstall", "--no-deps",
+         "torch", "torchvision", "--index-url", TORCH_INDEX_URL],
+        check=True,
+    )
+
+
 if os.environ.get("FOOOCUS_NO_VENV") == "1":
     pass
 else:
@@ -114,25 +173,13 @@ else:
             if os.path.exists(req) and os.environ.get("FOOOCUS_SKIP_PIP_INSTALL") != "1":
                 print("Installing requirements into conda env ...", flush=True)
                 try:
-                    # Install ROCm-compatible dependencies.
+                    # Install dependencies from the selected backend's index.
                     subprocess.run(
                         [env_py, "-m", "pip", "install", "-r", req,
-                         "--extra-index-url", "https://download.pytorch.org/whl/rocm7.2"],
+                         "--extra-index-url", TORCH_INDEX_URL],
                         check=True,
                     )
-                    # Ensure a ROCm build of torch/torchvision is present.
-                    try:
-                        subprocess.run(
-                            [env_py, "-c", "import torch,sys; sys.exit(0 if getattr(torch.version,'hip',None) else 1)"],
-                            check=True,
-                        )
-                    except Exception:
-                        subprocess.run(
-                            [env_py, "-m", "pip", "install", "--force-reinstall", "--no-deps",
-                             "torch", "torchvision",
-                             "--index-url", "https://download.pytorch.org/whl/rocm7.2"],
-                            check=True,
-                        )
+                    _ensure_torch_build(env_py)
                 except Exception as e:
                     print(f"pip install in conda env failed: {e}", flush=True)
             os.execv(env_py, [env_py] + sys.argv)
@@ -166,22 +213,11 @@ else:
                     print("Installing requirements into venv ...", flush=True)
                     subprocess.run(
                         [pip, "install", "-r", req,
-                         "--extra-index-url", "https://download.pytorch.org/whl/rocm7.2"],
+                         "--extra-index-url", TORCH_INDEX_URL],
                         check=True,
                     )
-                # Ensure a ROCm build of torch/torchvision is present.
-                try:
-                    subprocess.run(
-                        [venv_python, "-c", "import torch,sys; sys.exit(0 if getattr(torch.version,'hip',None) else 1)"],
-                        check=True,
-                    )
-                except Exception:
-                    subprocess.run(
-                        [pip, "install", "--force-reinstall", "--no-deps",
-                         "torch", "torchvision",
-                         "--index-url", "https://download.pytorch.org/whl/rocm7.2"],
-                        check=True,
-                    )
+                # Ensure the selected backend's torch/torchvision is present.
+                _ensure_torch_build(venv_python)
                 os.execv(venv_python, [venv_python] + sys.argv)
 
 # If venv was skipped/unavailable, optionally install requirements into current env.
@@ -199,22 +235,11 @@ if os.environ.get("FOOOCUS_NO_VENV") == "1":
                 print("Installing requirements into current Python (FOOOCUS_NO_VENV=1) ...", flush=True)
                 subprocess.run(
                     [sys.executable, "-m", "pip", "install", "-r", req,
-                     "--extra-index-url", "https://download.pytorch.org/whl/rocm7.2"],
+                     "--extra-index-url", TORCH_INDEX_URL],
                     check=True,
                 )
-            # Ensure a ROCm build of torch/torchvision is present.
-            try:
-                subprocess.run(
-                    [sys.executable, "-c", "import torch,sys; sys.exit(0 if getattr(torch.version,'hip',None) else 1)"],
-                    check=True,
-                )
-            except Exception:
-                subprocess.run(
-                    [sys.executable, "-m", "pip", "install", "--force-reinstall", "--no-deps",
-                     "torch", "torchvision",
-                     "--index-url", "https://download.pytorch.org/whl/rocm7.2"],
-                    check=True,
-                )
+            # Ensure the selected backend's torch/torchvision is present.
+            _ensure_torch_build(sys.executable)
         except Exception as e:
             print(f"Warning: could not auto-install requirements in current env: {e}", flush=True)
 
@@ -297,7 +322,7 @@ _parser.add_argument(
 CLI_ARGS = _parser.parse_args()
 
 # Prevent Fooocus's argument parser from choking on our positional prompt.
-if not TPU_AVAILABLE:
+if ROCM_AVAILABLE:
     # ROCm / WSL2: make the Radeon 780M usable.
     os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "11.0.0")
     os.environ.setdefault("ROCPROFILER_REGISTER_ENABLED", "0")
@@ -411,9 +436,10 @@ try:
     if TPU_AVAILABLE:
         _fooocus_args.args.always_normal_vram = True
         _fooocus_args.args.always_low_vram = False
-    else:
+    elif ROCM_AVAILABLE:
         _fooocus_args.args.vae_in_fp16 = True
         _fooocus_args.args.always_low_vram = True
+    # CUDA uses Fooocus's own VRAM auto-detection.
 except Exception:
     pass
 
