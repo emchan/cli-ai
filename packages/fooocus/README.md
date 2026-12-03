@@ -26,6 +26,35 @@ Output images are written to `outputs/<prompt>-<seed>.png`. Paths given with
 - Fooocus source is downloaded on demand into `~/.cache/fooocus-src/Fooocus` if not already present (or `/tmp/fooocus-src`).
 - Models (including JuggernautXL) are downloaded by Fooocus on first run.
 
+## Optional CUDA attention backends
+
+On CUDA, Fooocus still uses its native xFormers/SDPA selection. The CLI adds
+optional FlashAttention and SageAttention adapters for UNet/CLIP attention.
+FlashAttention handles both self- and cross-attention; SageAttention is limited
+to self-attention (equal query/key lengths) for accuracy, while cross-attention
+falls back to SDPA. VAE attention and unsupported shapes also continue to use
+PyTorch SDPA. The packages are never installed automatically; install matching
+builds in the Fooocus environment when you want them:
+
+```bash
+python -m pip install -r requirements_cuda_attention.txt
+```
+
+Select a backend explicitly with:
+
+```bash
+python fooocus-cli.py "a cute cat" --attention-backend auto
+python fooocus-cli.py "a cute cat" --attention-backend xformers
+python fooocus-cli.py "a cute cat" --attention-backend flash
+python fooocus-cli.py "a cute cat" --attention-backend sage
+python fooocus-cli.py "a cute cat" --attention-backend sdpa
+```
+
+`auto` is the default and prefers xFormers when available, otherwise SDPA. If a
+requested package is missing, or a tensor/shape/mask is unsupported, the CLI
+falls back to SDPA. These options are CUDA-only; ROCm/TPU/CPU keep their
+existing behavior.
+
 ## Steering prompts used for this port
 
 The port was guided by these user requests:

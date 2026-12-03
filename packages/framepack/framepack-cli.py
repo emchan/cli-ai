@@ -109,6 +109,129 @@ TORCH_INDEX_URL = {
     "cpu": "https://download.pytorch.org/whl/cpu",
 }.get(BACKEND)
 
+ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage")
+
+# pip package name -> import probe used to verify the kernel is importable in
+# the interpreter FramePack will actually run in.
+ATTENTION_PACKAGES = {
+    "sage": ("sageattention==1.0.6", "from sageattention import sageattn"),
+    "flash": ("flash-attn", "from flash_attn import flash_attn_func"),
+    "xformers": ("xformers", "from xformers.ops import memory_efficient_attention"),
+}
+
+
+def _requested_attention_from_argv(argv):
+    """Read --attention/--attention-backend before argparse runs."""
+    for i, arg in enumerate(argv):
+        if arg in ("--attention-backend", "--attention") and i + 1 < len(argv):
+            return argv[i + 1].lower()
+        for prefix in ("--attention-backend=", "--attention="):
+            if arg.startswith(prefix):
+                return arg.split("=", 1)[1].lower()
+    return os.environ.get("FRAMEPACK_ATTENTION_BACKEND", "").lower() or None
+
+
+def _attention_import_ok(python, probe):
+    try:
+        subprocess.run(
+            [python, "-c", probe], check=True,
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120,
+        )
+        return True
+    except Exception:
+        return False
+
+
+def _torch_cuda_index_url(python):
+    """Return the PyTorch wheel index matching the running torch CUDA build."""
+    try:
+        cuda = subprocess.check_output(
+            [python, "-c", "import torch; print(torch.version.cuda or '')"],
+            text=True, stderr=subprocess.DEVNULL,
+        ).strip()
+    except Exception:
+        return None
+    if not cuda:
+        return None
+    return f"https://download.pytorch.org/whl/cu{cuda.replace('.', '')}"
+
+
+def _install_mslk_for_xformers():
+    """xFormers 0.0.36+ needs mslk, which lives on the PyTorch CUDA index."""
+    index = _torch_cuda_index_url(sys.executable)
+    if not index:
+        return False
+    print(
+        f"FramePack attention: installing 'mslk' required by xFormers from {index} ...",
+        flush=True,
+    )
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "pip", "install", "-U", "--no-deps",
+             "mslk", "--index-url", index],
+            check=True,
+        )
+    except Exception as exc:
+        print(
+            f"FramePack attention: could not install 'mslk' ({exc}); "
+            f"install it with: {sys.executable} -m pip install -U mslk "
+            f"--index-url {index}",
+            flush=True,
+        )
+        return False
+    return True
+
+
+def _ensure_requested_attention_backend():
+    """Install an explicitly requested CUDA kernel into the runtime env.
+
+    FramePack may run in its own bootstrap environment; packages installed in
+    some other interpreter are not visible after the os.execv() relaunch. When
+    the user explicitly asks for a kernel, install that package into the
+    interpreter that will load FramePack so upstream auto-detection can find
+    it. This never runs for 'auto'/'sdpa', in --test mode, or when
+    FRAMEPACK_SKIP_ATTENTION_INSTALL=1 is set.
+    """
+    if BACKEND != "cuda":
+        return
+    requested = _requested_attention_from_argv(sys.argv)
+    if requested not in ATTENTION_PACKAGES:
+        return
+    if TEST_MODE or os.environ.get("FRAMEPACK_SKIP_ATTENTION_INSTALL") == "1":
+        return
+    package, probe = ATTENTION_PACKAGES[requested]
+    if _attention_import_ok(sys.executable, probe):
+        return
+    print(
+        f"FramePack attention: installing optional '{package}' into "
+        f"{sys.executable} ...",
+        flush=True,
+    )
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "pip", "install", "--no-deps", package],
+            check=True,
+        )
+    except Exception as exc:
+        print(
+            f"FramePack attention: could not install '{package}' ({exc}); "
+            f"install it manually with: {sys.executable} -m pip install {package}",
+            flush=True,
+        )
+        return
+    if not _attention_import_ok(sys.executable, probe) and requested == "xformers":
+        # xformers.ops.memory_efficient_attention imports only when its mslk
+        # runtime is present; plain PyPI does not provide it.
+        _install_mslk_for_xformers()
+    if _attention_import_ok(sys.executable, probe):
+        print(f"FramePack attention: installed '{package}'.", flush=True)
+    else:
+        print(
+            f"FramePack attention: '{package}' installed but still not "
+            "importable; using PyTorch SDPA.",
+            flush=True,
+        )
+
 
 def _torch_check_args(python):
     """Probe command that checks the selected torch build in `python`."""
@@ -313,6 +436,10 @@ if os.environ.get("FRAMEPACK_CLI_SKIP_VENV") != "1":
             os.environ.setdefault("FRAMEPACK_CLI_BOOTSTRAPPED", "1")
             os.execv(_framepack_venv_python, [_framepack_venv_python] + sys.argv)
 
+# Run in the final interpreter (after any venv relaunch) so an explicitly
+# requested backend lands where FramePack's imports will see it.
+_ensure_requested_attention_backend()
+
 
 def ensure_tpu_requirements():
     """Install the TPU-safe FramePack extras into the torch_tpu interpreter."""
@@ -460,6 +587,72 @@ from diffusers_helper.memory import cpu, gpu, get_cuda_free_memory_gb, move_mode
 from transformers import SiglipImageProcessor, SiglipVisionModel
 from diffusers_helper.clip_vision import hf_clip_vision_encode
 from diffusers_helper.bucket_tools import find_nearest_bucket
+
+
+def configure_attention_backend(requested):
+    """Select one of FramePack's optional CUDA attention kernels.
+
+    Upstream auto-detects SageAttention, FlashAttention and xFormers at import
+    time and prefers them in that order. Keep that as the default, but let the
+    CLI force a backend (or plain PyTorch SDPA) without editing upstream code.
+    This is deliberately CUDA-only: ROCm, TPU and CPU keep their existing path.
+    """
+    requested = (requested or "auto").lower()
+    if BACKEND != "cuda":
+        if requested != "auto":
+            print(
+                f"Attention backend '{requested}' is only supported on CUDA; "
+                f"keeping the existing {BACKEND} attention path.",
+                flush=True,
+            )
+        return
+
+    import diffusers_helper.models.hunyuan_video_packed as hv
+
+    devices = {
+        "sage": getattr(hv, "sageattn", None) is not None,
+        "flash": getattr(hv, "flash_attn_func", None) is not None,
+        "xformers": getattr(hv, "xformers_attn_func", None) is not None,
+    }
+
+    def describe():
+        return ", ".join(name for name, available in devices.items() if available) or "PyTorch SDPA"
+
+    if requested == "auto":
+        print(f"FramePack attention: auto ({describe()})", flush=True)
+        return
+
+    if requested == "sdpa":
+        hv.sageattn = None
+        hv.sageattn_varlen = None
+        hv.flash_attn_func = None
+        hv.flash_attn_varlen_func = None
+        hv.xformers_attn_func = None
+        print("FramePack attention: PyTorch SDPA (forced)", flush=True)
+        return
+
+    if not devices.get(requested, False):
+        package = ATTENTION_PACKAGES.get(requested, (requested,))[0]
+        print(
+            f"FramePack attention: {requested} requested but not installed; "
+            f"using auto fallback ({describe()}).\n"
+            f"  Install it into FramePack's environment with: "
+            f"{sys.executable} -m pip install {package}",
+            flush=True,
+        )
+        return
+
+    if requested == "xformers":
+        hv.sageattn = None
+        hv.sageattn_varlen = None
+        hv.flash_attn_func = None
+        hv.flash_attn_varlen_func = None
+    elif requested == "flash":
+        hv.sageattn = None
+        hv.sageattn_varlen = None
+    # SageAttention is already first in upstream's dispatch order.
+
+    print(f"FramePack attention: {requested} (forced)", flush=True)
 
 
 def sanitize_filename(text: str) -> str:
@@ -1742,6 +1935,13 @@ def main():
         help="Transformer weight quantization mode. Default: nf4.",
     )
     parser.add_argument(
+        "--attention-backend", "--attention", dest="attention_backend",
+        choices=ATTENTION_CHOICES, default="auto",
+        help="CUDA-only attention kernel. 'auto' prefers SageAttention, then "
+             "FlashAttention, then xFormers, then PyTorch SDPA when installed. "
+             "Ignored on ROCm/TPU/CPU. Default: auto.",
+    )
+    parser.add_argument(
         "--test", action="store_true",
         help="Run the same pipeline with dummy random tensors and no model downloads.",
     )
@@ -1806,6 +2006,7 @@ def main():
     FORCE_VAE_CPU = False
     log_execution(f"START pid={os.getpid()} args={' '.join(sys.argv[1:])}")
 
+    configure_attention_backend(args.attention_backend)
     load_models(args.quantization)
 
     if args.output:

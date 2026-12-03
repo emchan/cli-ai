@@ -30,6 +30,13 @@ lora = [
   "dill>=0.4.1",
 ]
 
+# Optional CUDA-only FlashAttention kernel. Install with:
+#   pip install -e ".[attention]"
+# The vendored transformer auto-detects it and falls back to SDPA when absent.
+attention = [
+  "flash-attn",
+]
+
 [[tool.uv.index]]
 name = "pytorch-cu126"
 url = "https://download.pytorch.org/whl/cu126"

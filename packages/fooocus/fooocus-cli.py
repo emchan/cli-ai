@@ -68,6 +68,8 @@ ROCM_AVAILABLE = BACKEND == "rocm"
 # Keep the choice stable across the os.execv() re-launch into the dedicated env.
 os.environ["CLI_AI_BACKEND"] = BACKEND
 
+ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage")
+
 TORCH_INDEX_URL = {
     "cuda": "https://download.pytorch.org/whl/cu128",
     "rocm": "https://download.pytorch.org/whl/rocm7.2",
@@ -332,6 +334,15 @@ _parser.add_argument(
     help="Explicit output file path (relative paths are resolved against the folder you run this from).",
 )
 _parser.add_argument(
+    "--attention-backend", "--attention", dest="attention_backend",
+    choices=ATTENTION_CHOICES, default="auto",
+    help="CUDA-only attention kernel. 'auto' uses xFormers when installed, "
+         "otherwise Fooocus's PyTorch SDPA path. FlashAttention and "
+         "SageAttention are applied to UNet/CLIP cross-attention where their "
+         "shape/hardware constraints allow. Ignored on ROCm/TPU/CPU. "
+         "Default: auto.",
+)
+_parser.add_argument(
     "--test", action="store_true",
     help="Run the same pipeline with dummy random tensors and no model downloads.",
 )
@@ -345,12 +356,26 @@ if ROCM_AVAILABLE:
     os.environ.setdefault("HIP_VISIBLE_DEVICES", "0")
     os.environ.setdefault("MIOPEN_FIND_MODE", "FAST")
 
-# Disable xformers (never available on TPU) and keep Fooocus from parsing our
-# positional prompt. TPU wants SDPA and full-size VRAM accounting, not the
-# low-VRAM/FP16 policy that ROCm uses.
-fooocus_flags = ["--disable-xformers"]
-if TPU_AVAILABLE:
-    fooocus_flags += ["--attention-pytorch", "--always-normal-vram"]
+# Keep Fooocus from parsing our positional prompt. On CUDA, leave Fooocus's
+# attention auto-detection intact for 'auto'/'xformers'; force SDPA for the
+# explicit sdpa/flash/sage paths (the latter two patch Fooocus's dispatch after
+# import). ROCm and TPU keep their existing fallback policy.
+requested_attention = CLI_ARGS.attention_backend
+if BACKEND == "cuda":
+    if requested_attention in ("sdpa", "flash", "sage"):
+        fooocus_flags = ["--disable-xformers", "--attention-pytorch"]
+    else:
+        fooocus_flags = []
+elif TPU_AVAILABLE:
+    fooocus_flags = ["--disable-xformers", "--attention-pytorch", "--always-normal-vram"]
+else:
+    fooocus_flags = ["--disable-xformers"]
+if BACKEND != "cuda" and requested_attention != "auto":
+    print(
+        f"Attention backend '{requested_attention}' is only supported on CUDA; "
+        f"keeping the existing {BACKEND} attention path.",
+        flush=True,
+    )
 sys.argv = [sys.argv[0]] + fooocus_flags
 
 # Fooocus source is not vendored; fetch on demand. The TPU port is verified
@@ -444,11 +469,17 @@ import gradio as gr
 gr.Blocks.launch = lambda self, *a, **k: None
 
 # Configure Fooocus before it reads its args. TPU uses SDPA + bf16 and must not
-# be pushed into the ROCm low-VRAM/FP16 policy.
+# be pushed into the ROCm low-VRAM/FP16 policy. On CUDA, only force SDPA for an
+# explicit sdpa/flash/sage request so 'auto' can still pick up xFormers.
 try:
     import ldm_patched.modules.args_parser as _fooocus_args  # noqa: E402
-    _fooocus_args.args.disable_xformers = True
-    _fooocus_args.args.attention_pytorch = True
+    if BACKEND == "cuda":
+        if requested_attention in ("sdpa", "flash", "sage"):
+            _fooocus_args.args.disable_xformers = True
+            _fooocus_args.args.attention_pytorch = True
+    else:
+        _fooocus_args.args.disable_xformers = True
+        _fooocus_args.args.attention_pytorch = True
     if TPU_AVAILABLE:
         _fooocus_args.args.always_normal_vram = True
         _fooocus_args.args.always_low_vram = False
@@ -701,6 +732,155 @@ def _patch_clip_position_ids_device():
     _cls._cli_ai_position_ids_device_patch = True
 
 
+def _apply_fooocus_attention_backend():
+    """Apply an optional CUDA attention kernel to Fooocus's cross-attention.
+
+    Fooocus only exposes xFormers and PyTorch SDPA switches upstream. For an
+    explicit flash/sage request we keep Fooocus on its SDPA path (so VAE and
+    other unsupported shapes still work) and replace the module-level
+    UNet/CLIP attention callables with a small adapter. Any tensor shape,
+    dtype, mask or kernel failure falls back to the original SDPA function.
+    """
+    if BACKEND != "cuda":
+        return
+
+    requested = CLI_ARGS.attention_backend
+    try:
+        import torch
+        from ldm_patched.ldm.modules import attention as fooocus_attention
+        from ldm_patched.modules import model_management
+    except Exception as exc:
+        print(f"Fooocus attention: could not inspect backend ({exc}); using defaults.", flush=True)
+        return
+
+    if requested in ("auto", "xformers", "sdpa"):
+        if requested == "auto":
+            if model_management.xformers_enabled():
+                print("Fooocus attention: auto (xFormers)", flush=True)
+            elif model_management.pytorch_attention_enabled():
+                print("Fooocus attention: auto (PyTorch SDPA)", flush=True)
+            else:
+                print("Fooocus attention: auto (Fooocus default)", flush=True)
+        elif requested == "xformers":
+            if model_management.xformers_enabled():
+                print("Fooocus attention: xFormers (forced)", flush=True)
+            else:
+                print(
+                    "Fooocus attention: xFormers requested but unavailable; "
+                    "using PyTorch SDPA.",
+                    flush=True,
+                )
+        else:
+            print("Fooocus attention: PyTorch SDPA (forced)", flush=True)
+        return
+
+    fallback = fooocus_attention.attention_pytorch
+    warned = [False]
+
+    def _fallback(q, k, v, heads, mask):
+        return fallback(q, k, v, heads, mask)
+
+    if requested == "flash":
+        try:
+            from flash_attn import flash_attn_func
+        except Exception as exc:
+            print(
+                f"Fooocus attention: FlashAttention requested but unavailable "
+                f"({type(exc).__name__}: {exc}); using PyTorch SDPA.",
+                flush=True,
+            )
+            return
+        if torch.cuda.get_device_capability() < (8, 0):
+            print(
+                "Fooocus attention: FlashAttention requires an Ampere or newer "
+                "GPU; using PyTorch SDPA.",
+                flush=True,
+            )
+            return
+
+        def kernel(q, k, v, heads, mask=None):
+            if (
+                mask is not None
+                or not q.is_cuda
+                or q.dtype not in (torch.float16, torch.bfloat16)
+            ):
+                return _fallback(q, k, v, heads, mask)
+            b, _, inner = q.shape
+            if heads <= 0 or inner % heads:
+                return _fallback(q, k, v, heads, mask)
+            dim_head = inner // heads
+            if dim_head > 256:
+                return _fallback(q, k, v, heads, mask)
+            qh = q.view(b, -1, heads, dim_head).contiguous()
+            kh = k.view(b, -1, heads, dim_head).contiguous()
+            vh = v.view(b, -1, heads, dim_head).contiguous()
+            try:
+                out = flash_attn_func(qh, kh, vh, dropout_p=0.0, causal=False)
+            except Exception as exc:
+                if not warned[0]:
+                    print(
+                        f"Fooocus attention: FlashAttention failed "
+                        f"({type(exc).__name__}: {exc}); falling back to SDPA.",
+                        flush=True,
+                    )
+                    warned[0] = True
+                return _fallback(q, k, v, heads, mask)
+            return out.reshape(b, -1, inner)
+
+    else:  # sage
+        try:
+            from sageattention import sageattn
+        except Exception as exc:
+            print(
+                f"Fooocus attention: SageAttention requested but unavailable "
+                f"({type(exc).__name__}: {exc}); using PyTorch SDPA.",
+                flush=True,
+            )
+            return
+
+        def kernel(q, k, v, heads, mask=None):
+            if mask is not None or not q.is_cuda:
+                return _fallback(q, k, v, heads, mask)
+            if q.dtype not in (torch.float16, torch.bfloat16, torch.float32):
+                return _fallback(q, k, v, heads, mask)
+            b, _, inner = q.shape
+            if heads <= 0 or inner % heads or q.shape[1] != k.shape[1]:
+                return _fallback(q, k, v, heads, mask)
+            dim_head = inner // heads
+            if dim_head not in (64, 96, 128):
+                return _fallback(q, k, v, heads, mask)
+            qh = q.view(b, -1, heads, dim_head).contiguous()
+            kh = k.view(b, -1, heads, dim_head).contiguous()
+            vh = v.view(b, -1, heads, dim_head).contiguous()
+            try:
+                out = sageattn(qh, kh, vh, tensor_layout="NHD", is_causal=False)
+            except Exception as exc:
+                if not warned[0]:
+                    print(
+                        f"Fooocus attention: SageAttention failed "
+                        f"({type(exc).__name__}: {exc}); falling back to SDPA.",
+                        flush=True,
+                    )
+                    warned[0] = True
+                return _fallback(q, k, v, heads, mask)
+            return out.reshape(b, -1, inner)
+
+    fooocus_attention.optimized_attention = kernel
+    fooocus_attention.optimized_attention_masked = kernel
+    fooocus_attention.attention_pytorch = kernel
+    try:
+        import ldm_patched.contrib.external_sag as _sag
+
+        if getattr(_sag, "optimized_attention", None) is fallback:
+            _sag.optimized_attention = kernel
+    except Exception:
+        pass
+    print(
+        f"Fooocus attention: {requested} (UNet/CLIP; VAE stays PyTorch SDPA)",
+        flush=True,
+    )
+
+
 # Import launch first: upstream download_models() runs at import time there.
 # webui imports async_worker, which starts the model-loading thread immediately;
 # importing webui before launch makes a fresh install fail with a missing
@@ -709,6 +889,7 @@ if TEST_MODE:
     _apply_fooocus_test_mode()
 
 import launch  # noqa: F401,E402
+_apply_fooocus_attention_backend()
 import webui  # noqa: E402  (model loading / worker are now ready)
 import modules.config  # noqa: E402
 import modules.constants as _constants  # noqa: E402
