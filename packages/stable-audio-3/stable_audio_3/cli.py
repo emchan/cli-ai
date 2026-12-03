@@ -22,6 +22,68 @@ except Exception:  # pragma: no cover
 
 from stable_audio_3 import StableAudioModel
 
+ATTENTION_CHOICES = ("auto", "flash", "sdpa")
+
+
+def _configure_attention_backend(requested: str, device: str | None) -> None:
+    """Enable or disable Stable Audio's optional CUDA FlashAttention path.
+
+    The model already auto-detects ``flash_attn`` when it is installed. This
+    hook only makes the choice explicit and keeps non-CUDA runs untouched.
+    """
+    requested = (requested or "auto").lower()
+    is_cuda = torch.cuda.is_available() and (
+        device is None or str(device).lower().startswith("cuda")
+    )
+    if not is_cuda:
+        if requested != "auto":
+            print(
+                f"Attention backend '{requested}' is only supported on CUDA; "
+                "keeping the existing attention path.",
+                flush=True,
+            )
+        return
+
+    try:
+        import stable_audio_3.models.transformer as transformer
+    except Exception as exc:
+        print(
+            f"Stable Audio attention: could not inspect backend ({exc}); "
+            "using defaults.",
+            flush=True,
+        )
+        return
+
+    flash_available = getattr(transformer, "flash_attn_func", None) is not None
+    if requested == "auto":
+        print(
+            "Stable Audio attention: auto "
+            f"(FlashAttention {'available' if flash_available else 'unavailable'})",
+            flush=True,
+        )
+        return
+
+    if requested == "sdpa":
+        transformer.flash_attn_func = None
+        transformer.flash_attn_kvpacked_func = None
+        transformer.flash_attn_varlen_func = None
+        print("Stable Audio attention: PyTorch SDPA (FlashAttention disabled)", flush=True)
+        return
+
+    if not flash_available:
+        print(
+            "Stable Audio attention: FlashAttention requested but unavailable; "
+            "using PyTorch SDPA.",
+            flush=True,
+        )
+        return
+
+    print(
+        "Stable Audio attention: FlashAttention enabled "
+        "(sliding-window flex/SDPA may take precedence)",
+        flush=True,
+    )
+
 
 def _save_output(audio: torch.Tensor, sample_rate: int, output: str, batch_size: int):
     """Save generated audio tensor(s) to disk."""
@@ -92,6 +154,13 @@ def main():
     )
     parser.add_argument(
         "--no-half", action="store_true", help="Disable half-precision (fp16) on CUDA"
+    )
+    parser.add_argument(
+        "--attention-backend", "--attention", dest="attention_backend",
+        choices=ATTENTION_CHOICES, default="auto",
+        help="CUDA-only attention path. 'auto' uses FlashAttention when "
+             "installed; 'sdpa' disables it. Ignored on non-CUDA devices. "
+             "Default: auto.",
     )
 
     # Generation
@@ -270,6 +339,7 @@ def main():
         chunked_decode = False
 
     # --- Load model ---
+    _configure_attention_backend(args.attention_backend, args.device)
     print(f"Loading model '{args.model}'…")
     model = StableAudioModel.from_pretrained(
         args.model, device=args.device, model_half=not args.no_half

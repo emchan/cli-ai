@@ -6,6 +6,26 @@ The initial versions target the original CUDA setup. Ports for ROCm and Google T
 
 TPU runs are auto-detected (`torch.accelerator` reporting a `tpu` device) and can be forced with `CLI_AI_BACKEND=tpu`. They keep the pre-installed `torch_tpu` stack instead of creating a CUDA/ROCm environment.
 
+## Optional CUDA attention backends
+
+The CUDA paths can use optional SageAttention, FlashAttention and xFormers
+kernels when they are installed, and fall back to PyTorch SDPA when they are
+not. The default `auto` selection never changes your environment. FramePack
+installs a kernel only when you explicitly request a missing one (and not in
+`--test` mode); set `FRAMEPACK_SKIP_ATTENTION_INSTALL=1` to disable that.
+Install versions that match your torch/CUDA build (`requirements_cuda_attention.txt`
+is provided for Fooocus and FramePack; Stable Audio 3 exposes a `flash-attn`
+extra).
+
+| Package | Supported optional backends | Selector |
+| --- | --- | --- |
+| Fooocus | xFormers (native), FlashAttention/SageAttention (UNet/CLIP adapter) | `--attention-backend auto\|xformers\|flash\|sage\|sdpa` |
+| FramePack | SageAttention, FlashAttention, xFormers (native) | `--attention-backend auto\|sage\|flash\|xformers\|sdpa` |
+| Stable Audio 3 | FlashAttention (native) | `--attention-backend auto\|flash\|sdpa` |
+
+The selectors only affect CUDA. ROCm, TPU and CPU runs retain their existing
+attention behavior.
+
 ## Packages
 
 - `packages/fooocus/` — Fooocus CLI (`fooocus-cli.py`), with ROCm and TPU ports

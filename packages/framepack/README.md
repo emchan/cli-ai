@@ -83,6 +83,34 @@ For example, to install sage-attention (linux):
 
 However, you are highly recommended to first try without sage-attention since it will influence results, though the influence is minimal.
 
+### Optional CUDA attention backends in the CLI
+
+The CLI auto-detects the same kernels (SageAttention > FlashAttention >
+xFormers > PyTorch SDPA) when they are installed in FramePack's environment.
+The default `auto` never changes the environment. When you explicitly select a
+missing kernel (`sage`, `flash` or `xformers`), the CLI installs just that
+package into the interpreter that is actually running FramePack, then lets the
+upstream auto-detection pick it up. This does not happen in `--test` mode; set
+`FRAMEPACK_SKIP_ATTENTION_INSTALL=1` to disable it.
+
+You can also install a matching set yourself for the current CUDA/torch build:
+
+    python -m pip install -r requirements_cuda_attention.txt
+
+If a kernel still cannot be imported, FramePack prints the exact install
+command together with the Python interpreter it is using, and falls back to
+PyTorch SDPA.
+
+You can also force a backend without uninstalling anything:
+
+    python framepack-cli.py image.png "a dancing man" --attention-backend sage
+    python framepack-cli.py image.png "a dancing man" --attention-backend flash
+    python framepack-cli.py image.png "a dancing man" --attention-backend xformers
+    python framepack-cli.py image.png "a dancing man" --attention-backend sdpa
+
+`auto` is the default. These options only affect CUDA; ROCm, TPU and CPU runs
+keep their existing attention path.
+
 # GUI
 
 ![ui](https://github.com/user-attachments/assets/8c5cdbb1-b80c-4b7e-ac27-83834ac24cc4)

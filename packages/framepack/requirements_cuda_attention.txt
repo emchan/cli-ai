@@ -1,0 +1,20 @@
+# Optional CUDA-only attention kernels for FramePack.
+#
+# The CLI's default 'auto' backend never installs anything. Explicitly passing
+# --attention-backend sage|flash|xformers makes the CLI install just that
+# package into the interpreter that runs FramePack. You can also install a
+# matching set yourself after the normal requirements, into that same
+# interpreter:
+#
+#   python -m pip install -r requirements_cuda_attention.txt
+#
+# FlashAttention is commonly built from source and can take a while. Make sure
+# the wheel/build matches the installed torch and CUDA version. If any package
+# is missing, FramePack falls back to PyTorch SDPA automatically.
+xformers
+flash-attn
+sageattention==1.0.6
+
+# Recent xFormers releases need mslk, which is published on the PyTorch CUDA
+# index rather than PyPI. Install the one matching your torch build, e.g.:
+#   python -m pip install -U mslk --index-url https://download.pytorch.org/whl/cu130

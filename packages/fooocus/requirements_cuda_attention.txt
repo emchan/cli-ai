@@ -1,0 +1,17 @@
+# Optional CUDA-only attention kernels for Fooocus.
+#
+# These are NOT installed by fooocus-cli.py. Install them yourself after the
+# normal requirements, into the same Python environment:
+#
+#   python -m pip install -r requirements_cuda_attention.txt
+#
+# Match the versions to the environment's torch/CUDA build (Fooocus's NVIDIA
+# requirements historically use torch 2.1). FlashAttention may need a source
+# build. Without these packages the CLI uses Fooocus's normal SDPA fallback.
+xformers
+flash-attn
+sageattention==1.0.6
+
+# Recent xFormers releases need mslk, which is published on the PyTorch CUDA
+# index rather than PyPI. Install the one matching your torch build, e.g.:
+#   python -m pip install -U mslk --index-url https://download.pytorch.org/whl/cu130
