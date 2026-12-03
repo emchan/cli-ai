@@ -309,7 +309,15 @@ def ensure_tpu_requirements():
             print(f"Warning: pip install failed ({e}); continuing.", flush=True)
 
 
-if TPU_AVAILABLE and os.environ.get("FOOOCUS_TPU_SKIP_PIP_INSTALL") != "1":
+TEST_MODE = "--test" in sys.argv
+if TEST_MODE:
+    # No dependency installation and no model downloads in test mode.
+    os.environ["FOOOCUS_SKIP_PIP_INSTALL"] = "1"
+    os.environ["FOOOCUS_TPU_SKIP_PIP_INSTALL"] = "1"
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
+if TPU_AVAILABLE and not TEST_MODE and os.environ.get("FOOOCUS_TPU_SKIP_PIP_INSTALL") != "1":
     ensure_tpu_requirements()
 
 # Parse our own CLI arguments *before* importing Fooocus, because Fooocus parses
@@ -322,6 +330,10 @@ _parser.add_argument("--seed", type=int, default=None, help="Seed for generation
 _parser.add_argument(
     "--output", default=None,
     help="Explicit output file path (relative paths are resolved against the folder you run this from).",
+)
+_parser.add_argument(
+    "--test", action="store_true",
+    help="Run the same pipeline with dummy random tensors and no model downloads.",
 )
 CLI_ARGS = _parser.parse_args()
 
@@ -447,12 +459,151 @@ try:
 except Exception:
     pass
 
+def _apply_fooocus_test_mode():
+    """Run Fooocus' normal pipeline on random dummy model weights."""
+    import torch
+    import modules.config as fooocus_config
+    import modules.core as core
+    import modules.model_loader as model_loader
+    import modules.launch_util as launch_util
+    import extras.expansion as expansion
+    from ldm_patched.modules import (
+        model_base,
+        model_detection,
+        model_management,
+        model_patcher,
+        model_sampling,
+        sd as ldm_sd,
+        supported_models,
+    )
+
+    # No upstream model/source artifacts are downloaded in test mode.
+    model_loader.load_file_from_url = lambda *args, **kwargs: None
+    launch_util.is_installed = lambda *args, **kwargs: True
+    launch_util.run_pip = lambda *args, **kwargs: None
+    launch_util.delete_folder_content = lambda *args, **kwargs: None
+
+    # Prompt expansion is part of the pipeline but its extra model is not needed.
+    class _DummyFooocusExpansion:
+        def __init__(self, *args, **kwargs):
+            self.patcher = model_patcher.ModelPatcher(
+                torch.nn.Module(),
+                load_device=torch.device("cpu"),
+                offload_device=torch.device("cpu"),
+                current_device=torch.device("cpu"),
+            )
+
+        def __call__(self, prompt, seed):
+            return prompt
+
+    expansion.FooocusExpansion = _DummyFooocusExpansion
+
+    # Keep default model names while avoiding any file checks/downloads.
+    fooocus_config.default_base_model_name = "test"
+    fooocus_config.default_refiner_model_name = "None"
+    fooocus_config.default_loras = [
+        (False, "None", 1.0)
+        for _ in range(fooocus_config.default_max_lora_number)
+    ]
+    fooocus_config.checkpoint_downloads = {}
+    fooocus_config.lora_downloads = {}
+    fooocus_config.vae_downloads = {}
+    fooocus_config.embeddings_downloads = {}
+
+    # Fooocus/torch compatibility for constructing dummy SDXL weights.
+    _orig_make_beta_schedule = model_sampling.make_beta_schedule
+
+    def _make_beta_schedule_tensor(*args, **kwargs):
+        schedule = _orig_make_beta_schedule(*args, **kwargs)
+        if isinstance(schedule, torch.Tensor):
+            return schedule.to(dtype=torch.float64)
+        return torch.as_tensor(schedule, dtype=torch.float64)
+
+    model_sampling.make_beta_schedule = _make_beta_schedule_tensor
+
+    def _randomize(module):
+        with torch.no_grad():
+            for parameter in module.parameters():
+                if parameter.is_floating_point() or parameter.is_complex():
+                    parameter.copy_(torch.randn_like(parameter))
+                else:
+                    parameter.copy_(torch.randint_like(parameter, -1, 2))
+        return module
+
+    def _test_load_model(ckpt_filename, vae_filename=None):
+        """Construct SDXL/CLIP/VAE with random tensors instead of reading weights."""
+        model_config = supported_models.SDXL(supported_models.SDXL.unet_config.copy())
+        model_config.unet_config.update({
+            "image_size": 32,
+            "in_channels": 4,
+            "out_channels": 4,
+            "num_res_blocks": 2,
+            "num_classes": "sequential",
+            "adm_in_channels": 2816,
+            "num_heads": -1,
+            "num_head_channels": 64,
+            "channel_mult": (1, 2, 4, 4),
+            "attention_resolutions": (4, 2, 1),
+            "use_spatial_transformer": True,
+            "disable_middle_self_attn": False,
+        })
+        unet_config = model_detection.convert_config(model_config.unet_config)
+        model_config = supported_models.SDXL(unet_config)
+        unet = model_base.SDXL(model_config, model_type=model_base.ModelType.EPS)
+        unet = _randomize(unet)
+
+        clip_target = model_config.clip_target()
+        clip = ldm_sd.CLIP(clip_target, embedding_directory=fooocus_config.path_embeddings)
+        _randomize(clip.cond_stage_model)
+
+        vae = ldm_sd.VAE(sd={})
+        _randomize(vae.first_stage_model)
+
+        load_device = model_management.get_torch_device()
+        offload_device = model_management.unet_offload_device()
+        patched_unet = model_patcher.ModelPatcher(
+            unet,
+            load_device=load_device,
+            offload_device=offload_device,
+            current_device=torch.device("cpu"),
+        )
+        return core.StableDiffusionModel(
+            unet=patched_unet,
+            vae=vae,
+            clip=clip,
+            clip_vision=None,
+            filename=str(ckpt_filename),
+            vae_filename=vae_filename,
+        )
+
+    core.load_model = _test_load_model
+
+    # In test mode, keep SDXL conditioning explicitly populated with dummy
+    # random ADM data; upstream `encode_adm` depends on pooled CLIP state.
+    _orig_sdxl_extra_conds = model_base.SDXL.extra_conds
+
+    def _test_sdxl_extra_conds(self, **kwargs):
+        out = _orig_sdxl_extra_conds(self, **kwargs)
+        if "y" not in out:
+            noise = kwargs.get("noise")
+            batch_size = int(noise.shape[0]) if noise is not None else 1
+            device = kwargs.get("device", torch.device("cpu"))
+            out["y"] = torch.randn(
+                (batch_size, self.adm_channels),
+                device=device,
+                dtype=self.get_dtype(),
+            )
+        return out
+
+    model_base.SDXL.extra_conds = _test_sdxl_extra_conds
+
+
 def _patch_vae_encode_gpu_with_cpu_fallback():
     """Run VAE encoding on GPU first, falling back to CPU on CUDA OOM.
 
     Upstream VAE.encode() retries OOM with tiled *GPU* encoding. On machines
     with little or no free VRAM, even the tiled GPU path can OOM, so add a CPU
-    fallback: move the VAE (and pixels) to CPU, use float32, and retry.
+    fallback: move the VAE (and pixels) to CPU, preserve dtype, and retry.
     """
     import torch
     try:
@@ -481,11 +632,10 @@ def _patch_vae_encode_gpu_with_cpu_fallback():
         cpu = torch.device("cpu")
         vae.device = cpu
         vae.output_device = cpu
-        vae.vae_dtype = torch.float32
+        # Keep the VAE's original dtype; moving devices must not cast weights.
         model = vae.first_stage_model
         try:
             model.to(cpu)
-            model.to(torch.float32)
         except Exception:
             pass
         patcher = getattr(vae, "patcher", None)
@@ -555,6 +705,9 @@ def _patch_clip_position_ids_device():
 # webui imports async_worker, which starts the model-loading thread immediately;
 # importing webui before launch makes a fresh install fail with a missing
 # checkpoint because the worker starts before the download finishes.
+if TEST_MODE:
+    _apply_fooocus_test_mode()
+
 import launch  # noqa: F401,E402
 import webui  # noqa: E402  (model loading / worker are now ready)
 import modules.config  # noqa: E402
