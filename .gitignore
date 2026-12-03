@@ -1,4 +1,5 @@
 hf_download
+hf_downloads/
 __pycache__
 packages/fooocus/outputs/
 packages/framepack/outputs/

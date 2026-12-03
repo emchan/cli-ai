@@ -14,6 +14,10 @@ import shutil
 import subprocess
 import sys
 
+# Reduce CUDA memory fragmentation; must be set before torch initializes CUDA.
+# This is a low-VRAM tool, and low VRAM is exactly when fragmentation hurts.
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+
 # Script/output root.
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -402,8 +406,8 @@ if SCRIPT_DIR not in sys.path:
 # Keep generated images in <script_dir>/outputs.
 os.environ.setdefault("path_outputs", os.path.join(SCRIPT_DIR, "outputs"))
 
-# Store Hugging Face downloads under ~/cli-ai/hf_downloads.
-HF_DOWNLOADS = os.path.expanduser("~/cli-ai/hf_downloads")
+# Store Hugging Face downloads in the current folder.
+HF_DOWNLOADS = os.path.join(INVOCATION_DIR, "hf_downloads")
 os.makedirs(HF_DOWNLOADS, exist_ok=True)
 os.environ.setdefault("HF_HOME", HF_DOWNLOADS)
 os.environ.setdefault("HUGGINGFACE_HUB_CACHE", os.path.join(HF_DOWNLOADS, "hub"))
@@ -443,6 +447,110 @@ try:
 except Exception:
     pass
 
+def _patch_vae_encode_gpu_with_cpu_fallback():
+    """Run VAE encoding on GPU first, falling back to CPU on CUDA OOM.
+
+    Upstream VAE.encode() retries OOM with tiled *GPU* encoding. On machines
+    with little or no free VRAM, even the tiled GPU path can OOM, so add a CPU
+    fallback: move the VAE (and pixels) to CPU, use float32, and retry.
+    """
+    import torch
+    try:
+        from ldm_patched.modules import sd as _sd
+        from ldm_patched.modules import model_management as _model_management
+    except Exception:
+        return
+
+    _cls = _sd.VAE
+    if getattr(_cls, "_cli_ai_vae_encode_cpu_fallback", False):
+        return
+    _orig_encode = _cls.encode
+
+    def _is_oom(exc):
+        oom_types = [torch.OutOfMemoryError, getattr(_model_management, "OOM_EXCEPTION", torch.OutOfMemoryError)]
+        try:
+            oom_types.append(torch.cuda.OutOfMemoryError)
+        except Exception:
+            pass
+        if isinstance(exc, tuple(oom_types)):
+            return True
+        msg = str(exc).lower()
+        return "out of memory" in msg or "not enough memory" in msg or "cuda oom" in msg
+
+    def _move_vae_to_cpu(vae):
+        cpu = torch.device("cpu")
+        vae.device = cpu
+        vae.output_device = cpu
+        vae.vae_dtype = torch.float32
+        model = vae.first_stage_model
+        try:
+            model.to(cpu)
+            model.to(torch.float32)
+        except Exception:
+            pass
+        patcher = getattr(vae, "patcher", None)
+        if patcher is not None:
+            patcher.load_device = cpu
+            patcher.offload_device = cpu
+            patcher.current_device = cpu
+
+    def _encode_with_gpu_then_cpu_fallback(self, pixel_samples):
+        try:
+            return _orig_encode(self, pixel_samples)
+        except Exception as exc:
+            if not _is_oom(exc):
+                raise
+            # The original call may have OOMed on GPU or tiled-GPU retry.
+            # Release cached blocks, move pixels to CPU, move VAE to CPU/fp32,
+            # and retry once. Leave VAE on CPU afterward to avoid repeating OOM.
+            try:
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+            except Exception:
+                pass
+            _move_vae_to_cpu(self)
+            try:
+                retry_pixels = pixel_samples.detach().to(torch.device("cpu"))
+            except Exception:
+                retry_pixels = pixel_samples
+            return _orig_encode(self, retry_pixels)
+
+    _cls.encode = _encode_with_gpu_then_cpu_fallback
+    _cls._cli_ai_vae_encode_cpu_fallback = True
+
+
+def _patch_clip_position_ids_device():
+    """Keep CLIPTextEmbeddings.position_ids on the same device as its weight.
+
+    Fooocus's low-VRAM loader (ldm_patched.model_management.model_load) moves
+    nn.Module weights to the accelerator but not registered buffers such as
+    CLIPTextEmbeddings.position_ids. With recent torch versions, transformers'
+    CLIP embedding then fails with "Expected all tensors to be on the same
+    device, but got index is on cpu, different from other tensors on cuda:0".
+    """
+    try:
+        from transformers.models.clip import modeling_clip as _clip_modeling
+    except Exception:
+        return
+    _cls = _clip_modeling.CLIPTextEmbeddings
+    if getattr(_cls, "_cli_ai_position_ids_device_patch", False):
+        return
+    _orig_forward = _cls.forward
+
+    def _forward_with_position_ids_on_device(self, input_ids=None, position_ids=None, inputs_embeds=None):
+        if position_ids is None:
+            buffer = getattr(self, "position_ids", None)
+            weight = getattr(getattr(self, "position_embedding", None), "weight", None)
+            if buffer is not None and weight is not None and buffer.device != weight.device:
+                self.position_ids = buffer.to(weight.device)
+        return _orig_forward(
+            self, input_ids=input_ids, position_ids=position_ids, inputs_embeds=inputs_embeds
+        )
+
+    _cls.forward = _forward_with_position_ids_on_device
+    _cls._cli_ai_position_ids_device_patch = True
+
+
 # Import launch first: upstream download_models() runs at import time there.
 # webui imports async_worker, which starts the model-loading thread immediately;
 # importing webui before launch makes a fresh install fail with a missing
@@ -451,6 +559,9 @@ import launch  # noqa: F401,E402
 import webui  # noqa: E402  (model loading / worker are now ready)
 import modules.config  # noqa: E402
 import modules.constants as _constants  # noqa: E402
+
+_patch_clip_position_ids_device()
+_patch_vae_encode_gpu_with_cpu_fallback()
 
 
 def sanitize_filename(text: str) -> str:

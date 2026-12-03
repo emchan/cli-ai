@@ -31,6 +31,9 @@ import threading
 import time
 import time
 
+# Reduce CUDA memory fragmentation; must be set before torch initializes CUDA.
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+
 # Script/output root.
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -394,8 +397,8 @@ if TPU_AVAILABLE:
 if SOURCE_ROOT not in sys.path:
     sys.path.insert(0, SOURCE_ROOT)
 
-# Store Hugging Face downloads under ~/cli-ai/hf_downloads (home folder).
-HF_DOWNLOADS = os.path.expanduser("~/cli-ai/hf_downloads")
+# Store Hugging Face downloads in the current folder.
+HF_DOWNLOADS = os.path.join(INVOCATION_DIR, "hf_downloads")
 os.makedirs(HF_DOWNLOADS, exist_ok=True)
 os.environ.setdefault("HF_HOME", HF_DOWNLOADS)
 os.environ.setdefault("HUGGINGFACE_HUB_CACHE", os.path.join(HF_DOWNLOADS, "hub"))
@@ -817,40 +820,43 @@ def _status_bar_loop(interval=5):
         import psutil
     except Exception:
         return
+    is_tty = bool(getattr(sys.stderr, "isatty", lambda: False)())
     while not _STATUS_STOP.is_set():
         try:
-            cpu = psutil.cpu_percent(interval=None)
-            vm = psutil.virtual_memory()
-            mem_used_gb = vm.used / (1024 ** 3)
-            mem_total_gb = vm.total / (1024 ** 3)
-            gpu_str = "n/a"
-            try:
-                import torch
-                if torch.cuda.is_available():
-                    alloc = torch.cuda.memory_allocated() / (1024 ** 3)
-                    total = _query_gpu_total_vram_gb()
-                    if total is None:
-                        total = torch.cuda.get_device_properties(0).total_memory / (1024 ** 3)
-                    gpu_str = f"{alloc:.1f}/{total:.1f}GB"
-            except Exception:
-                pass
-            gpu_util = _query_gpu_utilization()
-            if gpu_util is not None:
-                gpu_str = f"util {gpu_util:.0f}% | VRAM {gpu_str}"
-            else:
-                gpu_str = f"VRAM {gpu_str}"
-            line = (
-                f"\r[STATUS] stage={_STATUS_STAGE} | CPU {cpu:5.1f}% | "
-                f"RAM {mem_used_gb:.1f}/{mem_total_gb:.1f}GB | GPU {gpu_str}   "
-            )
-            sys.stderr.write(line)
-            sys.stderr.flush()
+            if is_tty:
+                cpu = psutil.cpu_percent(interval=None)
+                vm = psutil.virtual_memory()
+                mem_used_gb = vm.used / (1024 ** 3)
+                mem_total_gb = vm.total / (1024 ** 3)
+                gpu_str = "n/a"
+                try:
+                    import torch
+                    if torch.cuda.is_available():
+                        alloc = torch.cuda.memory_allocated() / (1024 ** 3)
+                        total = _query_gpu_total_vram_gb()
+                        if total is None:
+                            total = torch.cuda.get_device_properties(0).total_memory / (1024 ** 3)
+                        gpu_str = f"{alloc:.1f}/{total:.1f}GB"
+                except Exception:
+                    pass
+                gpu_util = _query_gpu_utilization()
+                if gpu_util is not None:
+                    gpu_str = f"util {gpu_util:.0f}% | VRAM {gpu_str}"
+                else:
+                    gpu_str = f"VRAM {gpu_str}"
+                line = (
+                    f"\r\033[2K[STATUS] stage={_STATUS_STAGE} | CPU {cpu:5.1f}% | "
+                    f"RAM {mem_used_gb:.1f}/{mem_total_gb:.1f}GB | GPU {gpu_str}"
+                )
+                sys.stderr.write(line)
+                sys.stderr.flush()
         except Exception:
             pass
         _STATUS_STOP.wait(interval)
     try:
-        sys.stderr.write("\n")
-        sys.stderr.flush()
+        if is_tty:
+            sys.stderr.write("\r\033[2K")
+            sys.stderr.flush()
     except Exception:
         pass
 
@@ -1074,10 +1080,10 @@ def load_models(quant_mode=None):
         DynamicSwapInstaller.install_model(transformer, device=gpu)
         DynamicSwapInstaller.install_model(text_encoder, device=gpu)
         _keep_output_capture_on_swapped_model(text_encoder)
-        if not TPU_AVAILABLE:
-            text_encoder_2.to(gpu)
-            image_encoder.to(gpu)
-            vae.to(gpu)
+        # Do not force text_encoder_2 / image_encoder / vae onto the GPU here:
+        # in low-VRAM mode they are loaded on demand with load_model_as_complete
+        # and released with unload_complete_models, and an up-front .to(gpu)
+        # OOMs on machines with very little free VRAM (e.g. a shared GPU).
     else:
         text_encoder.to(gpu)
         text_encoder_2.to(gpu)
@@ -1105,7 +1111,8 @@ def run_generation(
 ):
     global vae
     vae_force_cpu = FORCE_VAE_CPU
-    vae_decode_on_cpu = True
+    # VAE decoding prefers GPU; the CUDA-OOM handler below falls back to CPU.
+    vae_decode_on_cpu = False
     if vae_force_cpu:
         print("Repeated GPU crashes detected in execution log; forcing VAE to CPU.", flush=True)
     total_latent_sections = (total_second_length * 30) / (latent_window_size * 4)
@@ -1189,7 +1196,13 @@ def run_generation(
         # Text encoding
         print("Text encoding ...")
         if dynamic_swap:
-            fake_diffusers_current_device(text_encoder, gpu)
+            # On very low-VRAM machines, nudging the first swapped weight onto
+            # the GPU can OOM; the DynamicSwap loader already moves layers on
+            # demand, so this hint is best-effort.
+            try:
+                fake_diffusers_current_device(text_encoder, gpu)
+            except (torch.OutOfMemoryError, RuntimeError):
+                torch.cuda.empty_cache()
             load_model_as_complete(text_encoder_2, target_device=gpu)
 
         if "llama_vec" in _ckpt_state:
@@ -1622,9 +1635,9 @@ def main():
     input_image = np.array(Image.open(input_path).convert("RGB"))
 
     global FORCE_VAE_CPU
-    FORCE_VAE_CPU = repeated_gpu_crashes()
-    if FORCE_VAE_CPU:
-        print("Repeated GPU crashes detected in execution log; forcing VAE to CPU.", flush=True)
+    # Start VAE encoding on GPU; `vae_force_cpu` is flipped only after an OOM
+    # fallback inside run_generation, rather than pre-forcing CPU up front.
+    FORCE_VAE_CPU = False
     log_execution(f"START pid={os.getpid()} args={' '.join(sys.argv[1:])}")
 
     load_models(args.quantization)
