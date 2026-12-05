@@ -583,10 +583,56 @@ from diffusers_helper.hunyuan import encode_prompt_conds, vae_decode, vae_encode
 from diffusers_helper.utils import save_bcthw_as_mp4, crop_or_pad_yield_mask, soft_append_bcthw, resize_and_center_crop, state_dict_weighted_merge, state_dict_offset_merge, generate_timestamp
 from diffusers_helper.models.hunyuan_video_packed import HunyuanVideoTransformer3DModelPacked
 from diffusers_helper.pipelines.k_diffusion_hunyuan import sample_hunyuan
-from diffusers_helper.memory import cpu, gpu, get_cuda_free_memory_gb, move_model_to_device_with_memory_preservation, offload_model_from_device_for_memory_preservation, fake_diffusers_current_device, DynamicSwapInstaller, unload_complete_models, load_model_as_complete
+if BACKEND == "cpu":
+    # diffusers_helper.memory calls torch.cuda.current_device() at import time.
+    # With a CPU-only torch build that raises; stub it so `gpu` becomes cpu.
+    _orig_current_device = torch.cuda.current_device
+    torch.cuda.current_device = lambda: 0
+    try:
+        from diffusers_helper.memory import cpu, gpu, get_cuda_free_memory_gb, move_model_to_device_with_memory_preservation, offload_model_from_device_for_memory_preservation, fake_diffusers_current_device, DynamicSwapInstaller, unload_complete_models, load_model_as_complete
+        gpu = cpu
+    finally:
+        torch.cuda.current_device = _orig_current_device
+else:
+    from diffusers_helper.memory import cpu, gpu, get_cuda_free_memory_gb, move_model_to_device_with_memory_preservation, offload_model_from_device_for_memory_preservation, fake_diffusers_current_device, DynamicSwapInstaller, unload_complete_models, load_model_as_complete
 from transformers import SiglipImageProcessor, SiglipVisionModel
 from diffusers_helper.clip_vision import hf_clip_vision_encode
 from diffusers_helper.bucket_tools import find_nearest_bucket
+
+if TEST_MODE:
+    # Smoke test only exercises operators; real encoders are slow on CPU with
+    # random dummy weights. Return correctly-shaped dummy tensors instead.
+    import diffusers_helper.hunyuan as _dh
+    import diffusers_helper.clip_vision as _dcv
+
+    def _dummy_vae_encode(image, vae):
+        b = image.shape[0]
+        h, w = image.shape[-2] // 8, image.shape[-1] // 8
+        return torch.randn((b, 16, 1, h, w), dtype=torch.float32)
+
+    def _dummy_clip_vision_encode(image, feature_extractor, image_encoder):
+        class _Output:
+            last_hidden_state = torch.randn((1, 256, 1152), dtype=torch.float32)
+        return _Output()
+
+    def _dummy_vae_decode(latents, vae):
+        b, _, t = latents.shape[:3]
+        h, w = latents.shape[-2] * 8, latents.shape[-1] * 8
+        return torch.rand((b, 3, t * 4, h, w), dtype=torch.float32)
+
+    # CPU torch has no CUDA memory stats; stub the memory helpers used in
+    # dynamic-swap mode so they don't query CUDA.
+    import diffusers_helper.memory as _mem
+
+    _mem.get_cuda_free_memory_gb = lambda device=None: 1e9
+    get_cuda_free_memory_gb = _mem.get_cuda_free_memory_gb
+
+    _dh.vae_encode = _dummy_vae_encode
+    _dh.vae_decode = _dummy_vae_decode
+    _dcv.hf_clip_vision_encode = _dummy_clip_vision_encode
+    vae_encode = _dummy_vae_encode
+    vae_decode = _dummy_vae_decode
+    hf_clip_vision_encode = _dummy_clip_vision_encode
 
 
 def configure_attention_backend(requested):
@@ -1199,7 +1245,7 @@ def _load_dummy_framepack_models(quant_mode=None):
     image_encoder.eval()
     transformer.eval()
 
-    if not high_vram:
+    if not high_vram and BACKEND != "cpu":
         vae.enable_slicing()
         vae.enable_tiling()
 
@@ -1312,7 +1358,7 @@ def load_models(quant_mode=None):
     image_encoder.eval()
     transformer.eval()
 
-    if not high_vram:
+    if not high_vram and BACKEND != "cpu":
         vae.enable_slicing()
         vae.enable_tiling()
 
@@ -1919,9 +1965,9 @@ def main():
     parser.add_argument("--negative", default="", help="Negative prompt.")
     parser.add_argument("--output", default=None, help="Explicit output file path.")
     parser.add_argument("--seed", type=int, default=31337, help="Random seed.")
-    parser.add_argument("--seconds", type=float, default=5.0, help="Total video length in seconds.")
-    parser.add_argument("--steps", type=int, default=25, help="Number of inference steps.")
-    parser.add_argument("--latent-window-size", type=int, default=9, help="Latent window size.")
+    parser.add_argument("--seconds", type=float, default=0.5 if TEST_MODE else 5.0, help="Total video length in seconds.")
+    parser.add_argument("--steps", type=int, default=2 if TEST_MODE else 25, help="Number of inference steps.")
+    parser.add_argument("--latent-window-size", type=int, default=3 if TEST_MODE else 9, help="Latent window size.")
     parser.add_argument("--cfg", type=float, default=1.0, help="CFG scale.")
     parser.add_argument("--gs", type=float, default=10.0, help="Distilled CFG scale.")
     parser.add_argument("--rs", type=float, default=0.0, help="CFG re-scale.")
