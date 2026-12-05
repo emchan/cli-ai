@@ -472,8 +472,18 @@ gr.Blocks.launch = lambda self, *a, **k: None
 # be pushed into the ROCm low-VRAM/FP16 policy. On CUDA, only force SDPA for an
 # explicit sdpa/flash/sage request so 'auto' can still pick up xFormers.
 try:
+    # Import args_manager first so its final `args_parser.args = parse_args()`
+    # happens before our overrides (otherwise it wipes `always_cpu`).
+    import args_manager  # noqa: F401,E402
     import ldm_patched.modules.args_parser as _fooocus_args  # noqa: E402
-    if BACKEND == "cuda":
+    if BACKEND == "cpu":
+        # Force Fooocus model management to use CPU (avoids CUDA init when
+        # torch is a CPU-only build).
+        _fooocus_args.args.always_cpu = -1
+        _fooocus_args.args.always_low_vram = False
+        _fooocus_args.args.always_normal_vram = False
+
+    elif BACKEND == "cuda":
         if requested_attention in ("sdpa", "flash", "sage"):
             _fooocus_args.args.disable_xformers = True
             _fooocus_args.args.attention_pytorch = True
@@ -608,6 +618,10 @@ def _apply_fooocus_test_mode():
         )
 
     core.load_model = _test_load_model
+
+    # The VAE approximate preview models are not downloaded in test mode;
+    # skip latent preview generation so the pipeline doesn't try to load them.
+    core.get_previewer = lambda model: None
 
     # In test mode, keep SDXL conditioning explicitly populated with dummy
     # random ADM data; upstream `encode_adm` depends on pooled CLIP state.
@@ -927,6 +941,16 @@ def main():
         _parser.error("a prompt is required")
 
     values = [component.value for component in webui.ctrls]
+
+    # Test mode is a smoke test of the pipeline operators, not image quality:
+    # use the 4-step Lightning performance preset to keep it fast.
+    if TEST_MODE:
+        try:
+            perf_index = webui.ctrls.index(webui.performance_selection)
+            lightning = next(c.value for c in modules.flags.Performance if c.name == "LIGHTNING")
+            values[perf_index] = lightning
+        except (ValueError, StopIteration, AttributeError):
+            pass
 
     try:
         prompt_index = webui.ctrls.index(webui.prompt)
