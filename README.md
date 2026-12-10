@@ -61,6 +61,30 @@ FramePack's transformer, text encoders, VAE and image encoder at once, so the
 CLI keeps the large models on CPU and dynamically loads/swaps weights onto the
 TPU one stage at a time. Later runs are faster once the weights are cached.
 
+## ROCm gfx1103 (AMD Radeon 780M / Phoenix APU) notes
+
+This repo's ROCm CLIs default `HSA_OVERRIDE_GFX_VERSION=11.0.2` for `gfx1103`
+systems so rocBLAS can load `gfx1102` Tensile kernels when `gfx1103` kernels are
+not shipped. That is a compatibility workaround, not native support; mismatched
+kernels can still produce `hipErrorLaunchFailure` on real workloads.
+
+To support `gfx1103` natively (no override), rebuild the ROCm/PyTorch stack with
+`AMDGPU_TARGETS` / `PYTORCH_ROCM_ARCH` including `gfx1103`. The key libraries are:
+
+- **rocBLAS** (required): Tensile/hipBLAS GEMM kernels used by `F.linear` /
+  `addmm` / matmul. Missing `gfx1103` Tensile libs cause errors like
+  `Cannot read .../rocblas/library/TensileLibrary*.dat ... for GPU arch : gfx1103`.
+- **MIOpen**: convolution and related kernels used by VAE/UNet paths.
+- **AOTriton** (or the ROCm SDPA attention kernel package used by your PyTorch
+  build): needed for `scaled_dot_product_attention` / flash-attention paths.
+- **hipBLASLt**: only if your PyTorch build uses hipBLASLt for GEMMs
+  (current ROCm 7.2 wheel here reports hipBLASLt unavailable / `USE_HIPSPARSELT=OFF`).
+- **Composable Kernel (CK)**: only when the selected attention/GEMM backend
+  depends on CK kernels for `gfx1103`.
+
+See `platform/build_gfx1103_stack.sh` for a source-build script/template that
+builds these components for `gfx1103` and then builds PyTorch against them.
+
 ## Diffing CUDA vs ROCm runs
 
 `test.sh` can emit JSONL runtime traces to compare the same workload on
