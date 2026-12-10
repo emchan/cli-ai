@@ -28,9 +28,13 @@ detect_gpu_name() {
     name="$(nvidia-smi --query-gpu=name --format=csv,noheader 2>/dev/null | head -n1 | tr -d '\r' || true)"
   fi
 
+  case "$name" in
+    *"RTX 3060"*) name="NVRTX3060" ;;
+  esac
+
   if [[ -z "$name" ]] && command -v rocm-smi >/dev/null 2>&1; then
     # rocm-smi output varies by version; try to extract a readable product name.
-    name="$(rocm-smi --showproductname 2>/dev/null | awk -F: 'tolower($0) ~ /card series|marketing name|product name|card model/ {gsub(/^[ \t]+|[ \t]+$/, "", $2); if ($2 != "" && $2 !~ /^0x/) {print $2; exit}}' | tr -d '\r' || true)"
+    name="$(rocm-smi --showproductname 2>/dev/null | awk -F: 'tolower($0) ~ /card series|marketing name|product name|card model/ {val=$NF; gsub(/^[ \t]+|[ \t]+$/, "", val); if (val != "" && val !~ /^0x/) {print val; exit}}' | tr -d '\r' || true)"
   fi
 
   if [[ -z "$name" ]] && command -v rocminfo >/dev/null 2>&1; then
@@ -48,6 +52,11 @@ detect_gpu_name() {
   if [[ -z "$name" ]]; then
     name="unknown-gpu"
   fi
+
+  case "$name" in
+    *"Radeon 780M"*|*"780M"*) name="AMD780M" ;;
+    *"RTX 3060"*) name="NVRTX3060" ;;
+  esac
 
   # Sanitize for directory name.
   name="$(printf '%s' "$name" | sed -E 's/[^A-Za-z0-9._-]+/_/g; s/^_+|_+$//g; s/_+/_/g')"

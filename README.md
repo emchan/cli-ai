@@ -60,3 +60,25 @@ TPU note: the first FramePack run is slow — it must download and read roughly
 FramePack's transformer, text encoders, VAE and image encoder at once, so the
 CLI keeps the large models on CPU and dynamically loads/swaps weights onto the
 TPU one stage at a time. Later runs are faster once the weights are cached.
+
+## Diffing CUDA vs ROCm runs
+
+`test.sh` can emit JSONL runtime traces to compare the same workload on
+different GPUs (for example, to pinpoint ROCm-only failures or memory issues).
+
+```bash
+TRACE=1 ./test.sh
+```
+
+Traces are written to `./trace-runs/<timestamp>-<gpu>/` (for example
+`...-NVRTX3060/` or `...-AMD780M/`) as `fooocus.jsonl` and `framepack.jsonl`.
+Each record includes startup env/torch/device info, periodic CPU/RAM/swap/GPU
+samples, and per-op events with tensor shapes/dtypes/devices, allocation/memory
+before/after, and dispatch timing.
+
+Notes:
+- GPU execution is asynchronous, so dispatch-time logs do not prove kernel
+  completion order. `concurrency` fields mark ops as potentially overlapped.
+- Full op tracing adds overhead; disable with `TRACE=0 ./test.sh`.
+- Useful env vars: `TRACE_DIR`, `TRACE_INTERVAL`, `CLI_AI_TRACE_ALL_OPS`,
+  `CLI_AI_TRACE_STACK`.

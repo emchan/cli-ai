@@ -3,11 +3,19 @@
 Enable with:
   CLI_AI_TRACE=1
   CLI_AI_TRACE_LOG=/path/to/trace.log   (optional; defaults to stderr)
+  CLI_AI_TRACE_ALL_OPS=1                 (default: 1; log every torch op)
+  CLI_AI_TRACE_STACK=1                   (optional; include small Python stack per op)
 
 Logs:
 - startup environment / torch / GPU details
 - periodic CPU/RAM/swap/GPU memory/utilization samples
-- tensor allocations / tensor-creating aten ops (best effort)
+- tensor allocations / aten op dispatch events (shapes/dtypes/devices/memory)
+- op errors with stacks
+
+Notes:
+- GPU kernel execution is asynchronous; an op dispatch returning does not mean
+  the kernel finished. Memory/overlap can differ across CUDA/ROCm because of
+  async execution, allocator behavior, and stream scheduling.
 """
 
 from __future__ import annotations
@@ -192,7 +200,63 @@ def _result_tensors(r):
     return out
 
 
+def _op_concurrency(op_name, args, kwargs, result_tensors):
+    """Best-effort concurrency/overlap annotation.
+
+    PyTorch GPU ops are usually asynchronous: dispatch can return before kernels
+    complete. This means memory peaks and failures can depend on overlap/stream
+    timing (and differ between CUDA and ROCm).
+    """
+    name = str(op_name).lower()
+    has_cuda = False
+    devices = set()
+    try:
+        import torch
+        def _scan(x):
+            nonlocal has_cuda
+            if isinstance(x, torch.Tensor):
+                devices.add(str(x.device))
+                if x.is_cuda:
+                    has_cuda = True
+            elif isinstance(x, (list, tuple)):
+                for i in x[:16]:
+                    _scan(i)
+            elif isinstance(x, dict):
+                for i, v in enumerate(x.values()):
+                    if i >= 16:
+                        break
+                    _scan(v)
+        _scan(args)
+        _scan(kwargs)
+        _scan(result_tensors)
+    except Exception:
+        pass
+    stream = None
+    if has_cuda:
+        try:
+            import torch
+            s = torch.cuda.current_stream()
+            stream = {"id": int(getattr(s, "cuda_stream", 0) or 0), "device": str(getattr(s, "device", ""))}
+        except Exception:
+            pass
+    # Heuristic: some collectives/copies may synchronize or use separate streams.
+    may_sync = any(k in name for k in ("synchronize", "stream.synchronize", "wait_stream", "barrier", "all_reduce", "broadcast"))
+    may_cross_stream = any(k in name for k in ("copy_", "_to_copy", "to.", "from", "all_reduce", "broadcast", "scatter", "gather"))
+    return {
+        "has_cuda_tensor": has_cuda,
+        "devices_seen": sorted(devices),
+        "cuda_stream": stream,
+        "async_gpu_dispatch_possible": bool(has_cuda),
+        "may_synchronize": may_sync,
+        "may_cross_stream_or_copy": may_cross_stream,
+        "note": "GPU execution may overlap with host and other GPU work; this log records dispatch-time state, not kernel completion." if has_cuda else "No CUDA tensor detected; likely CPU-synchronous dispatch path.",
+    }
+
+
 def _should_log_op(op_name, before, after, result):
+    # User-requested mode: log all ops for diffing CUDA vs ROCm memory behavior.
+    if os.environ.get("CLI_AI_TRACE_ALL_OPS", "1").lower() in ("1", "true", "yes", "on"):
+        return True
     name = str(op_name).lower()
     alloc_markers = ("empty", "zeros", "ones", "rand", "full", "arange", "linspace", "eye",
                      "new_", "like", "_to_copy", "to.", "resize", "set_", "alloc", "malloc", "cudnn", "miopen")
@@ -229,30 +293,40 @@ def _install_dispatch_logger():
             kwargs = kwargs or {}
             op_name = str(func)
             before = _mem_snapshot()
+            t0 = time.perf_counter()
             try:
                 r = func(*args, **kwargs)
             except Exception as e:
+                dt_ms = (time.perf_counter() - t0) * 1000.0
                 after = _mem_snapshot()
+                rts = []
                 _log("op_error", op=op_name, error=str(e), error_type=type(e).__name__,
+                     dispatch_ms=round(dt_ms, 3),
                      before=before, after=after,
                      args=_summarize_arg(args), kwargs=_summarize_arg(kwargs),
-                     stack="".join(traceback.format_stack(limit=8)))
+                     concurrency=_op_concurrency(op_name, args, kwargs, rts),
+                     stack="".join(traceback.format_stack(limit=10)))
                 raise
+            dt_ms = (time.perf_counter() - t0) * 1000.0
             after = _mem_snapshot()
             try:
                 rts = _result_tensors(r)
                 if _should_log_op(op_name, before, after, rts):
                     rec = {
                         "op": op_name,
+                        "dispatch_ms": round(dt_ms, 3),
                         "args": _summarize_arg(args),
                         "kwargs": _summarize_arg(kwargs),
                         "results": [_tensor_info(t) for t in rts[:8]],
                         "result_count": len(rts),
                         "before": before,
                         "after": after,
+                        "concurrency": _op_concurrency(op_name, args, kwargs, rts),
                     }
-                    # include small stack for allocator ops
-                    if any(m in op_name.lower() for m in ("empty", "alloc", "_to_copy", "resize", "linear", "conv", "matmul", "mm")):
+                    # include stack for allocator/compute-sensitive ops (or always if requested)
+                    if os.environ.get("CLI_AI_TRACE_STACK", "").lower() in ("1", "true", "yes", "on") or any(
+                        m in op_name.lower() for m in ("empty", "alloc", "_to_copy", "resize", "linear", "conv", "matmul", "mm", "addmm", "attention", "scaled_dot_product")
+                    ):
                         rec["stack"] = "".join(traceback.format_stack(limit=6))
                     _log("op", **rec)
             except Exception as e:
