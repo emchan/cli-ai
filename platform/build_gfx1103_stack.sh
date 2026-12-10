@@ -395,15 +395,23 @@ build_rocblas() {
   check_deps
   git_checkout rocBLAS https://github.com/ROCm/rocBLAS.git "$ROCBLAS_REF"
   log "Building rocBLAS for $AMDGPU_TARGETS (this can take a long time)"
+  local hipblaslt_flag="${ROCBLAS_WITH_HIPBLASLT:-OFF}"
+  local tensile_version="${TENSILE_VERSION:-4.51.0}"
+  local extra_args=()
+  if [[ -n "$tensile_version" ]]; then
+    extra_args+=("-DTENSILE_VERSION=$tensile_version")
+  fi
   cmake_build "$WORKDIR/src/rocBLAS" "$WORKDIR/build/rocBLAS" \
     -DCMAKE_TOOLCHAIN_FILE=toolchain-linux.cmake \
     -DROCM_PATH="$ROCM_PATH" \
+    -DBUILD_WITH_HIPBLASLT="$hipblaslt_flag" \
     -DBUILD_WITH_TENSILE=ON \
     -DTensile_CODE_OBJECT_VERSION=default \
     -DTensile_ARCHITECTURE="$AMDGPU_TARGETS" \
     -DTensile_LAZY_LIBRARY_LOADING=ON \
     -DBUILD_TESTING=OFF \
-    -DBUILD_CLIENTS=OFF
+    -DBUILD_CLIENTS=OFF \
+    "${extra_args[@]}"
   log "rocBLAS installed to $PREFIX (Tensile libs should include $AMDGPU_TARGETS)"
 }
 
