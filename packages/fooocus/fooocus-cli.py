@@ -351,7 +351,9 @@ CLI_ARGS = _parser.parse_args()
 # Prevent Fooocus's argument parser from choking on our positional prompt.
 if ROCM_AVAILABLE:
     # ROCm / WSL2: make the Radeon 780M usable.
-    os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "11.0.0")
+    # gfx1103 (Radeon 780M/Phoenix) is not shipped in this ROCm torch's rocBLAS
+    # kernels; gfx1102 is the closest available target and works for basic ops.
+    os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "11.0.2")
     os.environ.setdefault("ROCPROFILER_REGISTER_ENABLED", "0")
     os.environ.setdefault("HIP_VISIBLE_DEVICES", "0")
     os.environ.setdefault("MIOPEN_FIND_MODE", "FAST")
@@ -941,16 +943,6 @@ def main():
         _parser.error("a prompt is required")
 
     values = [component.value for component in webui.ctrls]
-
-    # Test mode is a smoke test of the pipeline operators, not image quality:
-    # use the 4-step Lightning performance preset to keep it fast.
-    if TEST_MODE:
-        try:
-            perf_index = webui.ctrls.index(webui.performance_selection)
-            lightning = next(c.value for c in modules.flags.Performance if c.name == "LIGHTNING")
-            values[perf_index] = lightning
-        except (ValueError, StopIteration, AttributeError):
-            pass
 
     try:
         prompt_index = webui.ctrls.index(webui.prompt)

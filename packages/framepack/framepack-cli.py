@@ -85,7 +85,9 @@ os.environ["CLI_AI_BACKEND"] = BACKEND
 
 if ROCM_AVAILABLE:
     # ROCm / WSL2 environment must be set before any torch import/subprocess.
-    os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "11.0.0")
+    # gfx1103 (Radeon 780M/Phoenix) is not shipped in this ROCm torch's rocBLAS
+    # kernels; gfx1102 is the closest available target and works for basic ops.
+    os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "11.0.2")
     os.environ.setdefault("ROCPROFILER_REGISTER_ENABLED", "0")
     os.environ.setdefault("HIP_VISIBLE_DEVICES", "0")
     os.environ.setdefault("MIOPEN_FIND_MODE", "FAST")
@@ -600,39 +602,9 @@ from diffusers_helper.clip_vision import hf_clip_vision_encode
 from diffusers_helper.bucket_tools import find_nearest_bucket
 
 if TEST_MODE:
-    # Smoke test only exercises operators; real encoders are slow on CPU with
-    # random dummy weights. Return correctly-shaped dummy tensors instead.
-    import diffusers_helper.hunyuan as _dh
-    import diffusers_helper.clip_vision as _dcv
-
-    def _dummy_vae_encode(image, vae):
-        b = image.shape[0]
-        h, w = image.shape[-2] // 8, image.shape[-1] // 8
-        return torch.randn((b, 16, 1, h, w), dtype=torch.float32)
-
-    def _dummy_clip_vision_encode(image, feature_extractor, image_encoder):
-        class _Output:
-            last_hidden_state = torch.randn((1, 256, 1152), dtype=torch.float32)
-        return _Output()
-
-    def _dummy_vae_decode(latents, vae):
-        b, _, t = latents.shape[:3]
-        h, w = latents.shape[-2] * 8, latents.shape[-1] * 8
-        return torch.rand((b, 3, t * 4, h, w), dtype=torch.float32)
-
-    # CPU torch has no CUDA memory stats; stub the memory helpers used in
-    # dynamic-swap mode so they don't query CUDA.
-    import diffusers_helper.memory as _mem
-
-    _mem.get_cuda_free_memory_gb = lambda device=None: 1e9
-    get_cuda_free_memory_gb = _mem.get_cuda_free_memory_gb
-
-    _dh.vae_encode = _dummy_vae_encode
-    _dh.vae_decode = _dummy_vae_decode
-    _dcv.hf_clip_vision_encode = _dummy_clip_vision_encode
-    vae_encode = _dummy_vae_encode
-    vae_decode = _dummy_vae_decode
-    hf_clip_vision_encode = _dummy_clip_vision_encode
+    # Test mode uses random weights but keeps real model shapes/dtypes and real
+    # encode/decode/attention paths so GPU failures reproduce.
+    pass
 
 
 def configure_attention_backend(requested):
@@ -641,16 +613,27 @@ def configure_attention_backend(requested):
     Upstream auto-detects SageAttention, FlashAttention and xFormers at import
     time and prefers them in that order. Keep that as the default, but let the
     CLI force a backend (or plain PyTorch SDPA) without editing upstream code.
-    This is deliberately CUDA-only: ROCm, TPU and CPU keep their existing path.
+    CUDA-only for optional kernels; ROCm can still force safe PyTorch SDPA math.
     """
     requested = (requested or "auto").lower()
     if BACKEND != "cuda":
-        if requested != "auto":
+        if requested not in ("auto", "sdpa"):
             print(
                 f"Attention backend '{requested}' is only supported on CUDA; "
                 f"keeping the existing {BACKEND} attention path.",
                 flush=True,
             )
+            return
+        if ROCM_AVAILABLE:
+            # gfx1103/ROCm aotriton flash/mem-efficient attention is experimental
+            # and can hard-crash on this iGPU; use math SDPA for stability.
+            try:
+                torch.backends.cuda.enable_flash_sdp(False)
+                torch.backends.cuda.enable_mem_efficient_sdp(False)
+                torch.backends.cuda.enable_math_sdp(True)
+                print("FramePack attention: PyTorch SDPA math (ROCm stability)", flush=True)
+            except Exception:
+                pass
         return
 
     import diffusers_helper.models.hunyuan_video_packed as hv
@@ -1127,116 +1110,142 @@ def stop_status_bar():
 
 
 def _load_dummy_framepack_models(quant_mode=None):
-    """Construct FramePack's normal model set with random dummy tensors."""
+    """Construct FramePack models with random weights but REAL shapes/dtypes/paths.
+
+    This matches the real run (configs, tokenizer/processor, VAE encode/decode,
+    CLIP vision encode, transformer forward, attention backend, device placement)
+    and differs only by using random initialized weights (no checkpoint download).
+    """
     global free_mem_gb, high_vram
     global text_encoder, text_encoder_2, tokenizer, tokenizer_2, vae
     global feature_extractor, image_encoder, transformer
-
-    from transformers import (
-        CLIPTextConfig,
-        LlamaConfig,
-        SiglipVisionConfig,
-    )
-    from transformers.tokenization_utils_base import BatchEncoding
-    from transformers.image_processing_utils import BatchFeature
 
     def _randomize(module):
         with torch.no_grad():
             for parameter in module.parameters():
                 if parameter.is_floating_point() or parameter.is_complex():
-                    parameter.copy_(torch.randn_like(parameter))
+                    torch.nn.init.normal_(parameter, mean=0.0, std=0.02)
                 else:
-                    parameter.copy_(torch.randint_like(parameter, -1, 2))
+                    parameter.zero_()
         return module
 
-    class _DummyLlamaTokenizer:
-        def __call__(self, texts, padding=None, max_length=None, truncation=None,
-                     return_tensors=None, return_length=None, return_overflowing_tokens=None,
-                     return_attention_mask=None, **kwargs):
-            batch = len(texts)
-            length = int(max_length or 1)
-            input_ids = torch.ones((batch, length), dtype=torch.long)
-            attention_mask = torch.ones((batch, length), dtype=torch.long)
-            return BatchEncoding({"input_ids": input_ids, "attention_mask": attention_mask})
-
-    class _DummyCLIPTokenizer:
-        def __call__(self, texts, padding=None, max_length=None, truncation=None,
-                     return_overflowing_tokens=None, return_length=None,
-                     return_tensors=None, **kwargs):
-            batch = len(texts)
-            length = int(max_length or 1)
-            input_ids = torch.ones((batch, length), dtype=torch.long)
-            return BatchEncoding({"input_ids": input_ids})
-
-    class _DummySiglipImageProcessor:
-        def preprocess(self, images=None, return_tensors=None, **kwargs):
-            pixel_values = torch.randn((1, 3, 384, 384), dtype=torch.float32)
-            return BatchFeature({"pixel_values": pixel_values})
-
     set_status_stage("Loading models")
-    log_execution("STAGE: Loading models (test mode dummy random tensors)")
-    free_mem_gb = 0.0
-    high_vram = False
+    log_execution("STAGE: Loading models (test mode: real shapes/dtypes, random weights)")
+    if gpu.type == "cuda":
+        free_mem_gb = get_cuda_free_memory_gb(gpu)
+    else:
+        try:
+            import psutil
+            free_mem_gb = psutil.virtual_memory().available / (1024 ** 3)
+        except Exception:
+            free_mem_gb = 0
+    high_vram = BACKEND != "cpu" and free_mem_gb > 60
+    print(f"Free VRAM {free_mem_gb} GB")
+    print(f"High-VRAM Mode: {high_vram}")
 
     dtype = INFERENCE_DTYPE or torch.float16
     transformer_dtype = INFERENCE_DTYPE or torch.bfloat16
 
-    llama_config = LlamaConfig(
-        vocab_size=32000,
-        hidden_size=4096,
-        intermediate_size=11008,
-        num_hidden_layers=2,
-        num_attention_heads=32,
-        num_key_value_heads=32,
-        max_position_embeddings=8192,
-    )
-    text_encoder = LlamaModel(llama_config).cpu()
+    # Real configs/shapes from the actual FramePack/HunyuanVideo models.
+    # Use local cached configs when available; no pretrained weights are loaded.
+    from transformers import LlamaConfig, CLIPTextConfig, SiglipVisionConfig, AutoConfig
+    from diffusers import AutoencoderKLHunyuanVideo as _VAE
+
+    def _cfg(model_id, subfolder=None, cls=None):
+        # Prefer local cache/offline.
+        try:
+            if cls is not None:
+                return cls.from_pretrained(model_id, subfolder=subfolder, local_files_only=True)
+            return AutoConfig.from_pretrained(model_id, subfolder=subfolder, local_files_only=True)
+        except Exception:
+            if cls is not None:
+                return cls.from_pretrained(model_id, subfolder=subfolder)
+            return AutoConfig.from_pretrained(model_id, subfolder=subfolder)
+
+    llama_cfg = _cfg("hunyuanvideo-community/HunyuanVideo", "text_encoder", LlamaConfig)
+    text_encoder = LlamaModel(llama_cfg).cpu()
     _randomize(text_encoder)
 
-    clip_config = CLIPTextConfig(
-        vocab_size=49408,
-        hidden_size=768,
-        intermediate_size=3072,
-        num_hidden_layers=1,
-        num_attention_heads=12,
-        max_position_embeddings=77,
-        projection_dim=768,
-    )
-    text_encoder_2 = CLIPTextModel(clip_config).cpu()
+    try:
+        clip_cfg = _cfg("hunyuanvideo-community/HunyuanVideo", "text_encoder_2", CLIPTextConfig)
+    except Exception:
+        # Fallback: real HunyuanVideo CLIP-L/long config shape.
+        clip_cfg = CLIPTextConfig(
+            hidden_size=768, intermediate_size=3072, num_attention_heads=12,
+            num_hidden_layers=12, projection_dim=768, vocab_size=49408,
+            max_position_embeddings=77)
+    text_encoder_2 = CLIPTextModel(clip_cfg).cpu()
     _randomize(text_encoder_2)
 
-    tokenizer = _DummyLlamaTokenizer()
-    tokenizer_2 = _DummyCLIPTokenizer()
+    # Tokenizers: real if cached, else dummy with matching shapes.
+    try:
+        tokenizer = LlamaTokenizerFast.from_pretrained("hunyuanvideo-community/HunyuanVideo", subfolder="tokenizer", local_files_only=True)
+    except Exception:
+        from transformers.tokenization_utils_base import BatchEncoding
+        class _DummyLlamaTokenizer:
+            def __call__(self, texts, padding=None, max_length=None, truncation=None, return_tensors=None, return_attention_mask=None, **kwargs):
+                batch = len(texts); length = int(max_length or 256)
+                return BatchEncoding({"input_ids": torch.zeros((batch,length),dtype=torch.long), "attention_mask": torch.ones((batch,length),dtype=torch.long)})
+        tokenizer = _DummyLlamaTokenizer()
+    try:
+        tokenizer_2 = CLIPTokenizer.from_pretrained("hunyuanvideo-community/HunyuanVideo", subfolder="tokenizer_2", local_files_only=True)
+    except Exception:
+        from transformers.tokenization_utils_base import BatchEncoding
+        class _DummyCLIPTokenizer:
+            def __call__(self, texts, padding=None, max_length=None, truncation=None, return_tensors=None, **kwargs):
+                batch = len(texts); length = int(max_length or 77)
+                return BatchEncoding({"input_ids": torch.zeros((batch,length),dtype=torch.long), "attention_mask": torch.ones((batch,length),dtype=torch.long)})
+        tokenizer_2 = _DummyCLIPTokenizer()
 
-    vae = AutoencoderKLHunyuanVideo().cpu()
+    try:
+        vae_cfg = _VAE.load_config("hunyuanvideo-community/HunyuanVideo", subfolder="vae", local_files_only=True)
+        vae = _VAE.from_config(vae_cfg).cpu()
+    except Exception:
+        try:
+            vae_cfg = _VAE.load_config("hunyuanvideo-community/HunyuanVideo", subfolder="vae")
+            vae = _VAE.from_config(vae_cfg).cpu()
+        except Exception:
+            # Fallback matches HunyuanVideo VAE shape.
+            vae = _VAE(
+                in_channels=3, out_channels=3, latent_channels=16,
+                block_out_channels=(128, 256, 512, 512), layers_per_block=2,
+                scaling_factor=0.476986, spatial_compression_ratio=8,
+                temporal_compression_ratio=4,
+            ).cpu()
+    vae = vae.to(dtype=dtype)
     _randomize(vae)
 
-    feature_extractor = _DummySiglipImageProcessor()
-    siglip_config = SiglipVisionConfig(
-        hidden_size=1152,
-        intermediate_size=4304,
-        num_hidden_layers=1,
-        num_attention_heads=16,
-        image_size=384,
-        patch_size=14,
-        num_channels=3,
-    )
-    image_encoder = SiglipVisionModel(siglip_config).cpu()
+    # CLIP vision (flux_redux_bfl) - real shape config.
+    try:
+        feature_extractor = SiglipImageProcessor.from_pretrained("lllyasviel/flux_redux_bfl", subfolder="feature_extractor", local_files_only=True)
+    except Exception:
+        try:
+            feature_extractor = SiglipImageProcessor.from_pretrained("lllyasviel/flux_redux_bfl", subfolder="feature_extractor")
+        except Exception:
+            feature_extractor = SiglipImageProcessor(size={"height": 384, "width": 384}, crop_size={"height": 384, "width": 384})
+    try:
+        siglip_cfg = _cfg("lllyasviel/flux_redux_bfl", "image_encoder", SiglipVisionConfig)
+    except Exception:
+        # Real flux_redux_bfl / siglip-so400m-patch14-384 shape.
+        siglip_cfg = SiglipVisionConfig(hidden_size=1152, intermediate_size=4304, num_hidden_layers=27,
+            num_attention_heads=16, image_size=384, patch_size=14, num_channels=3)
+    image_encoder = SiglipVisionModel(siglip_cfg).cpu()
     _randomize(image_encoder)
 
-    transformer = HunyuanVideoTransformer3DModelPacked(
-        num_attention_heads=1,
-        attention_head_dim=128,
-        num_layers=1,
-        num_single_layers=1,
-        num_refiner_layers=1,
-        text_embed_dim=4096,
-        pooled_projection_dim=768,
-        rope_axes_dim=(16, 56, 56),
-        has_image_proj=True,
-        image_proj_dim=1152,
-        has_clean_x_embedder=True,
-    ).cpu()
+    # Real transformer config from local cache (exact FramePack model shape).
+    try:
+        tcfg = HunyuanVideoTransformer3DModelPacked.load_config("lllyasviel/FramePackI2V_HY", local_files_only=True)
+        transformer = HunyuanVideoTransformer3DModelPacked.from_config(tcfg).cpu()
+    except Exception:
+        transformer = HunyuanVideoTransformer3DModelPacked(
+            in_channels=16, out_channels=16, num_attention_heads=24, attention_head_dim=128,
+            num_layers=20, num_single_layers=40, num_refiner_layers=2, mlp_ratio=4.0,
+            patch_size=2, patch_size_t=1, qk_norm="rms_norm", guidance_embeds=True,
+            text_embed_dim=4096, pooled_projection_dim=768, rope_theta=256.0,
+            rope_axes_dim=(16,56,56), has_image_proj=True, image_proj_dim=1152,
+            has_clean_x_embedder=True,
+        ).cpu()
+    transformer.to(dtype=transformer_dtype)
     _randomize(transformer)
 
     vae.eval()
@@ -1250,6 +1259,7 @@ def _load_dummy_framepack_models(quant_mode=None):
         vae.enable_tiling()
 
     transformer.high_quality_fp32_output_for_inference = False
+    print("transformer.high_quality_fp32_output_for_inference = False")
 
     transformer.to(dtype=transformer_dtype)
     vae.to(dtype=dtype)
@@ -1263,9 +1273,14 @@ def _load_dummy_framepack_models(quant_mode=None):
     image_encoder.requires_grad_(False)
     transformer.requires_grad_(False)
 
-    DynamicSwapInstaller.install_model(transformer, device=gpu)
-    DynamicSwapInstaller.install_model(text_encoder, device=gpu)
-    _keep_output_capture_on_swapped_model(text_encoder)
+    if not high_vram and BACKEND != "cpu":
+        # Same as real path for low-vram GPU execution.
+        DynamicSwapInstaller.install_model(transformer, device=gpu)
+        DynamicSwapInstaller.install_model(text_encoder, device=gpu)
+        _keep_output_capture_on_swapped_model(text_encoder)
+    else:
+        # High-VRAM or CPU: keep models in place (real path moves selectively).
+        pass
 
 
 def load_models(quant_mode=None):
@@ -1286,8 +1301,16 @@ def load_models(quant_mode=None):
 
     set_status_stage("Loading models")
     log_execution("STAGE: Loading models")
-    free_mem_gb = get_cuda_free_memory_gb(gpu)
-    high_vram = free_mem_gb > 60
+    if gpu.type == "cuda":
+        free_mem_gb = get_cuda_free_memory_gb(gpu)
+    else:
+        # CPU mode: report system RAM and keep low-vram/offload behavior off.
+        try:
+            import psutil
+            free_mem_gb = psutil.virtual_memory().available / (1024 ** 3)
+        except Exception:
+            free_mem_gb = 0
+    high_vram = BACKEND != "cpu" and free_mem_gb > 60
 
     print(f"Free VRAM {free_mem_gb} GB")
     print(f"High-VRAM Mode: {high_vram}")
@@ -1965,9 +1988,9 @@ def main():
     parser.add_argument("--negative", default="", help="Negative prompt.")
     parser.add_argument("--output", default=None, help="Explicit output file path.")
     parser.add_argument("--seed", type=int, default=31337, help="Random seed.")
-    parser.add_argument("--seconds", type=float, default=0.5 if TEST_MODE else 5.0, help="Total video length in seconds.")
-    parser.add_argument("--steps", type=int, default=2 if TEST_MODE else 25, help="Number of inference steps.")
-    parser.add_argument("--latent-window-size", type=int, default=3 if TEST_MODE else 9, help="Latent window size.")
+    parser.add_argument("--seconds", type=float, default=5.0, help="Total video length in seconds.")
+    parser.add_argument("--steps", type=int, default=25, help="Number of inference steps.")
+    parser.add_argument("--latent-window-size", type=int, default=9, help="Latent window size.")
     parser.add_argument("--cfg", type=float, default=1.0, help="CFG scale.")
     parser.add_argument("--gs", type=float, default=10.0, help="Distilled CFG scale.")
     parser.add_argument("--rs", type=float, default=0.0, help="CFG re-scale.")
@@ -2029,22 +2052,14 @@ def main():
         if input_path:
             print(f"No --input given; using image from current folder: {input_path}")
 
-    if args.test:
-        # Test mode uses a random dummy image if no real input image is available.
-        if input_path and os.path.isfile(input_path):
-            input_image = np.array(Image.open(input_path).convert("RGB"))
-        else:
-            rng = np.random.default_rng(args.seed)
-            input_image = rng.integers(0, 256, size=(640, 640, 3), dtype=np.uint8)
-    else:
-        if not input_path or not os.path.isfile(input_path):
-            if input_arg:
-                parser.error(f"input image not found: {input_arg} (resolved to {input_path})")
-            parser.error(
-                "no input image found: pass --input/-i or place an image in the "
-                f"current folder ({INVOCATION_DIR})"
-            )
-        input_image = np.array(Image.open(input_path).convert("RGB"))
+    if not input_path or not os.path.isfile(input_path):
+        if input_arg:
+            parser.error(f"input image not found: {input_arg} (resolved to {input_path})")
+        parser.error(
+            "no input image found: pass --input/-i or place an image in the "
+            f"current folder ({INVOCATION_DIR})"
+        )
+    input_image = np.array(Image.open(input_path).convert("RGB"))
 
     global FORCE_VAE_CPU
     # Start VAE encoding on GPU; `vae_force_cpu` is flipped only after an OOM
