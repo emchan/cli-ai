@@ -34,6 +34,16 @@ import time
 # Reduce CUDA memory fragmentation; must be set before torch initializes CUDA.
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
+# Optional runtime tracing for diffing CUDA vs ROCm runs.
+try:
+    _pkg_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if _pkg_root not in sys.path:
+        sys.path.insert(0, _pkg_root)
+    from trace_runtime import install_trace_from_env as _install_trace_from_env
+    _install_trace_from_env()
+except Exception:
+    pass
+
 # Script/output root.
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -961,6 +971,8 @@ def memory_summary():
         import psutil
         vm = psutil.virtual_memory()
         parts.append(f"RAM {vm.used / (1024 ** 3):.1f}/{vm.total / (1024 ** 3):.1f}GB")
+        sm = psutil.swap_memory()
+        parts.append(f"SWAP {sm.used / (1024 ** 3):.1f}/{sm.total / (1024 ** 3):.1f}GB")
     except Exception:
         pass
     try:
@@ -1059,6 +1071,9 @@ def _status_bar_loop(interval=5):
                 vm = psutil.virtual_memory()
                 mem_used_gb = vm.used / (1024 ** 3)
                 mem_total_gb = vm.total / (1024 ** 3)
+                sm = psutil.swap_memory()
+                swap_used_gb = sm.used / (1024 ** 3)
+                swap_total_gb = sm.total / (1024 ** 3)
                 gpu_str = "n/a"
                 try:
                     import torch
@@ -1077,7 +1092,8 @@ def _status_bar_loop(interval=5):
                     gpu_str = f"VRAM {gpu_str}"
                 line = (
                     f"\r\033[2K[STATUS] stage={_STATUS_STAGE} | CPU {cpu:5.1f}% | "
-                    f"RAM {mem_used_gb:.1f}/{mem_total_gb:.1f}GB | GPU {gpu_str}"
+                    f"RAM {mem_used_gb:.1f}/{mem_total_gb:.1f}GB | "
+                    f"SWAP {swap_used_gb:.1f}/{swap_total_gb:.1f}GB | GPU {gpu_str}"
                 )
                 sys.stderr.write(line)
                 sys.stderr.flush()

@@ -18,6 +18,16 @@ import sys
 # This is a low-VRAM tool, and low VRAM is exactly when fragmentation hurts.
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
+# Optional runtime tracing for diffing CUDA vs ROCm runs.
+try:
+    _pkg_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if _pkg_root not in sys.path:
+        sys.path.insert(0, _pkg_root)
+    from trace_runtime import install_trace_from_env as _install_trace_from_env
+    _install_trace_from_env()
+except Exception:
+    pass
+
 # Script/output root.
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
