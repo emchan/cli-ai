@@ -31,35 +31,134 @@ set -euo pipefail
 #   ROCM_VERSION=rocm-7.2.0         Default git tag/branch for ROCm components
 #   PYTORCH_REF=                   PyTorch git ref (tag/branch/commit); default=main
 #   PYTHON_BIN=python3              Python used for PyTorch/AOTriton builds
-#   SKIP_DEPS_CHECK=0               Set to 1 to skip command checks
+#   SKIP_DEPS_CHECK=0               Set to 1 to skip command/version checks
 #   DRY_RUN=0                       Set to 1 to print commands without executing
+#   EXPECTED_ROCM_VERSION=          Optional: fail if detected ROCm version differs
+#   REQUIRE_ROCM_VERSION=0          Set to 1 to fail when ROCm version can't be detected
+#   MIN_CMAKE_VERSION/MIN_PYTHON_VERSION/MIN_GIT_VERSION/MIN_NINJA_VERSION/MIN_GCC_VERSION
 
 AMDGPU_TARGETS="${AMDGPU_TARGETS:-gfx1103}"
 ROCM_PATH="${ROCM_PATH:-/opt/rocm}"
 WORKDIR="${WORKDIR:-$PWD/build-gfx1103}"
 PREFIX="${PREFIX:-$WORKDIR/install}"
 JOBS="${JOBS:-$(nproc 2>/dev/null || echo 8)}"
-ROCM_VERSION="${ROCM_VERSION:-rocm-7.2.0}"
+# ROCM_VERSION is the default git ref/tag for ROCm component repos.
+# If unset, it is auto-selected from the detected ROCm/HIP version.
+ROCM_VERSION_EXPLICIT="${ROCM_VERSION+x}"
+ROCM_VERSION="${ROCM_VERSION:-}"
 PYTORCH_REF="${PYTORCH_REF:-}"
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 SKIP_DEPS_CHECK="${SKIP_DEPS_CHECK:-0}"
 DRY_RUN="${DRY_RUN:-0}"
 
-# Component refs (override per component as needed for your ROCm version).
-ROCBLAS_REF="${ROCBLAS_REF:-$ROCM_VERSION}"
-HIPBLAS_COMMON_REF="${HIPBLAS_COMMON_REF:-$ROCM_VERSION}"
-HIPBLASLT_REF="${HIPBLASLT_REF:-$ROCM_VERSION}"
-MIOPEN_REF="${MIOPEN_REF:-$ROCM_VERSION}"
-AOTRITON_REF="${AOTRITON_REF:-main}"          # AOTriton tags differ; pin for your torch/ROCm
-COMPOSABLE_KERNEL_REF="${COMPOSABLE_KERNEL_REF:-$ROCM_VERSION}"
+# Toolchain version requirements (override as needed for your ROCm/PyTorch).
+MIN_CMAKE_VERSION="${MIN_CMAKE_VERSION:-3.22.1}"
+MIN_PYTHON_VERSION="${MIN_PYTHON_VERSION:-3.9}"
+MIN_GIT_VERSION="${MIN_GIT_VERSION:-2.20}"
+MIN_NINJA_VERSION="${MIN_NINJA_VERSION:-1.10}"
+MIN_GCC_VERSION="${MIN_GCC_VERSION:-9.0}"
+# Optional: require detected ROCm version to match this (e.g. 7.2.0). Empty = no strict match.
+EXPECTED_ROCM_VERSION="${EXPECTED_ROCM_VERSION:-}"
+# Set to 1 to fail when ROCm version cannot be detected.
+REQUIRE_ROCM_VERSION="${REQUIRE_ROCM_VERSION:-0}"
+
+# Build log (default: $WORKDIR/logs/build-gfx1103-<timestamp>.log). Set BUILD_LOG= to disable.
+BUILD_LOG="${BUILD_LOG:-}"
 
 log() { printf '\n[%s] %s\n' "$(date +%H:%M:%S)" "$*" >&2; }
+warn() { printf 'warning: %s\n' "$*" >&2; }
 die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 
 run() {
   printf '+ %s\n' "$*" >&2
   if [[ "$DRY_RUN" == "1" ]]; then return 0; fi
   "$@"
+}
+
+setup_build_log() {
+  if [[ -n "${BUILD_LOG_DISABLED:-}" ]]; then return 0; fi
+  if [[ -z "$BUILD_LOG" ]]; then
+    local ts
+    ts="$(date +%Y%m%d-%H%M%S)"
+    BUILD_LOG="$WORKDIR/logs/build-gfx1103-${ts}.log"
+  fi
+  mkdir -p "$(dirname "$BUILD_LOG")"
+  # Append all stdout/stderr to log while keeping console output.
+  exec > >(tee -a "$BUILD_LOG") 2>&1
+  log "Build log: $BUILD_LOG"
+}
+
+resolve_component_refs() {
+  # Component refs (override per component as needed for your ROCm version).
+  ROCBLAS_REF="${ROCBLAS_REF:-$ROCM_VERSION}"
+  HIPBLAS_COMMON_REF="${HIPBLAS_COMMON_REF:-$ROCM_VERSION}"
+  HIPBLASLT_REF="${HIPBLASLT_REF:-$ROCM_VERSION}"
+  MIOPEN_REF="${MIOPEN_REF:-$ROCM_VERSION}"
+  AOTRITON_REF="${AOTRITON_REF:-main}"          # AOTriton tags differ; pin for your torch/ROCm
+  COMPOSABLE_KERNEL_REF="${COMPOSABLE_KERNEL_REF:-$ROCM_VERSION}"
+}
+
+detect_rocm_version() {
+  local v=""
+  if [[ -f "$ROCM_PATH/.info/version" ]]; then
+    v="$(extract_version "$(cat "$ROCM_PATH/.info/version" 2>/dev/null || true)")"
+  fi
+  if [[ -z "$v" && -f "$ROCM_PATH/.info/version-dev" ]]; then
+    v="$(extract_version "$(cat "$ROCM_PATH/.info/version-dev" 2>/dev/null || true)")"
+  fi
+  if [[ -z "$v" && -x "$ROCM_PATH/bin/hipcc" ]]; then
+    v="$(extract_version "$("$ROCM_PATH/bin/hipcc" --version 2>/dev/null || true)")"
+  elif [[ -z "$v" ]] && command -v hipcc >/dev/null 2>&1; then
+    v="$(extract_version "$(hipcc --version 2>/dev/null || true)")"
+  fi
+  printf '%s' "$v"
+}
+
+select_default_rocm_version() {
+  # Pick a default ROCm component git tag when ROCM_VERSION was not set.
+  # Users can always override ROCM_VERSION / per-component *_REF vars.
+  local detected="$1"
+  ROCM_VERSION_AUTO_MAPPED=""
+  if [[ -n "$ROCM_VERSION_EXPLICIT" && -n "$ROCM_VERSION" ]]; then
+    log "Using user-specified ROCM_VERSION=$ROCM_VERSION"
+    return 0
+  fi
+  if [[ -n "$ROCM_VERSION_EXPLICIT" && -z "$ROCM_VERSION" ]]; then
+    warn "ROCM_VERSION was set empty; auto-selecting from detected ROCm version."
+  fi
+  if [[ -z "$detected" ]]; then
+    ROCM_VERSION="rocm-7.2.0"
+    warn "ROCm version not detected; defaulting ROCM_VERSION=$ROCM_VERSION (set ROCM_VERSION/EXPECTED_ROCM_VERSION explicitly)."
+    return 0
+  fi
+
+  local major minor patch
+  major="$(printf '%s' "$detected" | awk -F. '{print $1}')"
+  minor="$(printf '%s' "$detected" | awk -F. '{print $2}')"
+  patch="$(printf '%s' "$detected" | awk -F. '{print $3}')"
+
+  # Known mapping for this repo's target stack.
+  # ROCm dev/nightly builds (e.g. HIP 7.17.x seen on some ROCm 7.2 systems)
+  # do not have matching rocm-x.y.z component tags; map to the closest stable tag.
+  if [[ "$major" == "7" && "$minor" == "17" ]]; then
+    ROCM_VERSION="rocm-7.2.0"
+    ROCM_VERSION_AUTO_MAPPED="dev-7.17->rocm-7.2.0"
+    log "Detected ROCm/HIP $detected (ROCm 7.2 dev/nightly build); auto-selected component tag ROCM_VERSION=$ROCM_VERSION. Override ROCM_VERSION/ROCBLAS_REF/etc. if you need a different tag."
+    return 0
+  fi
+
+  # Default: use detected major.minor.0 as the component tag.
+  if [[ -n "$major" && -n "$minor" ]]; then
+    ROCM_VERSION="rocm-${major}.${minor}.0"
+    if [[ -n "$patch" && "$patch" != "0" ]]; then
+      warn "Detected ROCm $detected; defaulting component tag to $ROCM_VERSION (set ROCM_VERSION to an exact tag like rocm-${major}.${minor}.${patch} if it exists)."
+    else
+      log "Auto-selected ROCM_VERSION=$ROCM_VERSION from detected ROCm $detected"
+    fi
+  else
+    ROCM_VERSION="rocm-7.2.0"
+    warn "Could not parse detected ROCm version '$detected'; defaulting ROCM_VERSION=$ROCM_VERSION."
+  fi
 }
 
 usage() {
@@ -99,6 +198,123 @@ check_cmd() {
   command -v "$1" >/dev/null 2>&1 || die "missing required command: $1"
 }
 
+version_ge() {
+  # Returns 0 when $1 >= $2 (dotted numeric versions).
+  local a="$1" b="$2"
+  [[ -n "$a" ]] || return 1
+  [[ "$(printf '%s\n%s\n' "$b" "$a" | sort -V | head -n1)" == "$b" ]]
+}
+
+extract_version() {
+  # Extract first dotted numeric version token from text.
+  printf '%s' "$1" | grep -Eo '[0-9]+(\.[0-9]+)+' | head -n1 || true
+}
+
+check_min_version() {
+  local name="$1" have="$2" need="$3" detail="$4"
+  if [[ -z "$have" ]]; then
+    die "could not determine $name version ($detail); install/verify $name >= $need"
+  fi
+  if version_ge "$have" "$need"; then
+    log "OK $name version $have (>= $need)"
+  else
+    die "$name version $have is too old (need >= $need). $detail"
+  fi
+}
+
+check_rocm_version() {
+  local rocm_ver="$1"
+  if [[ -z "$rocm_ver" ]]; then
+    local msg="could not detect ROCm version under $ROCM_PATH (set EXPECTED_ROCM_VERSION/ROCM_VERSION appropriately)"
+    if [[ "$REQUIRE_ROCM_VERSION" == "1" || -n "$EXPECTED_ROCM_VERSION" ]]; then
+      die "$msg"
+    fi
+    warn "$msg"
+    return 0
+  fi
+  log "Detected ROCm/HIP version: $rocm_ver"
+  if [[ -n "$EXPECTED_ROCM_VERSION" ]]; then
+    if [[ "$rocm_ver" == "$EXPECTED_ROCM_VERSION" || "$rocm_ver" == "$EXPECTED_ROCM_VERSION".* ]]; then
+      log "OK ROCm version matches EXPECTED_ROCM_VERSION=$EXPECTED_ROCM_VERSION"
+    else
+      die "ROCm version $rocm_ver does not match EXPECTED_ROCM_VERSION=$EXPECTED_ROCM_VERSION (set EXPECTED_ROCM_VERSION= or fix ROCM_PATH)"
+    fi
+  else
+    # Soft check: warn when ROCM_VERSION tag and detected ROCm diverge, unless we intentionally auto-mapped.
+    local want_ver
+    want_ver="$(extract_version "$ROCM_VERSION")"
+    if [[ -n "${ROCM_VERSION_AUTO_MAPPED:-}" ]]; then
+      log "Using auto-mapped component tag $ROCM_VERSION for detected $rocm_ver ($ROCM_VERSION_AUTO_MAPPED)"
+    elif [[ -n "$want_ver" && "$rocm_ver" != "$want_ver" && "$rocm_ver" != "$want_ver".* ]]; then
+      warn "Detected ROCm $rocm_ver differs from ROCM_VERSION=$ROCM_VERSION; component refs may be incompatible. Set ROCM_VERSION/ROCBLAS_REF/etc. to matching tags."
+    fi
+  fi
+}
+
+check_tool_versions() {
+  local cmake_ver git_ver ninja_ver py_ver gcc_ver hipcc_ver clang_ver rocm_ver
+
+  cmake_ver="$(extract_version "$(cmake --version 2>/dev/null | head -n1 || true)")"
+  check_min_version "cmake" "$cmake_ver" "$MIN_CMAKE_VERSION" "cmake --version"
+
+  git_ver="$(extract_version "$(git --version 2>/dev/null || true)")"
+  check_min_version "git" "$git_ver" "$MIN_GIT_VERSION" "git --version"
+
+  ninja_ver="$(extract_version "$(ninja --version 2>/dev/null || true)")"
+  check_min_version "ninja" "$ninja_ver" "$MIN_NINJA_VERSION" "ninja --version"
+
+  py_ver="$($PYTHON_BIN -c 'import sys; print(".".join(map(str, sys.version_info[:3])))' 2>/dev/null || true)"
+  check_min_version "python ($PYTHON_BIN)" "$py_ver" "$MIN_PYTHON_VERSION" "$PYTHON_BIN --version"
+
+  if command -v gcc >/dev/null 2>&1; then
+    gcc_ver="$(extract_version "$(gcc -dumpfullversion -dumpversion 2>/dev/null || gcc --version 2>/dev/null | head -n1 || true)")"
+    check_min_version "gcc" "$gcc_ver" "$MIN_GCC_VERSION" "gcc --version"
+  else
+    warn "gcc not found; a host C/C++ compiler is required by ROCm/CMake builds"
+  fi
+
+  local hipcc_cmd=""
+  if [[ -x "$ROCM_PATH/bin/hipcc" ]]; then
+    hipcc_cmd="$ROCM_PATH/bin/hipcc"
+  elif command -v hipcc >/dev/null 2>&1; then
+    hipcc_cmd="$(command -v hipcc)"
+  else
+    die "hipcc not found at $ROCM_PATH/bin/hipcc or in PATH"
+  fi
+  hipcc_ver="$(extract_version "$("$hipcc_cmd" --version 2>/dev/null | head -n5 || true)")"
+  if [[ -n "$hipcc_ver" ]]; then
+    log "OK hipcc version $hipcc_ver ($hipcc_cmd)"
+  else
+    warn "could not parse hipcc version from: $hipcc_cmd --version"
+  fi
+
+  local clang_cmd=""
+  if [[ -x "$ROCM_PATH/llvm/bin/clang++" ]]; then
+    clang_cmd="$ROCM_PATH/llvm/bin/clang++"
+  elif command -v amdclang++ >/dev/null 2>&1; then
+    clang_cmd="$(command -v amdclang++)"
+  elif command -v clang++ >/dev/null 2>&1; then
+    clang_cmd="$(command -v clang++)"
+  fi
+  if [[ -n "$clang_cmd" ]]; then
+    clang_ver="$(extract_version "$("$clang_cmd" --version 2>/dev/null | head -n1 || true)")"
+    if [[ -n "$clang_ver" ]]; then
+      log "OK clang++ version $clang_ver ($clang_cmd)"
+    else
+      warn "could not parse clang++ version from: $clang_cmd --version"
+    fi
+  else
+    warn "amdclang++/clang++ not found; ROCm HIP builds usually require ROCm LLVM clang"
+  fi
+
+  rocm_ver="$(detect_rocm_version)"
+  select_default_rocm_version "$rocm_ver"
+  resolve_component_refs
+  check_rocm_version "$rocm_ver"
+
+  log "Component refs: rocBLAS=$ROCBLAS_REF hipBLASLt=$HIPBLASLT_REF MIOpen=$MIOPEN_REF AOTriton=$AOTRITON_REF CK=$COMPOSABLE_KERNEL_REF PyTorch=${PYTORCH_REF:-main}"
+}
+
 check_deps() {
   log "Build prerequisites (verify versions match your ROCm install)"
   cat <<EOF
@@ -108,6 +324,14 @@ GPU target:        AMDGPU_TARGETS=$AMDGPU_TARGETS
 Work dir:          $WORKDIR
 Install prefix:    $PREFIX
 ROCm ref default:  $ROCM_VERSION
+
+Minimum tool versions (override via env):
+  cmake >= $MIN_CMAKE_VERSION
+  python >= $MIN_PYTHON_VERSION
+  git >= $MIN_GIT_VERSION
+  ninja >= $MIN_NINJA_VERSION
+  gcc >= $MIN_GCC_VERSION
+  ROCm version == EXPECTED_ROCM_VERSION (if set; current: ${EXPECTED_ROCM_VERSION:-<unset>})
 
 Suggested packages (Ubuntu/Debian names vary by ROCm release):
   build-essential cmake ninja-build git python3 python3-venv python3-dev
@@ -120,7 +344,7 @@ Disk/RAM: source builds are large (rocBLAS/Tensile and PyTorch can take tens of 
 and significant RAM/swap). On APUs like 780M, ensure swap/zswap is available.
 EOF
   if [[ "$SKIP_DEPS_CHECK" == "1" ]]; then
-    log "SKIP_DEPS_CHECK=1; skipping command checks"
+    log "SKIP_DEPS_CHECK=1; skipping command/version checks"
     return 0
   fi
   check_cmd git
@@ -134,10 +358,12 @@ EOF
   else
     die "hipcc not found at $ROCM_PATH/bin/hipcc or in PATH"
   fi
+  check_tool_versions
 }
 
 git_checkout() {
-  local name="$1" url="$2" ref="$3" dir="$WORKDIR/src/$name"
+  local name="$1" url="$2" ref="$3"
+  local dir="$WORKDIR/src/$name"
   mkdir -p "$WORKDIR/src"
   if [[ -d "$dir/.git" ]]; then
     log "$name: updating existing checkout ($dir)"
@@ -279,11 +505,12 @@ EOF
 main() {
   if [[ $# -eq 0 ]]; then usage; exit 1; fi
   local components=()
+  local do_deps_only=0
   while [[ $# -gt 0 ]]; do
     case "$1" in
       -h|--help) usage; exit 0 ;;
       -n|--dry-run) DRY_RUN=1; shift ;;
-      deps) check_deps; exit 0 ;;
+      deps) do_deps_only=1; shift ;;
       all) components+=(rocblas miopen aotriton pytorch); shift ;;
       rocblas|hipblaslt|composable_kernel|miopen|aotriton|pytorch)
         components+=("$1"); shift ;;
@@ -291,9 +518,16 @@ main() {
     esac
   done
 
+  if [[ "$do_deps_only" == "1" && ${#components[@]} -eq 0 ]]; then
+    setup_build_log
+    check_deps
+    exit 0
+  fi
+
   [[ ${#components[@]} -gt 0 ]] || die "no components selected"
+  setup_build_log
   log "gfx1103 stack build"
-  log "AMDGPU_TARGETS=$AMDGPU_TARGETS ROCM_PATH=$ROCM_PATH WORKDIR=$WORKDIR PREFIX=$PREFIX JOBS=$JOBS DRY_RUN=$DRY_RUN"
+  log "AMDGPU_TARGETS=$AMDGPU_TARGETS ROCM_PATH=$ROCM_PATH WORKDIR=$WORKDIR PREFIX=$PREFIX JOBS=$JOBS DRY_RUN=$DRY_RUN ROCM_VERSION=${ROCM_VERSION:-<auto>}"
   run mkdir -p "$WORKDIR" "$PREFIX"
 
   for c in "${components[@]}"; do
