@@ -704,6 +704,138 @@ def configure_attention_backend(requested):
                 print("FramePack attention: chunked SDPA for long sequences (ROCm)", flush=True)
             except Exception:
                 pass
+            # rocSOLVER fatbin kernels (used by torch.linalg.solve via LU)
+            # fail fatbin registration for gfx1103 under the container HIP
+            # runtime and segfault inside libamdhip64 during sgetrf; this
+            # torch build also lacks LAPACK, so CPU torch.linalg.solve is
+            # unavailable too. UniPC only solves tiny (<=3x3) systems, so
+            # route small CUDA solves to a pure-Python Gauss-Jordan solver
+            # (computed in float64, cast back to the promoted dtype).
+            # Disable with FRAMEPACK_SOLVE_CPU=0. Never falls back to the
+            # GPU solver for small systems (that path segfaults).
+            try:
+                _orig_solve = torch.linalg.solve
+
+                def _tiny_solve(A, B):
+                    result_dtype = torch.promote_types(A.dtype, B.dtype)
+                    vec_form = B.dim() == A.dim() - 1
+                    n, k = A.shape[-1], (1 if vec_form else B.shape[-1])
+                    a_list = A.detach().double().cpu().tolist()
+                    b_list = B.detach().double().cpu().tolist()
+                    lead = A.shape[:-2]
+
+                    # Normalize to a list of matrices / rhs-matrices.
+                    def _collect(x, inner_dims):
+                        if inner_dims == 0:
+                            return [x]
+                        out = []
+                        for sub in x:
+                            out.extend(_collect(sub, inner_dims - 1))
+                        return out
+
+                    mats = _collect(a_list, len(lead))
+                    rhs = _collect(b_list, len(lead))
+                    sols = []
+                    for mat, rhs_mat in zip(mats, rhs):
+                        if vec_form:
+                            rhs_mat = [[v] for v in rhs_mat]
+                        aug = [list(map(float, mat[i])) + list(map(float, rhs_mat[i])) for i in range(n)]
+                        for col in range(n):
+                            piv = max(range(col, n), key=lambda r: abs(aug[r][col]))
+                            if abs(aug[piv][col]) < 1e-300:
+                                raise torch.linalg.LinAlgError("Singular matrix")
+                            aug[col], aug[piv] = aug[piv], aug[col]
+                            pv = aug[col][col]
+                            aug[col] = [v / pv for v in aug[col]]
+                            for r in range(n):
+                                if r != col and aug[r][col] != 0.0:
+                                    factor = aug[r][col]
+                                    aug[r] = [rv - factor * cv for rv, cv in zip(aug[r], aug[col])]
+                        sol = [row[n:] for row in aug]
+                        sols.append([row[0] for row in sol] if vec_form else sol)
+
+                    def _unflatten(items, dims):
+                        if not dims:
+                            return items[0]
+                        step = 1
+                        for d in dims[1:]:
+                            step *= d
+                        return [_unflatten(items[i * step:(i + 1) * step], dims[1:]) for i in range(dims[0])]
+
+                    out = torch.tensor(_unflatten(sols, lead), dtype=result_dtype, device=A.device)
+                    return out
+
+                def _solve_with_cpu_fallback(A, B, *args, **kwargs):
+                    if os.environ.get("FRAMEPACK_SOLVE_CPU", "1") == "0":
+                        return _orig_solve(A, B, *args, **kwargs)
+                    if (
+                        isinstance(A, torch.Tensor)
+                        and isinstance(B, torch.Tensor)
+                        and A.is_cuda
+                        and A.dim() >= 2
+                        and A.shape[-1] <= 16
+                        and A.shape[-2] <= 16
+                        and A.numel() <= 4096
+                    ):
+                        return _tiny_solve(A, B)
+                    return _orig_solve(A, B, *args, **kwargs)
+
+                torch.linalg.solve = _solve_with_cpu_fallback
+                print("FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)", flush=True)
+            except Exception:
+                pass
+            # MIOpen's heuristic conv3d solver for large VAE decoder shapes
+            # (e.g. 256ch, 17x256x256, fp16) runs at ~30 GFLOPS (139 s for a
+            # single conv) because the no-workspace fallback is a direct
+            # kernel; benchmark/NORMAL find modes time out trying candidates.
+            # Decompose 3x3x3-style conv3d into per-temporal-tap conv2d calls
+            # (MIOpen 2D solvers run at TFLOPS here; mathematically identical,
+            # only summation order differs). Measured: 139 s -> 0.7 s.
+            # Gated to CUDA, groups=1, dilation=1, temporal stride=1, Cin>=64.
+            # Disable with FRAMEPACK_CONV3D_DECOMPOSE=0.
+            try:
+                import torch.nn.functional as _F3
+
+                _orig_conv3d = _F3.conv3d
+
+                def _triple(v):
+                    return (v, v, v) if isinstance(v, int) else tuple(v)
+
+                def _conv3d_decomp(input, weight, bias=None, stride=1, padding=0, dilation=1, groups=1):
+                    if (
+                        os.environ.get("FRAMEPACK_CONV3D_DECOMPOSE", "1") == "0"
+                        or not isinstance(input, torch.Tensor)
+                        or not input.is_cuda
+                        or weight.dim() != 5
+                        or groups != 1
+                        or _triple(dilation) != (1, 1, 1)
+                        or _triple(stride)[0] != 1
+                        or weight.shape[1] < 64
+                    ):
+                        return _orig_conv3d(input, weight, bias, stride, padding, dilation, groups)
+                    pt, ph, pw = _triple(padding)
+                    st = _triple(stride)
+                    x = input
+                    if pt or ph or pw:
+                        x = _F3.pad(x, (pw, pw, ph, ph, pt, pt))
+                    kd = weight.shape[2]
+                    t_out = x.shape[2] - kd + 1
+                    n, cin, _, h, wdt = x.shape
+                    cout = weight.shape[0]
+                    acc = None
+                    for k in range(kd):
+                        xs = x[:, :, k:k + t_out].permute(0, 2, 1, 3, 4).reshape(n * t_out, cin, h, wdt)
+                        o2 = _F3.conv2d(xs, weight[:, :, k], bias=None, stride=st[1:], padding=0)
+                        o5 = o2.reshape(n, t_out, cout, o2.shape[2], o2.shape[3]).permute(0, 2, 1, 3, 4)
+                        acc = o5 if acc is None else acc + o5
+                    if bias is not None:
+                        acc = acc + bias.view(1, -1, 1, 1, 1)
+                    return acc.contiguous()
+
+                _F3.conv3d = _conv3d_decomp
+                print("FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)", flush=True)
+            except Exception:
+                pass
         return
 
     import diffusers_helper.models.hunyuan_video_packed as hv

@@ -95,10 +95,24 @@ _flip_back_editable() {
 trap _flip_back_editable EXIT
 
 trace_env "fooocus"
+# Stale wheel-bundle runtime/solver symlinks in install/lib shadow system
+# libraries in-container (dual HIP runtimes, rocSOLVER fatbin segfault in
+# linalg.solve). Drop them so both host and container load /opt/rocm libs;
+# tiny solves use the CPU fallback in framepack-cli.py regardless.
+if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" ]]; then
+  rm -f "$PWD/build-gfx1103/install/lib/libamdhip64.so" \
+        "$PWD/build-gfx1103/install/lib/libhsa-runtime64.so" \
+        "$PWD/build-gfx1103/install/lib/libhsa-amd-aqlprofile64.so" \
+        "$PWD/build-gfx1103/install/lib/libamd_comgr.so" \
+        "$PWD/build-gfx1103/install/lib/libhipsolver.so" \
+        "$PWD/build-gfx1103/install/lib/libhipsolver.so.1" \
+        "$PWD/build-gfx1103/install/lib/librocsolver.so" \
+        "$PWD/build-gfx1103/install/lib/librocsolver.so.0"
+fi
 # Fooocus also runs on the built gfx1103 stack in-container when present
 # (legacy bootstrap venvs abort on missing gfx1103 Tensile libraries).
 if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" && "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" ]]; then
-  ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|$PWD/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; env FOOOCUS_NO_VENV=1 CLI_AI_DEBUG_CONV=sync CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/fooocus.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=/work/build-gfx1103/install-aotriton15/lib:/work/build-gfx1103/install/lib:/opt/rocm/lib ./build-gfx1103/torch-venv/bin/python packages/fooocus/fooocus-cli.py 'test image' --test --output test.png"
+  ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|$PWD/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; test -e /opt/rocm/lib/libhipsolver.so.1 || apt-get install -y -qq hipsolver rocsolver >/dev/null 2>&1 || true; env FOOOCUS_NO_VENV=1 CLI_AI_DEBUG_CONV=sync CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/fooocus.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=/work/build-gfx1103/install-aotriton15/lib:/work/build-gfx1103/install/lib:/opt/rocm/lib ./build-gfx1103/torch-venv/bin/python packages/fooocus/fooocus-cli.py 'test image' --test --output test.png"
 else
   python packages/fooocus/fooocus-cli.py "test image" --test --output test.png
 fi
@@ -136,7 +150,7 @@ if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != 
   if [[ "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" ]]; then
     # Inside the container the repo is /work and the torch-venv editable
     # finders must point there; flip them if they still carry the host path.
-    ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|$PWD/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; $FP_ENV ./build-gfx1103/torch-venv/bin/python packages/framepack/framepack-cli.py test.png 'test video' --test --output test.mp4 --gpu-memory-preservation 20"
+    ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|$PWD/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; test -e /opt/rocm/lib/libhipsolver.so.1 || apt-get install -y -qq hipsolver rocsolver >/dev/null 2>&1 || true; $FP_ENV ./build-gfx1103/torch-venv/bin/python packages/framepack/framepack-cli.py test.png 'test video' --test --output test.mp4 --gpu-memory-preservation 20"
   else
     env FRAMEPACK_CLI_SKIP_VENV=1 \
         HSA_OVERRIDE_GFX_VERSION="${HSA_OVERRIDE_GFX_VERSION:-11.0.3}" \
