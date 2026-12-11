@@ -733,11 +733,31 @@ def _save_bcthw_as_mp4(x, output_filename, fps=30, crf=16):
     frames = frames.permute(3, 0, 4, 1, 5, 2).reshape(t, rows * h, per_row * w, x.shape[1])
     frames = frames.contiguous().numpy()
 
+    out_h, out_w = frames.shape[1], frames.shape[2]
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
-        raise RuntimeError("ffmpeg is required to save videos with this torchvision version")
+        # PyAV bundles its own FFmpeg libraries; use it when the CLI is absent.
+        try:
+            import av
+        except ImportError:
+            raise RuntimeError("ffmpeg is required to save videos with this torchvision version")
+        pad_h, pad_w = out_h + (out_h % 2), out_w + (out_w % 2)
+        if (pad_h, pad_w) != (out_h, out_w):
+            frames = np.pad(frames, ((0, 0), (0, pad_h - out_h), (0, pad_w - out_w), (0, 0)))
+        container = av.open(output_filename, mode="w")
+        stream = container.add_stream("libx264", rate=fps)
+        stream.width = pad_w
+        stream.height = pad_h
+        stream.pix_fmt = "yuv420p"
+        stream.options = {"crf": str(int(crf))}
+        for frame in frames:
+            for packet in stream.encode(av.VideoFrame.from_ndarray(frame, format="rgb24")):
+                container.mux(packet)
+        for packet in stream.encode():
+            container.mux(packet)
+        container.close()
+        return
 
-    out_h, out_w = frames.shape[1], frames.shape[2]
     cmd = [
         ffmpeg, "-y", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -1162,6 +1182,18 @@ def _load_dummy_framepack_models(quant_mode=None):
     dtype = INFERENCE_DTYPE or torch.float16
     transformer_dtype = INFERENCE_DTYPE or torch.bfloat16
 
+    # The real-shape model set is ~20B params (~40 GB in fp16, far more while
+    # constructed in fp32). Low-memory hosts keep the architecture and all
+    # cross-model dimensions but use fewer layers/smaller MLPs.
+    try:
+        import psutil
+        available_gb = psutil.virtual_memory().available / (1024 ** 3)
+    except Exception:
+        available_gb = 0.0
+    lightweight = BACKEND == "cpu" or available_gb < 64
+    if lightweight:
+        print(f"Low-memory host ({available_gb:.1f} GB available); using compact dummy models.", flush=True)
+
     # Real configs/shapes from the actual FramePack/HunyuanVideo models.
     # Use local cached configs when available; no pretrained weights are loaded.
     from transformers import LlamaConfig, CLIPTextConfig, SiglipVisionConfig, AutoConfig
@@ -1178,7 +1210,17 @@ def _load_dummy_framepack_models(quant_mode=None):
                 return cls.from_pretrained(model_id, subfolder=subfolder)
             return AutoConfig.from_pretrained(model_id, subfolder=subfolder)
 
-    llama_cfg = _cfg("hunyuanvideo-community/HunyuanVideo", "text_encoder", LlamaConfig)
+    try:
+        llama_cfg = _cfg("hunyuanvideo-community/HunyuanVideo", "text_encoder", LlamaConfig)
+    except Exception:
+        # Same architecture as the real HunyuanVideo text encoder.
+        llama_cfg = LlamaConfig(
+            vocab_size=128320, hidden_size=4096, intermediate_size=14336,
+            num_hidden_layers=32, num_attention_heads=32, num_key_value_heads=8,
+            max_position_embeddings=8192)
+    if lightweight:
+        llama_cfg.num_hidden_layers = 2
+        llama_cfg.intermediate_size = 11008
     text_encoder = LlamaModel(llama_cfg).cpu()
     _randomize(text_encoder)
 
@@ -1190,6 +1232,8 @@ def _load_dummy_framepack_models(quant_mode=None):
             hidden_size=768, intermediate_size=3072, num_attention_heads=12,
             num_hidden_layers=12, projection_dim=768, vocab_size=49408,
             max_position_embeddings=77)
+    if lightweight:
+        clip_cfg.num_hidden_layers = 1
     text_encoder_2 = CLIPTextModel(clip_cfg).cpu()
     _randomize(text_encoder_2)
 
@@ -1245,22 +1289,34 @@ def _load_dummy_framepack_models(quant_mode=None):
         # Real flux_redux_bfl / siglip-so400m-patch14-384 shape.
         siglip_cfg = SiglipVisionConfig(hidden_size=1152, intermediate_size=4304, num_hidden_layers=27,
             num_attention_heads=16, image_size=384, patch_size=14, num_channels=3)
+    if lightweight:
+        siglip_cfg.num_hidden_layers = 1
     image_encoder = SiglipVisionModel(siglip_cfg).cpu()
     _randomize(image_encoder)
 
     # Real transformer config from local cache (exact FramePack model shape).
-    try:
-        tcfg = HunyuanVideoTransformer3DModelPacked.load_config("lllyasviel/FramePackI2V_HY", local_files_only=True)
-        transformer = HunyuanVideoTransformer3DModelPacked.from_config(tcfg).cpu()
-    except Exception:
+    if lightweight:
         transformer = HunyuanVideoTransformer3DModelPacked(
-            in_channels=16, out_channels=16, num_attention_heads=24, attention_head_dim=128,
-            num_layers=20, num_single_layers=40, num_refiner_layers=2, mlp_ratio=4.0,
-            patch_size=2, patch_size_t=1, qk_norm="rms_norm", guidance_embeds=True,
-            text_embed_dim=4096, pooled_projection_dim=768, rope_theta=256.0,
-            rope_axes_dim=(16,56,56), has_image_proj=True, image_proj_dim=1152,
-            has_clean_x_embedder=True,
+            num_attention_heads=1, attention_head_dim=128,
+            num_layers=1, num_single_layers=1, num_refiner_layers=1,
+            text_embed_dim=llama_cfg.hidden_size,
+            pooled_projection_dim=clip_cfg.projection_dim,
+            rope_axes_dim=(16, 56, 56), has_image_proj=True,
+            image_proj_dim=siglip_cfg.hidden_size, has_clean_x_embedder=True,
         ).cpu()
+    else:
+        try:
+            tcfg = HunyuanVideoTransformer3DModelPacked.load_config("lllyasviel/FramePackI2V_HY", local_files_only=True)
+            transformer = HunyuanVideoTransformer3DModelPacked.from_config(tcfg).cpu()
+        except Exception:
+            transformer = HunyuanVideoTransformer3DModelPacked(
+                in_channels=16, out_channels=16, num_attention_heads=24, attention_head_dim=128,
+                num_layers=20, num_single_layers=40, num_refiner_layers=2, mlp_ratio=4.0,
+                patch_size=2, patch_size_t=1, qk_norm="rms_norm", guidance_embeds=True,
+                text_embed_dim=4096, pooled_projection_dim=768, rope_theta=256.0,
+                rope_axes_dim=(16,56,56), has_image_proj=True, image_proj_dim=1152,
+                has_clean_x_embedder=True,
+            ).cpu()
     transformer.to(dtype=transformer_dtype)
     _randomize(transformer)
 
