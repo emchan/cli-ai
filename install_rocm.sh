@@ -864,9 +864,64 @@ install_rocm_packages() {
     rocm-libs \
     rocm-hip-runtime \
     rocm-opencl-runtime || {
-      warn "Some packages may not exist with this setup. Trying minimal set: rocm-hip-runtime rocm-opencl-runtime rocm-smi-lib..."
-      apt-get install -y rocm-hip-runtime rocm-opencl-runtime rocm-smi-lib || true
+      warn "Some packages may not exist with this setup. Trying minimal/AMD-packaged set..."
+      apt-get install -y rocm-hip-runtime rocm-opencl-runtime rocm-smi-lib \
+        || apt-get install -y amdrocm amdrocm-core amdrocm-runtime amdrocm-base \
+        || true
     }
+}
+
+install_gfx1103_build_deps() {
+  # Dev packages needed to build ROCm/PyTorch components for gfx1103 from source
+  # (platform/build_gfx1103_stack.sh). Package names differ across ROCm distros.
+  log "Installing ROCm build dependencies for gfx1103 stack builds (best effort)..."
+  apt-get update
+
+  local pkgs=()
+  # Common build tools / libs
+  pkgs+=(
+    build-essential cmake ninja-build git pkg-config
+    python3 python3-dev python3-venv python3-pip
+    libmsgpack-dev libmsgpack-cxx-dev
+    libnuma-dev libsqlite3-dev libbz2-dev libdrm-dev libelf-dev zlib1g-dev libomp-dev
+  )
+
+  # ROCm cmake modules / HIP dev headers (provides hip-config.cmake, HIPConfig.cmake)
+  pkgs+=(
+    rocm-cmake
+    hip-dev hip-runtime-amd rocm-hip-sdk
+    hipblas-common-dev
+  )
+
+  # AMD-packaged ROCm 10.x naming (as seen on Ubuntu noble AMD repo)
+  pkgs+=(
+    amdrocm-runtime-dev amdrocm-runtime-dev10.2
+    amdrocm-llvm-dev amdrocm-llvm-dev10.2
+    amdrocm-hipblas-common-dev amdrocm-hipblas-common-dev10.2
+    amdrocm-blas-dev amdrocm-blas-dev10.2
+    amdrocm-ck amdrocm-ck10.2
+  )
+
+  local to_install=()
+  local p
+  for p in "${pkgs[@]}"; do
+    if apt-cache show "$p" >/dev/null 2>&1; then
+      to_install+=("$p")
+    fi
+  done
+
+  if [[ ${#to_install[@]} -eq 0 ]]; then
+    warn "No gfx1103 build dependency packages were found in configured APT repos."
+    return 0
+  fi
+
+  log "Installing build deps: ${to_install[*]}"
+  apt-get install -y --no-install-recommends "${to_install[@]}" || {
+    warn "Some build dependency packages failed to install; retrying one-by-one."
+    for p in "${to_install[@]}"; do
+      apt-get install -y --no-install-recommends "$p" || warn "Failed to install $p"
+    done
+  }
 }
 
 check_bios_bar_warnings() {
@@ -895,7 +950,11 @@ check_bios_bar_warnings() {
     echo "  - ERROR: All AMD devices failed IP discovery." >&2
     echo "  - WARNING: No AMD GPU detected for auto-detection. Using generic rocm packages." >&2
     echo "" >&2
-    die "Aborting because ROCm GPU detection is likely broken due to BAR/firmware settings. Fix BIOS/UEFI and reboot, then re-run this script."
+    if is_apu_igpu && [[ "${FALLBACK_GENERIC_ROCM:-}" != "no" && "${FALLBACK_GENERIC_ROCM:-}" != "0" && "${FALLBACK_GENERIC_ROCM:-}" != "false" ]]; then
+      warn "APU/iGPU detected; continuing despite BAR/IP-discovery warning patterns (set FALLBACK_GENERIC_ROCM=no to abort)."
+    else
+      die "Aborting because ROCm GPU detection is likely broken due to BAR/firmware settings. Fix BIOS/UEFI and reboot, then re-run this script."
+    fi
   else
     log "No obvious BAR/IP-discovery warning patterns found in recent kernel messages (this is not a guarantee)."
   fi
@@ -1224,6 +1283,10 @@ main() {
   check_existing_rocm_install
   add_rocm_repo
   install_rocm_packages
+  case "${INSTALL_GFX1103_BUILD_DEPS:-1}" in
+    y|yes|1|true) install_gfx1103_build_deps ;;
+    *) log "Skipping gfx1103 build deps (INSTALL_GFX1103_BUILD_DEPS=${INSTALL_GFX1103_BUILD_DEPS:-})" ;;
+  esac
   check_bios_bar_warnings
   configure_user_groups
   print_post_steps

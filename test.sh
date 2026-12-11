@@ -85,7 +85,19 @@ trace_env "fooocus"
 python packages/fooocus/fooocus-cli.py "test image" --test --output test.png
 
 trace_env "framepack"
-python packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4
+# Prefer the locally built gfx1103 stack for FramePack when present
+# (see platform/GFX1103.md); fall back to the bootstrap venv otherwise.
+if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" ]]; then
+  env FRAMEPACK_CLI_SKIP_VENV=1 \
+      HSA_OVERRIDE_GFX_VERSION="${HSA_OVERRIDE_GFX_VERSION:-11.0.3}" \
+      TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL="${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1}" \
+      ROCM_PATH="${ROCM_PATH:-/opt/rocm}" \
+      LD_LIBRARY_PATH="$PWD/build-gfx1103/install/lib:${LD_LIBRARY_PATH:-/opt/rocm/lib}" \
+      "$PWD/build-gfx1103/torch-venv/bin/python" \
+      packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4 --gpu-memory-preservation 20
+else
+  python packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4
+fi
 
 if [[ "$TRACE" == "1" ]]; then
   echo "[trace] logs in: $RUN_DIR"

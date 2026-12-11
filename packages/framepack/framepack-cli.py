@@ -635,13 +635,48 @@ def configure_attention_backend(requested):
             )
             return
         if ROCM_AVAILABLE:
-            # gfx1103/ROCm aotriton flash/mem-efficient attention is experimental
-            # and can hard-crash on this iGPU; use math SDPA for stability.
+            # Math SDPA materializes the full (seq x seq) attention matrix and
+            # OOMs at FramePack sequence lengths (~17k tokens). Use the
+            # memory-efficient (AOTriton) backend, which bounds memory; math
+            # stays enabled as a fallback for unsupported shapes.
             try:
+                os.environ.setdefault("TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL", "1")
                 torch.backends.cuda.enable_flash_sdp(False)
-                torch.backends.cuda.enable_mem_efficient_sdp(False)
+                torch.backends.cuda.enable_mem_efficient_sdp(True)
                 torch.backends.cuda.enable_math_sdp(True)
-                print("FramePack attention: PyTorch SDPA math (ROCm stability)", flush=True)
+                print("FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)", flush=True)
+            except Exception:
+                pass
+            # AOTriton SDPA can fail its internal workspace allocation in the
+            # long-lived sampling process (fragmented allocator state). Fall
+            # back to chunked math SDPA for long sequences, which bounds the
+            # scores allocation per chunk and avoids AOTriton entirely.
+            try:
+                import torch.nn.functional as _F
+
+                _orig_sdpa = _F.scaled_dot_product_attention
+
+                def _chunked_sdpa(query, key, value, *args, **kwargs):
+                    if os.environ.get("FRAMEPACK_CHUNKED_SDPA", "1") == "0":
+                        return _orig_sdpa(query, key, value, *args, **kwargs)
+                    if (
+                        kwargs.get("attn_mask") is not None
+                        or kwargs.get("is_causal", False)
+                        or not query.is_cuda
+                        or query.shape[-2] <= 2048
+                    ):
+                        return _orig_sdpa(query, key, value, *args, **kwargs)
+                    scale = kwargs.get("scale", 1.0 / (query.shape[-1] ** 0.5))
+                    outs = []
+                    for _s in range(0, query.shape[-2], 512):
+                        _qc = query[..., _s : _s + 512, :]
+                        _scores = torch.matmul(_qc, key.transpose(-1, -2)).float() * scale
+                        _attn = torch.softmax(_scores, dim=-1).to(query.dtype)
+                        outs.append(torch.matmul(_attn, value))
+                    return torch.cat(outs, dim=-2)
+
+                _F.scaled_dot_product_attention = _chunked_sdpa
+                print("FramePack attention: chunked SDPA for long sequences (ROCm)", flush=True)
             except Exception:
                 pass
         return
@@ -1542,10 +1577,12 @@ def run_generation(
     mp4_crf=16,
     checkpoint_path=None,
 ):
-    global vae
+    global vae, text_encoder, text_encoder_2, image_encoder
     vae_force_cpu = FORCE_VAE_CPU
     # VAE decoding prefers GPU; the CUDA-OOM handler below falls back to CPU.
-    vae_decode_on_cpu = False
+    # FRAMEPACK_VAE_CPU=1 forces CPU decode (slower, but avoids GPU conv
+    # allocation failures in the decoder on unified-memory APUs).
+    vae_decode_on_cpu = os.environ.get("FRAMEPACK_VAE_CPU") == "1"
     if vae_force_cpu:
         print("Repeated GPU crashes detected in execution log; forcing VAE to CPU.", flush=True)
     total_latent_sections = (total_second_length * 30) / (latent_window_size * 4)
@@ -1738,12 +1775,48 @@ def run_generation(
             _ckpt_state["image_encoder_last_hidden_state"] = image_encoder_last_hidden_state
             _save_generation_checkpoint("clip_vision")
 
-        # Dtype
-        llama_vec = llama_vec.to(transformer.dtype)
-        llama_vec_n = llama_vec_n.to(transformer.dtype)
-        clip_l_pooler = clip_l_pooler.to(transformer.dtype)
-        clip_l_pooler_n = clip_l_pooler_n.to(transformer.dtype)
-        image_encoder_last_hidden_state = image_encoder_last_hidden_state.to(transformer.dtype)
+        # Free text/image encoders (no longer needed) so unified-memory APUs
+        # have RAM/GTT headroom for sampling allocations. VAE is kept for decode.
+        if dynamic_swap:
+            try:
+                unload_complete_models(text_encoder, text_encoder_2, image_encoder)
+            except Exception:
+                pass
+            globals()["text_encoder"] = None
+            globals()["text_encoder_2"] = None
+            globals()["image_encoder"] = None
+            text_encoder = text_encoder_2 = image_encoder = None
+            import gc as _gc
+
+            _gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+
+        # Release cached allocator segments between transformer blocks:
+        # DynamicSwap's per-access weight copies fragment the caching
+        # allocator over a long sampling run until GEMM/SDPA workspace
+        # allocations start failing (observed on gfx1103/APU).
+        if dynamic_swap and BACKEND != "cpu":
+            try:
+                def _empty_cache_hook(_mod, _args, _out):
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+
+                for _blk in list(getattr(transformer, "transformer_blocks", [])) + list(
+                    getattr(transformer, "single_transformer_blocks", [])
+                ):
+                    _blk.register_forward_hook(_empty_cache_hook)
+            except Exception:
+                pass
+
+        # Dtype + device (checkpoint-resumed tensors are loaded on CPU).
+        llama_vec = llama_vec.to(device=gpu, dtype=transformer.dtype)
+        llama_vec_n = llama_vec_n.to(device=gpu, dtype=transformer.dtype)
+        clip_l_pooler = clip_l_pooler.to(device=gpu, dtype=transformer.dtype)
+        clip_l_pooler_n = clip_l_pooler_n.to(device=gpu, dtype=transformer.dtype)
+        llama_attention_mask = llama_attention_mask.to(device=gpu)
+        llama_attention_mask_n = llama_attention_mask_n.to(device=gpu)
+        image_encoder_last_hidden_state = image_encoder_last_hidden_state.to(device=gpu, dtype=transformer.dtype)
 
         set_status_stage("Sampling")
         log_execution("STAGE: Sampling")
@@ -1879,9 +1952,11 @@ def run_generation(
                     torch.cuda.empty_cache()
             real_history_latents = history_latents[:, :, :total_generated_latent_frames, :, :]
 
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
             if history_pixels is None:
                 try:
-                    history_pixels = vae_decode(real_history_latents, vae).cpu()
+                    history_pixels = vae_decode(real_history_latents.contiguous(), vae).cpu()
                 except RuntimeError as e:
                     if "out of memory" not in str(e).lower():
                         raise
@@ -1896,13 +1971,13 @@ def run_generation(
                     gc.collect()
                     if torch.cuda.is_available():
                         torch.cuda.empty_cache()
-                    history_pixels = vae_decode(real_history_latents, vae).cpu()
+                    history_pixels = vae_decode(real_history_latents.contiguous(), vae).cpu()
             else:
                 section_latent_frames = (latent_window_size * 2 + 1) if is_last_section else (latent_window_size * 2)
                 overlapped_frames = latent_window_size * 4 - 3
 
                 try:
-                    current_pixels = vae_decode(real_history_latents[:, :, :section_latent_frames], vae).cpu()
+                    current_pixels = vae_decode(real_history_latents[:, :, :section_latent_frames].contiguous(), vae).cpu()
                 except RuntimeError as e:
                     if "out of memory" not in str(e).lower():
                         raise
@@ -1917,7 +1992,7 @@ def run_generation(
                     gc.collect()
                     if torch.cuda.is_available():
                         torch.cuda.empty_cache()
-                    current_pixels = vae_decode(real_history_latents[:, :, :section_latent_frames], vae).cpu()
+                    current_pixels = vae_decode(real_history_latents[:, :, :section_latent_frames].contiguous(), vae).cpu()
                 history_pixels = soft_append_bcthw(current_pixels, history_pixels, overlapped_frames)
 
             if dynamic_swap:
@@ -1976,7 +2051,12 @@ def run_generation(
         else:
             log_execution(f"ERROR: {type(e).__name__}: {message[:300]}")
         if dynamic_swap:
-            unload_complete_models(text_encoder, text_encoder_2, image_encoder, vae, transformer)
+            try:
+                unload_complete_models(
+                    *[m for m in (text_encoder, text_encoder_2, image_encoder, vae, transformer) if m is not None]
+                )
+            except Exception:
+                pass
         raise
     finally:
         if dynamic_swap:

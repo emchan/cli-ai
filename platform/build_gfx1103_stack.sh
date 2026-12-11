@@ -94,7 +94,14 @@ resolve_component_refs() {
   HIPBLAS_COMMON_REF="${HIPBLAS_COMMON_REF:-$ROCM_VERSION}"
   HIPBLASLT_REF="${HIPBLASLT_REF:-$ROCM_VERSION}"
   MIOPEN_REF="${MIOPEN_REF:-$ROCM_VERSION}"
-  AOTRITON_REF="${AOTRITON_REF:-main}"          # AOTriton tags differ; pin for your torch/ROCm
+  AOTRITON_REF="${AOTRITON_REF:-0.13b}"          # AOTriton tags differ; pin for your torch/ROCm (0.14b+ need local FlyDSL wheel build)
+  # Pin PyTorch to the release matching ROCm 7.2 (torch 2.14.1+rocm7.2) unless overridden.
+  if [[ -z "${PYTORCH_REF:-}" ]]; then
+    case "$ROCM_VERSION" in
+      rocm-7.2*) PYTORCH_REF="v2.14.1" ;;
+      *) PYTORCH_REF="main" ;;
+    esac
+  fi
   COMPOSABLE_KERNEL_REF="${COMPOSABLE_KERNEL_REF:-$ROCM_VERSION}"
 }
 
@@ -367,7 +374,7 @@ git_checkout() {
   mkdir -p "$WORKDIR/src"
   if [[ -d "$dir/.git" ]]; then
     log "$name: updating existing checkout ($dir)"
-    run git -C "$dir" fetch --tags --prune origin
+    run git -C "$dir" fetch --tags --prune origin || true
   else
     log "$name: cloning $url"
     run git clone "$url" "$dir"
@@ -441,9 +448,16 @@ build_miopen() {
   git_checkout MIOpen https://github.com/ROCm/MIOpen.git "$MIOPEN_REF"
   log "Building MIOpen for $AMDGPU_TARGETS"
   cmake_build "$WORKDIR/src/MIOpen" "$WORKDIR/build/MIOpen" \
+    -DCMAKE_C_COMPILER="$ROCM_PATH/bin/amdclang" \
+    -DCMAKE_CXX_COMPILER="$ROCM_PATH/bin/amdclang++" \
     -DROCM_PATH="$ROCM_PATH" \
     -DMIOPEN_BACKEND=HIP \
     -DBUILD_TESTING=OFF \
+    -DMIOPEN_USE_HIPBLASLT=OFF \
+    -DMIOPEN_ENABLE_AI_KERNEL_TUNING=OFF \
+    -DMIOPEN_ENABLE_AI_IMMED_MODE_FALLBACK=OFF \
+    -DMIOPEN_USE_MLIR=OFF \
+    -DMIOPEN_USE_ROCBLAS=ON \
     -DMIOPEN_USE_COMPOSABLEKERNEL=OFF
 }
 
@@ -454,15 +468,16 @@ build_aotriton() {
   local src="$WORKDIR/src/aotriton"
   local build="$WORKDIR/build/aotriton"
   log "Building AOTriton for $AMDGPU_TARGETS"
-  run cmake -S "$src" -B "$build" -G Ninja \
+  run env MAX_JOBS="$JOBS" cmake -S "$src" -B "$build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX="$PREFIX" \
     -DCMAKE_PREFIX_PATH="$ROCM_PATH;$PREFIX" \
     -DAOTRITON_GPU_BUILD_TIMEOUT=0 \
+    -DAOTRITON_NO_PYTHON=ON \
     -DAOTRITON_TARGET_ARCH="$AMDGPU_TARGETS" \
     -DHIP_PLATFORM=amd \
     -DROCM_PATH="$ROCM_PATH"
-  run cmake --build "$build" -j "$JOBS"
+  run env MAX_JOBS="$JOBS" cmake --build "$build" -j "$JOBS"
   run cmake --install "$build"
 }
 
@@ -476,6 +491,16 @@ build_pytorch() {
   if [[ "$DRY_RUN" != "1" ]]; then
     cd "$src"
   fi
+  # Use a persistent venv under WORKDIR: Ubuntu system python is externally
+  # managed (PEP 668), and a venv survives container rebuilds on the mount.
+  local venv="$WORKDIR/torch-venv"
+  local pybin="$PYTHON_BIN"
+  if [[ "$DRY_RUN" != "1" ]]; then
+    if [[ ! -x "$venv/bin/python" ]]; then
+      run "$PYTHON_BIN" -m venv --system-site-packages "$venv"
+    fi
+    pybin="$venv/bin/python"
+  fi
   run env \
     PYTORCH_ROCM_ARCH="$AMDGPU_TARGETS" \
     ROCM_PATH="$ROCM_PATH" \
@@ -484,18 +509,41 @@ build_pytorch() {
     USE_MIOPEN=1 \
     USE_NCCL=1 \
     MAX_JOBS="$JOBS" \
+    CMAKE_POLICY_VERSION_MINIMUM=3.5 \
     CMAKE_PREFIX_PATH="$PREFIX:$ROCM_PATH" \
-    "$PYTHON_BIN" -m pip install -r requirements.txt
-  run env \
-    PYTORCH_ROCM_ARCH="$AMDGPU_TARGETS" \
-    ROCM_PATH="$ROCM_PATH" \
-    USE_ROCM=1 \
-    USE_CUDA=0 \
-    USE_MIOPEN=1 \
-    USE_NCCL=1 \
-    MAX_JOBS="$JOBS" \
-    CMAKE_PREFIX_PATH="$PREFIX:$ROCM_PATH" \
-    "$PYTHON_BIN" setup.py develop
+    "$pybin" -m pip install -r requirements.txt
+  # ROCm builds must hipify CUDA sources first (generates c10/hip, aten hip impls).
+  if [[ "$DRY_RUN" != "1" && -f "$src/tools/amd_build/build_amd.py" ]]; then
+    run env \
+      ROCM_PATH="$ROCM_PATH" \
+      HIP_PLATFORM=amd \
+      "$pybin" tools/amd_build/build_amd.py
+  fi
+  if [[ -f "$src/setup.py" ]]; then
+    run env \
+      PYTORCH_ROCM_ARCH="$AMDGPU_TARGETS" \
+      ROCM_PATH="$ROCM_PATH" \
+      USE_ROCM=1 \
+      USE_CUDA=0 \
+      USE_MIOPEN=1 \
+      USE_NCCL=1 \
+      MAX_JOBS="$JOBS" \
+      CMAKE_POLICY_VERSION_MINIMUM=3.5 \
+      CMAKE_PREFIX_PATH="$PREFIX:$ROCM_PATH" \
+      "$pybin" setup.py develop
+  else
+    run env \
+      PYTORCH_ROCM_ARCH="$AMDGPU_TARGETS" \
+      ROCM_PATH="$ROCM_PATH" \
+      USE_ROCM=1 \
+      USE_CUDA=0 \
+      USE_MIOPEN=1 \
+      USE_NCCL=1 \
+      MAX_JOBS="$JOBS" \
+      CMAKE_POLICY_VERSION_MINIMUM=3.5 \
+      CMAKE_PREFIX_PATH="$PREFIX:$ROCM_PATH" \
+      "$pybin" -m pip install -e . --no-build-isolation
+  fi
   cat <<EOF >&2
 
 PyTorch build finished (develop install in current Python environment).
