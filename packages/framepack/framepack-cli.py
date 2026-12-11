@@ -290,8 +290,11 @@ def _ensure_torch_build(python):
     except Exception:
         pass
     print(f"Installing {BACKEND} PyTorch build into {python} ...", flush=True)
+    # No --no-deps: torch's matching CUDA runtime libraries must be installed
+    # too, otherwise a previously installed (different) CUDA stack is left in
+    # place and `import torch` fails on missing libcudart/libcublasLt.
     subprocess.run(
-        [python, "-m", "pip", "install", "--force-reinstall", "--no-deps",
+        [python, "-m", "pip", "install", "--force-reinstall",
          "torch", "torchvision", "--index-url", TORCH_INDEX_URL],
         check=True,
     )
