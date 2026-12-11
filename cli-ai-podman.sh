@@ -157,6 +157,18 @@ case "$ACCEL" in
         ;;
 esac
 
+# The Intel iGPU (e.g. for OpenVINO) uses the DRM render nodes, so pass them in
+# any accelerator mode unless the vendor branch above already did.
+if [[ -d /dev/dri ]] && [[ " ${gpu_args[*]:-} " != *"/dev/dri"* ]]; then
+    gpu_args+=(--device=/dev/dri)
+fi
+if [[ -d /dev/dri ]] && [[ " ${gpu_args[*]:-} " != *"keep-groups"* ]]; then
+    oci_runtime="$("${PODMAN[@]}" info --format '{{.Host.OCIRuntime.Name}}' 2>/dev/null || true)"
+    if [[ "$oci_runtime" == "crun" ]]; then
+        gpu_args+=(--group-add keep-groups)
+    fi
+fi
+
 if "${PODMAN[@]}" container exists "$CONTAINER" && [[ "${CLI_AI_RECREATE:-0}" != "1" ]]; then
     progress "starting existing container $CONTAINER"
     "${PODMAN[@]}" start "$CONTAINER" >/dev/null
