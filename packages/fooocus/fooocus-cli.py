@@ -86,6 +86,22 @@ TORCH_INDEX_URL = {
     "cpu": "https://download.pytorch.org/whl/cpu",
 }.get(BACKEND)
 
+
+def _requirements_file():
+    """Pick the requirements set that matches the detected backend."""
+    names = {
+        "cuda": ("requirements_cli_nvidia.txt", "requirements_original.txt"),
+        "rocm": ("requirements_rocm.txt",),
+        "cpu": ("requirements_rocm.txt",),
+        # TPU uses requirements_tpu.txt via ensure_tpu_requirements().
+        "tpu": (),
+    }.get(BACKEND, ("requirements_rocm.txt",))
+    for name in names:
+        path = os.path.join(SCRIPT_DIR, name)
+        if os.path.exists(path):
+            return path
+    return None
+
 if TPU_AVAILABLE:
     # The TPU VM already ships a working torch/torch_tpu stack. Do not create
     # a CUDA/ROCm venv or install the CUDA-era Fooocus requirements over it.
@@ -185,8 +201,8 @@ else:
                 print(f"conda/mamba env creation failed: {e}", flush=True)
                 os.environ["FOOOCUS_NO_VENV"] = "1"
         if os.environ.get("FOOOCUS_NO_VENV") != "1" and os.path.exists(env_py):
-            req = os.path.join(SCRIPT_DIR, "requirements_rocm.txt")
-            if os.path.exists(req) and os.environ.get("FOOOCUS_SKIP_PIP_INSTALL") != "1":
+            req = _requirements_file()
+            if req and os.environ.get("FOOOCUS_SKIP_PIP_INSTALL") != "1":
                 print("Installing requirements into conda env ...", flush=True)
                 try:
                     # Install dependencies from the selected backend's index.
@@ -224,8 +240,8 @@ else:
                     os.environ["FOOOCUS_NO_VENV"] = "1"
             if os.environ.get("FOOOCUS_NO_VENV") != "1" and os.path.exists(venv_python):
                 pip = os.path.join(VENV_DIR, "bin", "pip")
-                req = os.path.join(SCRIPT_DIR, "requirements_rocm.txt")
-                if os.path.exists(req):
+                req = _requirements_file()
+                if req:
                     print("Installing requirements into venv ...", flush=True)
                     subprocess.run(
                         [pip, "install", "-r", req,
@@ -238,8 +254,8 @@ else:
 
 # If venv was skipped/unavailable, optionally install requirements into current env.
 if os.environ.get("FOOOCUS_NO_VENV") == "1":
-    req = os.path.join(SCRIPT_DIR, "requirements_rocm.txt")
-    if os.path.exists(req) and os.environ.get("FOOOCUS_SKIP_PIP_INSTALL") != "1":
+    req = _requirements_file()
+    if req and os.environ.get("FOOOCUS_SKIP_PIP_INSTALL") != "1":
         try:
             import importlib.util
             missing = False
