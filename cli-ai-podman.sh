@@ -4,6 +4,8 @@
 # What it sets up:
 #   - the current folder bind-mounted at the workdir (default /work)
 #   - apt and pip download caches in named Podman volumes (survive rebuilds)
+#   - fresh Fooocus/FramePack Python environments per container; hf_downloads
+#     stays in the current folder so model weights are never re-downloaded
 #   - OpenCode V2 installed inside the container
 #   - Miniforge (conda/mamba) at /opt/miniforge3 on a persistent volume, on PATH
 #   - the host OpenCode config (~/.config/opencode) linked in at
@@ -38,6 +40,16 @@ CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
 OPENCODE_INSTALL="${OPENCODE_INSTALL:-1}"
 OPENCODE_VERSION="${OPENCODE_VERSION:-}"
 
+# Progress is appended to PROGRESS.md in the mapped folder so it is visible
+# from the host while long container setup / commands run.
+PROGRESS_FILE="${CLI_AI_PROGRESS_FILE:-$HOST_DIR/PROGRESS.md}"
+
+progress() {
+    local line
+    line="$(date '+%Y-%m-%dT%H:%M:%S') $*"
+    printf '%s\n' "$line" >> "$PROGRESS_FILE" 2>/dev/null || true
+}
+
 mkdir -p "$CONFIG_DIR"
 
 # Pick the accelerator (and therefore the base image) from the host GPU.
@@ -55,6 +67,17 @@ detect_accel() {
     fi
 }
 ACCEL="$(detect_accel)"
+
+if [[ ! -f "$PROGRESS_FILE" || "${CLI_AI_PROGRESS_RESET:-0}" == "1" ]]; then
+    {
+        printf '# cli-ai progress\n\n'
+        printf -- '- host: %s\n' "$(uname -n)"
+        printf -- '- started: %s\n' "$(date '+%Y-%m-%dT%H:%M:%S')"
+        printf -- '- accelerator: %s\n' "$ACCEL"
+        printf -- '- container: %s\n\n' "$CONTAINER"
+    } > "$PROGRESS_FILE"
+fi
+progress "accelerator=$ACCEL"
 
 case "$ACCEL" in
     cuda)
@@ -93,10 +116,21 @@ case "$ACCEL" in
     cuda)
         if [[ -e /etc/cdi/nvidia.yaml || -e /var/run/cdi/nvidia.yaml ]]; then
             gpu_args+=(--device nvidia.com/gpu=all)
+            progress "gpu: NVIDIA via CDI"
         else
-            echo "[cli-ai-podman] WARNING: NVIDIA GPU detected but no CDI spec found;" >&2
-            echo "  install nvidia-container-toolkit and run: sudo nvidia-ctk cdi generate --output=/etc/cdi/nvidia.yaml" >&2
-            echo "  continuing without GPU passthrough." >&2
+            # No nvidia-container-toolkit CDI spec: pass the device nodes and
+            # driver libraries directly (what the toolkit would do for us).
+            echo "[cli-ai-podman] no NVIDIA CDI spec; passing device nodes and driver libraries directly" >&2
+            for dev in /dev/nvidia0 /dev/nvidiactl /dev/nvidia-uvm /dev/nvidia-uvm-tools /dev/nvidia-modeset; do
+                [[ -e "$dev" ]] && gpu_args+=(--device "$dev")
+            done
+            [[ -x /usr/bin/nvidia-smi ]] && gpu_args+=(-v /usr/bin/nvidia-smi:/usr/bin/nvidia-smi:ro)
+            for lib in /usr/lib/x86_64-linux-gnu/libcuda.so* \
+                       /usr/lib/x86_64-linux-gnu/libnvidia-*.so* \
+                       /usr/lib/x86_64-linux-gnu/libcudadebugger.so*; do
+                [[ -e "$lib" ]] && gpu_args+=(-v "$lib:$lib:ro")
+            done
+            progress "gpu: NVIDIA device nodes + driver libraries (no CDI)"
         fi
         ;;
     rocm)
@@ -114,6 +148,7 @@ case "$ACCEL" in
             oci_runtime="$("${PODMAN[@]}" info --format '{{.Host.OCIRuntime.Name}}' 2>/dev/null || true)"
             if [[ "$oci_runtime" == "crun" ]]; then
                 gpu_args+=(--group-add keep-groups)
+                progress "gpu: AMD devices + keep-groups"
             else
                 echo "[cli-ai-podman] WARNING: OCI runtime '$oci_runtime' does not support" >&2
                 echo "  --group-add keep-groups; install crun or add the video/render groups manually." >&2
@@ -123,8 +158,10 @@ case "$ACCEL" in
 esac
 
 if "${PODMAN[@]}" container exists "$CONTAINER" && [[ "${CLI_AI_RECREATE:-0}" != "1" ]]; then
+    progress "starting existing container $CONTAINER"
     "${PODMAN[@]}" start "$CONTAINER" >/dev/null
 else
+    progress "creating container $CONTAINER (image $IMAGE)"
     "${PODMAN[@]}" rm -f "$CONTAINER" >/dev/null 2>&1 || true
     build_env=(
         -e "PATH=/opt/miniforge3/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
@@ -165,6 +202,7 @@ else
         "${build_env[@]}" \
         "${gpu_args[@]}" \
         "$IMAGE" sleep infinity
+    progress "container created"
 
     # Name the host GPU groups inside the container (image defaults differ,
     # e.g. render is often gid 109 in the image vs 992 on the host), so
@@ -187,6 +225,7 @@ else
         '
     fi
 
+    progress "provisioning (apt, OpenCode, Miniforge)"
     "${PODMAN[@]}" exec "$CONTAINER" bash -c '
         set -euo pipefail
         export DEBIAN_FRONTEND=noninteractive
@@ -194,6 +233,11 @@ else
         apt-get install -y --no-install-recommends \
             ca-certificates curl git jq less nano ripgrep \
             python3 python3-pip python3-venv
+        # Fresh CLI environments for this container. Model weights are NOT
+        # touched: the CLIs keep their HF cache in hf_downloads on the
+        # bind-mounted workspace, which survives container recreates.
+        mkdir -p /root/cli-ai
+        rm -rf /root/cli-ai/fooocus-cli /root/cli-ai/framepack-cli-uv
         if [[ "'"${OPENCODE_INSTALL}"'" != "0" ]]; then
             if ! command -v opencode >/dev/null 2>&1; then
                 curl -fsSL https://opencode.ai/v2/install | bash
@@ -217,22 +261,28 @@ else
         fi
         /opt/miniforge3/bin/conda --version || true
     '
+    progress "provisioning done"
 
     if [[ "$ACCEL" == "rocm" && -e /dev/kfd ]]; then
         if "${PODMAN[@]}" exec "$CONTAINER" rocminfo >/dev/null 2>&1; then
             echo "[cli-ai-podman] GPU visible (rocminfo OK)"
+            progress "gpu check: OK (rocminfo)"
         else
             echo "[cli-ai-podman] WARNING: rocminfo failed - AMD GPU may not be passed through (check /dev/kfd + video/render/nogroup groups)" >&2
+            progress "gpu check: FAILED (rocminfo)"
         fi
     elif [[ "$ACCEL" == "cuda" ]]; then
         if "${PODMAN[@]}" exec "$CONTAINER" nvidia-smi -L >/dev/null 2>&1; then
             echo "[cli-ai-podman] GPU visible (nvidia-smi OK)"
+            progress "gpu check: OK (nvidia-smi)"
         else
             echo "[cli-ai-podman] WARNING: nvidia-smi not usable in the container (missing CDI spec?)" >&2
+            progress "gpu check: FAILED (nvidia-smi)"
         fi
     fi
 fi
 
+progress "ready: container=$CONTAINER accel=$ACCEL"
 echo "[cli-ai-podman] container=$CONTAINER image=$IMAGE accel=$ACCEL workdir=$WORKDIR config=$CONFIG_DIR"
 
 exec_flags=(-i)
@@ -251,6 +301,7 @@ if [[ "${1:-}" == "--build-stack" ]]; then
     else
         stack_cmd="./platform/build_gfx1103_stack.sh all"
     fi
+    progress "running: --build-stack $*"
     exec "${PODMAN[@]}" exec "${exec_flags[@]}" "$CONTAINER" bash -lc "set -euo pipefail; cd '$WORKDIR'; export DEBIAN_FRONTEND=noninteractive; \
         apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git cmake ninja-build python3 python3-dev python3-venv python3-pip pkg-config build-essential libmsgpack-cxx-dev libmsgpack-dev libnuma-dev libsqlite3-dev libbz2-dev nlohmann-json3-dev libboost-filesystem-dev libboost-system-dev rocrand-dev hiprand-dev hipblas-dev hipblaslt-dev rocfft-dev rocthrust-dev rocprim-dev rccl-dev rocsparse-dev hipsparse-dev rocsolver-dev hipfft-dev hipcub-dev hipsolver-dev clang-tidy liblzma-dev gfortran libssl-dev libdw-dev; \
         ${stack_cmd}"
@@ -267,10 +318,24 @@ if [[ "${1:-}" == "--directive" || "${1:-}" == "--directive-file" ]]; then
     fi
     [[ -n "$directive" ]] || { echo "error: empty directive" >&2; exit 1; }
     echo "[cli-ai-podman] giving directive to container OpenCode (${#directive} chars)" >&2
+    progress "running: --directive (${#directive} chars)"
     exec "${PODMAN[@]}" exec "${exec_flags[@]}" "$CONTAINER" bash -lc 'cd "$1" && shift && exec opencode run --auto "$@"' _ "$WORKDIR" "$directive"
 fi
 
 if [[ $# -gt 0 ]]; then
-    exec "${PODMAN[@]}" exec "${exec_flags[@]}" "$CONTAINER" "$@"
+    progress "running: $*"
+    set +e
+    if [[ -t 1 ]]; then
+        "${PODMAN[@]}" exec "${exec_flags[@]}" "$CONTAINER" "$@"
+        rc=$?
+    else
+        # Mirror command output into PROGRESS.md so long runs are observable
+        # from the host.
+        "${PODMAN[@]}" exec "${exec_flags[@]}" "$CONTAINER" "$@" 2>&1 | tee -a "$PROGRESS_FILE"
+        rc=${PIPESTATUS[0]}
+    fi
+    set -e
+    progress "finished: $* (exit $rc)"
+    exit "$rc"
 fi
 exec "${PODMAN[@]}" exec "${exec_flags[@]}" "$CONTAINER" bash
