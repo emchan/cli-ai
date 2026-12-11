@@ -5,6 +5,7 @@
 #   - the current folder bind-mounted at the workdir (default /work)
 #   - apt and pip download caches in named Podman volumes (survive rebuilds)
 #   - OpenCode V2 installed inside the container
+#   - Miniforge (conda/mamba) at /opt/miniforge3 on a persistent volume, on PATH
 #   - the host OpenCode config (~/.config/opencode) linked in at
 #     /root/.config/opencode, so edits on either side are shared
 #   - AMD GPU passthrough (/dev/kfd + /dev/dri, video/render/nogroup groups)
@@ -41,7 +42,8 @@ elif ! systemctl --user show-environment >/dev/null 2>&1; then
 fi
 
 # Persistent caches so apt/pip downloads are reused across containers.
-for vol in cli-ai-apt-cache cli-ai-apt-lists cli-ai-pip-cache; do
+# cli-ai-miniforge keeps the Miniforge install (/opt/miniforge3) across recreates.
+for vol in cli-ai-apt-cache cli-ai-apt-lists cli-ai-pip-cache cli-ai-miniforge; do
     "${PODMAN[@]}" volume inspect "$vol" >/dev/null 2>&1 || "${PODMAN[@]}" volume create "$vol" >/dev/null
 done
 
@@ -54,11 +56,11 @@ if [[ -d /dev/dri ]]; then
     gpu_args+=(--device=/dev/dri)
 fi
 if [[ -e /dev/kfd || -d /dev/dri ]]; then
-    for g in video render nogroup; do
-        if gid="$(getent group "$g" 2>/dev/null | cut -d: -f3)" && [[ -n "$gid" ]]; then
-            gpu_args+=(--group-add "$gid")
-        fi
-    done
+    # Rootless podman: numeric --group-add GIDs do NOT map to the same host
+    # GIDs inside the user namespace, so /dev/kfd (group nogroup) stays
+    # permission-denied. keep-groups maps the host user's groups correctly
+    # (verified: rocminfo then sees the GPU).
+    gpu_args+=(--group-add keep-groups)
 fi
 if command -v nvidia-smi >/dev/null 2>&1 && \
    { [[ -e /etc/cdi/nvidia.yaml ]] || [[ -e /var/run/cdi/nvidia.yaml ]]; }; then
@@ -72,13 +74,20 @@ else
     # gfx1103 build defaults (consumed by platform/build_gfx1103_stack.sh).
     build_env=(
         -e "AMDGPU_TARGETS=${AMDGPU_TARGETS:-gfx1103}"
-        -e "HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-}"
         -e "ROCM_PATH=${ROCM_PATH:-/opt/rocm}"
         -e "WORKDIR=$WORKDIR/build-gfx1103"
         -e "PREFIX=$WORKDIR/build-gfx1103/install"
         -e "JOBS=${JOBS:-8}"
-        -e "OPENCODE_VERSION=${OPENCODE_VERSION:-}"
+        -e "PATH=/opt/miniforge3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
     )
+    # Only pass these when set: an EMPTY HSA_OVERRIDE_GFX_VERSION breaks HSA
+    # (HSA_STATUS_ERROR_OUT_OF_RESOURCES in rocminfo/torch).
+    if [[ -n "${HSA_OVERRIDE_GFX_VERSION:-}" ]]; then
+        build_env+=(-e "HSA_OVERRIDE_GFX_VERSION=$HSA_OVERRIDE_GFX_VERSION")
+    fi
+    if [[ -n "${OPENCODE_VERSION:-}" ]]; then
+        build_env+=(-e "OPENCODE_VERSION=$OPENCODE_VERSION")
+    fi
     "${PODMAN[@]}" run -d --name "$CONTAINER" \
         --security-opt label=disable \
         --security-opt seccomp=unconfined \
@@ -89,6 +98,7 @@ else
         -v cli-ai-apt-cache:/var/cache/apt \
         -v cli-ai-apt-lists:/var/lib/apt/lists \
         -v cli-ai-pip-cache:/root/.cache/pip \
+        -v cli-ai-miniforge:/opt/miniforge3 \
         -v "$CONFIG_DIR:/root/.config/opencode" \
         -w "$WORKDIR" \
         "${build_env[@]}" \
@@ -122,6 +132,22 @@ else
             ln -sf /root/.opencode/bin/opencode /usr/local/bin/opencode
         fi
         opencode --version || true
+        # Miniforge (conda/mamba) for Python envs that need it; the install
+        # lives on the cli-ai-miniforge volume so it survives recreates.
+        if [[ ! -x /opt/miniforge3/bin/conda ]]; then
+            echo "[cli-ai-podman] installing Miniforge to /opt/miniforge3 ..."
+            curl -fsSL -o /tmp/miniforge.sh https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-Linux-x86_64.sh
+            bash /tmp/miniforge.sh -b -u -p /opt/miniforge3
+        fi
+        /opt/miniforge3/bin/conda --version || true
+        # GPU passthrough sanity check (AMD ROCm devices passed via --device).
+        if [[ -e /dev/kfd ]]; then
+            if rocminfo >/dev/null 2>&1; then
+                echo "[cli-ai-podman] GPU visible (rocminfo OK)"
+            else
+                echo "[cli-ai-podman] WARNING: rocminfo failed - AMD GPU may not be passed through (check /dev/kfd + video/render/nogroup groups)" >&2
+            fi
+        fi
     '
 fi
 
