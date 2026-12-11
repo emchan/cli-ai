@@ -238,7 +238,8 @@ else
         apt-get update
         apt-get install -y --no-install-recommends \
             ca-certificates curl git jq less nano ripgrep \
-            python3 python3-pip python3-venv
+            python3 python3-pip python3-venv \
+            libgl1 libglib2.0-0
         # Fresh CLI environments for this container. Model weights are NOT
         # touched: the CLIs keep their HF cache in hf_downloads on the
         # bind-mounted workspace, which survives container recreates.
