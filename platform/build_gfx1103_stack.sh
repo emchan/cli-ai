@@ -29,6 +29,10 @@ set -euo pipefail
 #   PREFIX=$WORKDIR/install         Where rebuilt libs are installed
 #   JOBS=$(nproc)                   Parallel build jobs
 #   ROCM_VERSION=rocm-7.2.0         Default git tag/branch for ROCm components
+#   AOTRITON_REF=0.15b              AOTriton git ref (0.14b+ need a FlyDSL wheel, below)
+#   AOTRITON_FLYDSL_WHEEL=          Prebuilt FlyDSL wheel (.whl, abs path) to reuse
+#                                   instead of building one in build_aotriton();
+#                                   its cp tag must match PYTHON_BIN
 #   PYTORCH_REF=                   PyTorch git ref (tag/branch/commit); default=main
 #   PYTHON_BIN=python3              Python used for PyTorch/AOTriton builds
 #   SKIP_DEPS_CHECK=0               Set to 1 to skip command/version checks
@@ -94,7 +98,7 @@ resolve_component_refs() {
   HIPBLAS_COMMON_REF="${HIPBLAS_COMMON_REF:-$ROCM_VERSION}"
   HIPBLASLT_REF="${HIPBLASLT_REF:-$ROCM_VERSION}"
   MIOPEN_REF="${MIOPEN_REF:-$ROCM_VERSION}"
-  AOTRITON_REF="${AOTRITON_REF:-0.13b}"          # AOTriton tags differ; pin for your torch/ROCm (0.14b+ need local FlyDSL wheel build)
+  AOTRITON_REF="${AOTRITON_REF:-0.15b}"          # AOTriton tags differ; pin for your torch/ROCm (0.14b+ need a locally built FlyDSL wheel — see build_aotriton)
   # Pin PyTorch to the release matching ROCm 7.2 (torch 2.14.1+rocm7.2) unless overridden.
   if [[ -z "${PYTORCH_REF:-}" ]]; then
     case "$ROCM_VERSION" in
@@ -461,24 +465,132 @@ build_miopen() {
     -DMIOPEN_USE_COMPOSABLEKERNEL=OFF
 }
 
+build_flydsl_wheel() {
+  # Build (or reuse from cache) the FlyDSL wheel AOTriton 0.14b+ requires.
+  # $1 = AOTriton source checkout. Echoes ONLY the absolute wheel path.
+  #
+  # Pins are read from the checkout itself:
+  #   third_party/flydsl-llvm.txt     git+<llvm origin>@<ref>#<llvm sha>
+  #                                   (the fragment SHA is the commit to build)
+  #   third_party/flydsl-compiler.txt flydsl @ git+<origin>@<flydsl sha>
+  # The LLVM tarball (llvm-<sha12>-<distro>-x64.tar.gz) is built first via
+  # .ci/runc-build-llvm-tarball.sh, then the wheel via
+  # .ci/runc-build-flydsl-wheel.sh — the in-container halves of the Docker
+  # wrappers .ci/build_llvm_tarball.sh / .ci/build_flydsl_wheel.sh. Run this
+  # script inside the ROCm dev container (cli-ai-podman.sh); there is no
+  # Docker step. Caches: $WORKDIR/llvm-cache, $WORKDIR/flydsl-cache,
+  # scratch $WORKDIR/build-flydsl/. The wheel's cp tag comes from a dedicated
+  # venv ($WORKDIR/flydsl-venv, built from $PYTHON_BIN), which build_aotriton
+  # also passes to CMake as Python3_EXECUTABLE so the tags match.
+  local src="$1"
+  local llvm_cache="$WORKDIR/llvm-cache"
+  local flydsl_cache="$WORKDIR/flydsl-cache"
+  local scratch="$WORKDIR/build-flydsl"
+  local venv="$WORKDIR/flydsl-venv"
+  local llvm_line flydsl_line llvm_sha llvm_origin flydsl_commit
+  llvm_line="$(grep -vE '^[[:space:]]*(#|$)' "$src/third_party/flydsl-llvm.txt" | head -n1)"
+  llvm_sha="${llvm_line##*#}"
+  llvm_origin="${llvm_line#git+}"
+  llvm_origin="${llvm_origin%@*}"
+  flydsl_line="$(grep -vE '^[[:space:]]*(#|$)' "$src/third_party/flydsl-compiler.txt" | head -n1)"
+  flydsl_commit="${flydsl_line##*@}"
+  [[ "$llvm_sha" =~ ^[0-9a-fA-F]{40}$ ]] || die "could not parse LLVM sha from flydsl-llvm.txt pin: $llvm_line"
+  [[ "$flydsl_commit" =~ ^[0-9a-fA-F]{40}$ ]] || die "could not parse FlyDSL commit from flydsl-compiler.txt pin: $flydsl_line"
+  mkdir -p "$llvm_cache" "$flydsl_cache" "$scratch/llvm-scratch" "$scratch/flydsl-scratch" >&2
+  if [[ ! -x "$venv/bin/python" ]]; then
+    run env "$PYTHON_BIN" -m venv "$venv"
+  fi
+  local abi_tag cached tarball
+  abi_tag="$("$PYTHON_BIN" -c 'import sysconfig; print("cp" + sysconfig.get_config_var("py_version_nodot"))')"
+  cached="$(ls "$flydsl_cache"/flydsl-*+git"${flydsl_commit:0:8}"*"-${abi_tag}-"*.whl 2>/dev/null | head -n1 || true)"
+  if [[ -n "$cached" ]]; then
+    log "FlyDSL wheel already cached: $cached"
+    printf '%s\n' "$cached"
+    return 0
+  fi
+  tarball="$(ls "$llvm_cache"/llvm-"${llvm_sha:0:12}"-*-x64.tar.gz 2>/dev/null | head -n1 || true)"
+  if [[ -z "$tarball" ]]; then
+    log "Building pinned LLVM tarball ($llvm_sha) — takes ~1h at JOBS=$JOBS; see $WORKDIR/logs via build log"
+    run env PATH="$venv/bin:$PATH" LLVM_TARBALL_DISTRO=ubuntu \
+      bash "$src/.ci/runc-build-llvm-tarball.sh" "$llvm_origin" "$llvm_sha" \
+        "$llvm_cache" "$scratch/llvm-scratch" "$JOBS"
+    tarball="$(ls "$llvm_cache"/llvm-"${llvm_sha:0:12}"-*-x64.tar.gz 2>/dev/null | head -n1 || true)"
+  fi
+  [[ -n "$tarball" && -f "$tarball" ]] || die "FlyDSL LLVM tarball missing after build (expected llvm-${llvm_sha:0:12}-*-x64.tar.gz in $llvm_cache)"
+  local patch_count suffix
+  patch_count="$(ls "$src"/.ci/flydsl-patch/*.patch 2>/dev/null | wc -l)"
+  suffix=".llvm${llvm_sha:0:12}.p${patch_count}"
+  # FlyDSL's scripts/build.sh passes an explicit -j$(nproc) (overriding
+  # CMAKE_BUILD_PARALLEL_LEVEL), so cap visible cores to JOBS via taskset.
+  local -a taskset_cmd=()
+  if command -v taskset >/dev/null 2>&1 && [[ "$JOBS" -lt "$(nproc 2>/dev/null || echo 999)" ]]; then
+    taskset_cmd=(taskset -c "0-$((JOBS - 1))")
+  fi
+  log "Building FlyDSL wheel (commit $flydsl_commit) against $tarball"
+  run env PATH="$venv/bin:$PATH" ROCM_PATH="$ROCM_PATH" \
+    AOTRITON_FLYDSL_PATCH_DIR="$src/.ci/flydsl-patch" \
+    "${taskset_cmd[@]}" bash "$src/.ci/runc-build-flydsl-wheel.sh" \
+      https://github.com/ROCm/FlyDSL "$flydsl_commit" "$tarball" "$flydsl_cache" \
+      "$suffix" "$scratch/flydsl-scratch" "$JOBS"
+  cached="$(ls "$flydsl_cache"/flydsl-*+git"${flydsl_commit:0:8}"*"-${abi_tag}-"*.whl 2>/dev/null | head -n1 || true)"
+  [[ -n "$cached" ]] || die "FlyDSL wheel build produced no wheel in $flydsl_cache"
+  printf '%s\n' "$cached"
+}
+
 build_aotriton() {
   # AOTriton provides ROCm SDPA/flash attention kernels used by PyTorch.
+  # 0.14b+ (incl. the default 0.15b): CMake refuses to configure while
+  # third_party/flydsl-llvm.txt pins an LLVM commit (upstream miscompiles
+  # register spills without it) unless a FlyDSL wheel built against that
+  # LLVM is passed as -DAOTRITON_USE_LOCAL_FLYDSL_WHEEL=<abs .whl>. Build
+  # one here via build_flydsl_wheel (cached), or set the env override
+  # AOTRITON_FLYDSL_WHEEL=<abs .whl> to reuse a prebuilt wheel (cp tag must
+  # match PYTHON_BIN, which becomes CMake's Python3_EXECUTABLE). Refs with
+  # no LLVM pin (e.g. 0.13b) need no wheel and get no -D flag.
   check_deps
   git_checkout aotriton https://github.com/ROCm/aotriton.git "$AOTRITON_REF"
   local src="$WORKDIR/src/aotriton"
   local build="$WORKDIR/build/aotriton"
   log "Building AOTriton for $AMDGPU_TARGETS"
+  local flydsl_wheel="${AOTRITON_FLYDSL_WHEEL:-}"
+  local pybin="$PYTHON_BIN"
+  if [[ -n "$flydsl_wheel" ]]; then
+    [[ "$flydsl_wheel" == /* ]] || die "AOTRITON_FLYDSL_WHEEL must be an absolute path: $flydsl_wheel"
+    [[ -f "$flydsl_wheel" ]] || die "AOTRITON_FLYDSL_WHEEL does not exist: $flydsl_wheel"
+    log "Using prebuilt FlyDSL wheel (AOTRITON_FLYDSL_WHEEL): $flydsl_wheel"
+  elif [[ -f "$src/third_party/flydsl-llvm.txt" ]] && grep -qvE '^[[:space:]]*(#|$)' "$src/third_party/flydsl-llvm.txt"; then
+    flydsl_wheel="$(build_flydsl_wheel "$src")"
+    pybin="$WORKDIR/flydsl-venv/bin/python"
+  fi
+  local pybin_abs
+  pybin_abs="$(command -v "$pybin" || echo "$pybin")"
+  local -a flydsl_args=()
+  if [[ -n "$flydsl_wheel" ]]; then
+    flydsl_args+=("-DAOTRITON_USE_LOCAL_FLYDSL_WHEEL=$flydsl_wheel")
+  fi
   run env MAX_JOBS="$JOBS" cmake -S "$src" -B "$build" -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX="$PREFIX" \
     -DCMAKE_PREFIX_PATH="$ROCM_PATH;$PREFIX" \
+    -DPython3_EXECUTABLE="$pybin_abs" \
     -DAOTRITON_GPU_BUILD_TIMEOUT=0 \
     -DAOTRITON_NO_PYTHON=ON \
     -DAOTRITON_TARGET_ARCH="$AMDGPU_TARGETS" \
     -DHIP_PLATFORM=amd \
-    -DROCM_PATH="$ROCM_PATH"
+    -DROCM_PATH="$ROCM_PATH" \
+    "${flydsl_args[@]}"
   run env MAX_JOBS="$JOBS" cmake --build "$build" -j "$JOBS"
   run cmake --install "$build"
+  # Compatibility shim: PyTorch binaries built against AOTriton 0.13b record
+  # DT_NEEDED libaotriton_v2.so.0.13.0, while 0.15b's SONAME is
+  # libaotriton_v2.so.0.15.0. Provide the old name as a symlink so those
+  # binaries load the new lib (exported symbols and the dense-path params
+  # layout are compatible; verified on gfx1103 — see platform/GFX1103.md).
+  # Remove this symlink once PyTorch is rebuilt against 0.15b headers.
+  if [[ -f "$PREFIX/lib/libaotriton_v2.so.0.15.0" && ! -e "$PREFIX/lib/libaotriton_v2.so.0.13.0" ]]; then
+    log "Adding SONAME shim: libaotriton_v2.so.0.13.0 -> libaotriton_v2.so.0.15.0 (for torch built against 0.13b)"
+    run ln -sf libaotriton_v2.so.0.15.0 "$PREFIX/lib/libaotriton_v2.so.0.13.0"
+  fi
 }
 
 build_pytorch() {
