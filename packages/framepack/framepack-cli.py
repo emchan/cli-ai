@@ -1833,6 +1833,31 @@ def run_generation(
 
         _ckpt_state = {}
         _completed_sections = 0
+
+        # Allocation-order logging for reload-ordering experiments (see
+        # platform/GFX1103.md fragmentation notes): enable with
+        # FRAMEPACK_ALLOC_ORDER_LOG=1 to trace the sequence of GPU
+        # materializations (encoders freed, conds to GPU, history
+        # restore, transformer load) so load-order variants can be
+        # compared in logs and matched against step-0 outcomes.
+        _alloc_seq = [0]
+
+        def _alloc_order(event, tensor=None):
+            if os.environ.get("FRAMEPACK_ALLOC_ORDER_LOG", "0") in ("0", ""):
+                return
+            _alloc_seq[0] += 1
+            _detail = ""
+            if isinstance(tensor, torch.Tensor):
+                _detail = (
+                    f" shape={tuple(tensor.shape)} dtype={tensor.dtype}"
+                    f" device={tensor.device} numel={tensor.numel()}"
+                )
+            _line = f"ALLOC_ORDER #{_alloc_seq[0]} {event}{_detail}"
+            print(f"[alloc-order] {_line}", flush=True)
+            try:
+                log_execution(_line)
+            except Exception:
+                pass
         if checkpoint_path and os.path.isfile(checkpoint_path):
             try:
                 _loaded_ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False, mmap=True)
@@ -2023,6 +2048,7 @@ def run_generation(
             _gc.collect()
             if torch.cuda.is_available():
                 torch.cuda.empty_cache()
+            _alloc_order("encoders_freed")
 
         # Release cached allocator segments between transformer blocks:
         # DynamicSwap's per-access weight copies fragment the caching
@@ -2042,13 +2068,27 @@ def run_generation(
                 pass
 
         # Dtype + device (checkpoint-resumed tensors are loaded on CPU).
+        # Allocation order matters near the GTT cap: these conds are
+        # long-lived but small, while the transformer load that follows
+        # needs large segments. Experiment: largest-first (transformer
+        # load before this block) vs current order; compare outcomes
+        # with FRAMEPACK_ALLOC_ORDER_LOG=1 traces (see GFX1103.md).
+        _alloc_order("conds_to_gpu_begin")
         llama_vec = llama_vec.to(device=gpu, dtype=transformer.dtype)
+        _alloc_order("llama_vec_to_gpu", llama_vec)
         llama_vec_n = llama_vec_n.to(device=gpu, dtype=transformer.dtype)
+        _alloc_order("llama_vec_n_to_gpu", llama_vec_n)
         clip_l_pooler = clip_l_pooler.to(device=gpu, dtype=transformer.dtype)
+        _alloc_order("clip_l_pooler_to_gpu", clip_l_pooler)
         clip_l_pooler_n = clip_l_pooler_n.to(device=gpu, dtype=transformer.dtype)
+        _alloc_order("clip_l_pooler_n_to_gpu", clip_l_pooler_n)
         llama_attention_mask = llama_attention_mask.to(device=gpu)
+        _alloc_order("llama_attention_mask_to_gpu", llama_attention_mask)
         llama_attention_mask_n = llama_attention_mask_n.to(device=gpu)
+        _alloc_order("llama_attention_mask_n_to_gpu", llama_attention_mask_n)
         image_encoder_last_hidden_state = image_encoder_last_hidden_state.to(device=gpu, dtype=transformer.dtype)
+        _alloc_order("image_encoder_last_hidden_state_to_gpu", image_encoder_last_hidden_state)
+        _alloc_order("conds_to_gpu_end")
 
         set_status_stage("Sampling")
         log_execution("STAGE: Sampling")
@@ -2080,6 +2120,7 @@ def run_generation(
                     history_latents = _gen_ckpt["history_latents"]
                     history_pixels = _gen_ckpt["history_pixels"]
                     total_generated_latent_frames = int(_gen_ckpt.get("total_generated_latent_frames", 0))
+                    _alloc_order("history_restored", history_latents)
                     if _gen_ckpt.get("rng_state") is not None:
                         rnd.set_state(_gen_ckpt["rng_state"])
                     print(
@@ -2111,6 +2152,7 @@ def run_generation(
             clean_latent_indices = torch.cat([clean_latent_indices_pre, clean_latent_indices_post], dim=1)
 
             clean_latents_pre = start_latent.to(history_latents)
+            _alloc_order("clean_latents_pre_to_gpu", clean_latents_pre)
             clean_latents_post, clean_latents_2x, clean_latents_4x = history_latents[:, :, :1 + 2 + 16, :, :].split([1, 2, 16], dim=2)
             clean_latents = torch.cat([clean_latents_pre, clean_latents_post], dim=2)
 
@@ -2129,6 +2171,7 @@ def run_generation(
                 print(f"\rSampling {current_step}/{steps} ({percentage}%)", end="", flush=True)
                 return
 
+            _alloc_order("sample_hunyuan_begin")
             generated_latents = sample_hunyuan(
                 transformer=transformer,
                 sampler="unipc",
