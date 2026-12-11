@@ -87,14 +87,43 @@ python packages/fooocus/fooocus-cli.py "test image" --test --output test.png
 trace_env "framepack"
 # Prefer the locally built gfx1103 stack for FramePack when present
 # (see platform/GFX1103.md); fall back to the bootstrap venv otherwise.
+# Default: run the FramePack stage inside the cli-ai container
+# (./cli-ai-podman.sh) so it uses the in-container ROCm/AOTriton libraries
+# (including a newer AOTriton built for gfx1103 when available under
+# build-gfx1103/install-aotriton15/). Opt out with CLI_AI_CONTAINER=0.
 if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" ]]; then
-  env FRAMEPACK_CLI_SKIP_VENV=1 \
-      HSA_OVERRIDE_GFX_VERSION="${HSA_OVERRIDE_GFX_VERSION:-11.0.3}" \
-      TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL="${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1}" \
-      ROCM_PATH="${ROCM_PATH:-/opt/rocm}" \
-      LD_LIBRARY_PATH="$PWD/build-gfx1103/install/lib:${LD_LIBRARY_PATH:-/opt/rocm/lib}" \
-      "$PWD/build-gfx1103/torch-venv/bin/python" \
-      packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4 --gpu-memory-preservation 20
+  # Rebuild AOTriton libraries if none are present yet.
+  if ! compgen -G "$PWD/build-gfx1103/install-aotriton15/lib/libaotriton_v2.so*" >/dev/null \
+     && ! compgen -G "$PWD/build-gfx1103/install/lib/libaotriton_v2.so*" >/dev/null; then
+    echo "[test] no AOTriton library found - building via cli-ai-podman.sh --build-stack aotriton"
+    ./cli-ai-podman.sh --build-stack aotriton
+  fi
+  # SONAME shim: libtorch_hip.so needs libaotriton_v2.so.0.13.0; if only a
+  # newer AOTriton is present, link its SONAME under the expected name.
+  AOTRITON_LIB_DIR=""
+  if compgen -G "$PWD/build-gfx1103/install-aotriton15/lib/libaotriton_v2.so*" >/dev/null; then
+    AOTRITON_LIB_DIR="$PWD/build-gfx1103/install-aotriton15/lib"
+    if [[ ! -e "$AOTRITON_LIB_DIR/libaotriton_v2.so.0.13.0" ]]; then
+      _new_lib="$(ls "$AOTRITON_LIB_DIR"/libaotriton_v2.so.* 2>/dev/null | head -n1)"
+      [[ -n "$_new_lib" ]] && ln -sf "$(basename "$_new_lib")" "$AOTRITON_LIB_DIR/libaotriton_v2.so.0.13.0"
+    fi
+  else
+    AOTRITON_LIB_DIR="$PWD/build-gfx1103/install/lib"
+  fi
+  FP_ENV="env FRAMEPACK_CLI_SKIP_VENV=1 HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=$AOTRITON_LIB_DIR:$PWD/build-gfx1103/install/lib:/opt/rocm/lib"
+  if [[ "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" ]]; then
+    # Inside the container the repo is /work and the torch-venv editable
+    # finders must point there; flip them if they still carry the host path.
+    ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|/home/emchan/cli-ai/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; $FP_ENV ./build-gfx1103/torch-venv/bin/python packages/framepack/framepack-cli.py test.png 'test video' --test --output test.mp4 --gpu-memory-preservation 20"
+  else
+    env FRAMEPACK_CLI_SKIP_VENV=1 \
+        HSA_OVERRIDE_GFX_VERSION="${HSA_OVERRIDE_GFX_VERSION:-11.0.3}" \
+        TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL="${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1}" \
+        ROCM_PATH="${ROCM_PATH:-/opt/rocm}" \
+        LD_LIBRARY_PATH="$AOTRITON_LIB_DIR:$PWD/build-gfx1103/install/lib:/opt/rocm/lib" \
+        "$PWD/build-gfx1103/torch-venv/bin/python" \
+        packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4 --gpu-memory-preservation 20
+  fi
 else
   python packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4
 fi
