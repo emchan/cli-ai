@@ -19,6 +19,12 @@ if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != 
   export TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL="${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1}"
   export ROCM_PATH="${ROCM_PATH:-/opt/rocm}"
   export LD_LIBRARY_PATH="$PWD/build-gfx1103/install/lib:${LD_LIBRARY_PATH:-/opt/rocm/lib}"
+  # Triton JIT-builds hip_utils.c at runtime and needs Python.h; hosts
+  # without python3-dev use the vendored headers extracted from the
+  # distro debs under build-gfx1103/host-python-dev.
+  if [[ ! -f /usr/include/python3.12/Python.h && -d "$PWD/build-gfx1103/host-python-dev/usr/include/python3.12" ]]; then
+    export C_INCLUDE_PATH="$PWD/build-gfx1103/host-python-dev/usr/include/python3.12:$PWD/build-gfx1103/host-python-dev/usr/include${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
+  fi
   # Higher preservation keeps fewer DynamicSwap weights resident, avoiding
   # allocator/VA exhaustion failures during sampling on this APU.
   EXTRA_ARGS+=(--gpu-memory-preservation 20)
