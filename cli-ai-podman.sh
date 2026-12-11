@@ -165,6 +165,9 @@ else
     "${PODMAN[@]}" rm -f "$CONTAINER" >/dev/null 2>&1 || true
     build_env=(
         -e "PATH=/opt/miniforge3/bin:/usr/local/cuda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+        # Keep pip/conda downloads on the persistent cache volumes.
+        -e "PIP_CACHE_DIR=/root/.cache/pip"
+        -e "CONDA_PKGS_DIRS=/opt/miniforge3/pkgs"
     )
     if [[ "$ACCEL" == "rocm" ]]; then
         # gfx1103 build defaults (consumed by platform/build_gfx1103_stack.sh).
@@ -229,6 +232,9 @@ else
     "${PODMAN[@]}" exec "$CONTAINER" bash -c '
         set -euo pipefail
         export DEBIAN_FRONTEND=noninteractive
+        # Base images ship docker-clean, which deletes .debs right after
+        # install and defeats the apt-cache volume. Keep the archives.
+        rm -f /etc/apt/apt.conf.d/docker-clean
         apt-get update
         apt-get install -y --no-install-recommends \
             ca-certificates curl git jq less nano ripgrep \
