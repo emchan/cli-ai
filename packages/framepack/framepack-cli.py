@@ -2073,22 +2073,36 @@ def run_generation(
         # needs large segments. Experiment: largest-first (transformer
         # load before this block) vs current order; compare outcomes
         # with FRAMEPACK_ALLOC_ORDER_LOG=1 traces (see GFX1103.md).
-        _alloc_order("conds_to_gpu_begin")
-        llama_vec = llama_vec.to(device=gpu, dtype=transformer.dtype)
-        _alloc_order("llama_vec_to_gpu", llama_vec)
-        llama_vec_n = llama_vec_n.to(device=gpu, dtype=transformer.dtype)
-        _alloc_order("llama_vec_n_to_gpu", llama_vec_n)
-        clip_l_pooler = clip_l_pooler.to(device=gpu, dtype=transformer.dtype)
-        _alloc_order("clip_l_pooler_to_gpu", clip_l_pooler)
-        clip_l_pooler_n = clip_l_pooler_n.to(device=gpu, dtype=transformer.dtype)
-        _alloc_order("clip_l_pooler_n_to_gpu", clip_l_pooler_n)
-        llama_attention_mask = llama_attention_mask.to(device=gpu)
-        _alloc_order("llama_attention_mask_to_gpu", llama_attention_mask)
-        llama_attention_mask_n = llama_attention_mask_n.to(device=gpu)
-        _alloc_order("llama_attention_mask_n_to_gpu", llama_attention_mask_n)
-        image_encoder_last_hidden_state = image_encoder_last_hidden_state.to(device=gpu, dtype=transformer.dtype)
-        _alloc_order("image_encoder_last_hidden_state_to_gpu", image_encoder_last_hidden_state)
-        _alloc_order("conds_to_gpu_end")
+        # FRAMEPACK_LOAD_ORDER=transformer_first defers this block until
+        # after the per-section transformer preservation load.
+        _conds_on_gpu = [False]
+
+        def _move_conds_to_gpu():
+            nonlocal llama_vec, llama_vec_n, clip_l_pooler, clip_l_pooler_n
+            nonlocal llama_attention_mask, llama_attention_mask_n
+            nonlocal image_encoder_last_hidden_state
+            _alloc_order("conds_to_gpu_begin")
+            llama_vec = llama_vec.to(device=gpu, dtype=transformer.dtype)
+            _alloc_order("llama_vec_to_gpu", llama_vec)
+            llama_vec_n = llama_vec_n.to(device=gpu, dtype=transformer.dtype)
+            _alloc_order("llama_vec_n_to_gpu", llama_vec_n)
+            clip_l_pooler = clip_l_pooler.to(device=gpu, dtype=transformer.dtype)
+            _alloc_order("clip_l_pooler_to_gpu", clip_l_pooler)
+            clip_l_pooler_n = clip_l_pooler_n.to(device=gpu, dtype=transformer.dtype)
+            _alloc_order("clip_l_pooler_n_to_gpu", clip_l_pooler_n)
+            llama_attention_mask = llama_attention_mask.to(device=gpu)
+            _alloc_order("llama_attention_mask_to_gpu", llama_attention_mask)
+            llama_attention_mask_n = llama_attention_mask_n.to(device=gpu)
+            _alloc_order("llama_attention_mask_n_to_gpu", llama_attention_mask_n)
+            image_encoder_last_hidden_state = image_encoder_last_hidden_state.to(device=gpu, dtype=transformer.dtype)
+            _alloc_order("image_encoder_last_hidden_state_to_gpu", image_encoder_last_hidden_state)
+            _alloc_order("conds_to_gpu_end")
+            _conds_on_gpu[0] = True
+
+        if os.environ.get("FRAMEPACK_LOAD_ORDER") == "transformer_first":
+            _alloc_order("conds_deferred_until_after_transformer_load")
+        else:
+            _move_conds_to_gpu()
 
         set_status_stage("Sampling")
         log_execution("STAGE: Sampling")
@@ -2159,6 +2173,9 @@ def run_generation(
             if dynamic_swap:
                 unload_complete_models()
                 move_model_to_device_with_memory_preservation(transformer, target_device=gpu, preserved_memory_gb=gpu_memory_preservation)
+                _alloc_order("transformer_preservation_load_done")
+            if os.environ.get("FRAMEPACK_LOAD_ORDER") == "transformer_first" and not _conds_on_gpu[0]:
+                _move_conds_to_gpu()
 
             if use_teacache:
                 transformer.initialize_teacache(enable_teacache=True, num_steps=steps)

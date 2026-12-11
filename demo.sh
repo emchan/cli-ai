@@ -19,6 +19,9 @@ if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != 
   export TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL="${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1}"
   export ROCM_PATH="${ROCM_PATH:-/opt/rocm}"
   export LD_LIBRARY_PATH="$PWD/build-gfx1103/install/lib:${LD_LIBRARY_PATH:-/opt/rocm/lib}"
+  # Load transformer (largest) before cond tensors: A/B resume trials
+  # 3/3 step-1 passes vs 1/4 conds-first (see platform/GFX1103.md).
+  export FRAMEPACK_LOAD_ORDER="${FRAMEPACK_LOAD_ORDER:-transformer_first}"
   # Triton JIT-builds hip_utils.c at runtime and needs Python.h; hosts
   # without python3-dev use the vendored headers extracted from the
   # distro debs under build-gfx1103/host-python-dev.
