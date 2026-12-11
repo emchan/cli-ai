@@ -8,6 +8,12 @@ PY=python
 EXTRA_ARGS=()
 if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" ]]; then
   PY="$PWD/build-gfx1103/torch-venv/bin/python"
+  # Container runs flip the venv editable finders to /work; restore host paths.
+  sed -i "s|/work/build-gfx1103|$PWD/build-gfx1103|g" \
+    "$PWD/build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py" \
+    "$PWD/build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth" \
+    "$PWD"/build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py \
+    2>/dev/null || true
   export FRAMEPACK_CLI_SKIP_VENV=1 FOOOCUS_NO_VENV=1
   export HSA_OVERRIDE_GFX_VERSION="${HSA_OVERRIDE_GFX_VERSION:-11.0.3}"
   export TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL="${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1}"

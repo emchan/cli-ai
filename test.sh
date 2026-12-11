@@ -81,8 +81,27 @@ trace_env() {
 
 echo "[test] backend=${CLI_AI_BACKEND:-auto} gpu=${GPU_TAG} trace=${TRACE} ts=${TS}"
 
+# Container runs flip the torch-venv editable finders from host paths to
+# /work; flip them back on exit so host-side venv use (demo.sh) keeps working.
+_flip_back_editable() {
+  if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" ]]; then
+    sed -i "s|/work/build-gfx1103|$PWD/build-gfx1103|g" \
+      "$PWD/build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py" \
+      "$PWD/build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth" \
+      "$PWD"/build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py \
+      2>/dev/null || true
+  fi
+}
+trap _flip_back_editable EXIT
+
 trace_env "fooocus"
-python packages/fooocus/fooocus-cli.py "test image" --test --output test.png
+# Fooocus also runs on the built gfx1103 stack in-container when present
+# (legacy bootstrap venvs abort on missing gfx1103 Tensile libraries).
+if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" && "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" ]]; then
+  ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|$PWD/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; env FOOOCUS_NO_VENV=1 CLI_AI_DEBUG_CONV=sync CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/fooocus.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=/work/build-gfx1103/install-aotriton15/lib:/work/build-gfx1103/install/lib:/opt/rocm/lib ./build-gfx1103/torch-venv/bin/python packages/fooocus/fooocus-cli.py 'test image' --test --output test.png"
+else
+  python packages/fooocus/fooocus-cli.py "test image" --test --output test.png
+fi
 
 trace_env "framepack"
 # Prefer the locally built gfx1103 stack for FramePack when present
@@ -110,11 +129,14 @@ if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != 
   else
     AOTRITON_LIB_DIR="$PWD/build-gfx1103/install/lib"
   fi
-  FP_ENV="env FRAMEPACK_CLI_SKIP_VENV=1 HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=$AOTRITON_LIB_DIR:$PWD/build-gfx1103/install/lib:/opt/rocm/lib"
+  # FP_ENV is expanded inside the container, where the repo is /work --
+  # host $PWD paths do not exist there, so translate the AOTriton lib dir.
+  AOTRITON_LIB_DIR_CTR="/work${AOTRITON_LIB_DIR#$PWD}"
+  FP_ENV="env FRAMEPACK_CLI_SKIP_VENV=1 CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/framepack.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=$AOTRITON_LIB_DIR_CTR:/work/build-gfx1103/install/lib:/opt/rocm/lib"
   if [[ "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" ]]; then
     # Inside the container the repo is /work and the torch-venv editable
     # finders must point there; flip them if they still carry the host path.
-    ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|/home/emchan/cli-ai/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; $FP_ENV ./build-gfx1103/torch-venv/bin/python packages/framepack/framepack-cli.py test.png 'test video' --test --output test.mp4 --gpu-memory-preservation 20"
+    ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|$PWD/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; $FP_ENV ./build-gfx1103/torch-venv/bin/python packages/framepack/framepack-cli.py test.png 'test video' --test --output test.mp4 --gpu-memory-preservation 20"
   else
     env FRAMEPACK_CLI_SKIP_VENV=1 \
         HSA_OVERRIDE_GFX_VERSION="${HSA_OVERRIDE_GFX_VERSION:-11.0.3}" \

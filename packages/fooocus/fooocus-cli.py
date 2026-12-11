@@ -724,6 +724,56 @@ def _apply_fooocus_test_mode():
 
     model_base.SDXL.extra_conds = _test_sdxl_extra_conds
 
+    # Optional conv2d probe (CLI_AI_DEBUG_CONV=sync|print|1): on gfx1103 the
+    # first UNet conv2d (right after LOW_VRAM model load + MIOpen solver find
+    # for new shapes) intermittently dies with miopenStatusUnknownError /
+    # hipErrorLaunchFailure unless the queue is drained after each of the
+    # first few convs; standalone shape tests pass because they sync. "sync"
+    # mode syncs after the first 16 GPU conv2d calls (negligible cost, solver
+    # cache warm afterwards); "print" additionally logs shapes/strides.
+    # test.sh enables "sync" for the Fooocus stage.
+    _debug_conv_mode = os.environ.get("CLI_AI_DEBUG_CONV", "")
+    if _debug_conv_mode in ("1", "sync", "print"):
+        import threading as _threading
+        import torch.nn.functional as _F
+
+        _orig_conv2d = _F.conv2d
+        _conv_state = {"n": 0}
+
+        def _desc(t):
+            if not isinstance(t, torch.Tensor):
+                return repr(t)
+            return (
+                f"shape={tuple(t.shape)} stride={t.stride()} dtype={t.dtype} "
+                f"device={t.device} contig={t.is_contiguous()} "
+                f"ch_last={t.is_contiguous(memory_format=torch.channels_last)} "
+                f"offset={t.storage_offset()} ptr={t.data_ptr():#x} "
+                f"grad={t.requires_grad}"
+            )
+
+        def _debug_conv2d(input, weight, bias=None, stride=1, padding=0, dilation=1, groups=1):
+            _conv_state["n"] += 1
+            n = _conv_state["n"]
+            if n <= 16 and isinstance(input, torch.Tensor) and input.is_cuda:
+                if _debug_conv_mode in ("1", "print"):
+                    print(
+                        f"[debug-conv #{n}] tid={_threading.get_ident()} "
+                        f"benchmark={torch.backends.cudnn.benchmark} "
+                        f"stream={torch.cuda.current_stream().cuda_stream} "
+                        f"stride={stride} pad={padding} dil={dilation} groups={groups}\n"
+                        f"  in: {_desc(input)}\n  wt: {_desc(weight)}",
+                        flush=True,
+                    )
+                out = _orig_conv2d(input, weight, bias, stride, padding, dilation, groups)
+                if _debug_conv_mode in ("1", "sync"):
+                    torch.cuda.synchronize()
+                if _debug_conv_mode in ("1", "print"):
+                    print(f"[debug-conv #{n}] OK out={_desc(out)}", flush=True)
+                return out
+            return _orig_conv2d(input, weight, bias, stride, padding, dilation, groups)
+
+        _F.conv2d = _debug_conv2d
+
 
 def _patch_vae_encode_gpu_with_cpu_fallback():
     """Run VAE encoding on GPU first, falling back to CPU on CUDA OOM.
