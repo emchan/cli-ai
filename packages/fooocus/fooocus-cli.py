@@ -28,12 +28,62 @@ try:
 except Exception:
     pass
 
+# Structured runtime log: logs/APP-DATE-HOST-HW.log, sampled every 10 seconds.
+try:
+    _log_pkg_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if _log_pkg_root not in sys.path:
+        sys.path.insert(0, _log_pkg_root)
+    from runtime_log import install_runtime_log as _install_runtime_log
+    from runtime_log import log_event as _runtime_event
+    from runtime_log import set_stage as _runtime_stage
+    from runtime_log import shutdown as _runtime_shutdown
+except Exception:
+    _install_runtime_log = None
+    _runtime_event = None
+    _runtime_stage = None
+    _runtime_shutdown = None
+
 # Script/output root.
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Folder the CLI was launched from. The script chdir()s to the upstream Fooocus
 # source below, so keep this to resolve --output against the caller's folder.
 INVOCATION_DIR = os.getcwd()
+
+if _install_runtime_log:
+    _install_runtime_log("fooocus", INVOCATION_DIR)
+
+
+def _set_stage(name):
+    try:
+        if _runtime_stage:
+            _runtime_stage(name)
+    except Exception:
+        pass
+
+
+def _close_runtime_log():
+    """Finish the gzip member before os.execv() replaces this process."""
+    try:
+        if _runtime_shutdown:
+            _runtime_shutdown()
+    except Exception:
+        pass
+
+
+def _log_end(message, **fields):
+    try:
+        if _runtime_event:
+            _runtime_event("END", message, **fields)
+    except Exception:
+        pass
+    # main() exits with os._exit(), which skips atexit; finish the log here so
+    # the gzip stream gets its trailer.
+    try:
+        if _runtime_shutdown:
+            _runtime_shutdown()
+    except Exception:
+        pass
 
 
 def detect_backend():
@@ -73,6 +123,7 @@ def detect_backend():
 
 
 BACKEND = detect_backend()
+_set_stage(f"backend {BACKEND}")
 TPU_AVAILABLE = BACKEND == "tpu"
 ROCM_AVAILABLE = BACKEND == "rocm"
 # Keep the choice stable across the os.execv() re-launch into the dedicated env.
@@ -214,6 +265,7 @@ else:
                     _ensure_torch_build(env_py)
                 except Exception as e:
                     print(f"pip install in conda env failed: {e}", flush=True)
+            _close_runtime_log()
             os.execv(env_py, [env_py] + sys.argv)
 
     if os.environ.get("FOOOCUS_NO_VENV") != "1":
@@ -250,6 +302,7 @@ else:
                     )
                 # Ensure the selected backend's torch/torchvision is present.
                 _ensure_torch_build(venv_python)
+                _close_runtime_log()
                 os.execv(venv_python, [venv_python] + sys.argv)
 
 # If venv was skipped/unavailable, optionally install requirements into current env.
@@ -339,6 +392,7 @@ def ensure_tpu_requirements():
 
 TEST_MODE = "--test" in sys.argv
 if TEST_MODE:
+    _set_stage("test mode")
     # No dependency installation and no model downloads in test mode.
     os.environ["FOOOCUS_SKIP_PIP_INSTALL"] = "1"
     os.environ["FOOOCUS_TPU_SKIP_PIP_INSTALL"] = "1"
@@ -930,6 +984,7 @@ def _apply_fooocus_attention_backend():
 if TEST_MODE:
     _apply_fooocus_test_mode()
 
+_set_stage("loading models")
 import launch  # noqa: F401,E402
 _apply_fooocus_attention_backend()
 import webui  # noqa: E402  (model loading / worker are now ready)
@@ -1007,10 +1062,12 @@ def main():
     except (ValueError, AttributeError):
         pass
 
+    _set_stage("generation")
     task = webui.get_task(*values)
 
     for _ in webui.generate_clicked(task):
         pass
+    _set_stage("saving")
 
     results = getattr(task, "results", []) or []
     image_paths = [p for p in results if isinstance(p, str) and os.path.exists(p)]
@@ -1032,6 +1089,7 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(dst)), exist_ok=True)
     shutil.copyfile(src, dst)
     print(dst)
+    _log_end("success", output=dst)
     os._exit(0)
 
 

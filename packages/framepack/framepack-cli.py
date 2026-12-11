@@ -44,12 +44,32 @@ try:
 except Exception:
     pass
 
+# Structured runtime log: logs/APP-DATE-HOST-HW.log, sampled every 10 seconds.
+try:
+    _log_pkg_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if _log_pkg_root not in sys.path:
+        sys.path.insert(0, _log_pkg_root)
+    from runtime_log import install_runtime_log as _install_runtime_log
+    from runtime_log import log_event as _runtime_event
+    from runtime_log import set_stage as _runtime_stage
+    from runtime_log import current_log_path as _runtime_log_path
+    from runtime_log import shutdown as _runtime_shutdown
+except Exception:
+    _install_runtime_log = None
+    _runtime_event = None
+    _runtime_stage = None
+    _runtime_log_path = None
+    _runtime_shutdown = None
+
 # Script/output root.
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Folder the CLI was launched from. The script chdir()s to ROOT below, so keep
 # this to resolve user-supplied relative image paths against the current folder.
 INVOCATION_DIR = os.getcwd()
+
+if _install_runtime_log:
+    _install_runtime_log("framepack", INVOCATION_DIR)
 
 def detect_backend():
     """Pick the accelerator backend whose PyTorch build should be installed.
@@ -446,6 +466,11 @@ if os.environ.get("FRAMEPACK_CLI_SKIP_VENV") != "1":
         _framepack_venv_python = ensure_framepack_venv()
         if os.path.abspath(sys.executable) != os.path.abspath(_framepack_venv_python):
             os.environ.setdefault("FRAMEPACK_CLI_BOOTSTRAPPED", "1")
+            try:
+                if _runtime_shutdown:
+                    _runtime_shutdown()  # finish the gzip member before execv
+            except Exception:
+                pass
             os.execv(_framepack_venv_python, [_framepack_venv_python] + sys.argv)
 
 # Run in the final interpreter (after any venv relaunch) so an explicitly
@@ -978,9 +1003,10 @@ QUANT_CACHE_DIR = os.environ.get(
 os.makedirs(QUANT_CACHE_DIR, exist_ok=True)
 
 
-EXECUTION_LOG = os.environ.get(
-    "FRAMEPACK_EXECUTION_LOG",
-    os.path.join(INVOCATION_DIR, "framepack-execution.log"),
+EXECUTION_LOG = (
+    os.environ.get("FRAMEPACK_EXECUTION_LOG")
+    or (_runtime_log_path() if _runtime_log_path else None)
+    or os.path.join(INVOCATION_DIR, "framepack-execution.log")
 )
 FORCE_VAE_CPU = False
 
@@ -1009,6 +1035,14 @@ def memory_summary():
 
 def log_execution(message):
     try:
+        if _runtime_event:
+            _runtime_event("event", message)
+            return
+    except Exception:
+        pass
+    try:
+        if str(EXECUTION_LOG).endswith(".gz"):
+            return
         os.makedirs(os.path.dirname(EXECUTION_LOG), exist_ok=True)
         with open(EXECUTION_LOG, "a", encoding="utf-8") as handle:
             handle.write(f"{datetime.datetime.now().isoformat()} {message} [{memory_summary()}]\n")
@@ -1018,7 +1052,12 @@ def log_execution(message):
 
 def repeated_gpu_crashes(threshold=2):
     try:
-        with open(EXECUTION_LOG, encoding="utf-8") as handle:
+        if str(EXECUTION_LOG).endswith(".gz"):
+            import gzip
+            handle = gzip.open(EXECUTION_LOG, "rt", encoding="utf-8", errors="replace")
+        else:
+            handle = open(EXECUTION_LOG, encoding="utf-8")
+        with handle:
             lines = handle.readlines()[-100:]
         return sum("GPU_CRASH" in line for line in lines) >= threshold
     except Exception:
@@ -1033,6 +1072,11 @@ _STATUS_THREAD = None
 def set_status_stage(stage):
     global _STATUS_STAGE
     _STATUS_STAGE = str(stage)
+    try:
+        if _runtime_stage:
+            _runtime_stage(_STATUS_STAGE)
+    except Exception:
+        pass
 
 
 def _query_gpu_utilization():
