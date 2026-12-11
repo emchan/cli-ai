@@ -44,12 +44,32 @@ try:
 except Exception:
     pass
 
+# Structured runtime log: logs/APP-DATE-HOST-HW.log, sampled every 10 seconds.
+try:
+    _log_pkg_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    if _log_pkg_root not in sys.path:
+        sys.path.insert(0, _log_pkg_root)
+    from runtime_log import install_runtime_log as _install_runtime_log
+    from runtime_log import log_event as _runtime_event
+    from runtime_log import set_stage as _runtime_stage
+    from runtime_log import current_log_path as _runtime_log_path
+    from runtime_log import shutdown as _runtime_shutdown
+except Exception:
+    _install_runtime_log = None
+    _runtime_event = None
+    _runtime_stage = None
+    _runtime_log_path = None
+    _runtime_shutdown = None
+
 # Script/output root.
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Folder the CLI was launched from. The script chdir()s to ROOT below, so keep
 # this to resolve user-supplied relative image paths against the current folder.
 INVOCATION_DIR = os.getcwd()
+
+if _install_runtime_log:
+    _install_runtime_log("framepack", INVOCATION_DIR)
 
 def detect_backend():
     """Pick the accelerator backend whose PyTorch build should be installed.
@@ -446,6 +466,11 @@ if os.environ.get("FRAMEPACK_CLI_SKIP_VENV") != "1":
         _framepack_venv_python = ensure_framepack_venv()
         if os.path.abspath(sys.executable) != os.path.abspath(_framepack_venv_python):
             os.environ.setdefault("FRAMEPACK_CLI_BOOTSTRAPPED", "1")
+            try:
+                if _runtime_shutdown:
+                    _runtime_shutdown()  # finish the gzip member before execv
+            except Exception:
+                pass
             os.execv(_framepack_venv_python, [_framepack_venv_python] + sys.argv)
 
 # Run in the final interpreter (after any venv relaunch) so an explicitly
@@ -768,11 +793,31 @@ def _save_bcthw_as_mp4(x, output_filename, fps=30, crf=16):
     frames = frames.permute(3, 0, 4, 1, 5, 2).reshape(t, rows * h, per_row * w, x.shape[1])
     frames = frames.contiguous().numpy()
 
+    out_h, out_w = frames.shape[1], frames.shape[2]
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
-        raise RuntimeError("ffmpeg is required to save videos with this torchvision version")
+        # PyAV bundles its own FFmpeg libraries; use it when the CLI is absent.
+        try:
+            import av
+        except ImportError:
+            raise RuntimeError("ffmpeg is required to save videos with this torchvision version")
+        pad_h, pad_w = out_h + (out_h % 2), out_w + (out_w % 2)
+        if (pad_h, pad_w) != (out_h, out_w):
+            frames = np.pad(frames, ((0, 0), (0, pad_h - out_h), (0, pad_w - out_w), (0, 0)))
+        container = av.open(output_filename, mode="w")
+        stream = container.add_stream("libx264", rate=fps)
+        stream.width = pad_w
+        stream.height = pad_h
+        stream.pix_fmt = "yuv420p"
+        stream.options = {"crf": str(int(crf))}
+        for frame in frames:
+            for packet in stream.encode(av.VideoFrame.from_ndarray(frame, format="rgb24")):
+                container.mux(packet)
+        for packet in stream.encode():
+            container.mux(packet)
+        container.close()
+        return
 
-    out_h, out_w = frames.shape[1], frames.shape[2]
     cmd = [
         ffmpeg, "-y", "-loglevel", "error",
         "-f", "rawvideo", "-pix_fmt", "rgb24",
@@ -993,9 +1038,10 @@ QUANT_CACHE_DIR = os.environ.get(
 os.makedirs(QUANT_CACHE_DIR, exist_ok=True)
 
 
-EXECUTION_LOG = os.environ.get(
-    "FRAMEPACK_EXECUTION_LOG",
-    os.path.join(INVOCATION_DIR, "framepack-execution.log"),
+EXECUTION_LOG = (
+    os.environ.get("FRAMEPACK_EXECUTION_LOG")
+    or (_runtime_log_path() if _runtime_log_path else None)
+    or os.path.join(INVOCATION_DIR, "framepack-execution.log")
 )
 FORCE_VAE_CPU = False
 
@@ -1024,6 +1070,14 @@ def memory_summary():
 
 def log_execution(message):
     try:
+        if _runtime_event:
+            _runtime_event("event", message)
+            return
+    except Exception:
+        pass
+    try:
+        if str(EXECUTION_LOG).endswith(".gz"):
+            return
         os.makedirs(os.path.dirname(EXECUTION_LOG), exist_ok=True)
         with open(EXECUTION_LOG, "a", encoding="utf-8") as handle:
             handle.write(f"{datetime.datetime.now().isoformat()} {message} [{memory_summary()}]\n")
@@ -1033,7 +1087,12 @@ def log_execution(message):
 
 def repeated_gpu_crashes(threshold=2):
     try:
-        with open(EXECUTION_LOG, encoding="utf-8") as handle:
+        if str(EXECUTION_LOG).endswith(".gz"):
+            import gzip
+            handle = gzip.open(EXECUTION_LOG, "rt", encoding="utf-8", errors="replace")
+        else:
+            handle = open(EXECUTION_LOG, encoding="utf-8")
+        with handle:
             lines = handle.readlines()[-100:]
         return sum("GPU_CRASH" in line for line in lines) >= threshold
     except Exception:
@@ -1048,6 +1107,11 @@ _STATUS_THREAD = None
 def set_status_stage(stage):
     global _STATUS_STAGE
     _STATUS_STAGE = str(stage)
+    try:
+        if _runtime_stage:
+            _runtime_stage(_STATUS_STAGE)
+    except Exception:
+        pass
 
 
 def _query_gpu_utilization():
@@ -1197,6 +1261,18 @@ def _load_dummy_framepack_models(quant_mode=None):
     dtype = INFERENCE_DTYPE or torch.float16
     transformer_dtype = INFERENCE_DTYPE or torch.bfloat16
 
+    # The real-shape model set is ~20B params (~40 GB in fp16, far more while
+    # constructed in fp32). Low-memory hosts keep the architecture and all
+    # cross-model dimensions but use fewer layers/smaller MLPs.
+    try:
+        import psutil
+        available_gb = psutil.virtual_memory().available / (1024 ** 3)
+    except Exception:
+        available_gb = 0.0
+    lightweight = BACKEND == "cpu" or available_gb < 64
+    if lightweight:
+        print(f"Low-memory host ({available_gb:.1f} GB available); using compact dummy models.", flush=True)
+
     # Real configs/shapes from the actual FramePack/HunyuanVideo models.
     # Use local cached configs when available; no pretrained weights are loaded.
     from transformers import LlamaConfig, CLIPTextConfig, SiglipVisionConfig, AutoConfig
@@ -1213,7 +1289,17 @@ def _load_dummy_framepack_models(quant_mode=None):
                 return cls.from_pretrained(model_id, subfolder=subfolder)
             return AutoConfig.from_pretrained(model_id, subfolder=subfolder)
 
-    llama_cfg = _cfg("hunyuanvideo-community/HunyuanVideo", "text_encoder", LlamaConfig)
+    try:
+        llama_cfg = _cfg("hunyuanvideo-community/HunyuanVideo", "text_encoder", LlamaConfig)
+    except Exception:
+        # Same architecture as the real HunyuanVideo text encoder.
+        llama_cfg = LlamaConfig(
+            vocab_size=128320, hidden_size=4096, intermediate_size=14336,
+            num_hidden_layers=32, num_attention_heads=32, num_key_value_heads=8,
+            max_position_embeddings=8192)
+    if lightweight:
+        llama_cfg.num_hidden_layers = 2
+        llama_cfg.intermediate_size = 11008
     text_encoder = LlamaModel(llama_cfg).cpu()
     _randomize(text_encoder)
 
@@ -1225,6 +1311,8 @@ def _load_dummy_framepack_models(quant_mode=None):
             hidden_size=768, intermediate_size=3072, num_attention_heads=12,
             num_hidden_layers=12, projection_dim=768, vocab_size=49408,
             max_position_embeddings=77)
+    if lightweight:
+        clip_cfg.num_hidden_layers = 1
     text_encoder_2 = CLIPTextModel(clip_cfg).cpu()
     _randomize(text_encoder_2)
 
@@ -1280,22 +1368,34 @@ def _load_dummy_framepack_models(quant_mode=None):
         # Real flux_redux_bfl / siglip-so400m-patch14-384 shape.
         siglip_cfg = SiglipVisionConfig(hidden_size=1152, intermediate_size=4304, num_hidden_layers=27,
             num_attention_heads=16, image_size=384, patch_size=14, num_channels=3)
+    if lightweight:
+        siglip_cfg.num_hidden_layers = 1
     image_encoder = SiglipVisionModel(siglip_cfg).cpu()
     _randomize(image_encoder)
 
     # Real transformer config from local cache (exact FramePack model shape).
-    try:
-        tcfg = HunyuanVideoTransformer3DModelPacked.load_config("lllyasviel/FramePackI2V_HY", local_files_only=True)
-        transformer = HunyuanVideoTransformer3DModelPacked.from_config(tcfg).cpu()
-    except Exception:
+    if lightweight:
         transformer = HunyuanVideoTransformer3DModelPacked(
-            in_channels=16, out_channels=16, num_attention_heads=24, attention_head_dim=128,
-            num_layers=20, num_single_layers=40, num_refiner_layers=2, mlp_ratio=4.0,
-            patch_size=2, patch_size_t=1, qk_norm="rms_norm", guidance_embeds=True,
-            text_embed_dim=4096, pooled_projection_dim=768, rope_theta=256.0,
-            rope_axes_dim=(16,56,56), has_image_proj=True, image_proj_dim=1152,
-            has_clean_x_embedder=True,
+            num_attention_heads=1, attention_head_dim=128,
+            num_layers=1, num_single_layers=1, num_refiner_layers=1,
+            text_embed_dim=llama_cfg.hidden_size,
+            pooled_projection_dim=clip_cfg.projection_dim,
+            rope_axes_dim=(16, 56, 56), has_image_proj=True,
+            image_proj_dim=siglip_cfg.hidden_size, has_clean_x_embedder=True,
         ).cpu()
+    else:
+        try:
+            tcfg = HunyuanVideoTransformer3DModelPacked.load_config("lllyasviel/FramePackI2V_HY", local_files_only=True)
+            transformer = HunyuanVideoTransformer3DModelPacked.from_config(tcfg).cpu()
+        except Exception:
+            transformer = HunyuanVideoTransformer3DModelPacked(
+                in_channels=16, out_channels=16, num_attention_heads=24, attention_head_dim=128,
+                num_layers=20, num_single_layers=40, num_refiner_layers=2, mlp_ratio=4.0,
+                patch_size=2, patch_size_t=1, qk_norm="rms_norm", guidance_embeds=True,
+                text_embed_dim=4096, pooled_projection_dim=768, rope_theta=256.0,
+                rope_axes_dim=(16,56,56), has_image_proj=True, image_proj_dim=1152,
+                has_clean_x_embedder=True,
+            ).cpu()
     transformer.to(dtype=transformer_dtype)
     _randomize(transformer)
 
