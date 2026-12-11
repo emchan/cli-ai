@@ -17,6 +17,10 @@
 #   ./cli-ai-podman.sh opencode        # run a command inside the container
 #   ./cli-ai-podman.sh --build-stack rocblas miopen aotriton pytorch
 #                                      # build the gfx1103 ROCm stack
+#   ./cli-ai-podman.sh --directive "task text..."
+#                                      # give a directive to the container's OpenCode (non-interactive)
+#   ./cli-ai-podman.sh --directive-file DIRECTIVE.md
+#                                      # same, directive read from a file
 #   CLI_AI_RECREATE=1 ./cli-ai-podman.sh   # recreate the container
 #
 # Env overrides: CLI_AI_CONTAINER, CLI_AI_IMAGE, CLI_AI_WORKDIR,
@@ -168,6 +172,20 @@ if [[ "${1:-}" == "--build-stack" ]]; then
     exec "${PODMAN[@]}" exec "${exec_flags[@]}" "$CONTAINER" bash -lc "set -euo pipefail; cd '$WORKDIR'; export DEBIAN_FRONTEND=noninteractive; \
         apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git cmake ninja-build python3 python3-dev python3-venv python3-pip pkg-config build-essential libmsgpack-cxx-dev libmsgpack-dev libnuma-dev libsqlite3-dev libbz2-dev nlohmann-json3-dev libboost-filesystem-dev libboost-system-dev rocrand-dev hiprand-dev hipblas-dev hipblaslt-dev rocfft-dev rocthrust-dev rocprim-dev rccl-dev rocsparse-dev hipsparse-dev rocsolver-dev hipfft-dev hipcub-dev hipsolver-dev half clang-tidy liblzma-dev gfortran libssl-dev libdw-dev; \
         ${stack_cmd}"
+fi
+
+if [[ "${1:-}" == "--directive" || "${1:-}" == "--directive-file" ]]; then
+    directive=""
+    if [[ "$1" == "--directive-file" ]]; then
+        [[ -n "${2:-}" && -f "$2" ]] || { echo "error: --directive-file needs a readable file" >&2; exit 1; }
+        directive="$(cat "$2")"
+    else
+        shift
+        directive="$*"
+    fi
+    [[ -n "$directive" ]] || { echo "error: empty directive" >&2; exit 1; }
+    echo "[cli-ai-podman] giving directive to container OpenCode (${#directive} chars)" >&2
+    exec "${PODMAN[@]}" exec "${exec_flags[@]}" "$CONTAINER" bash -lc 'cd "$1" && shift && exec opencode run --auto "$@"' _ "$WORKDIR" "$directive"
 fi
 
 if [[ $# -gt 0 ]]; then
