@@ -5,3 +5,7 @@ packages/fooocus/outputs/
 packages/framepack/outputs/
 beach.png
 fooocus-bin
+PROGRESS.md
+framepack-gen-checkpoints/
+framepack-quant-cache/
+trace-runs/
