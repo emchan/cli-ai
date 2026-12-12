@@ -85,6 +85,8 @@ def detect_backend():
         return "cuda"
     if override == "rocm":
         return "rocm"
+    if override in ("xpu", "intel"):
+        return "xpu"
     if override == "cpu":
         return "cpu"
     if shutil.which("nvidia-smi"):
@@ -139,6 +141,7 @@ TORCH_INDEX_URL = {
     "cuda": "https://download.pytorch.org/whl/cu128",
     "rocm": "https://download.pytorch.org/whl/rocm7.2",
     "cpu": "https://download.pytorch.org/whl/cpu",
+    "xpu": "https://download.pytorch.org/whl/xpu",
 }.get(BACKEND)
 
 ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage")
@@ -272,6 +275,8 @@ def _torch_check_args(python):
         probe = imports + "assert torch.version.cuda"
     elif BACKEND == "rocm":
         probe = imports + "assert getattr(torch.version, 'hip', None)"
+    elif BACKEND == "xpu":
+        probe = imports + "assert torch.xpu.is_available()"
     else:
         probe = imports
     return [python, "-c", probe]
@@ -633,6 +638,129 @@ if BACKEND == "cpu":
         gpu = cpu
     finally:
         torch.cuda.current_device = _orig_current_device
+elif BACKEND == "xpu":
+    # Without oneDNN verbose logging, sampling consistently stalls after the
+    # first step at a queue sync in this runtime; verbose exec logging
+    # serializes primitive completion and lets it progress. Empirical
+    # workaround for the XPU smoke test (override with ONEDNN_VERBOSE=0).
+    os.environ.setdefault("ONEDNN_VERBOSE", "1")
+
+    # Fused SDPA fails on this Gen9 iGPU (oneDNN ZE_RESULT_ERROR_INVALID_GROUP_
+    # SIZE_DIMENSION in fp16, hang in fp32). Replace it with a plain-torch
+    # matmul + softmax version with the same signature (verified against the
+    # fp32 reference on XPU: max abs error ~1e-3 in fp16).
+    import math as _math
+    import torch.nn.functional as _F
+
+    def _sdpa_math(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False):
+        scale = scale if scale is not None else 1.0 / _math.sqrt(query.size(-1))
+        attn = torch.matmul(query, key.transpose(-2, -1)) * scale
+        if is_causal:
+            L, S = query.size(-2), key.size(-2)
+            causal = torch.ones(L, S, dtype=torch.bool, device=query.device).tril(0)
+            attn = attn.masked_fill(~causal, float("-inf"))
+        if attn_mask is not None:
+            if attn_mask.dtype == torch.bool:
+                attn = attn.masked_fill(~attn_mask, float("-inf"))
+            else:
+                attn = attn + attn_mask
+        attn = torch.softmax(attn.float(), dim=-1).to(query.dtype)
+        return torch.matmul(attn, value)
+
+    _F.scaled_dot_product_attention = _sdpa_math
+
+    # oneDNN's Conv3d hangs/aborts on this iGPU at the VAE's 128->128 causal
+    # convolutions (544x704). Implement HunyuanVideoCausalConv3d via Conv2d
+    # temporal decomposition, which runs correctly on XPU. This only applies
+    # to XPU tensors in the generic stride/dilation/groups=1 case.
+    try:
+        from diffusers.models.autoencoders.autoencoder_kl_hunyuan_video import HunyuanVideoCausalConv3d as _CausalConv3d
+        _causal_orig_forward = _CausalConv3d.forward
+
+        def _causal_conv3d_forward(self, hidden_states):
+            if hidden_states.device.type != "xpu":
+                return _causal_orig_forward(self, hidden_states)
+            conv = self.conv
+            if conv.groups != 1 or conv.stride != (1, 1, 1) or conv.dilation != (1, 1, 1):
+                return _causal_orig_forward(self, hidden_states)
+            padded = _F.pad(hidden_states, self.time_causal_padding, mode=self.pad_mode)
+            B, C, T, H, W = padded.shape
+            kt, kh, kw = conv.kernel_size
+            tout = T - kt + 1
+            if tout <= 0:
+                return _causal_orig_forward(self, hidden_states)
+            pad2d = (conv.padding[1], conv.padding[2])
+            if hidden_states.shape[2] == 1 and self.pad_mode == "replicate":
+                # Every temporal tap sees the same replicated frame.
+                inp = padded[:, :, 0, :, :]
+                y = _F.conv2d(inp, conv.weight.sum(dim=2), bias=conv.bias, padding=pad2d)
+                return y.unsqueeze(2)
+            out = None
+            for k in range(kt):
+                inp = padded[:, :, k:k + tout, :, :].permute(0, 2, 1, 3, 4).reshape(B * tout, C, H, W)
+                # oneDNN's direct conv kernel hangs/aborts on this iGPU for
+                # large frame batches (batch 9 at 512ch/130x130 never returns;
+                # batch 1 and 5 are fine). Chunk frames to <=4 per call.
+                chunks = []
+                for _s in range(0, B * tout, 4):
+                    chunks.append(_F.conv2d(
+                        inp[_s:_s + 4], conv.weight[:, :, k],
+                        bias=conv.bias if k == 0 else None, padding=pad2d))
+                y = torch.cat(chunks, dim=0) if len(chunks) > 1 else chunks[0]
+                y = y.reshape(B, tout, y.shape[1], y.shape[2], y.shape[3]).permute(0, 2, 1, 3, 4)
+                out = y if out is None else out + y
+            return out
+
+        _CausalConv3d.forward = _causal_conv3d_forward
+        print("FramePack XPU: causal Conv3d via Conv2d patch active", flush=True)
+    except Exception as _patch_exc:
+        print(f"FramePack XPU: causal Conv3d patch failed ({_patch_exc})", flush=True)
+
+    # diffusers_helper.memory is CUDA-only (torch.cuda.* at import and in its
+    # helpers). Import it with the same stub as CPU, then point `gpu` at the
+    # Intel XPU and route the memory helpers through torch.xpu.
+    _orig_current_device = torch.cuda.current_device
+    torch.cuda.current_device = lambda: 0
+    try:
+        import diffusers_helper.memory as _dh_memory
+    finally:
+        torch.cuda.current_device = _orig_current_device
+    cpu = _dh_memory.cpu
+    gpu = torch.device("xpu:0")
+
+    def get_cuda_free_memory_gb(device=None):
+        device = device or gpu
+        stats = torch.xpu.memory_stats(device)
+        active = stats.get("active_bytes.all.current", 0)
+        reserved = stats.get("reserved_bytes.all.current", 0)
+        total = torch.xpu.get_device_properties(device).total_memory
+        free = total - torch.xpu.memory_reserved(device) + (reserved - active)
+        return max(free, 0) / (1024 ** 3)
+
+    def move_model_to_device_with_memory_preservation(model, target_device, preserved_memory_gb=0):
+        for m in model.modules():
+            if get_cuda_free_memory_gb(target_device) <= preserved_memory_gb:
+                torch.xpu.empty_cache()
+                return
+            if hasattr(m, "weight"):
+                m.to(device=target_device)
+        model.to(device=target_device)
+        torch.xpu.empty_cache()
+
+    def offload_model_from_device_for_memory_preservation(model, target_device, preserved_memory_gb=0):
+        for m in model.modules():
+            if get_cuda_free_memory_gb(target_device) >= preserved_memory_gb:
+                torch.xpu.empty_cache()
+                return
+            if hasattr(m, "weight"):
+                m.to(device=cpu)
+        model.to(device=cpu)
+        torch.xpu.empty_cache()
+
+    fake_diffusers_current_device = _dh_memory.fake_diffusers_current_device
+    DynamicSwapInstaller = _dh_memory.DynamicSwapInstaller
+    unload_complete_models = _dh_memory.unload_complete_models
+    load_model_as_complete = _dh_memory.load_model_as_complete
 else:
     from diffusers_helper.memory import cpu, gpu, get_cuda_free_memory_gb, move_model_to_device_with_memory_preservation, offload_model_from_device_for_memory_preservation, fake_diffusers_current_device, DynamicSwapInstaller, unload_complete_models, load_model_as_complete
 from transformers import SiglipImageProcessor, SiglipVisionModel
@@ -1304,18 +1432,32 @@ def _load_dummy_framepack_models(quant_mode=None):
                 return BatchEncoding({"input_ids": torch.zeros((batch,length),dtype=torch.long), "attention_mask": torch.ones((batch,length),dtype=torch.long)})
         tokenizer_2 = _DummyCLIPTokenizer()
 
+    # On XPU the full-size VAE decoder through the Conv2d decomposition takes
+    # hours (thousands of ~1-2 s oneDNN primitives). Shrink its channels/layers
+    # for the XPU smoke test; latent_channels stays 16 so tensor shapes match.
+    if BACKEND == "xpu":
+        _vae_channels, _vae_layers = (64, 128, 256, 256), 1
+    else:
+        _vae_channels, _vae_layers = (128, 256, 512, 512), 2
+
+    def _shrink_vae_cfg(cfg):
+        cfg = dict(cfg)
+        cfg["block_out_channels"] = list(_vae_channels)
+        cfg["layers_per_block"] = _vae_layers
+        return cfg
+
     try:
         vae_cfg = _VAE.load_config("hunyuanvideo-community/HunyuanVideo", subfolder="vae", local_files_only=True)
-        vae = _VAE.from_config(vae_cfg).cpu()
+        vae = _VAE.from_config(_shrink_vae_cfg(vae_cfg) if BACKEND == "xpu" else vae_cfg).cpu()
     except Exception:
         try:
             vae_cfg = _VAE.load_config("hunyuanvideo-community/HunyuanVideo", subfolder="vae")
-            vae = _VAE.from_config(vae_cfg).cpu()
+            vae = _VAE.from_config(_shrink_vae_cfg(vae_cfg) if BACKEND == "xpu" else vae_cfg).cpu()
         except Exception:
             # Fallback matches HunyuanVideo VAE shape.
             vae = _VAE(
                 in_channels=3, out_channels=3, latent_channels=16,
-                block_out_channels=(128, 256, 512, 512), layers_per_block=2,
+                block_out_channels=_vae_channels, layers_per_block=_vae_layers,
                 scaling_factor=0.476986, spatial_compression_ratio=8,
                 temporal_compression_ratio=4,
             ).cpu()
@@ -2134,6 +2276,13 @@ def main():
         help="Run the same pipeline with dummy random tensors and no model downloads.",
     )
     args = parser.parse_args()
+
+    if BACKEND == "xpu" and TEST_MODE:
+        # Pipeline smoke test on the Intel iGPU: cap steps/length so it
+        # finishes (full 25-step x 5 s sampling + VAE decode takes hours).
+        args.steps = min(args.steps, 2)
+        args.seconds = min(args.seconds, 1.0)
+        print(f"FramePack XPU test: steps={args.steps} seconds={args.seconds}", flush=True)
 
     # Accept the image either as a positional argument (in either order relative
     # to the prompt) or via --input/-i, as in:

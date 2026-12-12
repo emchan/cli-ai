@@ -100,6 +100,8 @@ def detect_backend():
         return "cuda"
     if override == "rocm":
         return "rocm"
+    if override in ("xpu", "intel"):
+        return "xpu"
     if override == "cpu":
         return "cpu"
     if shutil.which("nvidia-smi"):
@@ -135,6 +137,7 @@ TORCH_INDEX_URL = {
     "cuda": "https://download.pytorch.org/whl/cu128",
     "rocm": "https://download.pytorch.org/whl/rocm7.2",
     "cpu": "https://download.pytorch.org/whl/cpu",
+    "xpu": "https://download.pytorch.org/whl/xpu",
 }.get(BACKEND)
 
 
@@ -169,6 +172,8 @@ def _torch_check_args(python):
         probe = "import torch, torchvision; assert torch.version.cuda"
     elif BACKEND == "rocm":
         probe = "import torch, torchvision; assert getattr(torch.version, 'hip', None)"
+    elif BACKEND == "xpu":
+        probe = "import torch, torchvision; assert torch.xpu.is_available()"
     else:
         probe = "import torch, torchvision"
     return [python, "-c", probe]
@@ -453,6 +458,12 @@ if BACKEND == "cuda":
         fooocus_flags = []
 elif TPU_AVAILABLE:
     fooocus_flags = ["--disable-xformers", "--attention-pytorch", "--always-normal-vram"]
+elif BACKEND == "xpu":
+    # torch.xpu.optimize is IPEX-only; keep Fooocus on plain torch ops. Fused
+    # SDPA fails on this Gen9 iGPU (oneDNN ZE_RESULT_ERROR_INVALID_GROUP_SIZE_
+    # DIMENSION in fp16, hang in fp32), so use split attention (plain matmul +
+    # softmax) instead of --attention-pytorch.
+    fooocus_flags = ["--disable-xformers", "--attention-split", "--disable-ipex-hijack"]
 else:
     fooocus_flags = ["--disable-xformers"]
 if BACKEND != "cuda" and requested_attention != "auto":
@@ -552,6 +563,32 @@ if TPU_AVAILABLE:
 import gradio as gr
 
 gr.Blocks.launch = lambda self, *a, **k: None
+
+# Fooocus enables its Intel XPU path only if `intel_extension_for_pytorch`
+# imports. IPEX 2.8 is pinned to torch 2.8, while torch 2.9's XPU support
+# (torch.xpu.optimize etc.) is built in. Register a marker module on the XPU
+# backend so that gate passes; real IPEX-specific calls are not used.
+if BACKEND == "xpu" and "intel_extension_for_pytorch" not in sys.modules:
+    import importlib.util as _ilu
+    import types as _types
+    if _ilu.find_spec("intel_extension_for_pytorch") is None:
+        _ipex_marker = _types.ModuleType("intel_extension_for_pytorch")
+        _ipex_marker.__spec__ = _ilu.spec_from_loader("intel_extension_for_pytorch", loader=None)
+        _ipex_marker.__version__ = "marker"
+        sys.modules["intel_extension_for_pytorch"] = _ipex_marker
+if BACKEND == "xpu":
+    # torch 2.9 XPU's memory_stats() can be empty, but Fooocus reads CUDA-style
+    # keys from it. Fill the two it needs from the XPU memory APIs.
+    import torch as _torch_xpu
+    _xpu_stats_orig = _torch_xpu.xpu.memory_stats
+
+    def _xpu_memory_stats(device=None):
+        stats = dict(_xpu_stats_orig(device))
+        stats.setdefault("reserved_bytes.all.current", _torch_xpu.xpu.memory_reserved(device))
+        stats.setdefault("active_bytes.all.current", _torch_xpu.xpu.memory_allocated(device))
+        return stats
+
+    _torch_xpu.xpu.memory_stats = _xpu_memory_stats
 
 # Configure Fooocus before it reads its args. TPU uses SDPA + bf16 and must not
 # be pushed into the ROCm low-VRAM/FP16 policy. On CUDA, only force SDPA for an
@@ -997,6 +1034,38 @@ import modules.constants as _constants  # noqa: E402
 _patch_clip_position_ids_device()
 _patch_vae_encode_gpu_with_cpu_fallback()
 
+if BACKEND == "xpu":
+    # Fused SDPA fails on this Gen9 iGPU. --attention-split covers the UNet
+    # only; CLIP and the VAE call F.scaled_dot_product_attention directly, so
+    # route every call through a plain matmul + softmax (verified on XPU).
+    import math as _math
+    import torch as _torch
+    import torch.nn.functional as _F
+
+    def _sdpa_math(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False):
+        scale = scale if scale is not None else 1.0 / _math.sqrt(query.size(-1))
+        attn = _torch.matmul(query, key.transpose(-2, -1)) * scale
+        if is_causal:
+            L, S = query.size(-2), key.size(-2)
+            causal = _torch.ones(L, S, dtype=_torch.bool, device=query.device).tril(0)
+            attn = attn.masked_fill(~causal, float("-inf"))
+        if attn_mask is not None:
+            if attn_mask.dtype == _torch.bool:
+                attn = attn.masked_fill(~attn_mask, float("-inf"))
+            else:
+                attn = attn + attn_mask
+        attn = _torch.softmax(attn.float(), dim=-1).to(query.dtype)
+        return _torch.matmul(attn, value)
+
+    _F.scaled_dot_product_attention = _sdpa_math
+
+    # Fooocus's adaptive anisotropic (sharpness) filter runs on every sampling
+    # step; on the Gen9 iGPU it takes ~10 s (fp32) to ~67 s (fp16) per call on
+    # a 128x128 tensor, so sampling never advances. Pass its input through
+    # unchanged on XPU (sharpening becomes a no-op; everything else is intact).
+    import modules.anisotropic as _anisotropic
+    _anisotropic.adaptive_anisotropic_filter = lambda x, g=None: x
+
 
 def sanitize_filename(text: str) -> str:
     text = text.strip()
@@ -1047,6 +1116,20 @@ def main():
         seed_value = args.seed
     else:
         seed_value = random.randint(_constants.MIN_SEED, _constants.MAX_SEED)
+
+    if BACKEND == "xpu" and TEST_MODE:
+        # Pipeline smoke test on the Intel iGPU: a small image and the 4-step
+        # Lightning preset. Full-size SDXL is far too slow on Gen9 to finish.
+        try:
+            values[webui.ctrls.index(webui.aspect_ratios_selection)] = "128 128"
+        except (ValueError, AttributeError):
+            pass
+        try:
+            import modules.flags as _flags
+            lightning = next(c.value for c in _flags.Performance if c.name == "LIGHTNING")
+            values[webui.ctrls.index(webui.performance_selection)] = lightning
+        except (ValueError, AttributeError, StopIteration):
+            pass
 
     for attr, val in (("seed_random", False), ("image_seed", seed_value)):
         comp = getattr(webui, attr, None)
