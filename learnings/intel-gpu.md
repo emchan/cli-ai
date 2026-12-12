@@ -142,6 +142,9 @@ compute device.
 
 Verified results: Fooocus XPU test completes (~29 s, writes PNG); FramePack
 XPU test completes rc=0 and writes a valid 704x544 h264 video (37 frames).
+Timed clean rerun (prior video/checkpoints/quant cache erased, new defaults
+only, no `--steps`/`--seconds` args): rc=0, elapsed 2690 s (44m50s), valid
+704x544 h264, 37 frames, 1.23 s.
 
 ## Backend isolation (no conflicts with CUDA/ROCm/TPU/CPU)
 
