@@ -795,8 +795,15 @@ def configure_attention_backend(requested):
             # OOMs at FramePack sequence lengths (~17k tokens). Use the
             # memory-efficient (AOTriton) backend, which bounds memory; math
             # stays enabled as a fallback for unsupported shapes.
+            # Experimental (FlyDSL JIT) AOTriton kernels are DISABLED by
+            # default: on gfx1103 they deterministically compute garbage
+            # for masked seq=5120/head_dim=512 shapes (meanabs 65 vs
+            # correct 0.80; 100% NaN downstream in tiled VAE decode),
+            # while the prebuilt AOT kernels (experimental=0) are correct
+            # on first call. Verified 2026-12-12 at SDPA and VAE-decode
+            # level. Set TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 to opt in.
             try:
-                os.environ.setdefault("TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL", "1")
+                os.environ.setdefault("TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL", "0")
                 torch.backends.cuda.enable_flash_sdp(False)
                 torch.backends.cuda.enable_mem_efficient_sdp(True)
                 torch.backends.cuda.enable_math_sdp(True)

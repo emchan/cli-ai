@@ -23,7 +23,7 @@ if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != 
     2>/dev/null || true
   export FRAMEPACK_CLI_SKIP_VENV=1 FOOOCUS_NO_VENV=1
   export HSA_OVERRIDE_GFX_VERSION="${HSA_OVERRIDE_GFX_VERSION:-11.0.3}"
-  export TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL="${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1}"
+  export TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL="${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0}"
   export ROCM_PATH="${ROCM_PATH:-/opt/rocm}"
   export LD_LIBRARY_PATH="$PWD/build-gfx1103/install/lib:$PWD/build-gfx1103/src/pytorch/build/lib:${LD_LIBRARY_PATH:-/opt/rocm/lib}"
   # Load transformer (largest) before cond tensors: A/B resume trials
