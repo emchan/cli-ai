@@ -1,5 +1,36 @@
 # Intel GPU (UHD Graphics 630) notes
 
+## Executive summary
+
+**Intel-specific fixes** (only needed for the UHD 630 / XPU path):
+
+- Matched Intel driver set (`intel-level-zero-gpu 1.3.30049.10` +
+  `intel-opencl-icd 24.26.30049.10`, both `libigc1`-generation) so PyTorch XPU
+  sees 1 device and oneDNN finds the OpenCL device.
+- `CLI_AI_BACKEND=xpu` in both CLIs (XPU wheel index + health probes).
+- Fused SDPA replaced with matmul+softmax (Gen9 fused kernel fails/hangs).
+- Fooocus: IPEX marker module, filled XPU memory-stats keys,
+  `--attention-split`/`--disable-ipex-hijack`, pass-through anisotropic filter,
+  128x128 Lightning test size.
+- FramePack: `torch.xpu` memory helpers, causal Conv3d via Conv2d decomposition
+  chunked to <=4 frames, smaller dummy VAE, `ONEDNN_VERBOSE=1` default,
+  reduced test steps/seconds.
+- Result: both test pipelines complete on the iGPU (slow smoke test only).
+
+**Generic fixes** (apply to CUDA/ROCm/CPU as well, found while working here):
+
+- Torch installs dropped `--no-deps` so CUDA runtime libraries match torch
+  (mixed-stack `libcudart.so.12` failures).
+- FramePack smoke test fits low-memory hosts (compact dummy configs) and writes
+  MP4 via PyAV when the `ffmpeg` CLI is absent.
+- Fooocus requirements are selected by detected backend.
+- Runtime logging: dispatch mode no longer crashes torch inside
+  `inference_mode`; gzip members are finalized across `os.execv` relaunches.
+- Podman script: host-GPU image/passthrough selection, `keep-groups` only
+  under `crun`, CDI fallback, effective apt/pip/conda caching (removed
+  `docker-clean`), OpenCV libs, `PROGRESS.md` reporting.
+- Repo history rewritten so all author/committer emails are `emchan@gmail.com`.
+
 Hardware on this host:
 
 - Intel Corporation CoffeeLake-S GT2 [UHD Graphics 630] (Gen9.5), shared system
