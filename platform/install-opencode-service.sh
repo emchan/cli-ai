@@ -45,6 +45,7 @@ PORT="4096"
 CORS_ORIGINS=()
 PASSWORD=""
 BINARY=""
+BINARY_EXPLICIT=0
 DRY_RUN=0
 UNINSTALL=0
 WITH_TS_SERVE=0
@@ -56,7 +57,7 @@ while [[ $# -gt 0 ]]; do
     --port) PORT="$2"; shift 2 ;;
     --cors) CORS_ORIGINS+=("$2"); shift 2 ;;
     --password) PASSWORD="$2"; shift 2 ;;
-    --binary) BINARY="$2"; shift 2 ;;
+    --binary) BINARY="$2"; BINARY_EXPLICIT=1; shift 2 ;;
     --with-tailscale-serve) WITH_TS_SERVE=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --uninstall) UNINSTALL=1; shift ;;
@@ -103,10 +104,22 @@ if [[ $UNINSTALL -eq 1 ]]; then
 fi
 
 # --- build unit + env ---------------------------------------------------------
-EXEC_START="${BINARY} serve --hostname ${HOSTNAME_BIND} --port ${PORT}"
+# Launch as if typed at the user's prompt: bash -c "opencode serve ..."
+# (bare command name resolved via the service PATH below, which prepends
+# ~/.opencode/bin — the same entry ~/.bashrc exports interactively.
+# A plain bash -c under systemd would NOT source .bashrc, hence the
+# explicit PATH Environment= in the unit.)
+if [[ $BINARY_EXPLICIT -eq 1 ]]; then
+  _oc_cmd="${BINARY}"
+else
+  _oc_cmd="opencode"
+fi
+OC_ARGS="serve --hostname ${HOSTNAME_BIND} --port ${PORT}"
 for origin in "${CORS_ORIGINS[@]:-}"; do
-  [[ -n "$origin" ]] && EXEC_START+=" --cors ${origin}"
+  [[ -n "$origin" ]] && OC_ARGS+=" --cors ${origin}"
 done
+EXEC_START="/bin/bash -c \"${_oc_cmd} ${OC_ARGS}\""
+SVC_PATH="${USER_HOME}/.opencode/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/snap/bin"
 
 UNIT="$(cat <<EOF
 [Unit]
@@ -120,6 +133,7 @@ User=${RUN_USER}
 Group=${USER_GROUP}
 WorkingDirectory=${USER_HOME}
 Environment=HOME=${USER_HOME}
+Environment=PATH=${SVC_PATH}
 EnvironmentFile=-${ENV_PATH}
 ExecStart=${EXEC_START}
 Restart=on-failure
