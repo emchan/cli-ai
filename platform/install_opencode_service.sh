@@ -3,9 +3,9 @@
 # automatically at boot. Default bind is localhost only (127.0.0.1);
 # for remote access use Tailscale: re-run with --hostname <tailscale-ip>
 # (binds only on the tailnet interface, not the LAN), e.g.:
-#   sudo bash platform/install-opencode-service.sh --hostname "$(tailscale ip -4 | head -1)"
+#   sudo bash platform/install_opencode_service.sh --hostname "$(tailscale ip -4 | head -1)"
 #
-#   sudo bash platform/install-opencode-service.sh [options]
+#   sudo bash platform/install_opencode_service.sh [options]
 #
 # Options:
 #   --user USER        OS user to run the service as (default: $SUDO_USER or $USER)
@@ -182,6 +182,34 @@ if [[ -n "$ENV_CONTENT" ]]; then
   chmod 600 "${ENV_PATH}"
   echo "wrote ${ENV_PATH} (0600) with OPENCODE_PASSWORD (Basic auth user: opencode)"
 fi
+
+# Sync the service password into the target user's shell environment so a
+# manually typed `opencode` (TUI/API client) can authenticate to this
+# service without manual credential handling. Without this, clients fail
+# with: "Server at http://127.0.0.1:4096 requires a password; set
+# OPENCODE_PASSWORD". Writes ~/.config/opencode/shell-env.sh (0600,
+# user-owned) sourced once from ~/.bashrc (marker-guarded, idempotent).
+sync_shell_env() {
+  local pw=""
+  if [[ -f "${ENV_PATH}" ]]; then
+    pw="$(grep '^OPENCODE_PASSWORD=' "${ENV_PATH}" 2>/dev/null | cut -d= -f2- || true)"
+  fi
+  [[ -z "$pw" ]] && return 0
+  local cfg_dir="${USER_HOME}/.config/opencode"
+  mkdir -p "${cfg_dir}"
+  ( umask 077; printf 'export OPENCODE_PASSWORD=%s\n' "$pw" > "${cfg_dir}/shell-env.sh" )
+  chown "${RUN_USER}:${USER_GROUP}" "${cfg_dir}/shell-env.sh"
+  chmod 600 "${cfg_dir}/shell-env.sh"
+  local bashrc="${USER_HOME}/.bashrc"
+  touch "${bashrc}"
+  if ! grep -q "opencode/shell-env.sh" "${bashrc}" 2>/dev/null; then
+    printf '\n# opencode service credentials (managed by install_opencode_service.sh)\n[[ -f "$HOME/.config/opencode/shell-env.sh" ]] && source "$HOME/.config/opencode/shell-env.sh"\n' >> "${bashrc}"
+    chown "${RUN_USER}:${USER_GROUP}" "${bashrc}"
+    echo "added shell-env hook to ${bashrc}"
+  fi
+  echo "synced OPENCODE_PASSWORD into ${cfg_dir}/shell-env.sh (0600) for interactive shells"
+}
+sync_shell_env
 
 if command -v systemd-analyze >/dev/null 2>&1; then
   systemd-analyze verify "${UNIT_PATH}" 2>&1 | grep -v "^$" || true
