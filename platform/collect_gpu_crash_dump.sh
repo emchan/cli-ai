@@ -17,7 +17,9 @@
 #   6. Sysfs snapshots: mem_info_*, pp_dpm_*, power_state, fw_version,
 #      gpu_metrics binary, KFD topology.
 #   7. /var/crash listing and coredumpctl output (if available).
-# Output: /tmp/amd-gpu-crash-<timestamp>/ and .tar.gz next to it.
+# Output: <repo>/logs/gpu-crash/amd-gpu-crash-<timestamp>/ and .tar.gz
+# next to it (persistent across reboots; NOT /tmp which is tmpfs).
+# Override parent dir with AMD_GPU_CRASH_OUT=<dir>.
 set -u
 
 if [[ $EUID -ne 0 ]]; then
@@ -26,10 +28,18 @@ if [[ $EUID -ne 0 ]]; then
 fi
 
 TS="$(date +%Y%m%d-%H%M%S-%N)"
-OUT="/tmp/amd-gpu-crash-${TS}"
+# Persistent output (NOT /tmp: it is tmpfs here and is lost on reboot,
+# which is exactly when you may need the dump). Override with
+# AMD_GPU_CRASH_OUT=<dir>. Default: <repo>/logs/gpu-crash/.
+SCRIPT_DIR="$(dirname "$(readlink -f "$0")")"
+OUT_PARENT="${AMD_GPU_CRASH_OUT:-${SCRIPT_DIR}/../logs/gpu-crash}"
+mkdir -p "${OUT_PARENT}"
+OUT="${OUT_PARENT}/amd-gpu-crash-${TS}"
 # Nanosecond timestamp + exclusive create: successive dumps never overwrite.
 mkdir "${OUT}" || { echo "error: ${OUT} already exists, refusing to overwrite" >&2; exit 1; }
 mkdir -p "${OUT}/sysfs" "${OUT}/debugfs" "${OUT}/kfd"
+TIMEOUTS_LOG="${OUT}/debugfs-timeouts.txt"
+echo "collector started $(date -Is) host=$(hostname)" > "${TIMEOUTS_LOG}"
 echo "collecting AMD GPU crash dump -> ${OUT}"
 
 # 1. devcoredump FIRST (reading consumes it; do not delay)
@@ -50,7 +60,7 @@ for base in /sys/kernel/debug/dri/*/; do
   for f in "${base}"*; do
     [[ -f "$f" ]] || continue
     timeout 5 cat "$f" > "${OUT}/debugfs/${name}/$(basename "$f")" 2>/dev/null \
-      || echo "WARN: timed out/failed reading $f"
+      || { echo "WARN: timed out/failed reading $f" | tee -a "${TIMEOUTS_LOG}"; }
   done
 done
 
@@ -94,9 +104,9 @@ uname -a > "${OUT}/uname.txt" 2>/dev/null || true
 cat /proc/cmdline > "${OUT}/proc-cmdline.txt" 2>/dev/null || true
 
 # 7. Package it up
-tar -czf "/tmp/amd-gpu-crash-${TS}.tar.gz" -C /tmp "amd-gpu-crash-${TS}" 2>/dev/null \
-  && echo "saved: /tmp/amd-gpu-crash-${TS}.tar.gz" \
+tar -czf "${OUT_PARENT}/amd-gpu-crash-${TS}.tar.gz" -C "${OUT_PARENT}" "amd-gpu-crash-${TS}" 2>/dev/null \
+  && echo "saved: ${OUT_PARENT}/amd-gpu-crash-${TS}.tar.gz" \
   || echo "tar failed; collected files remain in ${OUT}"
-sha256sum "/tmp/amd-gpu-crash-${TS}.tar.gz" 2>/dev/null || true
+sha256sum "${OUT_PARENT}/amd-gpu-crash-${TS}.tar.gz" 2>/dev/null || true
 echo "contents: $(find "${OUT}" -type f | wc -l) files in ${OUT}"
 echo "next: inspect devcoredump-*.bin (amdgpu register/IP state at wedge) and journal-wedge-context.log"
