@@ -1152,6 +1152,7 @@ def _quantize_transformer_memory_efficient(
             parent = getattr(parent, p)
         attr = parts[-1]
         mod = getattr(parent, attr)
+        mod.to("cpu")  # quantize on CPU first (see load_models)
         old_weight = getattr(mod, "weight", None)
         if isinstance(old_weight, torch.nn.Parameter):
             old_weight = old_weight.detach()
@@ -1732,9 +1733,14 @@ def load_models(quant_mode=None):
     # folder above; otherwise quantize in memory and precompute the result to
     # the temp folder so later runs can mmap it instead of requantizing.
     if TORCHAO_AVAILABLE and not _quant_cache_hit and quant_mode != "none":
+        # Quantize on CPU first: the transformer weights are host-resident at
+        # this point, and torchao weight-only quantization on the accelerator
+        # (notably XPU) is slow/fragile. Placement on the GPU happens later
+        # via DynamicSwap / .to(gpu).
+        transformer.to("cpu")
         set_status_stage("Quantizing transformer")
         log_execution("STAGE: Quantizing transformer")
-        print(f"Quantizing transformer to {quant_mode} (weight-only) ...", flush=True)
+        print(f"Quantizing transformer to {quant_mode} (weight-only) on CPU ...", flush=True)
 
         _partial_cache_file = (
             _quant_cache_file + ".partial.pt" if _quant_cache_file is not None else None
