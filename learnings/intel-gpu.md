@@ -88,6 +88,30 @@ compute device.
 | 16 | Silent empty dependency install | `podman exec` without `-i` copied nothing; requirements file was empty and `gradio` missing despite exit 0 | Copy with `podman cp`; reinstall verified (`gradio 3.41.2`) |
 | 17 | Runtime-logger dispatch hook crashed Fooocus on torch 2.1 | Entering a `TorchDispatchMode` inside `inference_mode` raised "Cannot set version_counter for inference tensor" | Enter the mode at thread start and skip when already in inference mode; `CLI_AI_RUNTIME_LOG=0` used for XPU probes |
 
+## Intel-specific code changes
+
+- `cli-ai-podman.sh`: pass `/dev/dri` plus host groups (`keep-groups`) in every
+  accelerator mode, so OpenVINO/XPU can reach the Intel render node.
+- Both CLIs (`packages/fooocus/fooocus-cli.py`,
+  `packages/framepack/framepack-cli.py`): accept `CLI_AI_BACKEND=xpu`/`intel`,
+  use the `https://download.pytorch.org/whl/xpu` index, and probe
+  `torch.xpu.is_available()` in environment checks.
+- Fooocus XPU path: marker `intel_extension_for_pytorch` module (with
+  `__spec__`), filled `torch.xpu.memory_stats` keys, `--attention-split` and
+  `--disable-ipex-hijack`, global math-SDPA replacement, pass-through
+  anisotropic filter, and 128x128 + Lightning-4 test size.
+- FramePack XPU path: `torch.xpu` memory helpers with `gpu=xpu:0` (import stub
+  for the CUDA-only `diffusers_helper.memory`), math SDPA, causal Conv3d via
+  Conv2d decomposition chunked to <=4 frames, smaller dummy VAE (64/128/256/256
+  channels, 1 layer/block; latent channels stay 16), `ONEDNN_VERBOSE=1` by
+  default, and reduced test defaults (`steps<=2`, `seconds<=1`).
+- Container environments (not in git): matched Intel driver set in
+  `cli-ai-intel`; `/root/xpu310` (Fooocus, Python 3.10, torch 2.9.1+xpu) and
+  `/root/xpu311` (FramePack, Python 3.11, torch 2.9.1+xpu).
+
+Verified results: Fooocus XPU test completes (~29 s, writes PNG); FramePack
+XPU test completes rc=0 and writes a valid 704x544 h264 video (37 frames).
+
 ## Recommendation
 
 Use the RTX 3060 (CUDA) or the CPU for real generation. The iGPU can run the
