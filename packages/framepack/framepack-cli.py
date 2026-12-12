@@ -684,9 +684,58 @@ def configure_attention_backend(requested):
                 def _chunked_sdpa(query, key, value, *args, **kwargs):
                     if os.environ.get("FRAMEPACK_CHUNKED_SDPA", "1") == "0":
                         return _orig_sdpa(query, key, value, *args, **kwargs)
+                    # Masked/causal attention must NOT go through the
+                    # mem-efficient (AOTriton) backend on this ROCm build:
+                    # its first call per shape returns garbage (observed:
+                    # meanabs 65 vs correct 0.80, and 100% NaN through the
+                    # VAE decoder mid-block attention), which the tiled VAE
+                    # decode then spreads into pure-black 64px tiles after
+                    # the uint8 cast in the mp4 writer. Force the math
+                    # backend for masked calls (and small unmasked ones,
+                    # where math scores are cheap). Disable with
+                    # FRAMEPACK_SDPA_MASKED_MATH=0.
+                    _attn_mask = kwargs.get("attn_mask")
+                    _is_causal = kwargs.get("is_causal", False)
+                    if os.environ.get("FRAMEPACK_SDPA_MASKED_MATH", "1") != "0" and query.is_cuda and (
+                        _attn_mask is not None or _is_causal or query.shape[-2] <= 2048
+                    ):
+                        _scale = kwargs.get("scale") or (1.0 / (query.shape[-1] ** 0.5))
+                        _heads_ok = query.shape[-3] == key.shape[-3]
+                        if (
+                            _attn_mask is not None
+                            and _attn_mask.is_floating_point()
+                            and not _is_causal
+                            and _heads_ok
+                            and not kwargs.get("dropout_p", 0)
+                            and query.shape[-2] > 8192
+                        ):
+                            # Long masked attention (e.g. untiled VAE):
+                            # query-chunked masked math, bounded memory.
+                            _outs = []
+                            for _s in range(0, query.shape[-2], 512):
+                                _qc = query[..., _s : _s + 512, :]
+                                _scores = torch.matmul(_qc, key.transpose(-1, -2)).float() * _scale
+                                if _attn_mask.dim() == 2:
+                                    _m = _attn_mask[_s : _s + 512, :]
+                                elif _attn_mask.dim() == 3:
+                                    _m = _attn_mask[:, _s : _s + 512, :]
+                                else:
+                                    _m = _attn_mask[..., _s : _s + 512, :]
+                                _scores = _scores + _m.float()
+                                _attn = torch.softmax(_scores, dim=-1).to(query.dtype)
+                                _outs.append(torch.matmul(_attn, value))
+                            return torch.cat(_outs, dim=-2)
+                        try:
+                            from torch.nn.attention import SDPBackend as _SDPBackend
+                            from torch.nn.attention import sdpa_kernel as _sdpa_kernel
+
+                            with _sdpa_kernel([_SDPBackend.MATH]):
+                                return _orig_sdpa(query, key, value, *args, **kwargs)
+                        except Exception:
+                            return _orig_sdpa(query, key, value, *args, **kwargs)
                     if (
-                        kwargs.get("attn_mask") is not None
-                        or kwargs.get("is_causal", False)
+                        _attn_mask is not None
+                        or _is_causal
                         or not query.is_cuda
                         or query.shape[-2] <= 2048
                     ):

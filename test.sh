@@ -156,7 +156,7 @@ if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != 
         HSA_OVERRIDE_GFX_VERSION="${HSA_OVERRIDE_GFX_VERSION:-11.0.3}" \
         TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL="${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-1}" \
         ROCM_PATH="${ROCM_PATH:-/opt/rocm}" \
-        LD_LIBRARY_PATH="$AOTRITON_LIB_DIR:$PWD/build-gfx1103/install/lib:/opt/rocm/lib" \
+        LD_LIBRARY_PATH="$AOTRITON_LIB_DIR:$PWD/build-gfx1103/install/lib:$PWD/build-gfx1103/src/pytorch/build/lib:/opt/rocm/lib" \
         "$PWD/build-gfx1103/torch-venv/bin/python" \
         packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4 --gpu-memory-preservation 20
   fi
