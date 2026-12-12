@@ -25,8 +25,10 @@ if [[ $EUID -ne 0 ]]; then
   exit 1
 fi
 
-TS="$(date +%Y%m%d-%H%M%S)"
+TS="$(date +%Y%m%d-%H%M%S-%N)"
 OUT="/tmp/amd-gpu-crash-${TS}"
+# Nanosecond timestamp + exclusive create: successive dumps never overwrite.
+mkdir "${OUT}" || { echo "error: ${OUT} already exists, refusing to overwrite" >&2; exit 1; }
 mkdir -p "${OUT}/sysfs" "${OUT}/debugfs" "${OUT}/kfd"
 echo "collecting AMD GPU crash dump -> ${OUT}"
 
