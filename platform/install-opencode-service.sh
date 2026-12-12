@@ -18,6 +18,12 @@
 #                      enforce this on API endpoints — treat the server as
 #                      unauthenticated regardless; see warning below)
 #   --binary PATH      opencode binary (default: auto-detect ~/.opencode/bin/opencode)
+#   --with-tailscale-serve  Also expose via Tailscale Serve (tailnet-only
+#                      HTTP proxy to 127.0.0.1:PORT (HTTPS serve needs the
+#                      Serve feature enabled in the tailnet admin console);
+#                      config persists in
+#                      tailscaled and autostarts with it at boot).
+#                      Only with localhost bind. Requires tailscaled.
 #   --dry-run          Print the unit/env that would be written; no root needed
 #   --uninstall        Disable and remove the service + env file
 #
@@ -41,6 +47,7 @@ PASSWORD=""
 BINARY=""
 DRY_RUN=0
 UNINSTALL=0
+WITH_TS_SERVE=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
@@ -50,6 +57,7 @@ while [[ $# -gt 0 ]]; do
     --cors) CORS_ORIGINS+=("$2"); shift 2 ;;
     --password) PASSWORD="$2"; shift 2 ;;
     --binary) BINARY="$2"; shift 2 ;;
+    --with-tailscale-serve) WITH_TS_SERVE=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     --uninstall) UNINSTALL=1; shift ;;
     -h|--help) sed -n '2,30p' "$0"; exit 0 ;;
@@ -137,6 +145,9 @@ if [[ $DRY_RUN -eq 1 ]]; then
     echo "${ENV_CONTENT}"
   fi
   echo "=== would run: systemctl daemon-reload && systemctl enable --now ${SVC_NAME}"
+  if [[ $WITH_TS_SERVE -eq 1 ]]; then
+    echo "=== would run: tailscale serve --bg --http=${PORT} http://127.0.0.1:${PORT}  (tailnet-only HTTP; WireGuard-encrypted, persists across reboot)"
+  fi
   exit 0
 fi
 
@@ -160,6 +171,18 @@ if command -v systemd-analyze >/dev/null 2>&1; then
 fi
 systemctl daemon-reload
 systemctl enable --now "${SVC_NAME}"
+
+if [[ $WITH_TS_SERVE -eq 1 ]]; then
+  if [[ "$HOSTNAME_BIND" != "127.0.0.1" && "$HOSTNAME_BIND" != "::1" ]]; then
+    echo "note: --with-tailscale-serve ignored (bind is ${HOSTNAME_BIND}, not localhost; serve proxies localhost backend)"
+  elif ! command -v tailscale >/dev/null 2>&1; then
+    echo "note: tailscale CLI not found; skipping Tailscale Serve setup"
+  else
+    echo "configuring Tailscale Serve: http tailnet:${PORT} -> http://127.0.0.1:${PORT}"
+    tailscale serve --bg --http="${PORT}" "http://127.0.0.1:${PORT}" || echo "WARN: tailscale serve failed (is tailscaled up and logged in?)"
+    tailscale serve status || true
+  fi
+fi
 sleep 1
 systemctl --no-pager --lines=5 status "${SVC_NAME}" || true
 
