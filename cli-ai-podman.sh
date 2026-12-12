@@ -52,6 +52,12 @@ progress() {
 
 mkdir -p "$CONFIG_DIR"
 
+# Shared Fooocus checkpoint cache: mounted at /opt/fooocus-checkpoints and
+# symlinked into the Fooocus source during provisioning (a direct mount over
+# models/checkpoints would break the CLI's clone-into-cache logic).
+FOOOCUS_CKPT_HOST="${HOME}/.cache/fooocus-src/Fooocus/models/checkpoints"
+mkdir -p "$FOOOCUS_CKPT_HOST"
+
 # Pick the accelerator (and therefore the base image) from the host GPU.
 detect_accel() {
     if [[ -n "${CLI_AI_ACCEL:-}" ]]; then
@@ -212,6 +218,7 @@ else
         -v cli-ai-apt-lists:/var/lib/apt/lists \
         -v cli-ai-pip-cache:/root/.cache/pip \
         -v cli-ai-miniforge:/opt/miniforge3 \
+        -v "$FOOOCUS_CKPT_HOST:/opt/fooocus-checkpoints" \
         -v "$CONFIG_DIR:/root/.config/opencode" \
         -w "$WORKDIR" \
         "${build_env[@]}" \
@@ -279,6 +286,16 @@ else
             bash /tmp/miniforge.sh -b -u -p /opt/miniforge3
         fi
         /opt/miniforge3/bin/conda --version || true
+        # Pre-clone Fooocus source so its checkpoint dir can be replaced by a
+        # symlink to the shared host cache mounted at /opt/fooocus-checkpoints.
+        if [[ ! -d /root/.cache/fooocus-src/Fooocus/modules ]]; then
+            mkdir -p /root/.cache/fooocus-src
+            git clone --depth 1 https://github.com/lllyasviel/Fooocus.git /root/.cache/fooocus-src/Fooocus || true
+        fi
+        if [[ -d /root/.cache/fooocus-src/Fooocus/modules ]]; then
+            rm -rf /root/.cache/fooocus-src/Fooocus/models/checkpoints
+            ln -sfn /opt/fooocus-checkpoints /root/.cache/fooocus-src/Fooocus/models/checkpoints
+        fi
     '
     progress "provisioning done"
 
