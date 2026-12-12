@@ -381,6 +381,16 @@ def _install_requirements(python):
                     check=True,
                 )
                 _ensure_torch_build(python)
+                # The torch reinstall can upgrade numpy past the pin in
+                # requirements.txt (1.26.x), breaking compiled extensions
+                # (scipy/diffusers: "numpy.dtype size changed"). Restore it.
+                try:
+                    subprocess.run(
+                        [python, "-m", "pip", "install", "--quiet", "numpy==1.26.2"],
+                        check=True,
+                    )
+                except Exception:
+                    pass
             except Exception as e:
                 print(f"pip install failed: {e}", flush=True)
             return
