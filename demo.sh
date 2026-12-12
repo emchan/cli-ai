@@ -31,6 +31,12 @@ if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != 
   # Higher preservation keeps fewer DynamicSwap weights resident, avoiding
   # allocator/VA exhaustion failures during sampling on this APU.
   EXTRA_ARGS+=(--gpu-memory-preservation 20)
+  # torchao 0.14.1 is the newest version compatible with diffusers 0.33.1
+  # (0.15+ lacks prototype._nf4tensor_api, 0.17+ breaks diffusers imports),
+  # and it has no NF4 config; int4 weight-only is the available 4-bit mode.
+  # Without quantization the bf16 transformer (~26GB) makes sampling
+  # step-0 allocation failures nearly certain on this APU.
+  EXTRA_ARGS+=(--quantization int4)
 fi
 
 [ -f beach.png ] || "$PY" packages/fooocus/fooocus-cli.py "idyllic beach scape with roaring waves and a lighthouse" --output beach.png
