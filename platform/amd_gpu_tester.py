@@ -17,6 +17,28 @@ Sections (each reports PASS / FAIL / SKIP):
   8. Vulkan compute         - compiles vulkan_compute.comp with
                               glslangValidator and runs
                               vulkan_compute_test.cpp (dispatch + verify)
+  9. GPU state              - sysfs DPM/memory state, devcoredump
+                              presence, debugfs firmware info (root
+                              where required), KFD topology,
+                              /var/crash files; also snapshotted
+                              before/after the generation-pattern
+                              section.
+ 10. Generation pattern     - reproduces the demo failure pattern:
+                              per step: CPU->GPU weight transfers
+                              (DynamicSwap-style), large GEMM
+                              (17226x3072x3072), RMSNorm pow/mean,
+                              masked SDPA (mem-efficient, seq 5120),
+                              large conv2d (544x704), empty_cache.
+                              Then a child process running the same
+                              loop is SIGKILLed mid-work (the MES
+                              REMOVE_QUEUE wedge trigger suspected
+                              from journal analysis); reports launch
+                              failures, journal reset delta, and
+                              post-kill kernel health. WARNING: this
+                              section intentionally stresses the GPU
+                              into the wedging regime; expect FAIL
+                              while the bug is present. Host only
+                              for the reset-delta part.
 
 Usage:
   # on host, with built torch venv:
@@ -77,6 +99,158 @@ def journal_resets(since="today"):
     last = begins[-1][:19] if begins else "-"
     detail = f"resets_today={len(begins)} mes_remove_queue_failures={len(mes)} first={first} last={last}"
     return len(begins), detail
+
+
+
+def _read_text(path, limit=65536):
+    try:
+        with open(path, "rb") as f:
+            data = f.read(limit)
+        return data.decode(errors="replace").strip()
+    except OSError:
+        return None
+
+
+def gpu_state_snapshot():
+    """Collect readable AMD GPU state (sysfs/KFD/debugfs/devcoredump presence).
+
+    Never reads devcoredump/data content (reading consumes the dump);
+    only stats it. Debugfs register/firmware dumps are root-only on
+    most kernels — failures there are reported with the sudo command
+    needed, not treated as tester errors.
+    """
+    import glob as _glob
+
+    snap = {"sysfs": {}, "kfd": {}, "debugfs": {}, "crash_files": []}
+    cards = sorted(
+        c for c in _glob.glob("/sys/class/drm/card[0-9]*")
+        if os.path.isdir(os.path.join(c, "device"))
+    )
+    snap["cards"] = [os.path.basename(c) for c in cards]
+    fields = [
+        "mem_info_gtt_total", "mem_info_gtt_used",
+        "mem_info_vis_vram_total", "mem_info_vis_vram_used",
+        "power_state", "fw_version", "gpu_busy_percent",
+        "pp_dpm_sclk", "pp_dpm_mclk", "pp_dpm_fclk", "pp_dpm_state",
+        "pp_cur_state",
+    ]
+    snap["devcoredump_exists"] = False
+    snap["devcoredump_path"] = None
+    snap["devcoredump_size"] = None
+    for card in cards:
+        dev = os.path.join(card, "device")
+        vals = {}
+        for fname in fields:
+            v = _read_text(os.path.join(dev, fname), 4096)
+            if v:
+                vals[fname] = v[:300]
+        snap["sysfs"][os.path.basename(card)] = vals
+        dc_dir = os.path.join(dev, "devcoredump")
+        if os.path.isdir(dc_dir):
+            snap["devcoredump_exists"] = True
+            snap["devcoredump_path"] = os.path.join(dc_dir, "data")
+            try:
+                snap["devcoredump_size"] = os.path.getsize(snap["devcoredump_path"])
+            except OSError:
+                snap["devcoredump_size"] = None
+        ras = os.path.join(dev, "ras")
+        if os.path.isdir(ras):
+            snap["ras_dir"] = ras
+            for fn in sorted(os.listdir(ras))[:10]:
+                v = _read_text(os.path.join(ras, fn), 2048)
+                if v:
+                    snap.setdefault("ras", {})[fn] = v[:200]
+    # debugfs: /sys/kernel/debug/dri/<pci>/amdgpu_* (usually root-only)
+    try:
+        entries = os.listdir("/sys/kernel/debug/dri")
+        snap["debugfs"]["entries"] = entries[:10]
+        for ent in entries:
+            base = os.path.join("/sys/kernel/debug/dri", ent)
+            if not os.path.isdir(base):
+                continue
+            for fname in ("amdgpu_fw_info", "amdgpu_pm_info"):
+                v = _read_text(os.path.join(base, fname), 16384)
+                if v:
+                    keep = [
+                        ln for ln in v.splitlines()
+                        if any(k in ln for k in ("MES", "PSP", "GFX", "SDMA", "VCN", "JPEG", "fw", "FW", "version"))
+                    ][:25]
+                    snap["debugfs"][ent + "/" + fname] = keep
+    except PermissionError:
+        snap["debugfs"]["error"] = "permission denied reading /sys/kernel/debug/dri (need root, see sudo hints in report)"
+    except OSError as e:
+        snap["debugfs"]["error"] = str(e)
+    # KFD topology (readable unprivileged)
+    try:
+        for nd in sorted(os.listdir("/sys/class/kfd/kfd/topology/nodes")):
+            props = _read_text(os.path.join("/sys/class/kfd/kfd/topology/nodes", nd, "properties"), 8192)
+            if props:
+                d = {}
+                for line in props.splitlines():
+                    parts = line.rsplit(None, 1)
+                    if len(parts) == 2:
+                        d[parts[0]] = parts[1]
+                snap["kfd"][nd] = {
+                    k: d.get(k) for k in (
+                        "simd_count", "gfx_target_version", "max_waves_per_simd",
+                        "lds_size_in_kb", "gds_size_in_kb", "num_gws",
+                        "vendor_id", "device_id", "wave_front_size",
+                    )
+                }
+    except OSError:
+        pass
+    # apport crash files (metadata only)
+    try:
+        for fn in sorted(os.listdir("/var/crash")):
+            pp = os.path.join("/var/crash", fn)
+            try:
+                sz = os.path.getsize(pp)
+            except OSError:
+                sz = -1
+            snap["crash_files"].append((fn, sz))
+    except OSError:
+        pass
+    return snap
+
+
+def section_gpu_state(label="gpu-state"):
+    snap = gpu_state_snapshot()
+    parts = []
+    for card, vals in snap.get("sysfs", {}).items():
+        for k, v in vals.items():
+            parts.append(f"{card}/{k}={v}")
+    if snap.get("kfd"):
+        parts.append(f"kfd={snap['kfd']}")
+    if snap.get("ras"):
+        parts.append(f"ras={snap['ras']}")
+    if snap.get("crash_files"):
+        parts.append(f"/var/crash={snap['crash_files'][:4]}")
+    dbg_keys = [k for k in snap.get("debugfs", {}) if k not in ("error", "entries")]
+    if dbg_keys:
+        parts.append("debugfs=" + str({k: snap["debugfs"][k] for k in dbg_keys})[:500])
+    elif "error" in snap.get("debugfs", {}):
+        parts.append(
+            "debugfs: " + snap["debugfs"]["error"]
+            + " | sudo ls /sys/kernel/debug/dri/<pci>/ ; sudo cat /sys/kernel/debug/dri/<pci>/amdgpu_fw_info"
+        )
+    # Surface debugfs/root hints first so truncation cannot hide them.
+    _dbg = [x for x in parts if x.startswith("debugfs")]
+    parts = _dbg + [x for x in parts if not x.startswith("debugfs")]
+    status = "PASS"
+    detail = "; ".join(parts)[:900]
+    if snap.get("devcoredump_exists"):
+        dc_note = (
+            f"DEVCOREDUMP PRESENT at {snap.get('devcoredump_path')} "
+            f"size={snap.get('devcoredump_size')} — copy ASAP (reading consumes it): "
+            f"sudo cp {snap.get('devcoredump_path')} /tmp/devcoredump.bin"
+        )
+        detail = dc_note + ("; " + detail if detail else "")
+        status = "FAIL"
+    if _in_container():
+        status = "SKIP" if status == "PASS" else status
+        detail = ("in-container snapshot (host sysfs visible; journal/debugfs limited) " + detail)[:900]
+    report(label, status, detail)
+    return snap
 
 
 def section_system():
@@ -310,6 +484,196 @@ def section_torch():
     report(name, "FAIL" if bad else "PASS", detail)
 
 
+def _gen_workload_step(torch, F, step, sdpa_state):
+    """One generation-like step. Returns op name on failure, else None via exception tagging."""
+    # DynamicSwap-style weight transfers: many CPU-resident bf16
+    # weights swapped to GPU and used, per step (real generation
+    # swaps ~60 transformer blocks per diffusion step).
+    x = torch.randn(17226, 3072, device="cuda", dtype=torch.bfloat16)
+    for _b in range(32):
+        w = torch.randn(3072, 3072, dtype=torch.bfloat16).cuda()
+        y = x @ w
+        del w, y
+    torch.cuda.synchronize()
+    # RMSNorm pow/mean (dit_common hot path where launch failures surfaced)
+    _ = x.float().pow(2).mean(-1, keepdim=True)
+    torch.cuda.synchronize()
+    # Masked SDPA, mem-efficient backend, seq=5120 head_dim=512 (VAE mid-attn shape)
+    if sdpa_state["q"] is None:
+        torch.manual_seed(1)
+        sdpa_state["q"] = torch.randn(1, 1, 5120, 512, device="cuda", dtype=torch.float16)
+        idx = torch.arange(1, 6, device="cuda").repeat_interleave(1024)
+        mx, my = torch.meshgrid(idx, idx, indexing="xy")
+        sdpa_state["mask"] = torch.where(mx <= my, 0, -float("inf")).to(torch.float16).unsqueeze(0)
+    q = sdpa_state["q"]
+    _ = F.scaled_dot_product_attention(q, q, q, attn_mask=sdpa_state["mask"])
+    torch.cuda.synchronize()
+    # Large conv2d at VAE-decoder final resolution
+    c = F.conv2d(
+        torch.randn(17, 128, 544, 704, device="cuda", dtype=torch.bfloat16) * 0.1,
+        torch.randn(3, 128, 3, 3, device="cuda", dtype=torch.bfloat16) * 0.01,
+        padding=1,
+    )
+    torch.cuda.synchronize()
+    torch.cuda.empty_cache()
+    del x
+
+
+def section_generation_pattern():
+    name = "generation-pattern"
+    if args_skip_generation:
+        report(name, "SKIP", "--skip-generation-pattern")
+        return
+    try:
+        import torch
+        import torch.nn.functional as F
+    except Exception:
+        report(name, "SKIP", "torch not importable (needs built venv python)")
+        return
+    if not torch.cuda.is_available():
+        report(name, "SKIP", "torch.cuda unavailable")
+        return
+    # Enable mem-efficient SDPA (the backend generation uses for masked attn)
+    try:
+        torch.backends.cuda.enable_mem_efficient_sdp(True)
+        torch.backends.cuda.enable_math_sdp(True)
+        torch.backends.cuda.enable_flash_sdp(False)
+    except Exception:
+        pass
+
+    before, _ = journal_resets()
+    snap_before = gpu_state_snapshot()
+    steps = args_gen_steps
+    fail_info = ""
+    sdpa_state = {"q": None, "mask": None}
+    # Hold ~16 GiB of GPU (GTT) allocations for the whole section,
+    # mimicking preserved DynamicSwap transformer weights resident
+    # during sampling; per-step allocations then churn in the
+    # remaining fragmented space, as at real step 0.
+    held = []
+    try:
+        for _h in range(args_gen_hold_gb):
+            held.append(torch.empty(1024 * 1024 * 1024, device="cuda", dtype=torch.uint8))
+    except Exception as e:
+        fail_info = f"hold-alloc: {type(e).__name__}: {str(e)[:160]}"
+        held = []
+    t0 = time.time()
+    for step in range(steps):
+        try:
+            if held:
+                _ = held[step % len(held)].sum()
+            _gen_workload_step(torch, F, step, sdpa_state)
+        except Exception as e:
+            fail_info = f"in-process step{step}: {type(e).__name__}: {str(e)[:160]}"
+            break
+    inproc_ok = not fail_info
+    print(f"  generation-pattern in-process: {'OK' if inproc_ok else fail_info} ({time.time()-t0:.1f}s, {steps} steps)", flush=True)
+
+    # Child-kill phase: spawn a subprocess looping the same workload,
+    # SIGKILL it mid-flight (the suspected MES REMOVE_QUEUE trigger),
+    # then probe kernel health in this process.
+    kill_info = ""
+    resets_during_kill = None
+    if not _in_container():
+        child_src = _gen_child_source()
+        with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, dir="/tmp") as f:
+            f.write(child_src)
+            child_path = f.name
+        before_kill, _ = journal_resets()
+        proc = subprocess.Popen([sys.executable, child_path], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        time.sleep(args_gen_kill_delay)
+        try:
+            proc.kill()  # SIGKILL with kernels queued — the wedge trigger
+        except Exception:
+            pass
+        try:
+            proc.wait(timeout=30)
+        except Exception:
+            pass
+        time.sleep(3)  # let any reset complete
+        after_kill, _ = journal_resets()
+        if before_kill is not None and after_kill is not None:
+            resets_during_kill = after_kill - before_kill
+        # post-kill health probe in this process
+        health = "ok"
+        try:
+            a = torch.randn(512, 512, device="cuda")
+            _ = a @ a
+            torch.cuda.synchronize()
+            big = torch.randn(17226, 3072, device="cuda", dtype=torch.bfloat16)
+            w2 = torch.randn(3072, 3072, device="cuda", dtype=torch.bfloat16)
+            _ = big @ w2
+            torch.cuda.synchronize()
+            del a, big, w2
+        except Exception as e:
+            health = f"{type(e).__name__}: {str(e)[:160]}"
+        kill_info = (f"child SIGKILL after {args_gen_kill_delay}s; resets_during_kill={resets_during_kill}; "
+                     f"post-kill health={'OK' if health == 'ok' else health}")
+        print(f"  generation-pattern kill phase: {kill_info}", flush=True)
+        try:
+            os.unlink(child_path)
+        except OSError:
+            pass
+    else:
+        kill_info = "kill phase skipped in-container (no host journal)"
+
+    del held
+    try:
+        torch.cuda.empty_cache()
+    except Exception:
+        pass
+    after, _ = journal_resets()
+    delta = (after - before) if (before is not None and after is not None) else None
+    detail_parts = []
+    if not inproc_ok:
+        detail_parts.append(fail_info)
+    else:
+        detail_parts.append(f"in-process {steps} steps OK")
+    detail_parts.append(kill_info)
+    detail_parts.append(f"gpu_resets_total={delta if delta is not None else 'unknown(in-container)'}")
+    failed = (not inproc_ok) or (resets_during_kill or 0) > 0 or (delta or 0) > 0
+    # post-kill health failure also counts (encoded in kill_info when in-process probe failed)
+    if "post-kill health=OK" not in kill_info and not _in_container():
+        failed = True
+    snap_after = gpu_state_snapshot()
+    detail_parts.append(
+        f"devcoredump_before={snap_before.get('devcoredump_exists')} "
+        f"devcoredump_after={snap_after.get('devcoredump_exists')}"
+        + (f" path_after={snap_after.get('devcoredump_path')} size={snap_after.get('devcoredump_size')}" if snap_after.get("devcoredump_exists") else "")
+    )
+    if snap_after.get("devcoredump_exists") and not snap_before.get("devcoredump_exists"):
+        failed = True
+    report(name, "FAIL" if failed else "PASS", "; ".join(detail_parts)[:900])
+
+
+def _gen_child_source():
+    return (
+        "import torch, torch.nn.functional as F, time, sys\n"
+        "torch.backends.cuda.enable_mem_efficient_sdp(True)\n"
+        "torch.backends.cuda.enable_math_sdp(True)\n"
+        "sd={'q':None,'mask':None}\n"
+        "held=[torch.empty(1024*1024*1024,device='cuda',dtype=torch.uint8) for _ in range(16)]\n"
+        "step=0\n"
+        "while True:\n"
+        "    _=held[step%len(held)].sum(); torch.cuda.synchronize()\n"
+        "    x=torch.randn(17226,3072,device='cuda',dtype=torch.bfloat16)\n"
+        "    for _b in range(32):\n"
+        "        w=torch.randn(3072,3072,dtype=torch.bfloat16).cuda(); y=x@w; del w,y\n"
+        "    torch.cuda.synchronize()\n"
+        "    _=x.float().pow(2).mean(-1,keepdim=True); torch.cuda.synchronize()\n"
+        "    if sd['q'] is None:\n"
+        "        sd['q']=torch.randn(1,1,5120,512,device='cuda',dtype=torch.float16)\n"
+        "        idx=torch.arange(1,6,device='cuda').repeat_interleave(1024)\n"
+        "        mx,my=torch.meshgrid(idx,idx,indexing='xy')\n"
+        "        sd['mask']=torch.where(mx<=my,0,-float('inf')).to(torch.float16).unsqueeze(0)\n"
+        "    q=sd['q']; _=F.scaled_dot_product_attention(q,q,q,attn_mask=sd['mask']); torch.cuda.synchronize()\n"
+        "    c=F.conv2d(torch.randn(17,128,544,704,device='cuda',dtype=torch.bfloat16)*0.1, torch.randn(3,128,3,3,device='cuda',dtype=torch.bfloat16)*0.01, padding=1)\n"
+        "    torch.cuda.synchronize(); torch.cuda.empty_cache()\n"
+        "    del x,c; step+=1\n"
+        "    print(f'child step {step} ok',flush=True)\n"
+    )
+
+
 def section_stress():
     name = "stress-reset-delta"
     if args_stress_iters <= 0:
@@ -337,6 +701,11 @@ def section_stress():
             print(f"  stress iter{i} FAIL {type(e).__name__}: {str(e)[:200]}", flush=True)
             fails += 1
             break
+    del held
+    try:
+        torch.cuda.empty_cache()
+    except Exception:
+        pass
     after, _ = journal_resets()
     delta = (after - before) if (before is not None and after is not None) else None
     detail = f"iters={args_stress_iters} kernel_fails={fails} gpu_resets_during={delta if delta is not None else 'unknown(in-container)'}"
@@ -351,12 +720,21 @@ def main():
     ap.add_argument("--stress-iters", type=int, default=20)
     ap.add_argument("--install-vulkan-deps", action="store_true",
                     help="apt-install Vulkan toolkit (vulkan-tools, mesa ICDs, libvulkan-dev, glslang-tools) if missing")
+    ap.add_argument("--skip-generation-pattern", action="store_true")
+    ap.add_argument("--gpu-state-only", action="store_true", help="only run system/journal/gpu-state sections")
+    ap.add_argument("--gen-steps", type=int, default=10, help="in-process generation-pattern steps (default 10)")
+    ap.add_argument("--gen-kill-delay", type=int, default=60, help="seconds before SIGKILLing the pattern child (default 60)")
+    ap.add_argument("--gen-hold-gb", type=int, default=16, help="GiB GPU memory held during pattern steps (default 16)")
     ap.add_argument("--json-out", default="")
     a = ap.parse_args()
     args_skip_hip = a.skip_hip
     args_skip_torch = a.skip_torch
     args_stress_iters = a.stress_iters
     globals()["args_install_vulkan_deps"] = a.install_vulkan_deps
+    globals()["args_skip_generation"] = a.skip_generation_pattern
+    globals()["args_gen_steps"] = a.gen_steps
+    globals()["args_gen_kill_delay"] = a.gen_kill_delay
+    globals()["args_gen_hold_gb"] = a.gen_hold_gb
 
     print("=" * 70)
     print("AMD GPU TESTER — gfx1103 / Radeon 780M")
@@ -364,11 +742,20 @@ def main():
     t0 = time.time()
     section_system()
     section_journal()
+    section_gpu_state()
+    if a.gpu_state_only:
+        print("=" * 70)
+        npass = sum(1 for _, s2, _ in RESULTS if s2 == "PASS")
+        nfail = sum(1 for _, s2, _ in RESULTS if s2 == "FAIL")
+        nskip = sum(1 for _, s2, _ in RESULTS if s2 == "SKIP")
+        print(f"SUMMARY: PASS={npass} FAIL={nfail} SKIP={nskip} elapsed={time.time()-t0:.1f}s")
+        return 1 if nfail else 0
     section_vulkan()
     section_vulkan_compute()
     section_hip()
     section_torch()
     section_stress()
+    section_generation_pattern()
     print("=" * 70)
     npass = sum(1 for _, s, _ in RESULTS if s == "PASS")
     nfail = sum(1 for _, s, _ in RESULTS if s == "FAIL")
@@ -384,6 +771,10 @@ args_skip_hip = False
 args_skip_torch = False
 args_stress_iters = 20
 args_install_vulkan_deps = False
+args_skip_generation = False
+args_gen_steps = 10
+args_gen_kill_delay = 60
+args_gen_hold_gb = 16
 
 if __name__ == "__main__":
     sys.exit(main())
