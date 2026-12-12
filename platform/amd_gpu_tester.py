@@ -169,7 +169,10 @@ def gpu_state_snapshot():
             if not os.path.isdir(base):
                 continue
             for fname in ("amdgpu_fw_info", "amdgpu_pm_info"):
-                v = _read_text(os.path.join(base, fname), 16384)
+                # debugfs reads can block indefinitely on this kernel/GPU
+                # (observed 2026-12-12) — always go through timeout(1).
+                _rc, _out = run(["timeout", "3", "cat", os.path.join(base, fname)], timeout=10)
+                v = _out if _rc == 0 else None
                 if v:
                     keep = [
                         ln for ln in v.splitlines()

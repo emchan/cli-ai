@@ -7,9 +7,10 @@
 # Collects, in order:
 #   1. amdgpu devcoredump (/sys/class/drm/card*/device/devcoredump/data)
 #      — copied FIRST because reading it consumes/clears the dump.
-#   2. debugfs dumps under /sys/kernel/debug/dri/<pci>/ (firmware info,
-#      PM info, VRAM/GTT info, register and ring dumps where present),
-#      each read with a 5s timeout so a wedged GPU cannot hang the script.
+#   2. debugfs dumps — OPT-IN ONLY (--debugfs <file>...): on kernel
+#      7.0.0-44/gfx1103, reading amdgpu debugfs files blocks even on an
+#      idle fresh-boot GPU (observed 2026-12-12: every file timed out
+#      and the system hung, requiring reboot). Default: skipped.
 #   3. Kernel journal (full boot + today) and extracted wedge context
 #      (MES REMOVE_QUEUE failures, GPU reset sequences).
 #   4. Full dmesg.
@@ -21,6 +22,15 @@
 # next to it (persistent across reboots; NOT /tmp which is tmpfs).
 # Override parent dir with AMD_GPU_CRASH_OUT=<dir>.
 set -u
+
+DEBUGFS_FILES=()
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --debugfs) shift; while [[ $# -gt 0 && "$1" != --* ]]; do DEBUGFS_FILES+=("$1"); shift; done ;;
+    -h|--help) sed -n '2,25p' "$0"; exit 0 ;;
+    *) echo "error: unknown argument: $1" >&2; exit 2 ;;
+  esac
+done
 
 if [[ $EUID -ne 0 ]]; then
   echo "error: must run as root: sudo $0" >&2
@@ -52,17 +62,32 @@ for d in /sys/class/drm/card*/device/devcoredump/data; do
 done
 [[ -e "${OUT}"/devcoredump-*.bin ]] || echo "no devcoredump present (it only exists briefly after a reset, before being consumed)"
 
-# 2. debugfs (/sys/kernel/debug/dri/<pci>/*) — per-file timeout guards
-for base in /sys/kernel/debug/dri/*/; do
-  [[ -d "$base" ]] || continue
-  name="$(basename "$base")"
-  mkdir -p "${OUT}/debugfs/${name}"
-  for f in "${base}"*; do
-    [[ -f "$f" ]] || continue
-    timeout 5 cat "$f" > "${OUT}/debugfs/${name}/$(basename "$f")" 2>/dev/null \
-      || { echo "WARN: timed out/failed reading $f" | tee -a "${TIMEOUTS_LOG}"; }
+# 2. debugfs — OPT-IN ONLY. Full sweeps hang this kernel/GPU (see header):
+#    read only explicitly requested files, 2s timeout each, and STOP the
+#    whole debugfs phase on the first timeout (a timed-out read leaves a
+#    kernel thread blocked on GPU locks; further reads only pile up).
+if [[ ${#DEBUGFS_FILES[@]} -eq 0 ]]; then
+  echo "debugfs: skipped (pass --debugfs <file>... to opt in; full sweeps hang 7.0.0-44/gfx1103)" | tee -a "${TIMEOUTS_LOG}"
+else
+  stop_debugfs=0
+  for base in /sys/kernel/debug/dri/*/; do
+    [[ -d "$base" ]] || continue
+    [[ $stop_debugfs -eq 1 ]] && break
+    name="$(basename "$base")"
+    mkdir -p "${OUT}/debugfs/${name}"
+    for fname in "${DEBUGFS_FILES[@]}"; do
+      f="${base}${fname}"
+      [[ -e "$f" ]] || continue
+      if timeout 2 cat "$f" > "${OUT}/debugfs/${name}/${fname}" 2>/dev/null; then
+        echo "debugfs ok: $f" >> "${TIMEOUTS_LOG}"
+      else
+        echo "WARN: timed out/failed reading $f (stopping debugfs phase)" | tee -a "${TIMEOUTS_LOG}"
+        stop_debugfs=1
+        break
+      fi
+    done
   done
-done
+fi
 
 # 3. Kernel journal: full boot log + wedge-focused extracts
 journalctl -k -b 0 --no-pager > "${OUT}/journal-kernel-boot0.log" 2>/dev/null || true
