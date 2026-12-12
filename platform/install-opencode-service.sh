@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Install/update the OpenCode server as a systemd service that starts
-# automatically at boot, in REMOTE mode (bound to all interfaces by
-# default so it can be reached from other machines on the LAN).
+# automatically at boot. Default bind is localhost only (127.0.0.1);
+# for remote access use Tailscale: re-run with --hostname <tailscale-ip>
+# (binds only on the tailnet interface, not the LAN), e.g.:
+#   sudo bash platform/install-opencode-service.sh --hostname "$(tailscale ip -4 | head -1)"
 #
 #   sudo bash platform/install-opencode-service.sh [options]
 #
@@ -19,10 +21,11 @@
 #   --dry-run          Print the unit/env that would be written; no root needed
 #   --uninstall        Disable and remove the service + env file
 #
-# Security warning: with --hostname 0.0.0.0 anyone on the LAN can reach
-# this server and drive the agent (including shell commands) with no
-# authentication in this build. Prefer a trusted LAN/VPN (e.g. Tailscale)
-# or an SSH tunnel (-L 4096:127.0.0.1:4096 host) with --hostname 127.0.0.1.
+# Security warning: binding beyond localhost/tailnet (e.g. 0.0.0.0)
+# exposes this server to anyone who can reach the port, and this build
+# has NO working authentication (see verified note below), so anyone
+# reaching it can drive the agent including shell commands. Localhost
+# + Tailscale binding (or an SSH tunnel) keeps it to your tailnet only.
 set -euo pipefail
 
 SVC_NAME="opencode.service"
@@ -31,7 +34,7 @@ ENV_DIR="/etc/opencode"
 ENV_PATH="${ENV_DIR}/opencode.env"
 
 RUN_USER="${SUDO_USER:-${USER:-}}"
-HOSTNAME_BIND="0.0.0.0"
+HOSTNAME_BIND="127.0.0.1"
 PORT="4096"
 CORS_ORIGINS=()
 PASSWORD=""
@@ -99,7 +102,7 @@ done
 
 UNIT="$(cat <<EOF
 [Unit]
-Description=OpenCode Server (v2 API / web, remote mode)
+Description=OpenCode Server (v2 API / web)
 After=network-online.target
 Wants=network-online.target
 
@@ -161,14 +164,27 @@ sleep 1
 systemctl --no-pager --lines=5 status "${SVC_NAME}" || true
 
 LAN_IP="$(hostname -I 2>/dev/null | awk '{print $1}')"
+TS_IP=""
+if command -v tailscale >/dev/null 2>&1; then
+  TS_IP="$(tailscale ip -4 2>/dev/null | head -n 1 || true)"
+fi
 echo
-echo "opencode service installed (remote mode: bind ${HOSTNAME_BIND}:${PORT})"
+echo "opencode service installed (bind ${HOSTNAME_BIND}:${PORT})"
 echo "  local:  http://127.0.0.1:${PORT}"
-[[ -n "$LAN_IP" && "$HOSTNAME_BIND" != "127.0.0.1" ]] && echo "  remote: http://${LAN_IP}:${PORT}  (anyone on this LAN can connect)"
-if [[ "$HOSTNAME_BIND" != "127.0.0.1" && "$HOSTNAME_BIND" != "::1" ]]; then
-  echo "WARNING: no working authentication in opencode v2.5.1 (verified 2026-12-12:"
+if [[ -n "$TS_IP" && "$HOSTNAME_BIND" == "$TS_IP" ]]; then
+  echo "  tailnet: http://${TS_IP}:${PORT}  (bound only on the Tailscale interface)"
+elif [[ -n "$TS_IP" ]]; then
+  echo "  tailscale IP: ${TS_IP} — for tailnet-only remote access re-run with:"
+  echo "    sudo bash $0 --hostname ${TS_IP} --port ${PORT}   # binds only on tailnet, not LAN"
+fi
+if [[ "$HOSTNAME_BIND" != "127.0.0.1" && "$HOSTNAME_BIND" != "::1" && "$HOSTNAME_BIND" != "$TS_IP" ]]; then
+  echo "WARNING: bind address ${HOSTNAME_BIND} is beyond localhost/tailnet."
+  echo "  No working authentication in opencode v2.5.1 (verified 2026-12-12:"
   echo "  OPENCODE_SERVER_PASSWORD is ignored; /session etc. return 200 unauthenticated)."
   echo "  Anyone who can reach this port can drive the agent, including shell commands."
-  echo "  Prefer Tailscale/VPN, a firewall rule, --hostname 127.0.0.1 + SSH tunnel, or --cors restrictions."
+  echo "  Prefer --hostname 127.0.0.1 (local + SSH tunnel) or --hostname <tailscale-ip> (tailnet only)."
+elif [[ "$HOSTNAME_BIND" == "$TS_IP" && -n "$TS_IP" ]]; then
+  echo "Note: bound to Tailscale interface only (WireGuard-encrypted tailnet), but still"
+  echo "  unauthenticated within the tailnet (OPENCODE_SERVER_PASSWORD unenforced in v2.5.1)."
 fi
 echo "logs: journalctl -u ${SVC_NAME} -f"
