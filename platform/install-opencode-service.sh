@@ -14,9 +14,9 @@
 #   --port PORT        Listen port (default: 4096)
 #   --cors ORIGIN      Extra allowed CORS origin, repeatable
 #   --password PASS    Set OPENCODE_SERVER_PASSWORD/USERNAME env for the service
-#                      (NOTE: verified 2026-12-12 that opencode v2.5.1 does NOT
-#                      enforce this on API endpoints — treat the server as
-#                      unauthenticated regardless; see warning below)
+#                      Verified on v2.5.1: OPENCODE_PASSWORD enables HTTP
+#                      Basic auth (user "opencode"); the *_SERVER_* name
+#                      alone is ignored. See warning below.
 #   --binary PATH      opencode binary (default: auto-detect ~/.opencode/bin/opencode)
 #   --with-tailscale-serve  Also expose via Tailscale Serve (tailnet-only
 #                      HTTP proxy to 127.0.0.1:PORT (HTTPS serve needs the
@@ -134,7 +134,10 @@ EOF
 
 ENV_CONTENT=""
 if [[ -n "$PASSWORD" ]]; then
-  ENV_CONTENT="$(printf 'OPENCODE_SERVER_USERNAME=opencode\nOPENCODE_SERVER_PASSWORD=%s\n' "$PASSWORD")"
+  # Verified on opencode v2.5.1: the server enforces HTTP Basic auth
+  # (username "opencode") against OPENCODE_PASSWORD. The older
+  # OPENCODE_SERVER_PASSWORD name alone is ignored for API auth.
+  ENV_CONTENT="$(printf 'OPENCODE_PASSWORD=%s\nOPENCODE_SERVER_PASSWORD=%s\n' "$PASSWORD" "$PASSWORD")"
 fi
 
 if [[ $DRY_RUN -eq 1 ]]; then
@@ -163,7 +166,7 @@ if [[ -n "$ENV_CONTENT" ]]; then
   mkdir -p "${ENV_DIR}"
   ( umask 077; printf '%s\n' "${ENV_CONTENT}" > "${ENV_PATH}" )
   chmod 600 "${ENV_PATH}"
-  echo "wrote ${ENV_PATH} (0600) with OPENCODE_SERVER_* (note: may not be enforced by this build)"
+  echo "wrote ${ENV_PATH} (0600) with OPENCODE_PASSWORD (Basic auth user: opencode)"
 fi
 
 if command -v systemd-analyze >/dev/null 2>&1; then
