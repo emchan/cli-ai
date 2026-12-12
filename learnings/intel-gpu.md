@@ -143,6 +143,32 @@ compute device.
 Verified results: Fooocus XPU test completes (~29 s, writes PNG); FramePack
 XPU test completes rc=0 and writes a valid 704x544 h264 video (37 frames).
 
+## Backend isolation (no conflicts with CUDA/ROCm/TPU/CPU)
+
+All XPU changes in `fooocus-cli.py`/`framepack-cli.py` are gated on
+`BACKEND == "xpu"` (12 gates in the `rocm..inteligpu` diff: 235 insertions,
+3 deletions — the deletions are only the dummy-VAE config lines, replaced by
+variables that default to the full-size config for non-XPU backends). Since
+`BACKEND` is a single value, the paths are mutually exclusive:
+
+- CUDA: Fooocus flags take the first `cuda` branch; FramePack takes the
+  original `else` memory import. Import-time patches (IPEX marker, memory
+  stats wrapper, SDPA replacement, anisotropic pass-through) never execute.
+- TPU: Fooocus checks TPU before XPU; `_requirements_file()` still returns
+  `()` for TPU. FramePack TPU falls through to the original import, unchanged.
+- ROCm/CPU: XPU index/probe/override entries are additive; existing entries
+  and fallbacks are unchanged.
+
+Caveats (XPU only): forcing `CLI_AI_BACKEND=xpu` on a CUDA/TPU machine makes
+the bootstrap reinstall torch from the XPU index (by design); the IPEX marker
+module is registered only on XPU; `ONEDNN_VERBOSE=1` is set by default only in
+FramePack's XPU branch (override with `ONEDNN_VERBOSE=0`); Fooocus has no
+explicit `xpu` requirements entry, so it falls back to
+`requirements_rocm.txt` (unpinned torch) with the XPU index, after which
+`_ensure_torch_build()` installs the XPU build. The SDPA/Conv3d monkeypatches
+are process-global but installed only in XPU processes, and the Conv3d patch
+falls back to the original forward for non-XPU tensors.
+
 ## Recommendation
 
 Use the RTX 3060 (CUDA) or the CPU for real generation. The iGPU can run the
