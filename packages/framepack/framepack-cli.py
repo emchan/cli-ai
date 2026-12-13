@@ -2050,6 +2050,12 @@ def load_models(quant_mode=None):
                 return _NF4_WEIGHT_ONLY_CONFIG()
             if mode == "int4":
                 return _IntxCfg(weight_dtype=torch.int4)
+            if mode == "int8":
+                return _IntxCfg(weight_dtype=torch.int8)
+            if mode == "fp8":
+                if _Float8Cfg is None:
+                    raise RuntimeError("Float8WeightOnlyConfig is not available in this torchao build")
+                return _Float8Cfg()
             if mode == "int3":
                 return _IntxCfg(weight_dtype=torch.int3)
             raise ValueError(f"Unknown quantization mode: {mode}")
@@ -2713,7 +2719,7 @@ def main():
     parser.add_argument("--crf", type=int, default=16, help="MP4 CRF (lower = better quality).")
     parser.add_argument(
         "--quantization", "--quant", dest="quantization", default="nf4",
-        choices=["nf4", "int4", "int3", "none"],
+        choices=["nf4", "int4", "int8", "fp8", "int3", "none"],
         help="Transformer weight quantization mode. Default: nf4.",
     )
     parser.add_argument(
