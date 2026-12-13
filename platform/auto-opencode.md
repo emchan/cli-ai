@@ -1,42 +1,60 @@
-# Auto-login, desktop OpenCode autostart, and remote access
+# Auto-login, desktop OpenCode autostart, and remote pairing
 
-Changes needed to reproduce this host's boot behavior from a fresh
-install: SDDM auto-login into the desktop session, OpenCode desktop
-app launched at login, OpenCode server as a boot service, and
-tailnet-only remote access via Tailscale Serve. Verified against the
-live host (2026-12-12).
+Generic setup for an always-on OpenCode host: a dedicated
+unprivileged user (`opencode`) is auto-logged into the desktop
+session, the OpenCode desktop app launches at login (which starts
+OpenCode's per-user background server inside that session), and
+remote access is granted per-connection with `opencode pair --remote`
+(one-time OpenTunnel links).
+
+Deliberately **not** used:
+
+- No Tailscale (or any VPN/mesh requirement).
+- No system `opencode.service` systemd unit
+  (`platform/install_opencode_service.sh` is not needed here) — the
+  logged-in desktop session is the service lifecycle.
+
+## 0. Dedicated user
+
+All state, config, and the desktop session belong to one ordinary
+user. Create it if needed:
+
+```bash
+sudo useradd -m -s /bin/bash opencode   # home: /home/opencode
+sudo -u opencode opencode --version     # verify the CLI resolves for this user
+```
+
+Install OpenCode (CLI + desktop app at `/opt/OpenCode/ai.opencode`)
+by your normal channel, as that user where per-user.
 
 ## 1. Auto-login (SDDM)
 
-Display manager is SDDM (`systemctl status display-manager`), default
-target is `graphical.target`. Auto-login is configured in
-`/etc/sddm.conf`:
+Default target must be graphical, and SDDM auto-logs the dedicated
+user into the desktop session. In `/etc/sddm.conf`:
 
 ```ini
 [Autologin]
-User=emchan
-Session=Lubuntu
+User=opencode
+Session=<session-name>
 ```
 
-Notes:
-
-- `Session=Lubuntu` must match an available session name in
-  `/usr/share/xsessions/`; a wrong/absent value falls back to the
-  greeter instead of logging in.
-- Optional: add `Relogin=true` under `[Autologin]` to auto-relogin
-  after logout.
+- `<session-name>` must match a name in `/usr/share/xsessions/`
+  (e.g. the session you pick at the greeter). A wrong/absent value
+  falls back to the greeter instead of logging in.
+- Optional: `Relogin=true` under `[Autologin]` to auto-relogin after
+  logout.
+- Verify: `systemctl get-default` → `graphical.target`.
 - GDM alternative (`/etc/gdm3/custom.conf`):
-  `[daemon] AutomaticLoginEnable=true` + `AutomaticLogin=<user>`.
+  `[daemon] AutomaticLoginEnable=true` + `AutomaticLogin=opencode`.
+
+This step is load-bearing: everything below lives inside this
+logged-in graphical session. No session ⇒ no desktop app ⇒ no
+background server ⇒ nothing to pair with.
 
 ## 2. Desktop OpenCode app autostart
 
-The desktop app binary is installed system-wide at
-`/opt/OpenCode/ai.opencode` (desktop entries:
-`/usr/share/applications/ai.opencode.desktop.desktop` and the
-duplicate `opencode-desktop.desktop` — same `Exec=` line).
-
-Launch at login via a user autostart entry,
-`~/.config/autostart/ai.opencode.desktop`:
+Launch the desktop app at login with a user autostart entry for the
+`opencode` user, `/home/opencode/.config/autostart/ai.opencode.desktop`:
 
 ```desktop
 [Desktop Entry]
@@ -54,83 +72,54 @@ Categories=Development;
 
 - `X-GNOME-Autostart-enabled=true` and `Hidden=false` are both
   required; an existing but disabled/hidden entry silently won't run.
-- This needs the graphical session from step 1 (auto-login); without
-  a session the entry never fires.
 - Fresh-install shortcut: copy the system entry and re-add the two
   lines above:
   `cp /usr/share/applications/ai.opencode.desktop.desktop ~/.config/autostart/`
+  (adjust the source name to whatever your install provides).
+- The desktop app starts OpenCode's background server for the user
+  (`opencode service status`, run as `opencode`, shows it). That
+  replaces any system service: server lifetime == session lifetime,
+  which auto-login makes permanent in practice.
 
-## 3. OpenCode server service (headless, no login required)
+## 3. Remote access: `opencode pair --remote`
 
-Installed by `platform/install_opencode_service.sh` as
-`/etc/systemd/system/opencode.service` (`WantedBy=multi-user.target`,
-`Restart=on-failure`), running as user `emchan`, currently bound to
-localhost only:
-
-```bash
-sudo bash platform/install_opencode_service.sh --hostname 127.0.0.1 --port 4096
-```
-
-- Starts at boot independent of any login — this is what actually
-  provides always-on remote/session access; step 2 is only the
-  desktop GUI.
-- Password (optional, not currently set on this host — no
-  `/etc/opencode/opencode.env`): `--password PASS` writes
-  `OPENCODE_PASSWORD` (HTTP Basic auth, user `opencode`; verified on
-  v2.5.1 — `OPENCODE_SERVER_PASSWORD` alone is ignored) to a 0600 env
-  file and syncs it into `~/.config/opencode/shell-env.sh` for
-  interactive shells. Without it the localhost/tailnet server is
-  unauthenticated: anyone reaching the port can drive the agent.
-  Keep the localhost/Tailscale binding (step 4) rather than
-  `0.0.0.0` for that reason.
-- Verify: `systemctl is-enabled opencode.service` → `enabled`,
-  `curl -s http://127.0.0.1:4096/global/health` (or journal:
-  `journalctl -u opencode.service`).
-
-## 4. Remote access (Tailscale Serve, tailnet-only)
-
-Tailscale is installed and logged in (`tailscale status` shows this
-this host, tailnet IP `<tailnet-ipv4>`); `tailscaled` is enabled.
-Current exposure is a persistent Serve proxy (survives reboots,
-stored in `tailscaled` config):
-
-```
-$ tailscale serve status
-http://<hostname>:4096 (tailnet only)
-http://<hostname>.<tailnet>.ts.net:4096 (tailnet only)
-|-- / proxy http://127.0.0.1:4096
-```
-
-Reproduce from scratch:
+No inbound ports, VPN, or proxy configuration. From the logged-in
+session (as the `opencode` user, terminal or desktop shell):
 
 ```bash
-# 1. Install Tailscale and log in (adds /etc/apt/sources.list.d/tailscale.list)
-#    then: sudo tailscale up
-# 2. Enable the Serve feature in the tailnet admin console if HTTPS
-#    serve URLs are wanted (plain http:// tailnet serve works without).
-# 3. Install the service bound to localhost WITH serve proxying:
-sudo bash platform/install_opencode_service.sh \
-  --hostname 127.0.0.1 --port 4096 --with-tailscale-serve
-#    (equivalent manual step: tailscale serve --bg --http=4096 http://127.0.0.1:4096)
+opencode pair --remote
 ```
 
-Alternatives:
+This prints one-time pairing links (a localhost link and an
+OpenTunnel HTTPS link). Open the link in a browser or the app to
+connect remotely. Properties to rely on / respect:
 
-- Bind the service directly to the tailnet IP instead of Serve:
-  `install_opencode_service.sh --hostname "$(tailscale ip -4 | head -1)"`
-  (WireGuard-encrypted, not reachable from the LAN).
-- SSH tunnel: `ssh -L 4096:127.0.0.1:4096 <hostname>` — note `ssh` is
-  currently `disabled` on this host; enable with
-  `sudo systemctl enable --now ssh` if wanted as fallback.
+- **One-time, short-lived:** links work once and expire in
+  5 minutes. Treat an unused link as a credential — don't commit,
+  log, or share it; just re-run the command for a fresh one.
+- **`--remote` exposes the server via the OpenTunnel relay**
+  (that's its documented purpose: "enabling remote access if
+  needed"). The pairing link is the gate; only generate it when you
+  actually intend to connect.
+- **First remote use from a non-interactive shell** needs the
+  exposure acknowledgement: `opencode pair --remote --yes`
+  (`-y`): "Accept exposing the server to the internet when --remote
+  enables remote access for the first time (required without an
+  interactive terminal)".
+- **Local-only pairing:** plain `opencode pair` (no `--remote`)
+  prints only the local link for connecting a local browser/app.
+- **External server URL variant:** `--url <url>` puts a specific
+  external HTTP(S) server URL into the pairing links instead of the
+  defaults.
 
 ## Boot-sequence checklist
 
 1. `systemctl get-default` → `graphical.target`
-2. SDDM auto-login lands in the `Lubuntu` session as `emchan`
+2. SDDM auto-login lands in the desktop session as `opencode`
    (no password prompt; `whoami` in a terminal confirms).
 3. OpenCode desktop app window appears (autostart entry, step 2).
-4. `systemctl is-active opencode.service` → `active` (starts even
-   before login; step 3).
-5. `tailscale serve status` shows `http://<hostname>:4096 (tailnet only)`
-   → proxy `http://127.0.0.1:4096` (step 4); remote clients connect
-   via the tailnet name/IP, never the LAN IP.
+4. As `opencode`: `opencode service status` → background server
+   running (started by the desktop app, step 2).
+5. As `opencode`: `opencode pair --remote` prints fresh one-time
+   links; open one within 5 minutes to connect (step 3). Re-run
+   whenever a new remote connection is needed.
