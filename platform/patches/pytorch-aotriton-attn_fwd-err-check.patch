@@ -13,10 +13,10 @@ index 96e3d90bd84..fbdd31cb930 100644
      TORCH_CHECK(false, "Attempting to use AOTriton mem_eff_forward backend in a build that has not built AOTriton");
  #endif
 diff --git a/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp b/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp
-index 7de3341b02c..5fad8890a4a 100644
+index 7de3341b02c..1cd5613b4b3 100644
 --- a/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp
 +++ b/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp
-@@ -1169,6 +1169,19 @@ bool can_use_mem_efficient_attention(sdp_params const& params, bool debug) {
+@@ -1169,6 +1169,24 @@ bool can_use_mem_efficient_attention(sdp_params const& params, bool debug) {
        return false;
      }
    }
@@ -28,7 +28,12 @@ index 7de3341b02c..5fad8890a4a 100644
 +    auto dprops = at::cuda::getCurrentDeviceProperties();
 +    const c10::basic_string_view<char> arch(dprops->gcnArchName);
 +    const auto head_dim = params.query.sym_size(-1);
-+    if (arch.starts_with("gfx11") && head_dim > 256) {
++    // Opt-in escape hatch for local spike kernel builds (AOTriton
++    // Option B): TORCH_ROCM_ALLOW_GFX11_HDIM256=1 skips this exclusion
++    // so mem-efficient can dispatch to locally-built gfx11 D512 kernels.
++    static const bool allow_gfx11_large_head =
++        c10::utils::check_env("TORCH_ROCM_ALLOW_GFX11_HDIM256") == true;
++    if (!allow_gfx11_large_head && arch.starts_with("gfx11") && head_dim > 256) {
 +      TORCH_WARN_ONCE("Mem Efficient attention on gfx11 does not support head_dim > 256; falling back to MATH. Got head_dim ", head_dim);
 +      return false;
 +    }
