@@ -46,7 +46,7 @@ if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != 
   EXTRA_ARGS+=(--quantization int4)
 fi
 
-# The video output name includes a short GPU tag (e.g. ...-31337-AMD780M.mp4),
+# The video output name includes a short GPU tag (e.g. ...-31337-AMD780M-int4bf16.mp4),
 # matching the naming style used by test.sh trace dirs and runtime logs.
 detect_gpu_tag() {
   case "${CLI_AI_BACKEND:-}" in
@@ -67,14 +67,28 @@ detect_gpu_tag() {
   esac
 
   if [[ -z "$name" ]] && command -v rocminfo >/dev/null 2>&1; then
+    # APU marketing names combine CPU+GPU ("AMD Ryzen 7 ... w/ Radeon
+    # 780M Graphics") - the Ryzen filter below would discard them and
+    # mislabel GPU runs as CPU. Check for the iGPU first.
+    if rocminfo 2>/dev/null | grep -q "780M"; then
+      echo "AMD780M"; return
+    fi
     name="$(rocminfo 2>/dev/null | awk -F: '/Marketing Name/{gsub(/^[ \t]+|[ \t]+$/, "", $2); if ($2 != "" && $2 !~ /CPU|RyzenAI|NPU/i) {print $2; exit}}' | tr -d '\r' || true)"
   fi
   case "$name" in
     *"780M"*) echo "AMD780M"; return ;;
   esac
 
-  if [[ -z "$name" && -r /sys/class/drm/card1/device/product_name ]]; then
-    name="$(tr -d '\r\n' < /sys/class/drm/card1/device/product_name || true)"
+  if [[ -z "$name" ]]; then
+    local _prod=""
+    for _prod in /sys/class/drm/card*/device/product_name; do
+      [[ -r "$_prod" ]] || continue
+      name="$(tr -d '\r\n' < "$_prod" || true)"
+      case "$name" in
+        *"780M"*) echo "AMD780M"; return ;;
+        *UHD*) echo "INTELUHD630"; return ;;
+      esac
+    done
   fi
   case "$name" in
     *UHD*) echo "INTELUHD630"; return ;;
@@ -89,6 +103,16 @@ detect_gpu_tag() {
 
 GPU_TAG="$(detect_gpu_tag)"
 
+# Precision tag: transformer is int4-quantized (bf16 compute) when the
+# built-stack path added --quantization int4 to EXTRA_ARGS; encoders/VAE
+# run fp16 either way.
+PRECISION_TAG="bf16"
+for _arg in "${EXTRA_ARGS[@]:-}"; do
+  case "$_arg" in
+    int4) PRECISION_TAG="int4bf16" ;;
+  esac
+done
+
 [ -f beach.png ] || "$PY" packages/fooocus/fooocus-cli.py "idyllic beach scape with roaring waves and a lighthouse" --output beach.png
 "$PY" packages/framepack/framepack-cli.py beach.png "big waves crashing before a storm" "${EXTRA_ARGS[@]}" \
-  --seed 31337 --output "big_waves_crashing_before_a_storm-31337-${GPU_TAG}.mp4"
+  --seed 31337 --output "big_waves_crashing_before_a_storm-31337-${GPU_TAG}-${PRECISION_TAG}.mp4"
