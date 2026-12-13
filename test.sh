@@ -76,6 +76,21 @@ detect_gpu_name() {
 GPU_TAG="$(detect_gpu_name)"
 RUN_DIR="${TRACE_DIR}/${TS}-${GPU_TAG}"
 
+# On Intel XPU, watch for GPU-idle hangs (common on Gen9). Warn after 10 min idle.
+INTEL_GPU_WATCH_PID=""
+if [[ "${CLI_AI_BACKEND:-}" == "xpu" || "${CLI_AI_BACKEND:-}" == "intel" ]]; then
+  _watch_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/platform/watch_intel_gpu.sh"
+  if command -v intel_gpu_top >/dev/null 2>&1 && [[ -x "$_watch_script" ]]; then
+    echo "[test] starting Intel GPU monitor (warn after 600s idle)..."
+    "$_watch_script" --interval 2000 --warn-seconds 600 &
+    INTEL_GPU_WATCH_PID=$!
+    cleanup_intel_watch() { [[ -n "${INTEL_GPU_WATCH_PID}" ]] && kill "${INTEL_GPU_WATCH_PID}" 2>/dev/null || true; }
+    trap cleanup_intel_watch EXIT
+  else
+    echo "[test] Intel GPU monitor skipped (intel_gpu_top or platform/watch_intel_gpu.sh not available)"
+  fi
+fi
+
 trace_env() {
   local name="$1"
   if [[ "$TRACE" == "1" ]]; then

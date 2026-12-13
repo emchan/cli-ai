@@ -157,8 +157,8 @@ case "$ACCEL" in
         ;;
 esac
 
-# The Intel iGPU (e.g. for OpenVINO) uses the DRM render nodes, so pass them in
-# any accelerator mode unless the vendor branch above already did.
+# The Intel iGPU (e.g. for OpenVINO / PyTorch XPU) uses the DRM render nodes,
+# so pass them in any accelerator mode unless the vendor branch above already did.
 if [[ -d /dev/dri ]] && [[ " ${gpu_args[*]:-} " != *"/dev/dri"* ]]; then
     gpu_args+=(--device=/dev/dri)
 fi
@@ -166,6 +166,28 @@ if [[ -d /dev/dri ]] && [[ " ${gpu_args[*]:-} " != *"keep-groups"* ]]; then
     oci_runtime="$("${PODMAN[@]}" info --format '{{.Host.OCIRuntime.Name}}' 2>/dev/null || true)"
     if [[ "$oci_runtime" == "crun" ]]; then
         gpu_args+=(--group-add keep-groups)
+    fi
+fi
+
+# Intel Level Zero / OpenCL GPU userspace drivers are installed on the host.
+# Mount them into the container so torch.xpu / OpenCL can see the iGPU.
+if [[ -d /dev/dri ]]; then
+    for lib in /usr/lib/x86_64-linux-gnu/libze_intel_gpu.so* \
+               /usr/lib/x86_64-linux-gnu/libze_loader.so* \
+               /usr/lib/x86_64-linux-gnu/libze_tracing_layer.so* \
+               /usr/lib/x86_64-linux-gnu/libze_validation_layer.so* \
+               /usr/lib/x86_64-linux-gnu/libigdgmm.so* \
+               /usr/lib/x86_64-linux-gnu/libigc.so* \
+               /usr/lib/x86_64-linux-gnu/libigdfcl.so* \
+               /usr/lib/x86_64-linux-gnu/libigdrcl.so* \
+               /usr/lib/x86_64-linux-gnu/intel-opencl/libigdrcl.so*; do
+        [[ -e "$lib" ]] || continue
+        # Avoid duplicate mounts.
+        [[ " ${gpu_args[*]:-} " == *" $lib:$lib:"* ]] && continue
+        gpu_args+=(-v "$lib:$lib:ro")
+    done
+    if [[ -d /usr/lib/x86_64-linux-gnu/intel-opencl ]]; then
+        gpu_args+=(-v /usr/lib/x86_64-linux-gnu/intel-opencl:/usr/lib/x86_64-linux-gnu/intel-opencl:ro)
     fi
 fi
 
