@@ -120,7 +120,18 @@ done
 gpu_args=()
 case "$ACCEL" in
     cuda)
-        if [[ -e /etc/cdi/nvidia.yaml || -e /var/run/cdi/nvidia.yaml ]]; then
+        if [[ -e /dev/dxg ]]; then
+            # WSL2: the GPU is exposed as /dev/dxg and the driver libraries
+            # live in /usr/lib/wsl/lib (no /dev/nvidia* nodes, no CDI spec).
+            gpu_args+=(--device=/dev/dxg)
+            if [[ -d /usr/lib/wsl/lib ]]; then
+                gpu_args+=(-v /usr/lib/wsl:/usr/lib/wsl:ro)
+                [[ -x /usr/lib/wsl/lib/nvidia-smi ]] && \
+                    gpu_args+=(-v /usr/lib/wsl/lib/nvidia-smi:/usr/local/bin/nvidia-smi:ro)
+                WSL_GPU=1
+            fi
+            progress "gpu: NVIDIA via WSL (/dev/dxg)"
+        elif [[ -e /etc/cdi/nvidia.yaml || -e /var/run/cdi/nvidia.yaml ]]; then
             gpu_args+=(--device nvidia.com/gpu=all)
             progress "gpu: NVIDIA via CDI"
         else
@@ -203,6 +214,11 @@ else
         fi
     elif [[ "$ACCEL" == "cuda" ]]; then
         build_env+=(-e "CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}")
+        if [[ "${WSL_GPU:-0}" == "1" ]]; then
+            # WSL driver libraries (libcuda.so et al.) are not in the default
+            # loader path of the image.
+            build_env+=(-e "LD_LIBRARY_PATH=/usr/lib/wsl/lib")
+        fi
     fi
     if [[ -n "${OPENCODE_VERSION:-}" ]]; then
         build_env+=(-e "OPENCODE_VERSION=$OPENCODE_VERSION")
