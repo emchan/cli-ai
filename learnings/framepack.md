@@ -66,3 +66,40 @@ MP4 is written with `save_bcthw_as_mp4` at 30 fps using the configured CRF.
 
 Updated `README.md` with CLI usage, options, and the prompts used to steer this port.
 Created this `learnings/framepack.md`.
+## 9. Chunked attention (opt-in)
+
+On GPUs without flash/xformers/sage kernels (e.g. Pascal), `attn_varlen_func`
+falls back to PyTorch SDPA. For long sequences the non-fused backends are slow,
+and the math backend materializes the full `Lq x Lkv` score matrix.
+
+The opt-in patch (`framepack_chunked_attn_patch.diff`, applied idempotently from
+`framepack-cli.py` when `FRAMEPACK_ATTENTION_CHUNKED` is set) adds a tiled
+attention path in `diffusers_helper/models/hunyuan_video_packed.py`:
+
+- online softmax over `[tile, tile]` Q/K/V tiles computed on the GPU;
+- the running max, sum-exp and weighted output accumulate on a configurable
+  device (CPU or GPU), so GPU memory is bounded by the tile rather than `Lq x Lkv`;
+- `FRAMEPACK_ATTENTION_CHUNKED` values: unset/`0` off, `cpu`/`gpu` always with
+  that accumulator device, `1`/`auto` chunk only when the estimated full
+  attention (`2*B*H*Lq*Lkv*elem` + 512 MiB margin) exceeds free VRAM, `force`
+  always with an automatic accumulator-device choice.
+
+Benchmarks on the GTX 1080 (fp16, NHD, tile=1024, max error vs SDPA ~3e-4):
+
+| H, C, N | sdpa | chunked-cpu | chunked-gpu |
+|---|---|---|---|
+| 8, 64, 8192 | 0.84 s / 40 MiB | 0.47 s / 113 MiB | 0.24 s / 115 MiB |
+| 8, 64, 16384 | 3.29 s / 72 MiB | 1.89 s / 153 MiB | 1.01 s / 155 MiB |
+| 24, 128, 4096 | 1.22 s / 104 MiB | 0.48 s / 326 MiB | 0.20 s / 338 MiB |
+| 24, 128, 8192 | 4.84 s / 200 MiB | 1.75 s / 446 MiB | 0.87 s / 458 MiB |
+
+Tile sweep (H=24, C=128, N=8192, chunked-gpu): 512 -> 0.98 s/306 MiB,
+1024 -> 0.88 s/458 MiB, 2048 -> 0.88 s/1053 MiB, 4096 -> 0.91 s/3394 MiB.
+
+Findings:
+- GPU accumulation wins everywhere; CPU accumulation is 2-4x slower and only
+  useful when the accumulator itself would not fit in VRAM.
+- Chunked attention is faster than SDPA's mem-efficient kernel on Pascal at all
+  tested sizes, and its memory is flat in N; SDPA still has lower peak memory.
+- Small N favors SDPA (chunking overhead dominates) - `auto` mode avoids it.
+- Tile 1024 is the sweet spot; larger tiles cost memory with no speedup.

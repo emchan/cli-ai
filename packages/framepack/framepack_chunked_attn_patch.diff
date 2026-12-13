@@ -1,0 +1,120 @@
+diff --git a/diffusers_helper/models/hunyuan_video_packed.py b/diffusers_helper/models/hunyuan_video_packed.py
+index 1cb42ab..bf20d3a 100644
+--- a/diffusers_helper/models/hunyuan_video_packed.py
++++ b/diffusers_helper/models/hunyuan_video_packed.py
+@@ -1,5 +1,7 @@
+ from typing import Any, Dict, List, Optional, Tuple, Union
+ 
++import os
++
+ import torch
+ import einops
+ import torch.nn as nn
+@@ -105,6 +107,97 @@ def apply_rotary_emb_transposed(x, freqs_cis):
+     return out
+ 
+ 
++_chunked_notice = False
++
++
++def _chunked_mode():
++    return os.environ.get("FRAMEPACK_ATTENTION_CHUNKED", "").strip().lower()
++
++
++def _chunked_attn_wanted(q, k):
++    """Decide whether to use tiled attention.
++
++    FRAMEPACK_ATTENTION_CHUNKED:
++      unset/0 -> never
++      cpu/gpu -> always, accumulating on that device
++      1/auto  -> only when full attention is estimated not to fit in free VRAM
++      force   -> always, accumulator device chosen automatically
++    """
++    mode = _chunked_mode()
++    if mode in ("", "0", "false", "off", "no"):
++        return False
++    if mode in ("cpu", "gpu", "force", "always"):
++        return True
++    if not torch.cuda.is_available():
++        return False
++    B, Lq, H, C = q.shape
++    Lkv = k.shape[1]
++    elem = q.element_size()
++    # scaled_dot_product_attention materializes scores and softmax probs.
++    need = 2 * B * H * Lq * Lkv * elem
++    free, _total = torch.cuda.mem_get_info()
++    margin = 512 * 2**20  # headroom for the rest of the model
++    use = need + margin > free
++    if use:
++        print(
++            f"[chunked attn] full attention needs ~{need / 2**20:.0f} MiB, "
++            f"free {free / 2**20:.0f} MiB -> chunking",
++            flush=True,
++        )
++    return use
++
++
++def _chunked_acc_device(q):
++    """Device for the online-softmax accumulators (acc, sum, running max)."""
++    mode = _chunked_mode()
++    if mode == "cpu":
++        return torch.device("cpu")
++    if mode == "gpu":
++        return q.device
++    if not torch.cuda.is_available():
++        return torch.device("cpu")
++    B, Lq, H, C = q.shape
++    acc_bytes = B * Lq * H * C * 4 * 3  # accumulators + correction temporaries
++    free, _total = torch.cuda.mem_get_info()
++    return q.device if acc_bytes + 256 * 2**20 < free else torch.device("cpu")
++
++
++def chunked_attn(q, k, v, tile=1024):
++    """Tiled attention: tiles run on the GPU, accumulation on acc_device.
++
++    q, k, v: [B, L, H, C]. The online-softmax state (running max, sum, weighted
++    output) lives on _chunked_acc_device(q), so GPU memory is bounded by
++    tile x tile instead of Lq x Lkv.
++    """
++    global _chunked_notice
++    acc_dev = _chunked_acc_device(q)
++    if not _chunked_notice:
++        print(f"[chunked attn] tiled attention, accumulating on {acc_dev.type}", flush=True)
++        _chunked_notice = True
++    B, Lq, H, C = q.shape
++    scale = C ** -0.5
++    dtype = q.dtype
++    out = torch.empty_like(q)
++    for qs in range(0, Lq, tile):
++        qc = q[:, qs:qs + tile]
++        L = qc.shape[1]
++        m = torch.full((B, L, H), -float("inf"), device=acc_dev)
++        l = torch.zeros((B, L, H), device=acc_dev)
++        acc = torch.zeros((B, L, H, C), device=acc_dev)
++        for ks in range(0, k.shape[1], tile):
++            kc, vc = k[:, ks:ks + tile], v[:, ks:ks + tile]
++            scores = torch.einsum("blhc,bkhc->blhk", qc, kc) * scale
++            m_new = torch.maximum(m, scores.amax(-1).float().to(acc_dev))
++            corr = torch.exp(m - m_new)
++            p = torch.exp(scores - m_new.unsqueeze(-1).to(scores.device, dtype))
++            l = l * corr + p.sum(-1).float().to(acc_dev)
++            part = torch.einsum("blhk,bkhc->blhc", p, vc)
++            acc = acc * corr.unsqueeze(-1) + part.float().to(acc_dev)
++            m = m_new
++        out[:, qs:qs + tile] = (acc / l.unsqueeze(-1)).to(dtype).to(q.device)
++    return out
++
++
+ def attn_varlen_func(q, k, v, cu_seqlens_q, cu_seqlens_kv, max_seqlen_q, max_seqlen_kv):
+     if cu_seqlens_q is None and cu_seqlens_kv is None and max_seqlen_q is None and max_seqlen_kv is None:
+         if sageattn is not None:
+@@ -119,6 +212,9 @@ def attn_varlen_func(q, k, v, cu_seqlens_q, cu_seqlens_kv, max_seqlen_q, max_seq
+             x = xformers_attn_func(q, k, v)
+             return x
+ 
++        if _chunked_attn_wanted(q, k):
++            return chunked_attn(q, k, v)
++
+         x = torch.nn.functional.scaled_dot_product_attention(q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2)).transpose(1, 2)
+         return x
+ 
