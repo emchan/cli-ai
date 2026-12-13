@@ -114,5 +114,6 @@ for _arg in "${EXTRA_ARGS[@]:-}"; do
 done
 
 [ -f beach.png ] || "$PY" packages/fooocus/fooocus-cli.py "idyllic beach scape with roaring waves and a lighthouse" --output beach.png
+mkdir -p artifacts
 "$PY" packages/framepack/framepack-cli.py beach.png "big waves crashing before a storm" "${EXTRA_ARGS[@]}" \
-  --seed 31337 --output "big_waves_crashing_before_a_storm-31337-${GPU_TAG}-${PRECISION_TAG}.mp4"
+  --seed 31337 --output "artifacts/big_waves_crashing_before_a_storm-31337-${GPU_TAG}-${PRECISION_TAG}.mp4"
