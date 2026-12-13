@@ -70,3 +70,22 @@ force-pushed; hashes changed for all descendants of that merge. No mentions of
   FramePack py3.11); CLIs were verified individually with reduced parameters.
 - Intel performance is smoke-test-only; RTX 3060/CPU remain practical choices.
 - NVIDIA CDI spec still absent (manual device/library passthrough used).
+
+## 2026-12-13: test.sh on the WSL2 GPU in podman
+
+- `podman run` fails on WSL2 with `statfs /dev/mqueue: no such file or directory`
+  unless the host mounts it: `sudo mkdir -p /dev/mqueue && sudo mount -t mqueue none /dev/mqueue`.
+- WSL2 exposes the GPU as `/dev/dxg` with the driver in `/usr/lib/wsl` (no
+  `/dev/nvidia*` nodes, no CDI spec). `cli-ai-podman.sh` now passes
+  `--device=/dev/dxg`, mounts the whole `/usr/lib/wsl` (mounting only `lib`
+  fails - it is a drvfs mount that does not propagate), sets
+  `LD_LIBRARY_PATH=/usr/lib/wsl/lib` and links `nvidia-smi` into `/usr/local/bin`.
+- `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` (set by default in
+  `fooocus-cli.py`) makes CUDA fail on WSL2 with
+  `CUDA driver error: unknown error` during host->device model moves; running
+  with `max_split_size_mb:128` fixes it.
+- FramePack's cu128 torch has no Pascal kernels (sm_61 unsupported) and
+  `cudnn_sdp_enabled` needs torch >= 2.3; torch 2.5.1+cu121 is the version
+  window that satisfies both.
+- With those fixes `test.sh` completes in the `cli-ai` container on the
+  GTX 1080: fooocus ~7.4 s/it, framepack ~4.5 s/it.

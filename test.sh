@@ -31,6 +31,10 @@ detect_gpu_name() {
     echo "cpu"
     return
   fi
+  if [[ "${CLI_AI_BACKEND:-}" == "xpu" || "${CLI_AI_BACKEND:-}" == "intel" ]]; then
+    echo "INTELUHD630"
+    return
+  fi
 
   local name=""
 
@@ -91,6 +95,27 @@ trace_env() {
 
 echo "[test] backend=${CLI_AI_BACKEND:-auto} gpu=${GPU_TAG} trace=${TRACE} ts=${TS}"
 
+# XPU: use the prebuilt envs in the cli-ai-intel container when present
+# (Fooocus py3.10 / FramePack py3.11, both torch 2.9.1+xpu). Override with
+# PYTHON_FOOOCUS / PYTHON_FRAMEPACK. Without them, the CLIs bootstrap their
+# own envs as usual (or the gfx1103 built-stack paths below apply).
+FOOOCUS_PY="${PYTHON_FOOOCUS:-python}"
+FRAMEPACK_PY="${PYTHON_FRAMEPACK:-python}"
+XPU_FOOOCUS_PY=""
+XPU_FRAMEPACK_PY=""
+if [[ "${CLI_AI_BACKEND:-}" == "xpu" || "${CLI_AI_BACKEND:-}" == "intel" ]]; then
+  if [[ -x /root/xpu310/bin/python ]]; then
+    FOOOCUS_PY=/root/xpu310/bin/python
+    XPU_FOOOCUS_PY="$FOOOCUS_PY"
+    export FOOOCUS_NO_VENV=1 FOOOCUS_SKIP_PIP_INSTALL=1
+  fi
+  if [[ -x /root/xpu311/bin/python ]]; then
+    FRAMEPACK_PY=/root/xpu311/bin/python
+    XPU_FRAMEPACK_PY="$FRAMEPACK_PY"
+    export FRAMEPACK_CLI_SKIP_VENV=1
+  fi
+fi
+
 # Container runs flip the torch-venv editable finders from host paths to
 # /work; flip them back on exit so host-side venv use (demo.sh) keeps working.
 _flip_back_editable() {
@@ -121,7 +146,9 @@ if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" ]]; then
 fi
 # Fooocus also runs on the built gfx1103 stack in-container when present
 # (legacy bootstrap venvs abort on missing gfx1103 Tensile libraries).
-if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" && "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" ]]; then
+if [[ -n "$XPU_FOOOCUS_PY" ]]; then
+  "$FOOOCUS_PY" packages/fooocus/fooocus-cli.py "test image" --test --output test.png
+elif [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" && "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" ]]; then
   ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|$PWD/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; test -e /opt/rocm/lib/libhipsolver.so.1 -a -e /opt/rocm/lib/libhipfft.so.0 -a -e /opt/rocm/lib/libhiprand.so.1 || apt-get install -y -qq hipfft rocfft hiprand hipsparse rccl rocrand hipsolver rocsolver libdw1 libglib2.0-0t64 >/dev/null 2>&1 || true; env FOOOCUS_NO_VENV=1 CLI_AI_DEBUG_CONV=sync CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/fooocus.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=/work/build-gfx1103/install-aotriton15/lib:/work/build-gfx1103/install/lib:/opt/rocm/lib ./build-gfx1103/torch-venv/bin/python packages/fooocus/fooocus-cli.py 'test image' --test --output test.png"
 else
   python packages/fooocus/fooocus-cli.py "test image" --test --output test.png
@@ -134,7 +161,9 @@ trace_env "framepack"
 # (./cli-ai-podman.sh) so it uses the in-container ROCm/AOTriton libraries
 # (including a newer AOTriton built for gfx1103 when available under
 # build-gfx1103/install-aotriton15/). Opt out with CLI_AI_CONTAINER=0.
-if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" ]]; then
+if [[ -n "$XPU_FRAMEPACK_PY" ]]; then
+  "$FRAMEPACK_PY" packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4
+elif [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" ]]; then
   # Rebuild AOTriton libraries if none are present yet.
   if ! compgen -G "$PWD/build-gfx1103/install-aotriton15/lib/libaotriton_v2.so*" >/dev/null \
      && ! compgen -G "$PWD/build-gfx1103/install/lib/libaotriton_v2.so*" >/dev/null; then
