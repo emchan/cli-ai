@@ -1,0 +1,32 @@
+diff --git a/modules/flash/aot/attn_fwd.py b/modules/flash/aot/attn_fwd.py
+index 3b3f9f7..b7b26b6 100644
+--- a/modules/flash/aot/attn_fwd.py
++++ b/modules/flash/aot/attn_fwd.py
+@@ -159,6 +159,14 @@ def gen_autotune_configs(f):
+     num_warps = [2, 4] if wave64 else [4, 8]
+     num_stages = [1]
+ 
++    # SPIKE (local only, do not upstream as-is): gfx1103 D512 restricted
++    # tune space - small tiles only, to test whether the fwd kernel
++    # compiles/correctly computes at BLOCK_DMODEL=512 on RDNA3 at all.
++    if arch == 'gfx1103' and head_dim >= 512:
++        block_sizes = [(32, 16), (64, 32)]
++        waves_per_eu = [1, 2]
++        num_warps = [4]
++
+     if arch in GFX1250_ARCHES:
+         # aiter gfx1250-MHA-DEFAULT.json's num_warps=4/waves_per_eu=2 crashes on
+         # non-causal tasks at BLOCK_M/N=32 and 16x16 (tuning DB ~/wkdir.aiday: 4 and
+@@ -236,6 +244,12 @@ def gen_autotune_configs(f):
+ 
+ def _attn_fwd_disabled(f):
+     """Compiler/numerical correctness exclusions; fwd gfx950 bad head dim is {16}."""
++    # SPIKE (local only): allow fwd D512 on gfx1103 to test compile +
++    # correctness with the restricted tune space above. Keep the
++    # causal+bias exclusion. Backward kernels still use
++    # flash_disabled directly and remain excluded.
++    if f.arch == 'gfx1103' and f.choices.BLOCK_DMODEL >= 512:
++        return f.choices.CAUSAL_TYPE != 0 and f.choices.BIAS_TYPE != 0
+     return flash_disabled(f, gfx950_bad_hdims={16})
+ 
+ 
