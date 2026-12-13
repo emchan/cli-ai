@@ -12,6 +12,30 @@ index 96e3d90bd84..fbdd31cb930 100644
  #else
      TORCH_CHECK(false, "Attempting to use AOTriton mem_eff_forward backend in a build that has not built AOTriton");
  #endif
+diff --git a/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp b/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp
+index 7de3341b02c..5fad8890a4a 100644
+--- a/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp
++++ b/aten/src/ATen/native/transformers/cuda/sdp_utils.cpp
+@@ -1169,6 +1169,19 @@ bool can_use_mem_efficient_attention(sdp_params const& params, bool debug) {
+       return false;
+     }
+   }
++  // gfx11 has no compiled AOTriton kernels for head_dim > 256
++  // (flash_disabled in AOTriton). Exclude here so the dispatcher falls
++  // back to MATH instead of dispatching into an unsupported kernel
++  // (which historically returned garbage; now errors loudly).
++  {
++    auto dprops = at::cuda::getCurrentDeviceProperties();
++    const c10::basic_string_view<char> arch(dprops->gcnArchName);
++    const auto head_dim = params.query.sym_size(-1);
++    if (arch.starts_with("gfx11") && head_dim > 256) {
++      TORCH_WARN_ONCE("Mem Efficient attention on gfx11 does not support head_dim > 256; falling back to MATH. Got head_dim ", head_dim);
++      return false;
++    }
++  }
+   if(at::globalContext().getROCmFAPreferredBackend() == at::ROCmFABackend::Ck) {
+     return check_tensor_dtype(params, ck_mem_efficient_dtypes, debug);
+   }
 diff --git a/aten/src/ATen/native/transformers/hip/flash_attn/aot/mha_all_aot.hip b/aten/src/ATen/native/transformers/hip/flash_attn/aot/mha_all_aot.hip
 index 49d7917b128..f65cc23642b 100644
 --- a/aten/src/ATen/native/transformers/hip/flash_attn/aot/mha_all_aot.hip
