@@ -1,0 +1,27 @@
+diff --git a/modules/flash/csrc/attn_fwd.cc b/modules/flash/csrc/attn_fwd.cc
+index bd29c1f..8aa5087 100644
+--- a/modules/flash/csrc/attn_fwd.cc
++++ b/modules/flash/csrc/attn_fwd.cc
+@@ -159,6 +159,22 @@ attn_fwd(const attn_fwd_params& in,
+                  int32_t(in.Q.size(0)), int32_t(in.K.size(0)));
+     return hipErrorInvalidValue;
+   }
++  // gfx11 ships no compiled kernels for BLOCK_DMODEL > 256 (see
++  // flash_disabled in modules/flash/aot/_common.py). The choices list
++  // above is GLOBAL (includes 512), so round_value() happily returns
++  // 512 and lookup falls through to a mismatched kernel that launches
++  // successfully but computes garbage (mask/causal ignored, wrong
++  // scaling) on gfx1103. Reject up front so callers fall back cleanly.
++  {
++    const uint32_t arch_id = Gpu2VendorArch(gpu) & 0xFFFFu;
++    if (arch_id >= 0x1100 && arch_id < 0x1200 && hdim_max > 256) {
++      AOTRITON_LOG(LOG_ERROR,
++                   "v3::flash::attn_fwd: hdim %d > 256 unsupported on gfx11 "
++                   "(no compiled kernel; see flash_disabled)",
++                   hdim_max);
++      return hipErrorNotSupported;
++    }
++  }
+   const auto& compiled_head_dims = AttnFwdMetadata::get_BLOCK_DMODEL_choices();
+   int16_t hdim_rounded = round_value(hdim_max, compiled_head_dims);
+   // FIXME: Remove when compiler bug fixed

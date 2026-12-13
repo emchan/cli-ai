@@ -1,0 +1,89 @@
+diff --git a/modules/flash/aot/_common.py b/modules/flash/aot/_common.py
+index 261d314..fb2aa9f 100644
+--- a/modules/flash/aot/_common.py
++++ b/modules/flash/aot/_common.py
+@@ -30,6 +30,10 @@ def flash_disabled(f, *, gfx950_bad_hdims=()):
+     bias_type = f.choices.BIAS_TYPE
+     if causal != 0 and bias_type != 0:
+         return True
++    # SPIKE (local only): allow D512 on gfx1103 (fwd causal handled by
++    # attn_fwd.py override; this mainly enables backward kernels).
++    if f.arch == 'gfx1103' and hdim > 256:
++        return False
+     if f.arch.startswith('gfx11') and hdim > 256:
+         return True
+     if f.arch == 'gfx950' and hdim in gfx950_bad_hdims:
+diff --git a/modules/flash/aot/attn_fwd.py b/modules/flash/aot/attn_fwd.py
+index 3b3f9f7..0f53552 100644
+--- a/modules/flash/aot/attn_fwd.py
++++ b/modules/flash/aot/attn_fwd.py
+@@ -159,6 +159,14 @@ def gen_autotune_configs(f):
+     num_warps = [2, 4] if wave64 else [4, 8]
+     num_stages = [1]
+ 
++    # SPIKE (local only, do not upstream as-is): gfx1103 D512 restricted
++    # tune space - small tiles only, to test whether the fwd kernel
++    # compiles/correctly computes at BLOCK_DMODEL=512 on RDNA3 at all.
++    if arch == 'gfx1103' and head_dim >= 512:
++        block_sizes = [(32, 16), (64, 32)]
++        waves_per_eu = [1, 2]
++        num_warps = [4]
++
+     if arch in GFX1250_ARCHES:
+         # aiter gfx1250-MHA-DEFAULT.json's num_warps=4/waves_per_eu=2 crashes on
+         # non-causal tasks at BLOCK_M/N=32 and 16x16 (tuning DB ~/wkdir.aiday: 4 and
+@@ -236,6 +244,15 @@ def gen_autotune_configs(f):
+ 
+ def _attn_fwd_disabled(f):
+     """Compiler/numerical correctness exclusions; fwd gfx950 bad head dim is {16}."""
++    # SPIKE (local only): allow fwd D512 on gfx1103 to test compile +
++    # correctness with the restricted tune space above. Keep the
++    # causal+bias exclusion. Backward kernels still use
++    # flash_disabled directly and remain excluded.
++    if f.arch == 'gfx1103' and f.choices.BLOCK_DMODEL >= 512:
++        # Spike v2: causal D512 allowed only with non-persistent
++        # kernels (PERSISTENT_TYPE forced 0 below); persistent causal
++        # D512 wedged the GPU. Causal+bias combo stays excluded.
++        return f.choices.CAUSAL_TYPE != 0 and f.choices.BIAS_TYPE != 0
+     return flash_disabled(f, gfx950_bad_hdims={16})
+ 
+ 
+@@ -299,6 +316,8 @@ def _attn_fwd_disabled(f):
+ @ati.tune.fallback(PADDED_HEAD=False)
+ # --- perf-value derives ---
+ @ati.derives('PERSISTENT_TYPE', to=2, when=ati.ne('CAUSAL_TYPE', 0))
++# SPIKE v2: non-persistent causal for gfx1103 D512 (persistent wedges).
++@ati.derives('PERSISTENT_TYPE', to=0, when=lambda f: f.arch == 'gfx1103' and f.choices.BLOCK_DMODEL >= 512)
+ @ati.derives('NUM_XCDS', to=8, when=lambda f: f.arch in ('gfx942', 'gfx950'))
+ # --- conditional overrides (legacy CC/CDC/CDETensor) ---
+ @ati.derives('B', to=0, when=ati.eq('BIAS_TYPE', 0))            # strides cascade
+diff --git a/modules/flash/csrc/attn_fwd.cc b/modules/flash/csrc/attn_fwd.cc
+index bd29c1f..719df5e 100644
+--- a/modules/flash/csrc/attn_fwd.cc
++++ b/modules/flash/csrc/attn_fwd.cc
+@@ -159,6 +159,25 @@ attn_fwd(const attn_fwd_params& in,
+                  int32_t(in.Q.size(0)), int32_t(in.K.size(0)));
+     return hipErrorInvalidValue;
+   }
++  // gfx11 ships no compiled kernels for BLOCK_DMODEL > 256 (see
++  // flash_disabled in modules/flash/aot/_common.py). The choices list
++  // above is GLOBAL (includes 512), so round_value() happily returns
++  // 512 and lookup falls through to a mismatched kernel that launches
++  // successfully but computes garbage (mask/causal ignored, wrong
++  // scaling) on gfx1103. Reject up front so callers fall back cleanly.
++  {
++    const uint32_t arch_id = Gpu2VendorArch(gpu) & 0xFFFFu;
++    // SPIKE (local only): gfx1103 has experimental D512 fwd kernels in
++    // this build (attn_fwd.py spike exemption); let them through.
++    if (arch_id >= 0x1100 && arch_id < 0x1200 && hdim_max > 256 &&
++        gpu != GPU_AMD_ARCH_GFX1103_MOD0) {
++      AOTRITON_LOG(LOG_ERROR,
++                   "v3::flash::attn_fwd: hdim %d > 256 unsupported on gfx11 "
++                   "(no compiled kernel; see flash_disabled)",
++                   hdim_max);
++      return hipErrorNotSupported;
++    }
++  }
+   const auto& compiled_head_dims = AttnFwdMetadata::get_BLOCK_DMODEL_choices();
+   int16_t hdim_rounded = round_value(hdim_max, compiled_head_dims);
+   // FIXME: Remove when compiler bug fixed

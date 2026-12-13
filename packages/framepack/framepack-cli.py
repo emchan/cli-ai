@@ -801,13 +801,314 @@ def configure_attention_backend(requested):
             )
             return
         if ROCM_AVAILABLE:
-            # gfx1103/ROCm aotriton flash/mem-efficient attention is experimental
-            # and can hard-crash on this iGPU; use math SDPA for stability.
+            # Math SDPA materializes the full (seq x seq) attention matrix and
+            # OOMs at FramePack sequence lengths (~17k tokens). Use the
+            # memory-efficient (AOTriton) backend, which bounds memory; math
+            # stays enabled as a fallback for unsupported shapes.
+            # Experimental (FlyDSL JIT) AOTriton kernels are DISABLED by
+            # default: on gfx1103 they deterministically compute garbage
+            # for masked seq=5120/head_dim=512 shapes (meanabs 65 vs
+            # correct 0.80; 100% NaN downstream in tiled VAE decode).
+            # Root cause (2026-12-12): no BLOCK_DMODEL=512 kernel exists
+            # on gfx11, and torch ignored attn_fwd errors, returning
+            # uninitialized output. Now patched (gfx11 guard + error
+            # checks): exp=1 D>256 raises cleanly, D<=256 correct.
+            # NOTE: with experimental=0 the dispatcher never selects
+            # mem-efficient for tested shapes (profiler: MATH kernels
+            # only; explicit EFFICIENT_ATTENTION forcing reports "No
+            # available kernel"), so exp=0 "correctness" is math
+            # fallback, not prebuilt AOT kernels running.
+            # Set TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 to opt in.
             try:
+                os.environ.setdefault("TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL", "0")
                 torch.backends.cuda.enable_flash_sdp(False)
-                torch.backends.cuda.enable_mem_efficient_sdp(False)
+                torch.backends.cuda.enable_mem_efficient_sdp(True)
                 torch.backends.cuda.enable_math_sdp(True)
-                print("FramePack attention: PyTorch SDPA math (ROCm stability)", flush=True)
+                print("FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)", flush=True)
+            except Exception:
+                pass
+            # AOTriton SDPA can fail its internal workspace allocation in the
+            # long-lived sampling process (fragmented allocator state). Fall
+            # back to chunked math SDPA for long sequences, which bounds the
+            # scores allocation per chunk and avoids AOTriton entirely.
+            try:
+                import torch.nn.functional as _F
+
+                _orig_sdpa = _F.scaled_dot_product_attention
+
+                # Optional SDPA route debugging (off by default; debug runs
+                # only). FRAMEPACK_SDPA_DEBUG=1 logs every call's shape and
+                # the route taken (orig/math-forced/manual) plus output
+                # NaN/maxabs stats. FRAMEPACK_SDPA_DEBUG_REF=1 additionally
+                # recomputes a MATH reference on the FIRST call per shape
+                # for orig-routed calls (the AOTriton/mem-efficient path)
+                # and logs maxerr vs that reference, pinpointing the first
+                # garbage-producing shape. Use with
+                # FRAMEPACK_SDPA_MASKED_MATH=0 to exercise AOTriton on
+                # masked/causal/small shapes. Debug logging syncs the GPU
+                # per logged call; never enable during a real generation.
+                _sdpa_debug = os.environ.get("FRAMEPACK_SDPA_DEBUG", "0") == "1"
+                _sdpa_debug_ref = os.environ.get("FRAMEPACK_SDPA_DEBUG_REF", "0") == "1"
+                _sdpa_seen_shapes = set()
+                _sdpa_call_count = [0]
+
+                def _sdpa_dbg(route, query, key, value, args, kwargs, out):
+                    if not _sdpa_debug:
+                        return out
+                    _sdpa_call_count[0] += 1
+                    _mask = kwargs.get("attn_mask", args[0] if len(args) > 0 else None)
+                    _causal = kwargs.get("is_causal", args[2] if len(args) > 2 else False)
+                    _key = (
+                        tuple(query.shape), tuple(key.shape), tuple(value.shape),
+                        str(query.dtype), _mask is not None, bool(_causal),
+                    )
+                    _first = _key not in _sdpa_seen_shapes
+                    _sdpa_seen_shapes.add(_key)
+                    try:
+                        _o = out.float()
+                        _nan = int(torch.isnan(_o).sum().item())
+                        _maxabs = float(_o.abs().max().item()) if _o.numel() else 0.0
+                    except Exception:
+                        _nan, _maxabs = -1, -1.0
+                    _msg = (
+                        f"[sdpa-debug #{_sdpa_call_count[0]}] route={route} "
+                        f"q={tuple(query.shape)} k={tuple(key.shape)} "
+                        f"dtype={query.dtype} mask={_mask is not None} "
+                        f"causal={bool(_causal)} first={_first} nan={_nan} maxabs={_maxabs:.4g}"
+                    )
+                    if _sdpa_debug_ref and route == "orig" and _first:
+                        try:
+                            from torch.nn.attention import SDPBackend as _B2
+                            from torch.nn.attention import sdpa_kernel as _sk2
+
+                            with _sk2([_B2.MATH]):
+                                _ref = _orig_sdpa(query, key, value, *args, **kwargs)
+                            _msg += f" referr_max={float((out.float() - _ref.float()).abs().max().item()):.4g}"
+                        except Exception as _e:
+                            _msg += f" referr=EXC:{_e}"
+                    print(_msg, flush=True)
+                    return out
+
+                def _sdpa_dbg_pre(route, query, key, value, args, kwargs):
+                    # Log before dispatch so a call that RAISES (e.g. the
+                    # loud AOTriton error) is still attributable to a shape.
+                    if not _sdpa_debug:
+                        return
+                    _mask = kwargs.get("attn_mask", args[0] if len(args) > 0 else None)
+                    _causal = kwargs.get("is_causal", args[2] if len(args) > 2 else False)
+                    print(
+                        f"[sdpa-debug-pre] route={route} q={tuple(query.shape)} "
+                        f"k={tuple(key.shape)} dtype={query.dtype} "
+                        f"mask={_mask is not None} causal={bool(_causal)}",
+                        flush=True,
+                    )
+
+                def _chunked_sdpa(query, key, value, *args, **kwargs):
+                    if os.environ.get("FRAMEPACK_CHUNKED_SDPA", "1") == "0":
+                        _sdpa_dbg_pre("orig", query, key, value, args, kwargs)
+                        return _sdpa_dbg("orig", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
+                    # Masked/causal attention must NOT go through the
+                    # mem-efficient (AOTriton) backend on this ROCm build:
+                    # its first call per shape returns garbage (observed:
+                    # meanabs 65 vs correct 0.80, and 100% NaN through the
+                    # VAE decoder mid-block attention), which the tiled VAE
+                    # decode then spreads into pure-black 64px tiles after
+                    # the uint8 cast in the mp4 writer. Force the math
+                    # backend for masked calls (and small unmasked ones,
+                    # where math scores are cheap). Disable with
+                    # FRAMEPACK_SDPA_MASKED_MATH=0.
+                    _attn_mask = kwargs.get("attn_mask")
+                    _is_causal = kwargs.get("is_causal", False)
+                    if os.environ.get("FRAMEPACK_SDPA_MASKED_MATH", "1") != "0" and query.is_cuda and (
+                        _attn_mask is not None or _is_causal or query.shape[-2] <= 2048
+                    ):
+                        _scale = kwargs.get("scale") or (1.0 / (query.shape[-1] ** 0.5))
+                        _heads_ok = query.shape[-3] == key.shape[-3]
+                        if (
+                            _attn_mask is not None
+                            and _attn_mask.is_floating_point()
+                            and not _is_causal
+                            and _heads_ok
+                            and not kwargs.get("dropout_p", 0)
+                            and query.shape[-2] > 8192
+                        ):
+                            # Long masked attention (e.g. untiled VAE):
+                            # query-chunked masked math, bounded memory.
+                            _outs = []
+                            for _s in range(0, query.shape[-2], 512):
+                                _qc = query[..., _s : _s + 512, :]
+                                _scores = torch.matmul(_qc, key.transpose(-1, -2)).float() * _scale
+                                if _attn_mask.dim() == 2:
+                                    _m = _attn_mask[_s : _s + 512, :]
+                                elif _attn_mask.dim() == 3:
+                                    _m = _attn_mask[:, _s : _s + 512, :]
+                                else:
+                                    _m = _attn_mask[..., _s : _s + 512, :]
+                                _scores = _scores + _m.float()
+                                _attn = torch.softmax(_scores, dim=-1).to(query.dtype)
+                                _outs.append(torch.matmul(_attn, value))
+                            return _sdpa_dbg("manual-long-masked", query, key, value, args, kwargs, torch.cat(_outs, dim=-2))
+                        try:
+                            from torch.nn.attention import SDPBackend as _SDPBackend
+                            from torch.nn.attention import sdpa_kernel as _sdpa_kernel
+
+                            with _sdpa_kernel([_SDPBackend.MATH]):
+                                _out = _orig_sdpa(query, key, value, *args, **kwargs)
+                            return _sdpa_dbg("math-forced", query, key, value, args, kwargs, _out)
+                        except Exception:
+                            _sdpa_dbg_pre("orig", query, key, value, args, kwargs)
+                            return _sdpa_dbg("orig", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
+                    if (
+                        _attn_mask is not None
+                        or _is_causal
+                        or not query.is_cuda
+                        or query.shape[-2] <= 2048
+                    ):
+                        _sdpa_dbg_pre("orig", query, key, value, args, kwargs)
+                        return _sdpa_dbg("orig", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
+                    scale = kwargs.get("scale", 1.0 / (query.shape[-1] ** 0.5))
+                    outs = []
+                    for _s in range(0, query.shape[-2], 512):
+                        _qc = query[..., _s : _s + 512, :]
+                        _scores = torch.matmul(_qc, key.transpose(-1, -2)).float() * scale
+                        _attn = torch.softmax(_scores, dim=-1).to(query.dtype)
+                        outs.append(torch.matmul(_attn, value))
+                    return _sdpa_dbg("manual-chunked", query, key, value, args, kwargs, torch.cat(outs, dim=-2))
+
+                _F.scaled_dot_product_attention = _chunked_sdpa
+                print("FramePack attention: chunked SDPA for long sequences (ROCm)", flush=True)
+            except Exception:
+                pass
+            # rocSOLVER fatbin kernels (used by torch.linalg.solve via LU)
+            # fail fatbin registration for gfx1103 under the container HIP
+            # runtime and segfault inside libamdhip64 during sgetrf; this
+            # torch build also lacks LAPACK, so CPU torch.linalg.solve is
+            # unavailable too. UniPC only solves tiny (<=3x3) systems, so
+            # route small CUDA solves to a pure-Python Gauss-Jordan solver
+            # (computed in float64, cast back to the promoted dtype).
+            # Disable with FRAMEPACK_SOLVE_CPU=0. Never falls back to the
+            # GPU solver for small systems (that path segfaults).
+            try:
+                _orig_solve = torch.linalg.solve
+
+                def _tiny_solve(A, B):
+                    result_dtype = torch.promote_types(A.dtype, B.dtype)
+                    vec_form = B.dim() == A.dim() - 1
+                    n, k = A.shape[-1], (1 if vec_form else B.shape[-1])
+                    a_list = A.detach().double().cpu().tolist()
+                    b_list = B.detach().double().cpu().tolist()
+                    lead = A.shape[:-2]
+
+                    # Normalize to a list of matrices / rhs-matrices.
+                    def _collect(x, inner_dims):
+                        if inner_dims == 0:
+                            return [x]
+                        out = []
+                        for sub in x:
+                            out.extend(_collect(sub, inner_dims - 1))
+                        return out
+
+                    mats = _collect(a_list, len(lead))
+                    rhs = _collect(b_list, len(lead))
+                    sols = []
+                    for mat, rhs_mat in zip(mats, rhs):
+                        if vec_form:
+                            rhs_mat = [[v] for v in rhs_mat]
+                        aug = [list(map(float, mat[i])) + list(map(float, rhs_mat[i])) for i in range(n)]
+                        for col in range(n):
+                            piv = max(range(col, n), key=lambda r: abs(aug[r][col]))
+                            if abs(aug[piv][col]) < 1e-300:
+                                raise torch.linalg.LinAlgError("Singular matrix")
+                            aug[col], aug[piv] = aug[piv], aug[col]
+                            pv = aug[col][col]
+                            aug[col] = [v / pv for v in aug[col]]
+                            for r in range(n):
+                                if r != col and aug[r][col] != 0.0:
+                                    factor = aug[r][col]
+                                    aug[r] = [rv - factor * cv for rv, cv in zip(aug[r], aug[col])]
+                        sol = [row[n:] for row in aug]
+                        sols.append([row[0] for row in sol] if vec_form else sol)
+
+                    def _unflatten(items, dims):
+                        if not dims:
+                            return items[0]
+                        step = 1
+                        for d in dims[1:]:
+                            step *= d
+                        return [_unflatten(items[i * step:(i + 1) * step], dims[1:]) for i in range(dims[0])]
+
+                    out = torch.tensor(_unflatten(sols, lead), dtype=result_dtype, device=A.device)
+                    return out
+
+                def _solve_with_cpu_fallback(A, B, *args, **kwargs):
+                    if os.environ.get("FRAMEPACK_SOLVE_CPU", "1") == "0":
+                        return _orig_solve(A, B, *args, **kwargs)
+                    if (
+                        isinstance(A, torch.Tensor)
+                        and isinstance(B, torch.Tensor)
+                        and A.is_cuda
+                        and A.dim() >= 2
+                        and A.shape[-1] <= 16
+                        and A.shape[-2] <= 16
+                        and A.numel() <= 4096
+                    ):
+                        return _tiny_solve(A, B)
+                    return _orig_solve(A, B, *args, **kwargs)
+
+                torch.linalg.solve = _solve_with_cpu_fallback
+                print("FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)", flush=True)
+            except Exception:
+                pass
+            # MIOpen's heuristic conv3d solver for large VAE decoder shapes
+            # (e.g. 256ch, 17x256x256, fp16) runs at ~30 GFLOPS (139 s for a
+            # single conv) because the no-workspace fallback is a direct
+            # kernel; benchmark/NORMAL find modes time out trying candidates.
+            # Decompose 3x3x3-style conv3d into per-temporal-tap conv2d calls
+            # (MIOpen 2D solvers run at TFLOPS here; mathematically identical,
+            # only summation order differs). Measured: 139 s -> 0.7 s.
+            # Gated to CUDA, groups=1, dilation=1, temporal stride=1, Cin>=64.
+            # Disable with FRAMEPACK_CONV3D_DECOMPOSE=0.
+            try:
+                import torch.nn.functional as _F3
+
+                _orig_conv3d = _F3.conv3d
+
+                def _triple(v):
+                    return (v, v, v) if isinstance(v, int) else tuple(v)
+
+                def _conv3d_decomp(input, weight, bias=None, stride=1, padding=0, dilation=1, groups=1):
+                    if (
+                        os.environ.get("FRAMEPACK_CONV3D_DECOMPOSE", "1") == "0"
+                        or not isinstance(input, torch.Tensor)
+                        or not input.is_cuda
+                        or weight.dim() != 5
+                        or groups != 1
+                        or _triple(dilation) != (1, 1, 1)
+                        or _triple(stride)[0] != 1
+                        or weight.shape[1] < 64
+                    ):
+                        return _orig_conv3d(input, weight, bias, stride, padding, dilation, groups)
+                    pt, ph, pw = _triple(padding)
+                    st = _triple(stride)
+                    x = input
+                    if pt or ph or pw:
+                        x = _F3.pad(x, (pw, pw, ph, ph, pt, pt))
+                    kd = weight.shape[2]
+                    t_out = x.shape[2] - kd + 1
+                    n, cin, _, h, wdt = x.shape
+                    cout = weight.shape[0]
+                    acc = None
+                    for k in range(kd):
+                        xs = x[:, :, k:k + t_out].permute(0, 2, 1, 3, 4).reshape(n * t_out, cin, h, wdt)
+                        o2 = _F3.conv2d(xs, weight[:, :, k], bias=None, stride=st[1:], padding=0)
+                        o5 = o2.reshape(n, t_out, cout, o2.shape[2], o2.shape[3]).permute(0, 2, 1, 3, 4)
+                        acc = o5 if acc is None else acc + o5
+                    if bias is not None:
+                        acc = acc + bias.view(1, -1, 1, 1, 1)
+                    return acc.contiguous()
+
+                _F3.conv3d = _conv3d_decomp
+                print("FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)", flush=True)
             except Exception:
                 pass
         return
@@ -1803,10 +2104,12 @@ def run_generation(
     mp4_crf=16,
     checkpoint_path=None,
 ):
-    global vae
+    global vae, text_encoder, text_encoder_2, image_encoder
     vae_force_cpu = FORCE_VAE_CPU
     # VAE decoding prefers GPU; the CUDA-OOM handler below falls back to CPU.
-    vae_decode_on_cpu = False
+    # FRAMEPACK_VAE_CPU=1 forces CPU decode (slower, but avoids GPU conv
+    # allocation failures in the decoder on unified-memory APUs).
+    vae_decode_on_cpu = os.environ.get("FRAMEPACK_VAE_CPU") == "1"
     if vae_force_cpu:
         print("Repeated GPU crashes detected in execution log; forcing VAE to CPU.", flush=True)
     total_latent_sections = (total_second_length * 30) / (latent_window_size * 4)
@@ -1825,6 +2128,31 @@ def run_generation(
 
         _ckpt_state = {}
         _completed_sections = 0
+
+        # Allocation-order logging for reload-ordering experiments (see
+        # platform/GFX1103.md fragmentation notes): enable with
+        # FRAMEPACK_ALLOC_ORDER_LOG=1 to trace the sequence of GPU
+        # materializations (encoders freed, conds to GPU, history
+        # restore, transformer load) so load-order variants can be
+        # compared in logs and matched against step-0 outcomes.
+        _alloc_seq = [0]
+
+        def _alloc_order(event, tensor=None):
+            if os.environ.get("FRAMEPACK_ALLOC_ORDER_LOG", "0") in ("0", ""):
+                return
+            _alloc_seq[0] += 1
+            _detail = ""
+            if isinstance(tensor, torch.Tensor):
+                _detail = (
+                    f" shape={tuple(tensor.shape)} dtype={tensor.dtype}"
+                    f" device={tensor.device} numel={tensor.numel()}"
+                )
+            _line = f"ALLOC_ORDER #{_alloc_seq[0]} {event}{_detail}"
+            print(f"[alloc-order] {_line}", flush=True)
+            try:
+                log_execution(_line)
+            except Exception:
+                pass
         if checkpoint_path and os.path.isfile(checkpoint_path):
             try:
                 _loaded_ckpt = torch.load(checkpoint_path, map_location="cpu", weights_only=False, mmap=True)
@@ -1999,12 +2327,77 @@ def run_generation(
             _ckpt_state["image_encoder_last_hidden_state"] = image_encoder_last_hidden_state
             _save_generation_checkpoint("clip_vision")
 
-        # Dtype
-        llama_vec = llama_vec.to(transformer.dtype)
-        llama_vec_n = llama_vec_n.to(transformer.dtype)
-        clip_l_pooler = clip_l_pooler.to(transformer.dtype)
-        clip_l_pooler_n = clip_l_pooler_n.to(transformer.dtype)
-        image_encoder_last_hidden_state = image_encoder_last_hidden_state.to(transformer.dtype)
+        # Free text/image encoders (no longer needed) so unified-memory APUs
+        # have RAM/GTT headroom for sampling allocations. VAE is kept for decode.
+        if dynamic_swap:
+            try:
+                unload_complete_models(text_encoder, text_encoder_2, image_encoder)
+            except Exception:
+                pass
+            globals()["text_encoder"] = None
+            globals()["text_encoder_2"] = None
+            globals()["image_encoder"] = None
+            text_encoder = text_encoder_2 = image_encoder = None
+            import gc as _gc
+
+            _gc.collect()
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+            _alloc_order("encoders_freed")
+
+        # Release cached allocator segments between transformer blocks:
+        # DynamicSwap's per-access weight copies fragment the caching
+        # allocator over a long sampling run until GEMM/SDPA workspace
+        # allocations start failing (observed on gfx1103/APU).
+        if dynamic_swap and BACKEND != "cpu":
+            try:
+                def _empty_cache_hook(_mod, _args, _out):
+                    if torch.cuda.is_available():
+                        torch.cuda.empty_cache()
+
+                for _blk in list(getattr(transformer, "transformer_blocks", [])) + list(
+                    getattr(transformer, "single_transformer_blocks", [])
+                ):
+                    _blk.register_forward_hook(_empty_cache_hook)
+            except Exception:
+                pass
+
+        # Dtype + device (checkpoint-resumed tensors are loaded on CPU).
+        # Allocation order matters near the GTT cap: these conds are
+        # long-lived but small, while the transformer load that follows
+        # needs large segments. Experiment: largest-first (transformer
+        # load before this block) vs current order; compare outcomes
+        # with FRAMEPACK_ALLOC_ORDER_LOG=1 traces (see GFX1103.md).
+        # FRAMEPACK_LOAD_ORDER=transformer_first defers this block until
+        # after the per-section transformer preservation load.
+        _conds_on_gpu = [False]
+
+        def _move_conds_to_gpu():
+            nonlocal llama_vec, llama_vec_n, clip_l_pooler, clip_l_pooler_n
+            nonlocal llama_attention_mask, llama_attention_mask_n
+            nonlocal image_encoder_last_hidden_state
+            _alloc_order("conds_to_gpu_begin")
+            llama_vec = llama_vec.to(device=gpu, dtype=transformer.dtype)
+            _alloc_order("llama_vec_to_gpu", llama_vec)
+            llama_vec_n = llama_vec_n.to(device=gpu, dtype=transformer.dtype)
+            _alloc_order("llama_vec_n_to_gpu", llama_vec_n)
+            clip_l_pooler = clip_l_pooler.to(device=gpu, dtype=transformer.dtype)
+            _alloc_order("clip_l_pooler_to_gpu", clip_l_pooler)
+            clip_l_pooler_n = clip_l_pooler_n.to(device=gpu, dtype=transformer.dtype)
+            _alloc_order("clip_l_pooler_n_to_gpu", clip_l_pooler_n)
+            llama_attention_mask = llama_attention_mask.to(device=gpu)
+            _alloc_order("llama_attention_mask_to_gpu", llama_attention_mask)
+            llama_attention_mask_n = llama_attention_mask_n.to(device=gpu)
+            _alloc_order("llama_attention_mask_n_to_gpu", llama_attention_mask_n)
+            image_encoder_last_hidden_state = image_encoder_last_hidden_state.to(device=gpu, dtype=transformer.dtype)
+            _alloc_order("image_encoder_last_hidden_state_to_gpu", image_encoder_last_hidden_state)
+            _alloc_order("conds_to_gpu_end")
+            _conds_on_gpu[0] = True
+
+        if os.environ.get("FRAMEPACK_LOAD_ORDER") == "transformer_first":
+            _alloc_order("conds_deferred_until_after_transformer_load")
+        else:
+            _move_conds_to_gpu()
 
         set_status_stage("Sampling")
         log_execution("STAGE: Sampling")
@@ -2036,6 +2429,7 @@ def run_generation(
                     history_latents = _gen_ckpt["history_latents"]
                     history_pixels = _gen_ckpt["history_pixels"]
                     total_generated_latent_frames = int(_gen_ckpt.get("total_generated_latent_frames", 0))
+                    _alloc_order("history_restored", history_latents)
                     if _gen_ckpt.get("rng_state") is not None:
                         rnd.set_state(_gen_ckpt["rng_state"])
                     print(
@@ -2067,12 +2461,16 @@ def run_generation(
             clean_latent_indices = torch.cat([clean_latent_indices_pre, clean_latent_indices_post], dim=1)
 
             clean_latents_pre = start_latent.to(history_latents)
+            _alloc_order("clean_latents_pre_to_gpu", clean_latents_pre)
             clean_latents_post, clean_latents_2x, clean_latents_4x = history_latents[:, :, :1 + 2 + 16, :, :].split([1, 2, 16], dim=2)
             clean_latents = torch.cat([clean_latents_pre, clean_latents_post], dim=2)
 
             if dynamic_swap:
                 unload_complete_models()
                 move_model_to_device_with_memory_preservation(transformer, target_device=gpu, preserved_memory_gb=gpu_memory_preservation)
+                _alloc_order("transformer_preservation_load_done")
+            if os.environ.get("FRAMEPACK_LOAD_ORDER") == "transformer_first" and not _conds_on_gpu[0]:
+                _move_conds_to_gpu()
 
             if use_teacache:
                 transformer.initialize_teacache(enable_teacache=True, num_steps=steps)
@@ -2085,6 +2483,7 @@ def run_generation(
                 print(f"\rSampling {current_step}/{steps} ({percentage}%)", end="", flush=True)
                 return
 
+            _alloc_order("sample_hunyuan_begin")
             generated_latents = sample_hunyuan(
                 transformer=transformer,
                 sampler="unipc",
@@ -2140,9 +2539,11 @@ def run_generation(
                     torch.cuda.empty_cache()
             real_history_latents = history_latents[:, :, :total_generated_latent_frames, :, :]
 
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
             if history_pixels is None:
                 try:
-                    history_pixels = vae_decode(real_history_latents, vae).cpu()
+                    history_pixels = vae_decode(real_history_latents.contiguous(), vae).cpu()
                 except RuntimeError as e:
                     if "out of memory" not in str(e).lower():
                         raise
@@ -2157,13 +2558,13 @@ def run_generation(
                     gc.collect()
                     if torch.cuda.is_available():
                         torch.cuda.empty_cache()
-                    history_pixels = vae_decode(real_history_latents, vae).cpu()
+                    history_pixels = vae_decode(real_history_latents.contiguous(), vae).cpu()
             else:
                 section_latent_frames = (latent_window_size * 2 + 1) if is_last_section else (latent_window_size * 2)
                 overlapped_frames = latent_window_size * 4 - 3
 
                 try:
-                    current_pixels = vae_decode(real_history_latents[:, :, :section_latent_frames], vae).cpu()
+                    current_pixels = vae_decode(real_history_latents[:, :, :section_latent_frames].contiguous(), vae).cpu()
                 except RuntimeError as e:
                     if "out of memory" not in str(e).lower():
                         raise
@@ -2178,7 +2579,7 @@ def run_generation(
                     gc.collect()
                     if torch.cuda.is_available():
                         torch.cuda.empty_cache()
-                    current_pixels = vae_decode(real_history_latents[:, :, :section_latent_frames], vae).cpu()
+                    current_pixels = vae_decode(real_history_latents[:, :, :section_latent_frames].contiguous(), vae).cpu()
                 history_pixels = soft_append_bcthw(current_pixels, history_pixels, overlapped_frames)
 
             if dynamic_swap:
@@ -2237,7 +2638,12 @@ def run_generation(
         else:
             log_execution(f"ERROR: {type(e).__name__}: {message[:300]}")
         if dynamic_swap:
-            unload_complete_models(text_encoder, text_encoder_2, image_encoder, vae, transformer)
+            try:
+                unload_complete_models(
+                    *[m for m in (text_encoder, text_encoder_2, image_encoder, vae, transformer) if m is not None]
+                )
+            except Exception:
+                pass
         raise
     finally:
         if dynamic_swap:

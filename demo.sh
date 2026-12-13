@@ -9,8 +9,44 @@ if [[ "${CLI_AI_NO_CONTAINER:-}" != "1" && "${CLI_AI_IN_CONTAINER:-}" != "1" && 
 fi
 
 # Default: GPU. CPU is only when explicitly requested (CLI_AI_BACKEND=cpu ./demo.sh).
-#
-# The video output name includes a short GPU tag (e.g. ...-31337-RTX3060.mp4),
+# Prefer the locally built gfx1103 stack (platform/build_gfx1103_stack.sh)
+# when present; fall back to the CLIs' self-bootstrapped venvs otherwise.
+PY=python
+EXTRA_ARGS=()
+if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" ]]; then
+  PY="$PWD/build-gfx1103/torch-venv/bin/python"
+  # Container runs flip the venv editable finders to /work; restore host paths.
+  sed -i "s|/work/build-gfx1103|$PWD/build-gfx1103|g" \
+    "$PWD/build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py" \
+    "$PWD/build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth" \
+    "$PWD"/build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py \
+    2>/dev/null || true
+  export FRAMEPACK_CLI_SKIP_VENV=1 FOOOCUS_NO_VENV=1
+  export HSA_OVERRIDE_GFX_VERSION="${HSA_OVERRIDE_GFX_VERSION:-11.0.3}"
+  export TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL="${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0}"
+  export ROCM_PATH="${ROCM_PATH:-/opt/rocm}"
+  export LD_LIBRARY_PATH="$PWD/build-gfx1103/install/lib:$PWD/build-gfx1103/src/pytorch/build/lib:${LD_LIBRARY_PATH:-/opt/rocm/lib}"
+  # Load transformer (largest) before cond tensors: A/B resume trials
+  # 3/3 step-1 passes vs 1/4 conds-first (see platform/GFX1103.md).
+  export FRAMEPACK_LOAD_ORDER="${FRAMEPACK_LOAD_ORDER:-transformer_first}"
+  # Triton JIT-builds hip_utils.c at runtime and needs Python.h; hosts
+  # without python3-dev use the vendored headers extracted from the
+  # distro debs under build-gfx1103/host-python-dev.
+  if [[ ! -f /usr/include/python3.12/Python.h && -d "$PWD/build-gfx1103/host-python-dev/usr/include/python3.12" ]]; then
+    export C_INCLUDE_PATH="$PWD/build-gfx1103/host-python-dev/usr/include/python3.12:$PWD/build-gfx1103/host-python-dev/usr/include${C_INCLUDE_PATH:+:$C_INCLUDE_PATH}"
+  fi
+  # Higher preservation keeps fewer DynamicSwap weights resident, avoiding
+  # allocator/VA exhaustion failures during sampling on this APU.
+  EXTRA_ARGS+=(--gpu-memory-preservation 20)
+  # torchao 0.14.1 is the newest version compatible with diffusers 0.33.1
+  # (0.15+ lacks prototype._nf4tensor_api, 0.17+ breaks diffusers imports),
+  # and it has no NF4 config; int4 weight-only is the available 4-bit mode.
+  # Without quantization the bf16 transformer (~26GB) makes sampling
+  # step-0 allocation failures nearly certain on this APU.
+  EXTRA_ARGS+=(--quantization int4)
+fi
+
+# The video output name includes a short GPU tag (e.g. ...-31337-AMD780M-int4bf16.mp4),
 # matching the naming style used by test.sh trace dirs and runtime logs.
 detect_gpu_tag() {
   case "${CLI_AI_BACKEND:-}" in
@@ -31,14 +67,28 @@ detect_gpu_tag() {
   esac
 
   if [[ -z "$name" ]] && command -v rocminfo >/dev/null 2>&1; then
+    # APU marketing names combine CPU+GPU ("AMD Ryzen 7 ... w/ Radeon
+    # 780M Graphics") - the Ryzen filter below would discard them and
+    # mislabel GPU runs as CPU. Check for the iGPU first.
+    if rocminfo 2>/dev/null | grep -q "780M"; then
+      echo "AMD780M"; return
+    fi
     name="$(rocminfo 2>/dev/null | awk -F: '/Marketing Name/{gsub(/^[ \t]+|[ \t]+$/, "", $2); if ($2 != "" && $2 !~ /CPU|RyzenAI|NPU/i) {print $2; exit}}' | tr -d '\r' || true)"
   fi
   case "$name" in
     *"780M"*) echo "AMD780M"; return ;;
   esac
 
-  if [[ -z "$name" && -r /sys/class/drm/card1/device/product_name ]]; then
-    name="$(tr -d '\r\n' < /sys/class/drm/card1/device/product_name || true)"
+  if [[ -z "$name" ]]; then
+    local _prod=""
+    for _prod in /sys/class/drm/card*/device/product_name; do
+      [[ -r "$_prod" ]] || continue
+      name="$(tr -d '\r\n' < "$_prod" || true)"
+      case "$name" in
+        *"780M"*) echo "AMD780M"; return ;;
+        *UHD*) echo "INTELUHD630"; return ;;
+      esac
+    done
   fi
   case "$name" in
     *UHD*) echo "INTELUHD630"; return ;;
@@ -53,6 +103,16 @@ detect_gpu_tag() {
 
 GPU_TAG="$(detect_gpu_tag)"
 
-[ -f beach.png ] || python packages/fooocus/fooocus-cli.py "idyllic beach scape with roaring waves and a lighthouse" --output beach.png
-python packages/framepack/framepack-cli.py beach.png "big waves crashing before a storm" \
-  --seed 31337 --output "big_waves_crashing_before_a_storm-31337-${GPU_TAG}.mp4"
+# Precision tag: transformer is int4-quantized (bf16 compute) when the
+# built-stack path added --quantization int4 to EXTRA_ARGS; encoders/VAE
+# run fp16 either way.
+PRECISION_TAG="bf16"
+for _arg in "${EXTRA_ARGS[@]:-}"; do
+  case "$_arg" in
+    int4) PRECISION_TAG="int4bf16" ;;
+  esac
+done
+
+[ -f beach.png ] || "$PY" packages/fooocus/fooocus-cli.py "idyllic beach scape with roaring waves and a lighthouse" --output beach.png
+"$PY" packages/framepack/framepack-cli.py beach.png "big waves crashing before a storm" "${EXTRA_ARGS[@]}" \
+  --seed 31337 --output "big_waves_crashing_before_a_storm-31337-${GPU_TAG}-${PRECISION_TAG}.mp4"
