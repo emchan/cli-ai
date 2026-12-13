@@ -154,6 +154,17 @@ Note exact versions alongside: kernel release, module vermagic,
 container/image, and which caches/checkpoints exist. Never reboot
 on an unpushed working tree.
 
+> **Step 2 is critical.** The reboot in step 3 can leave the system
+> unbootable (bad kernel/module/cmdline), and anything not yet pushed
+> is then unreachable — possibly permanently, if the disk must be
+> wiped or the machine serviced. The pushed checkpoint (doc snapshot
+> + commits) is the only surviving record of debug state, versions,
+> and what was about to change; it is also what you recover from
+> (fallback kernel from GRUB → pull last pushed checkpoint → resume
+> at step 2, per step 7). Treat “documented, committed, pushed” as
+> the precondition that makes the reboot safe to attempt, not as
+> paperwork.
+
 **3. Reboot (fresh variable state).**
 Only through the gate, which reboots only after a successful push:
 
