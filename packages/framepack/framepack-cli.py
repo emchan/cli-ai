@@ -798,10 +798,17 @@ def configure_attention_backend(requested):
             # Experimental (FlyDSL JIT) AOTriton kernels are DISABLED by
             # default: on gfx1103 they deterministically compute garbage
             # for masked seq=5120/head_dim=512 shapes (meanabs 65 vs
-            # correct 0.80; 100% NaN downstream in tiled VAE decode),
-            # while the prebuilt AOT kernels (experimental=0) are correct
-            # on first call. Verified 2026-12-12 at SDPA and VAE-decode
-            # level. Set TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 to opt in.
+            # correct 0.80; 100% NaN downstream in tiled VAE decode).
+            # Root cause (2026-12-12): no BLOCK_DMODEL=512 kernel exists
+            # on gfx11, and torch ignored attn_fwd errors, returning
+            # uninitialized output. Now patched (gfx11 guard + error
+            # checks): exp=1 D>256 raises cleanly, D<=256 correct.
+            # NOTE: with experimental=0 the dispatcher never selects
+            # mem-efficient for tested shapes (profiler: MATH kernels
+            # only; explicit EFFICIENT_ATTENTION forcing reports "No
+            # available kernel"), so exp=0 "correctness" is math
+            # fallback, not prebuilt AOT kernels running.
+            # Set TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 to opt in.
             try:
                 os.environ.setdefault("TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL", "0")
                 torch.backends.cuda.enable_flash_sdp(False)
