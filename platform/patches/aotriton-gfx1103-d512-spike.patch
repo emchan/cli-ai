@@ -1,5 +1,5 @@
 diff --git a/modules/flash/aot/attn_fwd.py b/modules/flash/aot/attn_fwd.py
-index 3b3f9f7..b7b26b6 100644
+index 3b3f9f7..6e7c65e 100644
 --- a/modules/flash/aot/attn_fwd.py
 +++ b/modules/flash/aot/attn_fwd.py
 @@ -159,6 +159,14 @@ def gen_autotune_configs(f):
@@ -17,7 +17,7 @@ index 3b3f9f7..b7b26b6 100644
      if arch in GFX1250_ARCHES:
          # aiter gfx1250-MHA-DEFAULT.json's num_warps=4/waves_per_eu=2 crashes on
          # non-causal tasks at BLOCK_M/N=32 and 16x16 (tuning DB ~/wkdir.aiday: 4 and
-@@ -236,6 +244,12 @@ def gen_autotune_configs(f):
+@@ -236,6 +244,15 @@ def gen_autotune_configs(f):
  
  def _attn_fwd_disabled(f):
      """Compiler/numerical correctness exclusions; fwd gfx950 bad head dim is {16}."""
@@ -26,7 +26,10 @@ index 3b3f9f7..b7b26b6 100644
 +    # causal+bias exclusion. Backward kernels still use
 +    # flash_disabled directly and remain excluded.
 +    if f.arch == 'gfx1103' and f.choices.BLOCK_DMODEL >= 512:
-+        return f.choices.CAUSAL_TYPE != 0 and f.choices.BIAS_TYPE != 0
++        # Spike refined: causal (persistent) D512 wedges the GPU;
++        # masked non-causal D512 (bias) computes correctly. Keep
++        # causal D512 excluded; caller falls back / errors cleanly.
++        return f.choices.CAUSAL_TYPE != 0
      return flash_disabled(f, gfx950_bad_hdims={16})
  
  
