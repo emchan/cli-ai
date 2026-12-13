@@ -185,7 +185,7 @@ elif [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" !
   # FP_ENV is expanded inside the container, where the repo is /work --
   # host $PWD paths do not exist there, so translate the AOTriton lib dir.
   AOTRITON_LIB_DIR_CTR="/work${AOTRITON_LIB_DIR#$PWD}"
-  FP_ENV="env FRAMEPACK_CLI_SKIP_VENV=1 CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/framepack.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=$AOTRITON_LIB_DIR_CTR:/work/build-gfx1103/install/lib:/opt/rocm/lib"
+  FP_ENV="env FRAMEPACK_CLI_SKIP_VENV=1 FRAMEPACK_ATTENTION_CHUNKED=${FRAMEPACK_ATTENTION_CHUNKED:-} CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/framepack.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=$AOTRITON_LIB_DIR_CTR:/work/build-gfx1103/install/lib:/opt/rocm/lib"
   if [[ "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" ]]; then
     # Inside the container the repo is /work and the torch-venv editable
     # finders must point there; flip them if they still carry the host path.
