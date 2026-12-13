@@ -704,7 +704,6 @@ def section_stress():
             print(f"  stress iter{i} FAIL {type(e).__name__}: {str(e)[:200]}", flush=True)
             fails += 1
             break
-    del held
     try:
         torch.cuda.empty_cache()
     except Exception:
