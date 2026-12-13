@@ -879,8 +879,23 @@ def configure_attention_backend(requested):
                     print(_msg, flush=True)
                     return out
 
+                def _sdpa_dbg_pre(route, query, key, value, args, kwargs):
+                    # Log before dispatch so a call that RAISES (e.g. the
+                    # loud AOTriton error) is still attributable to a shape.
+                    if not _sdpa_debug:
+                        return
+                    _mask = kwargs.get("attn_mask", args[0] if len(args) > 0 else None)
+                    _causal = kwargs.get("is_causal", args[2] if len(args) > 2 else False)
+                    print(
+                        f"[sdpa-debug-pre] route={route} q={tuple(query.shape)} "
+                        f"k={tuple(key.shape)} dtype={query.dtype} "
+                        f"mask={_mask is not None} causal={bool(_causal)}",
+                        flush=True,
+                    )
+
                 def _chunked_sdpa(query, key, value, *args, **kwargs):
                     if os.environ.get("FRAMEPACK_CHUNKED_SDPA", "1") == "0":
+                        _sdpa_dbg_pre("orig", query, key, value, args, kwargs)
                         return _sdpa_dbg("orig", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
                     # Masked/causal attention must NOT go through the
                     # mem-efficient (AOTriton) backend on this ROCm build:
@@ -931,6 +946,7 @@ def configure_attention_backend(requested):
                                 _out = _orig_sdpa(query, key, value, *args, **kwargs)
                             return _sdpa_dbg("math-forced", query, key, value, args, kwargs, _out)
                         except Exception:
+                            _sdpa_dbg_pre("orig", query, key, value, args, kwargs)
                             return _sdpa_dbg("orig", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
                     if (
                         _attn_mask is not None
@@ -938,6 +954,7 @@ def configure_attention_backend(requested):
                         or not query.is_cuda
                         or query.shape[-2] <= 2048
                     ):
+                        _sdpa_dbg_pre("orig", query, key, value, args, kwargs)
                         return _sdpa_dbg("orig", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
                     scale = kwargs.get("scale", 1.0 / (query.shape[-1] ** 0.5))
                     outs = []
