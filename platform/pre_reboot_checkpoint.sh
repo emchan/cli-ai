@@ -26,7 +26,9 @@ SNAP="$(mktemp)"
   echo
   echo "## Pre-reboot checkpoint $(date '+%Y-%m-%d %H:%M %Z')"
   echo
-  echo "- kernel: \`$(uname -r)\`  cmdline: \`$(cat /proc/cmdline)\`"
+  # Redact identifiers before they reach the (public) repo: disk UUIDs,
+  # tailnet/CGNAT IPs, MAC addresses.
+  echo "- kernel: \`$(uname -r)\`  cmdline: \`$(cat /proc/cmdline | sed -E 's/UUID=[0-9a-f-]+/UUID=<redacted>/g; s/\b100\.[0-9]{1,3}(\.[0-9]{1,3}){2}\b/<tailnet-ip>/g; s/([0-9a-f]{2}:){5}[0-9a-f]{2}/<mac>/g')\`"
   echo "- uptime: $(uptime -p 2>/dev/null || uptime)"
   echo "- GPU resets this boot: $(journalctl -b -k --no-pager 2>/dev/null | grep -c 'GPU reset(' || true)"
   echo "- recent commits:"
@@ -49,6 +51,12 @@ rm -f "$SNAP"
 
 git add -u
 git add platform/GFX1103.md
+# Secret gate: refuse to commit/push anything matching credential patterns
+# (repo is PUBLIC). Patterns are value-shaped, not variable names.
+if git diff --cached -U0 | grep -E "^\+.*(BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[bpas]-)" ; then
+  echo "error: staged diff contains a credential-shaped string; refusing to push" >&2
+  exit 1
+fi
 if git diff --cached --quiet; then
   echo "no tracked changes to commit (doc snapshot may be identical)"
 else
