@@ -539,6 +539,7 @@ SOURCE_CACHE = os.path.join(os.path.expanduser("~"), ".cache", "framepack-src")
 SOURCE_REPO = "https://github.com/lllyasviel/FramePack"
 SOURCE_DIR = "FramePack-TPU" if TPU_AVAILABLE else "FramePack"
 TPU_PATCH = os.path.join(SCRIPT_DIR, "framepack_tpu_patch.diff")
+CHUNKED_ATTN_PATCH = os.path.join(SCRIPT_DIR, "framepack_chunked_attn_patch.diff")
 
 
 def ensure_framepack_source():
@@ -582,9 +583,38 @@ def apply_tpu_patch(source_root):
     subprocess.run(["git", "apply", TPU_PATCH], cwd=source_root, check=True)
 
 
+def apply_chunked_attn_patch(source_root):
+    """Apply the optional chunked-attention patch (idempotent).
+
+    Enabled by FRAMEPACK_ATTENTION_CHUNKED (see _chunked_attn_wanted in the
+    patch): 1/auto chunks only when full attention won't fit in free VRAM,
+    force always chunks.
+    """
+    if not os.path.isfile(CHUNKED_ATTN_PATCH):
+        raise RuntimeError(f"FramePack chunked attention patch not found: {CHUNKED_ATTN_PATCH}")
+    marker = os.path.join(source_root, "diffusers_helper", "models", "hunyuan_video_packed.py")
+    if os.path.isfile(marker):
+        with open(marker, encoding="utf-8", errors="replace") as handle:
+            if "chunked_attn" in handle.read():
+                return  # already patched
+    check = subprocess.run(
+        ["git", "apply", "--check", CHUNKED_ATTN_PATCH], cwd=source_root,
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+    )
+    if check.returncode != 0:
+        raise RuntimeError(
+            "FramePack chunked attention patch does not apply to the cached source.\n"
+            + check.stderr.strip()
+        )
+    print("Applying FramePack chunked attention patch ...", flush=True)
+    subprocess.run(["git", "apply", CHUNKED_ATTN_PATCH], cwd=source_root, check=True)
+
+
 SOURCE_ROOT = ensure_framepack_source()
 if TPU_AVAILABLE:
     apply_tpu_patch(SOURCE_ROOT)
+if os.environ.get("FRAMEPACK_ATTENTION_CHUNKED", "").strip().lower() not in ("", "0", "false", "off", "no"):
+    apply_chunked_attn_patch(SOURCE_ROOT)
 if SOURCE_ROOT not in sys.path:
     sys.path.insert(0, SOURCE_ROOT)
 
