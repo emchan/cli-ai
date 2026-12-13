@@ -8,6 +8,7 @@ if [[ "${CLI_AI_NO_CONTAINER:-}" != "1" && "${CLI_AI_IN_CONTAINER:-}" != "1" && 
   [[ -n "${TRACE:-}" ]] && container_env+=("TRACE=$TRACE")
   [[ -n "${TRACE_INTERVAL:-}" ]] && container_env+=("TRACE_INTERVAL=$TRACE_INTERVAL")
   [[ -n "${TRACE_DIR:-}" ]] && container_env+=("TRACE_DIR=$TRACE_DIR")
+  [[ -n "${FRAMEPACK_ATTENTION_CHUNKED:-}" ]] && container_env+=("FRAMEPACK_ATTENTION_CHUNKED=$FRAMEPACK_ATTENTION_CHUNKED")
   exec ./cli-ai-podman.sh "${container_env[@]}" bash ./test.sh "$@"
 fi
 
