@@ -819,9 +819,62 @@ def configure_attention_backend(requested):
 
                 _orig_sdpa = _F.scaled_dot_product_attention
 
+                # Optional SDPA route debugging (off by default; debug runs
+                # only). FRAMEPACK_SDPA_DEBUG=1 logs every call's shape and
+                # the route taken (orig/math-forced/manual) plus output
+                # NaN/maxabs stats. FRAMEPACK_SDPA_DEBUG_REF=1 additionally
+                # recomputes a MATH reference on the FIRST call per shape
+                # for orig-routed calls (the AOTriton/mem-efficient path)
+                # and logs maxerr vs that reference, pinpointing the first
+                # garbage-producing shape. Use with
+                # FRAMEPACK_SDPA_MASKED_MATH=0 to exercise AOTriton on
+                # masked/causal/small shapes. Debug logging syncs the GPU
+                # per logged call; never enable during a real generation.
+                _sdpa_debug = os.environ.get("FRAMEPACK_SDPA_DEBUG", "0") == "1"
+                _sdpa_debug_ref = os.environ.get("FRAMEPACK_SDPA_DEBUG_REF", "0") == "1"
+                _sdpa_seen_shapes = set()
+                _sdpa_call_count = [0]
+
+                def _sdpa_dbg(route, query, key, value, args, kwargs, out):
+                    if not _sdpa_debug:
+                        return out
+                    _sdpa_call_count[0] += 1
+                    _mask = kwargs.get("attn_mask", args[0] if len(args) > 0 else None)
+                    _causal = kwargs.get("is_causal", args[2] if len(args) > 2 else False)
+                    _key = (
+                        tuple(query.shape), tuple(key.shape), tuple(value.shape),
+                        str(query.dtype), _mask is not None, bool(_causal),
+                    )
+                    _first = _key not in _sdpa_seen_shapes
+                    _sdpa_seen_shapes.add(_key)
+                    try:
+                        _o = out.float()
+                        _nan = int(torch.isnan(_o).sum().item())
+                        _maxabs = float(_o.abs().max().item()) if _o.numel() else 0.0
+                    except Exception:
+                        _nan, _maxabs = -1, -1.0
+                    _msg = (
+                        f"[sdpa-debug #{_sdpa_call_count[0]}] route={route} "
+                        f"q={tuple(query.shape)} k={tuple(key.shape)} "
+                        f"dtype={query.dtype} mask={_mask is not None} "
+                        f"causal={bool(_causal)} first={_first} nan={_nan} maxabs={_maxabs:.4g}"
+                    )
+                    if _sdpa_debug_ref and route == "orig" and _first:
+                        try:
+                            from torch.nn.attention import SDPBackend as _B2
+                            from torch.nn.attention import sdpa_kernel as _sk2
+
+                            with _sk2([_B2.MATH]):
+                                _ref = _orig_sdpa(query, key, value, *args, **kwargs)
+                            _msg += f" referr_max={float((out.float() - _ref.float()).abs().max().item()):.4g}"
+                        except Exception as _e:
+                            _msg += f" referr=EXC:{_e}"
+                    print(_msg, flush=True)
+                    return out
+
                 def _chunked_sdpa(query, key, value, *args, **kwargs):
                     if os.environ.get("FRAMEPACK_CHUNKED_SDPA", "1") == "0":
-                        return _orig_sdpa(query, key, value, *args, **kwargs)
+                        return _sdpa_dbg("orig", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
                     # Masked/causal attention must NOT go through the
                     # mem-efficient (AOTriton) backend on this ROCm build:
                     # its first call per shape returns garbage (observed:
@@ -862,22 +915,23 @@ def configure_attention_backend(requested):
                                 _scores = _scores + _m.float()
                                 _attn = torch.softmax(_scores, dim=-1).to(query.dtype)
                                 _outs.append(torch.matmul(_attn, value))
-                            return torch.cat(_outs, dim=-2)
+                            return _sdpa_dbg("manual-long-masked", query, key, value, args, kwargs, torch.cat(_outs, dim=-2))
                         try:
                             from torch.nn.attention import SDPBackend as _SDPBackend
                             from torch.nn.attention import sdpa_kernel as _sdpa_kernel
 
                             with _sdpa_kernel([_SDPBackend.MATH]):
-                                return _orig_sdpa(query, key, value, *args, **kwargs)
+                                _out = _orig_sdpa(query, key, value, *args, **kwargs)
+                            return _sdpa_dbg("math-forced", query, key, value, args, kwargs, _out)
                         except Exception:
-                            return _orig_sdpa(query, key, value, *args, **kwargs)
+                            return _sdpa_dbg("orig", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
                     if (
                         _attn_mask is not None
                         or _is_causal
                         or not query.is_cuda
                         or query.shape[-2] <= 2048
                     ):
-                        return _orig_sdpa(query, key, value, *args, **kwargs)
+                        return _sdpa_dbg("orig", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
                     scale = kwargs.get("scale", 1.0 / (query.shape[-1] ** 0.5))
                     outs = []
                     for _s in range(0, query.shape[-2], 512):
@@ -885,7 +939,7 @@ def configure_attention_backend(requested):
                         _scores = torch.matmul(_qc, key.transpose(-1, -2)).float() * scale
                         _attn = torch.softmax(_scores, dim=-1).to(query.dtype)
                         outs.append(torch.matmul(_attn, value))
-                    return torch.cat(outs, dim=-2)
+                    return _sdpa_dbg("manual-chunked", query, key, value, args, kwargs, torch.cat(outs, dim=-2))
 
                 _F.scaled_dot_product_attention = _chunked_sdpa
                 print("FramePack attention: chunked SDPA for long sequences (ROCm)", flush=True)
