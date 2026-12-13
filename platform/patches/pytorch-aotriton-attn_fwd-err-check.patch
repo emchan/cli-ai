@@ -1,0 +1,36 @@
+diff --git a/aten/src/ATen/native/transformers/cuda/attention.cu b/aten/src/ATen/native/transformers/cuda/attention.cu
+index 96e3d90bd84..fbdd31cb930 100644
+--- a/aten/src/ATen/native/transformers/cuda/attention.cu
++++ b/aten/src/ATen/native/transformers/cuda/attention.cu
+@@ -1801,6 +1801,9 @@ std::tuple<Tensor, Tensor, Tensor, Tensor, c10::SymInt, c10::SymInt> _efficient_
+     err = aotriton::v3::flash::attn_fwd(params,
+                                         aotriton::v3::flash::attn_fwd_params::kVersion,
+                                         stream);
++    // AOTriton errors (e.g. no kernel for BLOCK_DMODEL=512 on gfx11) must not
++    // be ignored: the output tensor is uninitialized on failure.
++    TORCH_CHECK(err == hipSuccess, "AOTriton attn_fwd (mem-efficient) failed: ", hipGetErrorString(err));
+ #else
+     TORCH_CHECK(false, "Attempting to use AOTriton mem_eff_forward backend in a build that has not built AOTriton");
+ #endif
+diff --git a/aten/src/ATen/native/transformers/hip/flash_attn/aot/mha_all_aot.hip b/aten/src/ATen/native/transformers/hip/flash_attn/aot/mha_all_aot.hip
+index 49d7917b128..f65cc23642b 100644
+--- a/aten/src/ATen/native/transformers/hip/flash_attn/aot/mha_all_aot.hip
++++ b/aten/src/ATen/native/transformers/hip/flash_attn/aot/mha_all_aot.hip
+@@ -295,6 +295,8 @@ mha_fwd_aot(const at::Tensor &q,         // batch_size x seqlen_q x num_heads x
+   err = aotriton::v3::flash::attn_fwd(params,
+                                       aotriton::v3::flash::attn_fwd_params::kVersion,
+                                       stream);
++                                      // AOTriton errors (e.g. no kernel for BLOCK_DMODEL=512 on gfx11) must not be ignored:
++                                      TORCH_CHECK(err == hipSuccess, "AOTriton attn_fwd failed: ", hipGetErrorString(err));
+   // Note: These are propagated up to the return of mha_fwd(). comments
+   //       represent the assignments at that level
+   return {out,          // output
+@@ -506,6 +508,8 @@ mha_varlen_fwd_aot(const at::Tensor &q,  // total_q x num_heads x head_size, tot
+     err = aotriton::v3::flash::attn_fwd(params,
+                                         aotriton::v3::flash::attn_fwd_params::kVersion,
+                                         stream);
++                                        // AOTriton errors (e.g. no kernel for BLOCK_DMODEL=512 on gfx11) must not be ignored:
++                                        TORCH_CHECK(err == hipSuccess, "AOTriton attn_fwd failed: ", hipGetErrorString(err));
+   } else {
+     // If seqlen_k == 0, then we have an empty tensor. We need to set the output to 0.
+     out.zero_();
