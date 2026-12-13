@@ -1,5 +1,20 @@
+diff --git a/modules/flash/aot/_common.py b/modules/flash/aot/_common.py
+index 261d314..fb2aa9f 100644
+--- a/modules/flash/aot/_common.py
++++ b/modules/flash/aot/_common.py
+@@ -30,6 +30,10 @@ def flash_disabled(f, *, gfx950_bad_hdims=()):
+     bias_type = f.choices.BIAS_TYPE
+     if causal != 0 and bias_type != 0:
+         return True
++    # SPIKE (local only): allow D512 on gfx1103 (fwd causal handled by
++    # attn_fwd.py override; this mainly enables backward kernels).
++    if f.arch == 'gfx1103' and hdim > 256:
++        return False
+     if f.arch.startswith('gfx11') and hdim > 256:
+         return True
+     if f.arch == 'gfx950' and hdim in gfx950_bad_hdims:
 diff --git a/modules/flash/aot/attn_fwd.py b/modules/flash/aot/attn_fwd.py
-index 3b3f9f7..6e7c65e 100644
+index 3b3f9f7..0f53552 100644
 --- a/modules/flash/aot/attn_fwd.py
 +++ b/modules/flash/aot/attn_fwd.py
 @@ -159,6 +159,14 @@ def gen_autotune_configs(f):
@@ -26,13 +41,22 @@ index 3b3f9f7..6e7c65e 100644
 +    # causal+bias exclusion. Backward kernels still use
 +    # flash_disabled directly and remain excluded.
 +    if f.arch == 'gfx1103' and f.choices.BLOCK_DMODEL >= 512:
-+        # Spike refined: causal (persistent) D512 wedges the GPU;
-+        # masked non-causal D512 (bias) computes correctly. Keep
-+        # causal D512 excluded; caller falls back / errors cleanly.
-+        return f.choices.CAUSAL_TYPE != 0
++        # Spike v2: causal D512 allowed only with non-persistent
++        # kernels (PERSISTENT_TYPE forced 0 below); persistent causal
++        # D512 wedged the GPU. Causal+bias combo stays excluded.
++        return f.choices.CAUSAL_TYPE != 0 and f.choices.BIAS_TYPE != 0
      return flash_disabled(f, gfx950_bad_hdims={16})
  
  
+@@ -299,6 +316,8 @@ def _attn_fwd_disabled(f):
+ @ati.tune.fallback(PADDED_HEAD=False)
+ # --- perf-value derives ---
+ @ati.derives('PERSISTENT_TYPE', to=2, when=ati.ne('CAUSAL_TYPE', 0))
++# SPIKE v2: non-persistent causal for gfx1103 D512 (persistent wedges).
++@ati.derives('PERSISTENT_TYPE', to=0, when=lambda f: f.arch == 'gfx1103' and f.choices.BLOCK_DMODEL >= 512)
+ @ati.derives('NUM_XCDS', to=8, when=lambda f: f.arch in ('gfx942', 'gfx950'))
+ # --- conditional overrides (legacy CC/CDC/CDETensor) ---
+ @ati.derives('B', to=0, when=ati.eq('BIAS_TYPE', 0))            # strides cascade
 diff --git a/modules/flash/csrc/attn_fwd.cc b/modules/flash/csrc/attn_fwd.cc
 index bd29c1f..719df5e 100644
 --- a/modules/flash/csrc/attn_fwd.cc
