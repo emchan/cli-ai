@@ -31,6 +31,10 @@ detect_gpu_name() {
     echo "cpu"
     return
   fi
+  if [[ "${CLI_AI_BACKEND:-}" == "xpu" || "${CLI_AI_BACKEND:-}" == "intel" ]]; then
+    echo "INTELUHD630"
+    return
+  fi
 
   local name=""
 
@@ -91,11 +95,28 @@ trace_env() {
 
 echo "[test] backend=${CLI_AI_BACKEND:-auto} gpu=${GPU_TAG} trace=${TRACE} ts=${TS}"
 
+# XPU: use the prebuilt envs in the cli-ai-intel container when present
+# (Fooocus py3.10 / FramePack py3.11, both torch 2.9.1+xpu). Override with
+# PYTHON_FOOOCUS / PYTHON_FRAMEPACK. Without them, the CLIs bootstrap their
+# own envs as usual.
+FOOOCUS_PY="${PYTHON_FOOOCUS:-python}"
+FRAMEPACK_PY="${PYTHON_FRAMEPACK:-python}"
+if [[ "${CLI_AI_BACKEND:-}" == "xpu" || "${CLI_AI_BACKEND:-}" == "intel" ]]; then
+  if [[ -x /root/xpu310/bin/python ]]; then
+    FOOOCUS_PY=/root/xpu310/bin/python
+    export FOOOCUS_NO_VENV=1 FOOOCUS_SKIP_PIP_INSTALL=1
+  fi
+  if [[ -x /root/xpu311/bin/python ]]; then
+    FRAMEPACK_PY=/root/xpu311/bin/python
+    export FRAMEPACK_CLI_SKIP_VENV=1
+  fi
+fi
+
 trace_env "fooocus"
-python packages/fooocus/fooocus-cli.py "test image" --test --output test.png
+"$FOOOCUS_PY" packages/fooocus/fooocus-cli.py "test image" --test --output test.png
 
 trace_env "framepack"
-python packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4
+"$FRAMEPACK_PY" packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4
 
 if [[ "$TRACE" == "1" ]]; then
   echo "[trace] logs in: $RUN_DIR"
