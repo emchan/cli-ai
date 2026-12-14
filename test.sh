@@ -8,6 +8,7 @@ if [[ "${CLI_AI_NO_CONTAINER:-}" != "1" && "${CLI_AI_IN_CONTAINER:-}" != "1" && 
   [[ -n "${TRACE:-}" ]] && container_env+=("TRACE=$TRACE")
   [[ -n "${TRACE_INTERVAL:-}" ]] && container_env+=("TRACE_INTERVAL=$TRACE_INTERVAL")
   [[ -n "${TRACE_DIR:-}" ]] && container_env+=("TRACE_DIR=$TRACE_DIR")
+  [[ -n "${FRAMEPACK_ATTENTION_CHUNKED:-}" ]] && container_env+=("FRAMEPACK_ATTENTION_CHUNKED=$FRAMEPACK_ATTENTION_CHUNKED")
   exec ./cli-ai-podman.sh "${container_env[@]}" bash ./test.sh "$@"
 fi
 
@@ -172,8 +173,13 @@ fi
 # (legacy bootstrap venvs abort on missing gfx1103 Tensile libraries).
 if [[ -n "$XPU_FOOOCUS_PY" ]]; then
   "$FOOOCUS_PY" packages/fooocus/fooocus-cli.py "test image" --test --output test.png
-elif [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" && "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" ]]; then
+elif [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" && "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" && "${CLI_AI_IN_CONTAINER:-}" != "1" && ! -f /.dockerenv && ! -f /run/.containerenv ]]; then
   ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|$PWD/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; test -e /opt/rocm/lib/libhipsolver.so.1 -a -e /opt/rocm/lib/libhipfft.so.0 -a -e /opt/rocm/lib/libhiprand.so.1 || apt-get install -y -qq hipfft rocfft hiprand hipsparse rccl rocrand hipsolver rocsolver libdw1 libglib2.0-0t64 >/dev/null 2>&1 || true; env FOOOCUS_NO_VENV=1 CLI_AI_DEBUG_CONV=sync CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/fooocus.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=/work/build-gfx1103/install-aotriton15/lib:/work/build-gfx1103/install/lib:/opt/rocm/lib ./build-gfx1103/torch-venv/bin/python packages/fooocus/fooocus-cli.py 'test image' --test --output test.png"
+elif [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" ]]; then
+  # Already in container (or CLI_AI_CONTAINER=0): run directly with the
+  # built stack. (Previously this fell through to bare `python`, whose
+  # bootstrap then pip-installed a stock torch wheel over torch-venv.)
+  env FOOOCUS_NO_VENV=1 CLI_AI_DEBUG_CONV=sync CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=${RUN_DIR}/fooocus.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=$PWD/build-gfx1103/install-aotriton15/lib:$PWD/build-gfx1103/install/lib:$PWD/build-gfx1103/src/pytorch/build/lib:/opt/rocm/lib "$PWD/build-gfx1103/torch-venv/bin/python" packages/fooocus/fooocus-cli.py "test image" --test --output test.png
 else
   python packages/fooocus/fooocus-cli.py "test image" --test --output test.png
 fi
@@ -209,13 +215,14 @@ elif [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" !
   # FP_ENV is expanded inside the container, where the repo is /work --
   # host $PWD paths do not exist there, so translate the AOTriton lib dir.
   AOTRITON_LIB_DIR_CTR="/work${AOTRITON_LIB_DIR#$PWD}"
-  FP_ENV="env FRAMEPACK_CLI_SKIP_VENV=1 CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/framepack.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=$AOTRITON_LIB_DIR_CTR:/work/build-gfx1103/install/lib:/opt/rocm/lib"
-  if [[ "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" ]]; then
+  FP_ENV="env FRAMEPACK_CLI_SKIP_VENV=1 FRAMEPACK_ATTENTION_CHUNKED=${FRAMEPACK_ATTENTION_CHUNKED:-} CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/framepack.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=$AOTRITON_LIB_DIR_CTR:/work/build-gfx1103/install/lib:/opt/rocm/lib"
+  if [[ "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" && "${CLI_AI_IN_CONTAINER:-}" != "1" && ! -f /.dockerenv && ! -f /run/.containerenv ]]; then
     # Inside the container the repo is /work and the torch-venv editable
     # finders must point there; flip them if they still carry the host path.
     ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|$PWD/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; test -e /opt/rocm/lib/libhipsolver.so.1 -a -e /opt/rocm/lib/libhipfft.so.0 -a -e /opt/rocm/lib/libhiprand.so.1 || apt-get install -y -qq hipfft rocfft hiprand hipsparse rccl rocrand hipsolver rocsolver libdw1 libglib2.0-0t64 >/dev/null 2>&1 || true; $FP_ENV ./build-gfx1103/torch-venv/bin/python packages/framepack/framepack-cli.py test.png 'test video' --test --output test.mp4 --gpu-memory-preservation 20"
   else
     env FRAMEPACK_CLI_SKIP_VENV=1 \
+        FRAMEPACK_ATTENTION_CHUNKED="${FRAMEPACK_ATTENTION_CHUNKED:-}" \
         HSA_OVERRIDE_GFX_VERSION="${HSA_OVERRIDE_GFX_VERSION:-11.0.3}" \
         TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL="${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0}" \
         ROCM_PATH="${ROCM_PATH:-/opt/rocm}" \
