@@ -285,7 +285,7 @@ def _sdpa_vulkan_bridge(query, key, value, is_causal=False, scale=None):
             try: os.remove(resp)
             except: pass
             import torch
-            return torch.from_numpy(out).to(device=query.device, dtype=torch.float32)
+            return torch.from_numpy(out).to(device=query.device, dtype=query.dtype)
         if os.path.exists(errp):
             msg = open(errp).read()
             try: os.remove(errp)
@@ -356,10 +356,10 @@ def _sdpa_vulkan_impl(query, key, value, attn_mask=None, dropout_p=0.0, is_causa
                 outs.append(_sdpa_vulkan_dispatch(qch, k, v, B, H, s1-s0, S, D, scale, is_causal=False))
         out = np.concatenate(outs, axis=2)
         import torch
-        return torch.from_numpy(out).to(device=query.device, dtype=torch.float32)
+        return torch.from_numpy(out).to(device=query.device, dtype=query.dtype)
     out = _sdpa_vulkan_dispatch(q, k, v, B, H, L, S, D, scale, is_causal=is_causal)
     import torch
-    return torch.from_numpy(out).to(device=query.device, dtype=torch.float32)
+    return torch.from_numpy(out).to(device=query.device, dtype=query.dtype)
 
 
 def _sdpa_vulkan_dispatch(q, k, v, B, H, L, S, D, scale, is_causal):
