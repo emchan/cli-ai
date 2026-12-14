@@ -172,9 +172,53 @@ explicit `xpu` requirements entry, so it falls back to
 are process-global but installed only in XPU processes, and the Conv3d patch
 falls back to the original forward for non-XPU tensors.
 
+## Gen9/Gen11 legacy runtime note (Iris Plus 655 / UHD 6xx etc.)
+
+On Ubuntu 22.04 (jammy) with an Intel Iris Plus Graphics 655 (Gen9.5), installing
+the latest Intel compute runtime from `repositories.intel.com/gpu` (e.g.
+`intel-opencl-icd 24.39.31294.20`) left `clinfo` with **0 platforms** because
+newer NEO releases dropped Gen8-Gen11 support.
+
+Fix: downgrade to a matched Gen9-compatible build pair (same build number):
+
+```bash
+sudo apt-get install -y --allow-downgrades \
+  intel-opencl-icd=24.22.29735.27-914~22.04 \
+  intel-level-zero-gpu=1.3.29735.27-914~22.04 \
+  libigc1=1.0.16900.24-914~22.04 \
+  libigdfcl1=1.0.16900.24-914~22.04 \
+  libigdgmm12=22.3.19-903~22.04
+```
+
+`platform/install_intel_gpu.sh` now auto-detects legacy Gen9/Gen11-class iGPUs
+and installs this pinned set by default (`INTEL_GPU_LEGACY_GEN9=auto|1|0`).
+
+## Gen9 XPU torch pin (Iris Plus 655) + hang monitor
+
+On this host (Iris Plus 655 / Gen9.5, `intel-level-zero-gpu 1.3.29735.27-914`),
+`torch 2.14.1+xpu` (and 2.15.x) hung during Fooocus UNet sampling: GPU idle/RC6
+100% while the worker was blocked inside a oneDNN SYCL `linear` op
+(`ldm_patched/modules/ops.py` linear forward). `torch 2.9.1+xpu` (py3.10,
+`torchvision 0.24.1+xpu`) completed the smoke test (4/4, image produced).
+
+- Fooocus: `packages/fooocus/requirements_xpu.txt` pins `torch==2.9.1+xpu` and
+  is selected for `CLI_AI_BACKEND=xpu|intel` (`packages/fooocus/fooocus-cli.py`).
+- FramePack: `_ensure_torch_build()` pins the same for XPU
+  (`packages/framepack/framepack-cli.py`). `packages/framepack/requirements.txt`
+  relaxes `numpy`/`scipy` (`numpy>=1.26.2`, `scipy>=1.13.0`) to avoid the
+  numpy2/scipy ABI mismatch seen with torch 2.9.1+xpu.
+- Monitor: `platform/watch_intel_gpu.sh` (`intel_gpu_top -J`) warns on sustained
+  GPU idle; `demo.sh`/`test.sh` start it for `xpu|intel` (warn after 600s).
+
+Container note: a fresh container with mounted host L0/IGC libs saw XPU
+(`torch.xpu.is_available()==True`) but hit `RuntimeError: could not create a
+primitive` on Gen9 — prefer installing the matching Gen9 userspace packages
+inside the container (same 24.22/1.3.29735 legacy pair) rather than bind-mounting
+host libs.
+
 ## Recommendation
 
 Use the RTX 3060 (CUDA) or the CPU for real generation. The iGPU can run the
-Fooocus/FramePack test pipelines through PyTorch XPU with the workarounds
-above, but only as a slow smoke test. OpenVINO also works for small converted
-models.
+Fooocus/FramePack smoke-test pipelines through PyTorch XPU with the workarounds
+above (pinned torch), but only as a slow smoke test. OpenVINO also works for
+small converted models.

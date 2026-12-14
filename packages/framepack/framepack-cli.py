@@ -298,9 +298,14 @@ def _ensure_torch_build(python):
     # No --no-deps: torch's matching CUDA runtime libraries must be installed
     # too, otherwise a previously installed (different) CUDA stack is left in
     # place and `import torch` fails on missing libcudart/libcublasLt.
+    if BACKEND == "xpu":
+        # Pin: torch 2.14+/2.15+xpu hangs on Gen9.5 (Iris Plus 655) in oneDNN linear ops.
+        pkgs = ["torch==2.9.1+xpu", "torchvision==0.24.1+xpu"]
+    else:
+        pkgs = ["torch", "torchvision"]
     subprocess.run(
         [python, "-m", "pip", "install", "--force-reinstall",
-         "torch", "torchvision", "--index-url", TORCH_INDEX_URL],
+         *pkgs, "--index-url", TORCH_INDEX_URL],
         check=True,
     )
 

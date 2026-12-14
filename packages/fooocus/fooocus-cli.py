@@ -149,6 +149,7 @@ def _requirements_file():
         "cpu": ("requirements_rocm.txt",),
         # TPU uses requirements_tpu.txt via ensure_tpu_requirements().
         "tpu": (),
+        "xpu": ("requirements_xpu.txt", "requirements_rocm.txt"),
     }.get(BACKEND, ("requirements_rocm.txt",))
     for name in names:
         path = os.path.join(SCRIPT_DIR, name)

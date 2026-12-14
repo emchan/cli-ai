@@ -46,8 +46,9 @@ if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != 
   EXTRA_ARGS+=(--quantization int4)
 fi
 
-# The video output name includes a short GPU tag (e.g. ...-31337-AMD780M-int4bf16.mp4),
-# matching the naming style used by test.sh trace dirs and runtime logs.
+# The video output name includes a short GPU tag (e.g. ...-31337-AMD780M-int4bf16.mp4
+# or ...-31337-RTX3060.mp4), matching the naming style used by test.sh trace
+# dirs and runtime logs.
 detect_gpu_tag() {
   case "${CLI_AI_BACKEND:-}" in
     cpu) echo "CPU"; return ;;
@@ -112,6 +113,21 @@ for _arg in "${EXTRA_ARGS[@]:-}"; do
     int4) PRECISION_TAG="int4bf16" ;;
   esac
 done
+
+# On Intel XPU, watch for GPU-idle hangs (common on Gen9). Warn after 10 min idle.
+INTEL_GPU_WATCH_PID=""
+if [[ "${CLI_AI_BACKEND:-}" == "xpu" || "${CLI_AI_BACKEND:-}" == "intel" ]]; then
+  _watch_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/platform/watch_intel_gpu.sh"
+  if command -v intel_gpu_top >/dev/null 2>&1 && [[ -x "$_watch_script" ]]; then
+    echo "[demo] starting Intel GPU monitor (warn after 600s idle)..."
+    "$_watch_script" --interval 2000 --warn-seconds 600 &
+    INTEL_GPU_WATCH_PID=$!
+    cleanup_intel_watch() { [[ -n "${INTEL_GPU_WATCH_PID}" ]] && kill "${INTEL_GPU_WATCH_PID}" 2>/dev/null || true; }
+    trap cleanup_intel_watch EXIT
+  else
+    echo "[demo] Intel GPU monitor skipped (intel_gpu_top or platform/watch_intel_gpu.sh not available)"
+  fi
+fi
 
 [ -f beach.png ] || "$PY" packages/fooocus/fooocus-cli.py "idyllic beach scape with roaring waves and a lighthouse" --output beach.png
 mkdir -p artifacts
