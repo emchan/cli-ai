@@ -1,0 +1,204 @@
+Skipping import of cpp extensions due to incompatible torch version 2.14.1a0+git5c48869 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+W1214 12:57:44.739000 37178 torch/utils/flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+No --input given; using image from current folder: /home/emchan/cli-ai/test.png
+FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)
+FramePack attention: chunked SDPA for long sequences (ROCm)
+FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)
+FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
+Free VRAM 15.567115783691406 GB
+High-VRAM Mode: False
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards: 100%|██████████| 4/4 [00:00<00:00, 23933.26it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:01,  1.75it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.85it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:01<00:00,  2.16it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.78it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:01<00:00,  2.40it/s]
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 72315.59it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 63.78it/s]
+Loading quantized transformer weights from temp cache: /home/emchan/cli-ai/framepack-quant-cache/transformer-int4-7a5a3922ae72808f.pt
+Quantized transformer cache loaded with mmap.
+transformer.high_quality_fp32_output_for_inference = False
+Output: /tmp/opencode/gtt/wedge-test2.mp4
+Generation checkpoint: /home/emchan/cli-ai/framepack-gen-checkpoints/generation-ee039613aa36390a.ckpt.pt
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+/home/emchan/cli-ai/build-gfx1103/torch-venv/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py:158: UserWarning: uncheckedSetDevice() ignoring error: CUDA error: unspecified launch failure
+Search for `hipErrorLaunchFailure' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
+Exception raised from SetDevice at /work/build-gfx1103/src/pytorch/c10/hip/HIPFunctions.cpp:334 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xb1 (0x7c3f8d024c61 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libc10.so)
+frame #1: <unknown function> + 0xd95a (0x7c3f8d0b895a in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libc10_hip.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0x7c (0x7c3f8d1020cc in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libc10_hip.so)
+frame #3: <unknown function> + 0x110e6fe (0x7c3f8e30e6fe in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #4: <unknown function> + 0x1194735 (0x7c3f8e394735 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #5: <unknown function> + 0xb8652b (0x7c3f8dd8652b in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #6: <unknown function> + 0x6cf8b78 (0x7c3f9c6f8b78 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #7: <unknown function> + 0xcf9288 (0x7c3fa54f9288 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #8: <unknown function> + 0xcf9970 (0x7c3fa54f9970 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #9: <unknown function> + 0xbb079f (0x7c3fa53b079f in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #10: <unknown function> + 0x4bab37 (0x7c3fa4cbab37 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #11: build-gfx1103/torch-venv/bin/python() [0x58212d]
+frame #12: _PyEval_EvalFrameDefault + 0x4af6 (0x5db056 in build-gfx1103/torch-venv/bin/python)
+frame #13: _PyObject_Call_Prepend + 0xc2 (0x54abb2 in build-gfx1103/torch-venv/bin/python)
+frame #14: build-gfx1103/torch-venv/bin/python() [0x5a35c8]
+frame #15: PyObject_Call + 0x9c (0x54b50c in build-gfx1103/torch-venv/bin/python)
+frame #16: _PyEval_EvalFrameDefault + 0x4af6 (0x5db056 in build-gfx1103/torch-venv/bin/python)
+frame #17: build-gfx1103/torch-venv/bin/python() [0x54ce9d]
+frame #18: PyObject_CallMethod + 0x14a (0x54a6aa in build-gfx1103/torch-venv/bin/python)
+frame #19: <unknown function> + 0x1004410 (0x7c3fa5804410 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #20: <unknown function> + 0x8943b0 (0x7c3fa50943b0 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #21: <unknown function> + 0x1c0472a (0x7c3f9760472a in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #22: <unknown function> + 0x29a5009 (0x7c3f983a5009 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #23: at::_ops::bmm::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&) + 0x1f1 (0x7c3f987f4081 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #24: <unknown function> + 0x576359d (0x7c3f9b16359d in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #25: <unknown function> + 0x5763ddf (0x7c3f9b163ddf in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #26: <unknown function> + 0x1c02f75 (0x7c3f97602f75 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #27: <unknown function> + 0x29a5009 (0x7c3f983a5009 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #28: at::_ops::bmm::call(at::Tensor const&, at::Tensor const&) + 0x2bf (0x7c3f9887425f in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #29: <unknown function> + 0x1f38232 (0x7c3f97938232 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #30: at::native::matmul(at::Tensor const&, at::Tensor const&) + 0x46 (0x7c3f97939bf6 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #31: <unknown function> + 0x35a1efc (0x7c3f98fa1efc in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #32: <unknown function> + 0x1c02f75 (0x7c3f97602f75 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #33: <unknown function> + 0x29a5009 (0x7c3f983a5009 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #34: at::_ops::matmul::call(at::Tensor const&, at::Tensor const&) + 0x2bf (0x7c3f989d6faf in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #35: <unknown function> + 0x552b4e (0x7c3fa4d52b4e in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #36: <unknown function> + 0x552d2a (0x7c3fa4d52d2a in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #37: build-gfx1103/torch-venv/bin/python() [0x551748]
+frame #38: build-gfx1103/torch-venv/bin/python() [0x5a3454]
+frame #39: build-gfx1103/torch-venv/bin/python() [0x468143]
+frame #40: build-gfx1103/torch-venv/bin/python() [0x53bf45]
+frame #41: PyNumber_MatrixMultiply + 0x1b (0x43b9ba in build-gfx1103/torch-venv/bin/python)
+frame #42: _PyEval_EvalFrameDefault + 0x2265 (0x5d87c5 in build-gfx1103/torch-venv/bin/python)
+frame #43: build-gfx1103/torch-venv/bin/python() [0x54ce9d]
+frame #44: _PyEval_EvalFrameDefault + 0x4af6 (0x5db056 in build-gfx1103/torch-venv/bin/python)
+frame #45: build-gfx1103/torch-venv/bin/python() [0x54ce9d]
+frame #46: _PyEval_EvalFrameDefault + 0x4af6 (0x5db056 in build-gfx1103/torch-venv/bin/python)
+frame #47: _PyObject_Call_Prepend + 0xc2 (0x54abb2 in build-gfx1103/torch-venv/bin/python)
+frame #48: build-gfx1103/torch-venv/bin/python() [0x5a35c8]
+frame #49: _PyObject_MakeTpCall + 0x75 (0x549365 in build-gfx1103/torch-venv/bin/python)
+frame #50: _PyEval_EvalFrameDefault + 0xa89 (0x5d6fe9 in build-gfx1103/torch-venv/bin/python)
+frame #51: build-gfx1103/torch-venv/bin/python() [0x54cf64]
+frame #52: PyObject_Call + 0x119 (0x54b589 in build-gfx1103/torch-venv/bin/python)
+frame #53: _PyEval_EvalFrameDefault + 0x4af6 (0x5db056 in build-gfx1103/torch-venv/bin/python)
+frame #54: build-gfx1103/torch-venv/bin/python() [0x54cf64]
+frame #55: PyObject_Call + 0x119 (0x54b589 in build-gfx1103/torch-venv/bin/python)
+frame #56: _PyEval_EvalFrameDefault + 0x4af6 (0x5db056 in build-gfx1103/torch-venv/bin/python)
+frame #57: _PyObject_Call_Prepend + 0x18a (0x54ac7a in build-gfx1103/torch-venv/bin/python)
+frame #58: build-gfx1103/torch-venv/bin/python() [0x5a35c8]
+frame #59: _PyObject_MakeTpCall + 0x13e (0x54942e in build-gfx1103/torch-venv/bin/python)
+frame #60: _PyEval_EvalFrameDefault + 0xa89 (0x5d6fe9 in build-gfx1103/torch-venv/bin/python)
+frame #61: PyEval_EvalCode + 0x15b (0x5d550b in build-gfx1103/torch-venv/bin/python)
+frame #62: build-gfx1103/torch-venv/bin/python() [0x608782]
+ (Triggered internally at /work/build-gfx1103/src/pytorch/c10/hip/impl/HIPGuardImpl.h:70.)
+  freqs = (inv_freq_expanded.float() @ position_ids_expanded.float()).transpose(1, 2)
+Traceback (most recent call last):
+  File "/home/emchan/cli-ai/packages/framepack/framepack-cli.py", line 2270, in run_generation
+    llama_vec, clip_l_pooler = encode_prompt_conds(prompt, text_encoder, text_encoder_2, tokenizer, tokenizer_2)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/hunyuan.py", line 33, in encode_prompt_conds
+    llama_outputs = text_encoder(
+                    ^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/torch-venv/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py", line 921, in forward
+    position_embeddings = self.rotary_emb(hidden_states, position_ids)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/torch-venv/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py", line 158, in forward
+    freqs = (inv_freq_expanded.float() @ position_ids_expanded.float()).transpose(1, 2)
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/packages/runtime_log.py", line 701, in __torch_dispatch__
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: HIPBLAS_STATUS_INTERNAL_ERROR when calling `hipblasSetWorkspace(handle, workspace_it->second.first.get(), workspace_size)`
+Traceback (most recent call last):
+  File "/home/emchan/cli-ai/packages/framepack/framepack-cli.py", line 2851, in <module>
+    main()
+  File "/home/emchan/cli-ai/packages/framepack/framepack-cli.py", line 2817, in main
+    run_generation(
+  File "/home/emchan/cli-ai/packages/framepack/framepack-cli.py", line 2270, in run_generation
+    llama_vec, clip_l_pooler = encode_prompt_conds(prompt, text_encoder, text_encoder_2, tokenizer, tokenizer_2)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/hunyuan.py", line 33, in encode_prompt_conds
+    llama_outputs = text_encoder(
+                    ^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/torch-venv/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py", line 921, in forward
+    position_embeddings = self.rotary_emb(hidden_states, position_ids)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/torch-venv/lib/python3.12/site-packages/transformers/models/llama/modeling_llama.py", line 158, in forward
+    freqs = (inv_freq_expanded.float() @ position_ids_expanded.float()).transpose(1, 2)
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/packages/runtime_log.py", line 701, in __torch_dispatch__
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: HIPBLAS_STATUS_INTERNAL_ERROR when calling `hipblasSetWorkspace(handle, workspace_it->second.first.get(), workspace_size)`
