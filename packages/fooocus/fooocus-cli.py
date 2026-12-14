@@ -131,7 +131,7 @@ ROCM_AVAILABLE = BACKEND == "rocm"
 # Keep the choice stable across the os.execv() re-launch into the dedicated env.
 os.environ["CLI_AI_BACKEND"] = BACKEND
 
-ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage")
+ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage", "vattention")
 
 TORCH_INDEX_URL = {
     "cuda": "https://download.pytorch.org/whl/cu128",
@@ -453,7 +453,7 @@ if ROCM_AVAILABLE:
 # import). ROCm and TPU keep their existing fallback policy.
 requested_attention = CLI_ARGS.attention_backend
 if BACKEND == "cuda":
-    if requested_attention in ("sdpa", "flash", "sage"):
+    if requested_attention in ("sdpa", "flash", "sage", "vattention"):
         fooocus_flags = ["--disable-xformers", "--attention-pytorch"]
     else:
         fooocus_flags = []
@@ -467,7 +467,7 @@ elif BACKEND == "xpu":
     fooocus_flags = ["--disable-xformers", "--attention-split", "--disable-ipex-hijack"]
 else:
     fooocus_flags = ["--disable-xformers"]
-if BACKEND != "cuda" and requested_attention != "auto":
+if BACKEND != "cuda" and requested_attention not in ("auto", "vattention"):
     print(
         f"Attention backend '{requested_attention}' is only supported on CUDA; "
         f"keeping the existing {BACKEND} attention path.",
@@ -928,10 +928,50 @@ def _apply_fooocus_attention_backend():
     UNet/CLIP attention callables with a small adapter. Any tensor shape,
     dtype, mask or kernel failure falls back to the original SDPA function.
     """
+    requested = CLI_ARGS.attention_backend
+
+    if requested == "vattention":
+        # Experimental: monkey-patch SDPA to the borrowed vattention chunked
+        # reference (packages/vattention). Pure torch; works on any backend.
+        try:
+            import torch
+            import torch.nn.functional as _F
+            from vattention.attention_ref import sdpa_chunked as _vatt_sdpa_chunked
+        except Exception as exc:
+            print(f"Fooocus attention: vattention unavailable ({exc}); using defaults.", flush=True)
+            return
+        _orig = _F.scaled_dot_product_attention
+
+        def _vatt_sdpa(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False, **kwargs):
+            q_chunk = int(os.environ.get("CLI_AI_VATTENTION_CHUNK", os.environ.get("CLI_AI_XPU_SDPA_CHUNK", "256")))
+            return _vatt_sdpa_chunked(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p,
+                                      is_causal=is_causal, scale=scale, q_chunk=q_chunk)
+
+        _F.scaled_dot_product_attention = _vatt_sdpa
+        # Also patch fooocus module-level callables when present.
+        try:
+            from ldm_patched.ldm.modules import attention as fooocus_attention
+            fallback = fooocus_attention.attention_pytorch
+            def _vatt_kernel(q, k, v, heads, mask=None):
+                # q,k,v: (b, n, inner) in fooocus layout
+                b, _, inner = q.shape
+                dim_head = inner // heads
+                qh = q.view(b, -1, heads, dim_head).transpose(1, 2)
+                kh = k.view(b, -1, heads, dim_head).transpose(1, 2)
+                vh = v.view(b, -1, heads, dim_head).transpose(1, 2)
+                out = _vatt_sdpa(qh, kh, vh, attn_mask=mask, dropout_p=0.0, is_causal=False)
+                return out.transpose(1, 2).reshape(b, -1, inner)
+            fooocus_attention.optimized_attention = _vatt_kernel
+            fooocus_attention.optimized_attention_masked = _vatt_kernel
+            fooocus_attention.attention_pytorch = _vatt_kernel
+        except Exception:
+            pass
+        print("Fooocus attention: vattention (chunked reference, monkey-patched)", flush=True)
+        return
+
     if BACKEND != "cuda":
         return
 
-    requested = CLI_ARGS.attention_backend
     try:
         import torch
         from ldm_patched.ldm.modules import attention as fooocus_attention
