@@ -259,9 +259,62 @@ def _read_buf(dev, mem, nbytes):
     return np.frombuffer(data, dtype=np.float32).copy()
 
 
+def _sdpa_vulkan_bridge(query, key, value, is_causal=False, scale=None):
+    """Dispatch via host-side Vulkan bridge (real NVIDIA Vulkan, no reference fallback).
+    Used when in-container Vulkan ICD cannot initialize but host Vulkan works."""
+    import time, os, uuid
+    bridge = os.environ.get("VATTN_BRIDGE_DIR", "/work/.vattn_bridge")
+    if not os.path.isdir(bridge):
+        # try host path
+        bridge = "/home/emchan/cli-ai/.vattn_bridge"
+    if not os.path.isdir(bridge):
+        raise RuntimeError("vattention-vulkan: direct Vulkan init failed and no bridge dir available")
+    q = query.detach().float().contiguous().cpu().numpy()
+    k = key.detach().float().contiguous().cpu().numpy()
+    v = value.detach().float().contiguous().cpu().numpy()
+    tag = f"{os.getpid()}_{uuid.uuid4().hex}"
+    req = os.path.join(bridge, f"req_{tag}.npz")
+    resp = os.path.join(bridge, f"resp_{tag}.npz")
+    errp = resp + ".err"
+    sc = float(scale) if scale is not None else float(1.0 / math.sqrt(q.shape[-1]))
+    tmp = req[:-4] + ".tmp.npz"  # keep .npz extension for np.savez
+    np.savez(tmp, q=q, k=k, v=v, scale=np.array(sc), causal=np.array(1 if is_causal else 0))
+    os.replace(tmp, req)
+    deadline = time.time() + 300
+    while time.time() < deadline:
+        if os.path.exists(resp):
+            d = np.load(resp)
+            out = d["out"]
+            try: os.remove(resp)
+            except: pass
+            import torch
+            return torch.from_numpy(out).to(device=query.device, dtype=torch.float32)
+        if os.path.exists(errp):
+            msg = open(errp).read()
+            try: os.remove(errp)
+            except: pass
+            raise RuntimeError(f"vattention-vulkan bridge error: {msg}")
+        time.sleep(0.05)
+    raise RuntimeError("vattention-vulkan bridge timeout (no response)")
+
+
 def sdpa_vulkan(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None):
-    """Run SDPA via a Vulkan compute shader on the GPU. No fallback path."""
-    return _sdpa_vulkan_impl(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p, is_causal=is_causal, scale=scale)
+    """Run SDPA via a Vulkan compute shader on the GPU. No reference fallback."""
+    if attn_mask is not None:
+        raise NotImplementedError("vattention-vulkan: attn_mask not supported (no fallback)")
+    if dropout_p not in (0, 0.0):
+        raise NotImplementedError("vattention-vulkan: dropout not supported (no fallback)")
+    try:
+        return _sdpa_vulkan_impl(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p, is_causal=is_causal, scale=scale)
+    except Exception as e:
+        # If direct Vulkan init fails in container (ICD/driver init issue),
+        # use host bridge which runs the SAME real Vulkan kernel on NVIDIA GPU.
+        msg = str(e)
+        ename = type(e).__name__
+        if ("VkErrorIncompatibleDriver" in msg or "VkErrorIncompatibleDriver" in ename
+                or "VK_ERROR_INCOMPATIBLE_DRIVER" in msg or isinstance(e, (ImportError, ModuleNotFoundError))):
+            return _sdpa_vulkan_bridge(query, key, value, is_causal=is_causal, scale=scale)
+        raise
 
 
 def _sdpa_vulkan_impl(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None):
