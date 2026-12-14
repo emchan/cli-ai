@@ -151,6 +151,41 @@ case "$ACCEL" in
         fi
         ;;
     rocm)
+        if [[ -e /dev/dxg ]]; then
+            # WSL2: the AMD GPU is exposed as /dev/dxg (paravirtualized); there
+            # is no /dev/kfd and the /dev/dri nodes are permission-blocked
+            # stubs. The ROCm HSA runtime reaches the GPU through /dev/dxg +
+            # the WSL driver libraries in /usr/lib/wsl/lib (libdxcore.so).
+            gpu_args+=(--device=/dev/dxg)
+            if [[ -d /usr/lib/wsl/lib ]]; then
+                gpu_args+=(-v /usr/lib/wsl:/usr/lib/wsl:ro)
+            fi
+            # The HSA runtime's DXG backend is librocdxg, which ships with the
+            # host ROCm install (e.g. /opt/rocm-*/lib), not with the WSL libs.
+            # Expose every SONAME variant at a stable path inside the container.
+            # /opt/rocm is a symlink to /opt/rocm-<ver>, so dedupe by basename.
+            _rocdxg_mounted=""
+            for lib in /opt/rocm*/lib/librocdxg.so* /usr/lib/x86_64-linux-gnu/librocdxg.so*; do
+                [[ -e "$lib" ]] || continue
+                _base="$(basename "$lib")"
+                [[ " $_rocdxg_mounted " == *" $_base "* ]] && continue
+                _rocdxg_mounted+=" $_base"
+                gpu_args+=(-v "$lib:/opt/rocdxg/$_base:ro")
+            done
+            # librocdxg resolves its supplemental PCI device-ID table relative
+            # to its own directory: the /opt/rocdxg copy probes
+            # /opt/share/rocdxg/dids.conf. Without the GPU's entry (e.g.
+            # 0x15BF for the Radeon 780M) it logs "No WDDM adapters found",
+            # hsa_init fails, and torch sees zero GPUs. Mount the host's table
+            # (shipped with the host ROCm install) at exactly that path.
+            for dids in /opt/rocm*/share/rocdxg/dids.conf; do
+                [[ -e "$dids" ]] || continue
+                gpu_args+=(-v "$dids":/opt/share/rocdxg/dids.conf:ro)
+                break
+            done
+            WSL_GPU=1
+            progress "gpu: AMD via WSL2 (/dev/dxg)"
+        fi
         if [[ -e /dev/kfd ]]; then
             gpu_args+=(--device=/dev/kfd)
         fi
@@ -233,6 +268,26 @@ else
         # (HSA_STATUS_ERROR_OUT_OF_RESOURCES in rocminfo/torch).
         if [[ -n "${HSA_OVERRIDE_GFX_VERSION:-}" ]]; then
             build_env+=(-e "HSA_OVERRIDE_GFX_VERSION=$HSA_OVERRIDE_GFX_VERSION")
+        fi
+        if [[ "${WSL_GPU:-0}" == "1" ]]; then
+            # WSL driver libraries (libdxcore.so et al.) are not in the
+            # default loader path of the image; the ROCm HSA runtime needs
+            # them to reach the paravirtualized GPU via /dev/dxg. /opt/rocdxg
+            # holds librocdxg (the HSA DXG backend) mounted from the host.
+            build_env+=(-e "LD_LIBRARY_PATH=/usr/lib/wsl/lib:/opt/rocdxg")
+            # WSL2 exposes no /dev/kfd, so the rocprofiler registration scan
+            # finds no agents and aborts the HSA runtime ("Found 0 rocprofiler
+            # agents"); disable it. DXG detection must be on for /dev/dxg.
+            build_env+=(-e "HSA_ENABLE_DXG_DETECTION=1")
+            build_env+=(-e "ROCPROFILER_REGISTER_ENABLED=0")
+            # The torch wheels ship Tensile kernels for gfx1100/1101/1102/1150
+            # but not gfx1103, so native matmul fails with "Cannot read
+            # TensileLibrary.dat". The 11.0.2 override maps the GPU onto the
+            # gfx1102 kernels (same RDNA3 ISA); override via the environment
+            # if a different mapping is ever needed.
+            if [[ -z "${HSA_OVERRIDE_GFX_VERSION:-}" ]]; then
+                build_env+=(-e "HSA_OVERRIDE_GFX_VERSION=11.0.2")
+            fi
         fi
     elif [[ "$ACCEL" == "cuda" ]]; then
         build_env+=(-e "CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}")
@@ -337,12 +392,12 @@ else
     '
     progress "provisioning done"
 
-    if [[ "$ACCEL" == "rocm" && -e /dev/kfd ]]; then
+    if [[ "$ACCEL" == "rocm" ]] && [[ -e /dev/kfd || -e /dev/dxg ]]; then
         if "${PODMAN[@]}" exec "$CONTAINER" rocminfo >/dev/null 2>&1; then
             echo "[cli-ai-podman] GPU visible (rocminfo OK)"
             progress "gpu check: OK (rocminfo)"
         else
-            echo "[cli-ai-podman] WARNING: rocminfo failed - AMD GPU may not be passed through (check /dev/kfd + video/render/nogroup groups)" >&2
+            echo "[cli-ai-podman] WARNING: rocminfo failed - AMD GPU may not be passed through (check /dev/kfd or /dev/dxg + video/render/nogroup groups)" >&2
             progress "gpu check: FAILED (rocminfo)"
         fi
     elif [[ "$ACCEL" == "cuda" ]]; then
