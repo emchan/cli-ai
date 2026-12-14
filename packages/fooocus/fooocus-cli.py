@@ -1093,20 +1093,52 @@ if BACKEND == "xpu":
     import torch as _torch
     import torch.nn.functional as _F
 
+    # Prefer the experimental vattention reference/chunked implementation
+    # (borrowed flash-attention project; see packages/vattention/).
+    try:
+        from vattention.attention_ref import sdpa_chunked as _vatt_sdpa_chunked
+    except Exception:
+        _vatt_sdpa_chunked = None
+
     def _sdpa_math(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False):
+        q_chunk = int(os.environ.get("CLI_AI_XPU_SDPA_CHUNK", "256"))
+        if _vatt_sdpa_chunked is not None:
+            return _vatt_sdpa_chunked(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p,
+                                      is_causal=is_causal, scale=scale, q_chunk=q_chunk)
         scale = scale if scale is not None else 1.0 / _math.sqrt(query.size(-1))
-        attn = _torch.matmul(query, key.transpose(-2, -1)) * scale
-        if is_causal:
-            L, S = query.size(-2), key.size(-2)
-            causal = _torch.ones(L, S, dtype=_torch.bool, device=query.device).tril(0)
-            attn = attn.masked_fill(~causal, float("-inf"))
-        if attn_mask is not None:
-            if attn_mask.dtype == _torch.bool:
-                attn = attn.masked_fill(~attn_mask, float("-inf"))
-            else:
-                attn = attn + attn_mask
-        attn = _torch.softmax(attn.float(), dim=-1).to(query.dtype)
-        return _torch.matmul(attn, value)
+        # Fallback: chunked over query tokens to avoid materializing a full
+        # Nq x Nk score matrix (Gen9 iGPU OOM/hangs on large shapes).
+        L = query.size(-2)
+        if q_chunk <= 0 or q_chunk >= L:
+            q_chunk = L
+        outs = []
+        for q_start in range(0, L, q_chunk):
+            q_end = min(q_start + q_chunk, L)
+            q = query[..., q_start:q_end, :]
+            attn = _torch.matmul(q, key.transpose(-2, -1)) * scale
+            if is_causal:
+                S = key.size(-2)
+                q_idx = _torch.arange(q_start, q_end, device=query.device).unsqueeze(-1)
+                k_idx = _torch.arange(S, device=query.device).unsqueeze(0)
+                attn = attn.masked_fill(k_idx > q_idx, float("-inf"))
+            if attn_mask is not None:
+                m = attn_mask
+                if m.dim() >= 2 and m.size(-2) == L:
+                    m = m[..., q_start:q_end, :]
+                if m.dtype == _torch.bool:
+                    attn = attn.masked_fill(~m, float("-inf"))
+                else:
+                    attn = attn + m
+            attn = _torch.softmax(attn.float(), dim=-1).to(query.dtype)
+            outs.append(_torch.matmul(attn, value))
+        return outs[0] if len(outs) == 1 else _torch.cat(outs, dim=-2)
+
+    if os.environ.get("CLI_AI_XPU_SDPA_COMPILE", "0") == "1":
+        try:
+            _sdpa_math = _torch.compile(_sdpa_math, dynamic=True)
+            print("[XPU] compiled chunked SDPA", flush=True)
+        except Exception as e:
+            print(f"[XPU] SDPA compile failed, using eager: {e}", flush=True)
 
     _F.scaled_dot_product_attention = _sdpa_math
 

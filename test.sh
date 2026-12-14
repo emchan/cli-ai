@@ -144,6 +144,15 @@ _flip_back_editable() {
 }
 trap _flip_back_editable EXIT
 
+# Experimental vattention (borrowed ggml/llama.cpp Vulkan flash-attention) tests.
+# Runs in the Fooocus python env (has torch); skips gracefully if pytest missing.
+if "$FOOOCUS_PY" -m pytest --version >/dev/null 2>&1; then
+  echo "[test] running vattention tests..."
+  "$FOOOCUS_PY" -m pytest -q packages/vattention/tests/test_vattention.py
+else
+  echo "[test] skipping vattention tests (pytest not installed in $FOOOCUS_PY)"
+fi
+
 trace_env "fooocus"
 # Stale wheel-bundle runtime/solver symlinks in install/lib shadow system
 # libraries in-container (dual HIP runtimes, rocSOLVER fatbin segfault in
