@@ -103,3 +103,9 @@ Findings:
   tested sizes, and its memory is flat in N; SDPA still has lower peak memory.
 - Small N favors SDPA (chunking overhead dominates) - `auto` mode avoids it.
 - Tile 1024 is the sweet spot; larger tiles cost memory with no speedup.
+
+Real-model check (`demo.sh`, 4 sections x 25 steps): with
+`FRAMEPACK_ATTENTION_CHUNKED=gpu` sections 3 and 4 took 1 h 29 min each
+(~213 s/it) versus 5 h 52-53 min each (~1105 s/it) with SDPA for sections
+1-2 - a ~5x speedup on the GTX 1080 (weight paging through the 8 GB card
+remains the dominant cost).
