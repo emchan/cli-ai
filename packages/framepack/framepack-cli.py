@@ -820,6 +820,10 @@ _DYNAMIC_SWAP_CACHE = (
 
 
 def _clear_dynamic_swap_caches(*models):
+    try:
+        _wt_cache_clear()
+    except Exception:
+        pass
     for _m in models:
         if _m is None:
             continue
@@ -886,6 +890,18 @@ _LINEAR_TRANSPOSE = (
     and BACKEND != "cpu"
 )
 _transpose_cls_cache = {}
+# Optional retained transposed-weight cache (MiB budget, 0 = per-call
+# transpose like the default). Cached form measured ~51.5ms vs ~58-61ms
+# per-call at the square production shape; retention costs GPU memory
+# (budgeted LRU, cleared at the dynamic-swap offload points).
+_WT_CACHE_MB = int(os.environ.get("FRAMEPACK_LINEAR_TRANSPOSE_CACHE_MB", "0") or 0)
+_wt_cache = {}
+_wt_cache_bytes = [0]
+
+
+def _wt_cache_clear():
+    _wt_cache.clear()
+    _wt_cache_bytes[0] = 0
 
 
 def _install_linear_transpose(model):
@@ -894,20 +910,42 @@ def _install_linear_transpose(model):
     for module in model.modules():
         if not isinstance(module, torch.nn.Linear):
             continue
+        # Per-call transpose only wins for square GEMMs at production
+        # shapes (17226x3072@3072x3072: ~58-61ms vs ~65ms). Non-square
+        # MLP GEMMs are SLOWER transposed per-call (up 394 vs 276ms,
+        # down 308 vs 254ms; platform/bench_gemm_shapes.py follow-up
+        # measurements), so leave them on the original forward.
+        if module.in_features != module.out_features:
+            continue
         orig = module.__class__
         if getattr(orig, "_ft_forward", None) is not None and orig.__dict__.get("_ft_forward") is not None:
             continue
         cls = _transpose_cls_cache.get(orig)
         if cls is None:
             def _ft_forward(self, x):
-                w = self.weight
-                try:
-                    wbf = w.dequantize()
-                except Exception:
-                    wbf = w
-                if wbf.dtype != x.dtype:
-                    wbf = wbf.to(x.dtype)
-                y = torch.matmul(x, wbf.t().contiguous())
+                wt = _wt_cache.get(id(self)) if _WT_CACHE_MB > 0 else None
+                if wt is not None:
+                    _wt_cache[id(self)] = _wt_cache.pop(id(self))
+                else:
+                    w = self.weight
+                    try:
+                        wbf = w.dequantize()
+                    except Exception:
+                        wbf = w
+                    if wbf.dtype != x.dtype:
+                        wbf = wbf.to(x.dtype)
+                    wt = wbf.t().contiguous()
+                    if _WT_CACHE_MB > 0:
+                        _nbytes = wt.numel() * wt.element_size()
+                        _budget = _WT_CACHE_MB * 1024 * 1024
+                        if _nbytes <= _budget:
+                            while _wt_cache and _wt_cache_bytes[0] + _nbytes > _budget:
+                                _old_key, _old_wt = next(iter(_wt_cache.items()))
+                                del _wt_cache[_old_key]
+                                _wt_cache_bytes[0] -= _old_wt.numel() * _old_wt.element_size()
+                            _wt_cache[id(self)] = wt
+                            _wt_cache_bytes[0] += _nbytes
+                y = torch.matmul(x, wt)
                 if self.bias is not None:
                     y = y + self.bias
                 return y
@@ -1108,6 +1146,14 @@ def configure_attention_backend(requested):
                     ):
                         _sdpa_dbg_pre("orig", query, key, value, args, kwargs)
                         return _sdpa_dbg("orig", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
+                    if os.environ.get("FRAMEPACK_FLASH_LONGSEQ", "0") == "1":
+                        # Long unmasked attention via the dispatcher (fused
+                        # flash/efficient kernels) instead of manual chunked
+                        # math: measured ~6-8x faster at S4096/H24/D128
+                        # (flash 25.8ms vs manual-1024 203ms). Masked/causal
+                        # and D>256 shapes still take the safe routes above.
+                        _sdpa_dbg_pre("flash-longseq", query, key, value, args, kwargs)
+                        return _sdpa_dbg("flash-longseq", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
                     scale = kwargs.get("scale", 1.0 / (query.shape[-1] ** 0.5))
                     outs = []
                     for _s in range(0, query.shape[-2], 512):
@@ -2618,7 +2664,7 @@ def run_generation(
                 _move_conds_to_gpu()
 
             if use_teacache:
-                transformer.initialize_teacache(enable_teacache=True, num_steps=steps)
+                transformer.initialize_teacache(enable_teacache=True, num_steps=steps, rel_l1_thresh=float(os.environ.get("FRAMEPACK_TEACACHE_THRESH", "0.15")))
             else:
                 transformer.initialize_teacache(enable_teacache=False)
 
