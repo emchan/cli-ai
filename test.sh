@@ -162,7 +162,7 @@ fi
 
 trace_env "framepack"
 # Prefer the locally built gfx1103 stack for FramePack when present
-# (see platform/GFX1103.md); fall back to the bootstrap venv otherwise.
+# (see learnings/GFX1103.md); fall back to the bootstrap venv otherwise.
 # Default: run the FramePack stage inside the cli-ai container
 # (./cli-ai-podman.sh) so it uses the in-container ROCm/AOTriton libraries
 # (including a newer AOTriton built for gfx1103 when available under

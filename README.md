@@ -84,6 +84,8 @@ To support `gfx1103` natively (no override), rebuild the ROCm/PyTorch stack with
 
 See `platform/build_gfx1103_stack.sh` for a source-build script/template that
 builds these components for `gfx1103` and then builds PyTorch against them.
+See `learnings/GFX1103.md` for the full gfx1103 build, sampling-failure,
+AOTriton, chunked-attention, and GTT-wedge investigation notes.
 
 ## Diffing CUDA vs ROCm runs
 

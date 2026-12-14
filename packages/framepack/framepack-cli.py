@@ -2160,7 +2160,7 @@ def run_generation(
         _completed_sections = 0
 
         # Allocation-order logging for reload-ordering experiments (see
-        # platform/GFX1103.md fragmentation notes): enable with
+        # learnings/GFX1103.md fragmentation notes): enable with
         # FRAMEPACK_ALLOC_ORDER_LOG=1 to trace the sequence of GPU
         # materializations (encoders freed, conds to GPU, history
         # restore, transformer load) so load-order variants can be
