@@ -804,6 +804,118 @@ elif BACKEND == "xpu":
 else:
     from diffusers_helper.memory import cpu, gpu, get_cuda_free_memory_gb, move_model_to_device_with_memory_preservation, offload_model_from_device_for_memory_preservation, fake_diffusers_current_device, DynamicSwapInstaller, unload_complete_models, load_model_as_complete
 from transformers import SiglipImageProcessor, SiglipVisionModel
+
+# DynamicSwap GPU-copy cache (ROCm/CUDA, opt-in): upstream hacked_get_attr
+# copies every parameter host->GPU on EVERY access and discards the copy.
+# Cache the moved tensor per module instead (weights are frozen at
+# inference, so a cached copy stays valid); caches are cleared at the
+# existing offload/unload points in run_generation. Microbench
+# (platform/bench_dynamic_swap.py) measured only ~2% at the production
+# GEMM shape for ~2x peak GPU memory of the accessed weights, so this is
+# OFF by default; enable with FRAMEPACK_DYNAMIC_SWAP_CACHE=1.
+_DYNAMIC_SWAP_CACHE = (
+    os.environ.get("FRAMEPACK_DYNAMIC_SWAP_CACHE", "0") == "1"
+    and BACKEND != "cpu"
+)
+
+
+def _clear_dynamic_swap_caches(*models):
+    for _m in models:
+        if _m is None:
+            continue
+        try:
+            for _sub in _m.modules():
+                _cache = _sub.__dict__.get("_ds_cache")
+                if _cache:
+                    _cache.clear()
+        except Exception:
+            pass
+
+
+if _DYNAMIC_SWAP_CACHE:
+    def _ds_install_module_cached(module, **kwargs):
+        original_class = module.__class__
+        module.__dict__['forge_backup_original_class'] = original_class
+
+        def hacked_get_attr(self, name: str):
+            cache = self.__dict__.setdefault('_ds_cache', {})
+            if name in cache:
+                moved = cache[name]
+                _params = self.__dict__.get('_parameters', {})
+                if name in _params and _params[name] is not None \
+                        and _params[name].__class__ is torch.nn.Parameter:
+                    return torch.nn.Parameter(moved, requires_grad=_params[name].requires_grad)
+                return moved
+            if '_parameters' in self.__dict__:
+                _parameters = self.__dict__['_parameters']
+                if name in _parameters:
+                    p = _parameters[name]
+                    if p is None:
+                        return None
+                    moved = p.to(**kwargs)
+                    cache[name] = moved
+                    if p.__class__ is torch.nn.Parameter:
+                        return torch.nn.Parameter(moved, requires_grad=p.requires_grad)
+                    return moved
+            if '_buffers' in self.__dict__:
+                _buffers = self.__dict__['_buffers']
+                if name in _buffers:
+                    moved = _buffers[name].to(**kwargs)
+                    cache[name] = moved
+                    return moved
+            return super(original_class, self).__getattr__(name)
+
+        module.__class__ = type('DynamicSwap_' + original_class.__name__, (original_class,), {
+            '__getattr__': hacked_get_attr,
+        })
+        return
+
+    DynamicSwapInstaller._install_module = staticmethod(_ds_install_module_cached)
+    print("FramePack DynamicSwap: GPU-copy cache enabled", flush=True)
+
+
+# Transposed-weight Linear forward (ROCm/CUDA): F.linear's TN GEMM at the
+# production shape (17226x3072 @ 3072x3072 bf16) measures ~65ms, while
+# torch.mm(x, w.t().contiguous()) measures ~52ms cached / ~58ms with the
+# transpose materialized per call (platform/bench_gemm_shapes.py); the
+# transposed-view form is no faster, so the win is the contiguous NN
+# layout kernel selection. Per-call transpose retains nothing between
+# calls. Disable with FRAMEPACK_LINEAR_TRANSPOSE=0.
+_LINEAR_TRANSPOSE = (
+    os.environ.get("FRAMEPACK_LINEAR_TRANSPOSE", "1") == "1"
+    and BACKEND != "cpu"
+)
+_transpose_cls_cache = {}
+
+
+def _install_linear_transpose(model):
+    if not _LINEAR_TRANSPOSE:
+        return
+    for module in model.modules():
+        if not isinstance(module, torch.nn.Linear):
+            continue
+        orig = module.__class__
+        if getattr(orig, "_ft_forward", None) is not None and orig.__dict__.get("_ft_forward") is not None:
+            continue
+        cls = _transpose_cls_cache.get(orig)
+        if cls is None:
+            def _ft_forward(self, x):
+                w = self.weight
+                try:
+                    wbf = w.dequantize()
+                except Exception:
+                    wbf = w
+                if wbf.dtype != x.dtype:
+                    wbf = wbf.to(x.dtype)
+                y = torch.matmul(x, wbf.t().contiguous())
+                if self.bias is not None:
+                    y = y + self.bias
+                return y
+
+            _ft_forward._ft = True
+            cls = type("TransposedLinear_" + orig.__name__, (orig,), {"forward": _ft_forward, "_ft_forward": _ft_forward})
+            _transpose_cls_cache[orig] = cls
+        module.__class__ = cls
 from diffusers_helper.clip_vision import hf_clip_vision_encode
 from diffusers_helper.bucket_tools import find_nearest_bucket
 
@@ -1879,6 +1991,7 @@ def _load_dummy_framepack_models(quant_mode=None):
     if not high_vram and BACKEND != "cpu":
         # Same as real path for low-vram GPU execution.
         DynamicSwapInstaller.install_model(transformer, device=gpu)
+        _install_linear_transpose(transformer)
         DynamicSwapInstaller.install_model(text_encoder, device=gpu)
         _keep_output_capture_on_swapped_model(text_encoder)
     else:
@@ -2103,6 +2216,7 @@ def load_models(quant_mode=None):
         # accelerator. The TPU only has ~16 GiB HBM, so we cannot keep the
         # transformer, text encoders, VAE and image encoder resident together.
         DynamicSwapInstaller.install_model(transformer, device=gpu)
+        _install_linear_transpose(transformer)
         DynamicSwapInstaller.install_model(text_encoder, device=gpu)
         _keep_output_capture_on_swapped_model(text_encoder)
         # Do not force text_encoder_2 / image_encoder / vae onto the GPU here:
@@ -2362,6 +2476,7 @@ def run_generation(
         if dynamic_swap:
             try:
                 unload_complete_models(text_encoder, text_encoder_2, image_encoder)
+                _clear_dynamic_swap_caches(text_encoder, text_encoder_2, image_encoder)
             except Exception:
                 pass
             globals()["text_encoder"] = None
@@ -2553,6 +2668,11 @@ def run_generation(
 
             if dynamic_swap:
                 offload_model_from_device_for_memory_preservation(transformer, target_device=gpu, preserved_memory_gb=8)
+                _clear_dynamic_swap_caches(transformer)
+                try:
+                    torch.cuda.empty_cache()
+                except Exception:
+                    pass
                 if not vae_force_cpu and not vae_decode_on_cpu:
                     load_model_as_complete(vae, target_device=gpu)
 
