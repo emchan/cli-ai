@@ -144,7 +144,7 @@ TORCH_INDEX_URL = {
     "xpu": "https://download.pytorch.org/whl/xpu",
 }.get(BACKEND)
 
-ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage", "vattention")
+ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage", "vattention", "vattention-vulkan")
 
 # pip package name -> import probe used to verify the kernel is importable in
 # the interpreter FramePack will actually run in.
@@ -860,25 +860,32 @@ def configure_attention_backend(requested):
     """
     requested = (requested or "auto").lower()
 
-    if requested == "vattention":
-        # Experimental: monkey-patch SDPA to the borrowed vattention chunked
-        # reference (packages/vattention). Pure torch; works on any backend.
+    if requested in ("vattention", "vattention-vulkan"):
+        # Experimental: monkey-patch SDPA to the borrowed vattention reference.
+        # "vattention" = pure-torch chunked reference. "vattention-vulkan" =
+        # minimal Vulkan compute dispatch (proof-of-concept; falls back to ref).
         try:
             import torch.nn.functional as _F
-            from vattention.attention_ref import sdpa_chunked as _vatt_sdpa_chunked
+            if requested == "vattention-vulkan":
+                from vattention.vulkan_sdpa import sdpa_vulkan as _vatt_impl
+            else:
+                from vattention.attention_ref import sdpa_chunked as _vatt_impl
         except Exception as exc:
-            print(f"FramePack attention: vattention unavailable ({exc}); using defaults.", flush=True)
+            print(f"FramePack attention: {requested} unavailable ({exc}); using defaults.", flush=True)
             return
         def _vatt_sdpa(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False, **kwargs):
+            if requested == "vattention-vulkan":
+                return _vatt_impl(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p, is_causal=is_causal, scale=scale)
             q_chunk = int(os.environ.get("CLI_AI_VATTENTION_CHUNK", os.environ.get("CLI_AI_XPU_SDPA_CHUNK", "256")))
-            return _vatt_sdpa_chunked(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p,
-                                      is_causal=is_causal, scale=scale, q_chunk=q_chunk)
+            return _vatt_impl(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p,
+                              is_causal=is_causal, scale=scale, q_chunk=q_chunk)
         _F.scaled_dot_product_attention = _vatt_sdpa
-        print("FramePack attention: vattention (chunked reference, monkey-patched)", flush=True)
+        label = "vulkan compute (proof-of-concept, fallback to ref)" if requested == "vattention-vulkan" else "chunked reference"
+        print(f"FramePack attention: {requested} ({label}, monkey-patched)", flush=True)
         return
 
     if BACKEND != "cuda":
-        if requested not in ("auto", "sdpa"):
+        if requested not in ("auto", "sdpa", "vattention", "vattention-vulkan"):
             print(
                 f"Attention backend '{requested}' is only supported on CUDA; "
                 f"keeping the existing {BACKEND} attention path.",

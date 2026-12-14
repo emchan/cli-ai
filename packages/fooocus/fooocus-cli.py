@@ -131,7 +131,7 @@ ROCM_AVAILABLE = BACKEND == "rocm"
 # Keep the choice stable across the os.execv() re-launch into the dedicated env.
 os.environ["CLI_AI_BACKEND"] = BACKEND
 
-ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage", "vattention")
+ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage", "vattention", "vattention-vulkan")
 
 TORCH_INDEX_URL = {
     "cuda": "https://download.pytorch.org/whl/cu128",
@@ -453,7 +453,7 @@ if ROCM_AVAILABLE:
 # import). ROCm and TPU keep their existing fallback policy.
 requested_attention = CLI_ARGS.attention_backend
 if BACKEND == "cuda":
-    if requested_attention in ("sdpa", "flash", "sage", "vattention"):
+    if requested_attention in ("sdpa", "flash", "sage", "vattention", "vattention-vulkan"):
         fooocus_flags = ["--disable-xformers", "--attention-pytorch"]
     else:
         fooocus_flags = []
@@ -467,7 +467,7 @@ elif BACKEND == "xpu":
     fooocus_flags = ["--disable-xformers", "--attention-split", "--disable-ipex-hijack"]
 else:
     fooocus_flags = ["--disable-xformers"]
-if BACKEND != "cuda" and requested_attention not in ("auto", "vattention"):
+if BACKEND != "cuda" and requested_attention not in ("auto", "vattention", "vattention-vulkan"):
     print(
         f"Attention backend '{requested_attention}' is only supported on CUDA; "
         f"keeping the existing {BACKEND} attention path.",
@@ -930,28 +930,32 @@ def _apply_fooocus_attention_backend():
     """
     requested = CLI_ARGS.attention_backend
 
-    if requested == "vattention":
-        # Experimental: monkey-patch SDPA to the borrowed vattention chunked
-        # reference (packages/vattention). Pure torch; works on any backend.
+    if requested in ("vattention", "vattention-vulkan"):
+        # Experimental: monkey-patch SDPA to the borrowed vattention reference.
+        # "vattention" = pure-torch chunked reference. "vattention-vulkan" =
+        # minimal Vulkan compute dispatch (proof-of-concept; falls back to ref).
         try:
             import torch
             import torch.nn.functional as _F
-            from vattention.attention_ref import sdpa_chunked as _vatt_sdpa_chunked
+            if requested == "vattention-vulkan":
+                from vattention.vulkan_sdpa import sdpa_vulkan as _vatt_impl
+            else:
+                from vattention.attention_ref import sdpa_chunked as _vatt_impl
         except Exception as exc:
-            print(f"Fooocus attention: vattention unavailable ({exc}); using defaults.", flush=True)
+            print(f"Fooocus attention: {requested} unavailable ({exc}); using defaults.", flush=True)
             return
-        _orig = _F.scaled_dot_product_attention
 
         def _vatt_sdpa(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False, **kwargs):
+            if requested == "vattention-vulkan":
+                return _vatt_impl(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p, is_causal=is_causal, scale=scale)
             q_chunk = int(os.environ.get("CLI_AI_VATTENTION_CHUNK", os.environ.get("CLI_AI_XPU_SDPA_CHUNK", "256")))
-            return _vatt_sdpa_chunked(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p,
-                                      is_causal=is_causal, scale=scale, q_chunk=q_chunk)
+            return _vatt_impl(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p,
+                              is_causal=is_causal, scale=scale, q_chunk=q_chunk)
 
         _F.scaled_dot_product_attention = _vatt_sdpa
         # Also patch fooocus module-level callables when present.
         try:
             from ldm_patched.ldm.modules import attention as fooocus_attention
-            fallback = fooocus_attention.attention_pytorch
             def _vatt_kernel(q, k, v, heads, mask=None):
                 # q,k,v: (b, n, inner) in fooocus layout
                 b, _, inner = q.shape
@@ -966,7 +970,8 @@ def _apply_fooocus_attention_backend():
             fooocus_attention.attention_pytorch = _vatt_kernel
         except Exception:
             pass
-        print("Fooocus attention: vattention (chunked reference, monkey-patched)", flush=True)
+        label = "vulkan compute (proof-of-concept, fallback to ref)" if requested == "vattention-vulkan" else "chunked reference"
+        print(f"Fooocus attention: {requested} ({label}, monkey-patched)", flush=True)
         return
 
     if BACKEND != "cuda":
