@@ -373,16 +373,16 @@ def _sdpa_vulkan_dispatch(q, k, v, B, H, L, S, D, scale, is_causal, mask=None):
     nbytes_o = nbytes_q
     has_mask = 1 if mask is not None else 0
     if mask is None:
-        mask = np.zeros((B, H, L, S), dtype=np.float32)
+        mask_buf = np.zeros((1,), dtype=np.float32)
     else:
-        mask = np.broadcast_to(mask.astype(np.float32), (B, H, L, S)).copy()
-    nbytes_m = mask.nbytes
+        mask_buf = np.broadcast_to(mask.astype(np.float32), (B, H, L, S)).copy()
+    nbytes_m = mask_buf.nbytes
     bQ, mQ = _make_buffer(dev, dev["phys"], nbytes_q, vk.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT)
     bK, mK = _make_buffer(dev, dev["phys"], nbytes_k, vk.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT)
     bV, mV = _make_buffer(dev, dev["phys"], nbytes_v, vk.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT)
     bO, mO = _make_buffer(dev, dev["phys"], nbytes_o, vk.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT)
     bM, mM = _make_buffer(dev, dev["phys"], nbytes_m, vk.VK_BUFFER_USAGE_STORAGE_BUFFER_BIT)
-    _write_buf(dev, mQ, q); _write_buf(dev, mK, k); _write_buf(dev, mV, v); _write_buf(dev, mM, mask)
+    _write_buf(dev, mQ, q); _write_buf(dev, mK, k); _write_buf(dev, mV, v); _write_buf(dev, mM, mask_buf)
     pool = vk.vkCreateDescriptorPool(device, vk.VkDescriptorPoolCreateInfo(
         sType=vk.VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO, maxSets=1, poolSizeCount=1,
         pPoolSizes=[vk.VkDescriptorPoolSize(type=vk.VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, descriptorCount=5)]), None)
