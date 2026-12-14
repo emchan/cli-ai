@@ -20,6 +20,76 @@ import numpy as np
 _DEV = None
 _PIPELINE = None
 
+
+
+# --- Real borrowed ggml/llama.cpp flash-attention shader integration ---
+# Compiles the actual vendored ggml Vulkan flash-attn shaders (shaders/).
+# Full ggml dispatch (spec constants + ggml push-constant/buffer layout) is
+# required for correct execution; this provides the real-shader compile+load
+# path so the borrowed shader code is the one being built/used.
+
+_GGML_SHADER_DIR = os.path.join(os.path.dirname(__file__), "shaders")
+
+_GGML_TYPE_DEFS = r"""
+// Minimal type defs for scalar flash-attn compile (ggml normally generates these).
+#ifndef FLOAT_TYPE
+#define FLOAT_TYPE float
+#endif
+#ifndef FLOAT_TYPEV2
+#define FLOAT_TYPEV2 vec2
+#endif
+#ifndef FLOAT_TYPEV4
+#define FLOAT_TYPEV4 vec4
+#endif
+#ifndef ACC_TYPE
+#define ACC_TYPE float
+#endif
+#ifndef ACC_TYPEV2
+#define ACC_TYPEV2 vec2
+#endif
+#ifndef ACC_TYPEV4
+#define ACC_TYPEV4 vec4
+#endif
+#ifndef D_TYPE
+#define D_TYPE float
+#endif
+#ifndef D_TYPEV4
+#define D_TYPEV4 vec4
+#endif
+#ifndef DATA_A_F32
+#define DATA_A_F32 1
+#endif
+"""
+
+def _compile_ggml_shader(shader_name="flash_attn.comp", extra_defines=""):
+    """Compile a real borrowed ggml flash-attn shader to SPIR-V.
+
+    Returns SPIR-V bytes. Raises on compile failure. This uses the actual
+    vendored ggml shader sources from packages/vattention/shaders/.
+    """
+    shader_dir = _GGML_SHADER_DIR
+    src_path = os.path.join(shader_dir, shader_name)
+    src = open(src_path).read()
+    # ggml shaders use #include but don't declare the extension; add it.
+    if "#extension GL_GOOGLE_include_directive" not in src:
+        src = src.replace("#version 450", "#version 450\n#extension GL_GOOGLE_include_directive : require", 1)
+    # prepend minimal type defs (ggml codegen normally provides these)
+    src = src.replace("#extension GL_GOOGLE_include_directive : require",
+                      "#extension GL_GOOGLE_include_directive : require\n" + _GGML_TYPE_DEFS, 1)
+    with tempfile.TemporaryDirectory() as td:
+        # copy shader dir so includes resolve, but overwrite entry shader
+        tmp = os.path.join(td, "shaders")
+        import shutil as _shutil
+        _shutil.copytree(shader_dir, tmp)
+        entry = os.path.join(tmp, shader_name)
+        open(entry, "w").write(src)
+        spv = os.path.join(td, "out.spv")
+        cmd = ["glslangValidator", "-V", "-I" + tmp, entry, "-o", spv]
+        r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        if r.returncode != 0:
+            raise RuntimeError(f"ggml shader compile failed ({shader_name}):\n{r.stdout}\n{r.stderr}")
+        return open(spv, "rb").read()
+
 _SHADER_SRC = r"""
 #version 450
 layout(local_size_x = 64) in;
