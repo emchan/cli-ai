@@ -64,3 +64,7 @@ GPU reset(N) succeeded!
   root).
 - Workarounds in effect: -31 kernel default, fresh reboots,
   per-section checkpoints, retries with 60s pauses.
+
+- `reproduce_wedge.sh` — self-contained reproduction: launches a
+  full demo attempt, watches for a GPU reset, captures the
+  devcd (via a tight Python poll), journal tail, and dmesg.
