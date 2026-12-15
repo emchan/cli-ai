@@ -340,6 +340,110 @@ def test_attention_backends(device=None):
             skip(f"attn.vulkan[{devname}] B={B} H={H} L={L} D={D}", e)
 
 
+def test_gemm_throughput(device=None):
+    """Dense GEMM throughput (TFLOPS) with dummy GPU-resident weights.
+
+    Weights/inputs are created directly on the device, so the timed
+    loop measures math only - no host->device copies (unlike the
+    FramePack DynamicSwap path). Intended for cross-GPU comparison
+    (e.g. Radeon 780M WMMA vs RTX 3060 tensor cores) at identical
+    shapes/precisions: run on each machine and compare the
+    gemm.throughput rows (also written to the results CSV).
+
+    Shapes: the FramePack production GEMM (17226x3072 @ 3072x3072)
+    and a square 4096^3. Precisions: fp32 (TF32 off), bf16, fp16,
+    tf32 (NVIDIA only; RDNA3 has no TF32 tensor path), int8 via
+    torch._int_mm when available. Set TEST_OPERATORS_SKIP_GEMM=1 to
+    skip, TEST_OPERATORS_GEMM_ITERS=N to override iteration counts.
+    """
+    import time as _time
+
+    if os.environ.get("TEST_OPERATORS_SKIP_GEMM") == "1":
+        skip("gemm.throughput", "TEST_OPERATORS_SKIP_GEMM=1")
+        return
+    dev = torch.device(device) if device is not None else torch.device("cpu")
+    if dev.type == "cpu":
+        skip("gemm.throughput[cpu]", "GPU-only benchmark")
+        return
+    devname = str(dev)
+    is_rocm = getattr(torch.version, "hip", None) is not None
+    iters = int(os.environ.get("TEST_OPERATORS_GEMM_ITERS", "20"))
+    shapes = [(17226, 3072, 3072), (4096, 4096, 4096)]
+    sync = torch.cuda.synchronize if dev.type == "cuda" else lambda: None
+
+    def bench_mm(a, b, n):
+        with torch.no_grad():
+            for _ in range(2):
+                _ = torch.mm(a, b)
+            sync()
+            t0 = _time.perf_counter()
+            for _ in range(n):
+                _ = torch.mm(a, b)
+            sync()
+        return (_time.perf_counter() - t0) / n
+
+    def record(dtype_label, m, n, k, secs):
+        tflops = 2.0 * m * n * k / secs / 1e12
+        name = f"gemm.throughput[{devname}] {dtype_label} {m}x{n}x{k}"
+        print(f"ok  {name}: {tflops:.2f} TFLOPS ({secs*1e3:.1f}ms)")
+        _record(name, "PASS", max_err="", detail=f"{tflops:.2f} TFLOPS ({secs*1e3:.1f}ms)")
+
+    prev_tf32 = torch.backends.cuda.matmul.allow_tf32
+    try:
+        for (m, n, k) in shapes:
+            # fp32 with TF32 disabled for a pure-FP32 number on NVIDIA.
+            try:
+                torch.backends.cuda.matmul.allow_tf32 = False
+                a = torch.randn(m, k, device=dev, dtype=torch.float32)
+                b = torch.randn(k, n, device=dev, dtype=torch.float32)
+                record("fp32", m, n, k, bench_mm(a, b, max(3, iters // 4)))
+                del a, b
+            except Exception as e:
+                skip(f"gemm.throughput[{devname}] fp32 {m}x{n}x{k}", e)
+            # TF32 tensor cores: NVIDIA only (RDNA3 WMMA has no TF32 format).
+            if not is_rocm:
+                try:
+                    torch.backends.cuda.matmul.allow_tf32 = True
+                    a = torch.randn(m, k, device=dev, dtype=torch.float32)
+                    b = torch.randn(k, n, device=dev, dtype=torch.float32)
+                    record("tf32", m, n, k, bench_mm(a, b, max(3, iters // 2)))
+                    del a, b
+                except Exception as e:
+                    skip(f"gemm.throughput[{devname}] tf32 {m}x{n}x{k}", e)
+                finally:
+                    torch.backends.cuda.matmul.allow_tf32 = False
+            for label, dt in [("bf16", torch.bfloat16), ("fp16", torch.float16)]:
+                try:
+                    a = torch.randn(m, k, device=dev, dtype=dt)
+                    b = torch.randn(k, n, device=dev, dtype=dt)
+                    record(label, m, n, k, bench_mm(a, b, iters))
+                    del a, b
+                except Exception as e:
+                    skip(f"gemm.throughput[{devname}] {label} {m}x{n}x{k}", e)
+            # int8 via torch._int_mm (int8 x int8 -> int32); layout/shape
+            # restrictions vary by backend, hence skip-on-failure.
+            try:
+                a = torch.randint(-8, 8, (m, k), device=dev, dtype=torch.int8)
+                b = torch.randint(-8, 8, (k, n), device=dev, dtype=torch.int8)
+                with torch.no_grad():
+                    for _ in range(2):
+                        _ = torch._int_mm(a, b)
+                    sync()
+                    t0 = _time.perf_counter()
+                    for _ in range(iters):
+                        _ = torch._int_mm(a, b)
+                    sync()
+                record("int8", m, n, k, (_time.perf_counter() - t0) / iters)
+                del a, b
+            except Exception as e:
+                skip(f"gemm.throughput[{devname}] int8 {m}x{n}x{k}", e)
+            sync()
+            if dev.type == "cuda":
+                torch.cuda.empty_cache()
+    finally:
+        torch.backends.cuda.matmul.allow_tf32 = prev_tf32
+
+
 def test_quantized_weights(device=None):
     # Quantized weight checks (int8, int4, nf4). Uses torchao when available.
     torch.manual_seed(0)
@@ -469,6 +573,18 @@ def main():
         CURRENT_DEVICE_NAME = _gpu_name(dev) if dev.type != "cpu" else "CPU"
         print(f"== device: {dev} ({CURRENT_DEVICE_NAME}) ==")
         test_attention_backends(dev)
+
+    # GEMM throughput (GPU only): dummy resident weights, math only.
+    for dev in devices:
+        if dev.type == "cpu":
+            continue
+        CURRENT_DEVICE = str(dev)
+        CURRENT_DEVICE_NAME = _gpu_name(dev)
+        print(f"== GEMM throughput device: {dev} ({CURRENT_DEVICE_NAME}) ==")
+        try:
+            test_gemm_throughput(device=dev)
+        except Exception as e:
+            skip(f"gemm.throughput[{dev}]", e)
 
     # Quantized weights: test on CPU and on each GPU device where supported.
     for dev in devices:
