@@ -13,6 +13,7 @@ for the tiny tensor-wrapping extension):
     ./build-gfx1103/torch-venv/bin/python platform/bench_mapped_gemm.py"
 """
 import ctypes
+import os
 import statistics
 import time
 
@@ -43,6 +44,10 @@ hip.hipMallocManaged.argtypes = [ctypes.POINTER(ctypes.c_void_p), ctypes.c_size_
 
 HIP_HOST_MALLOC_MAPPED = 0x02
 
+_PYTORCH_SRC = os.path.join(
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    "build-gfx1103", "src", "pytorch",
+)
 _ext = load_inline(
     name="mapped_tensor_wrap",
     cpp_sources=[
@@ -57,6 +62,16 @@ _ext = load_inline(
     ],
     functions=["wrap_ptr"],
     extra_cflags=["-O3"],
+    # Include roots for the source-tree torch layout (torch/all.h lives
+    # under torch/csrc/api/include; generated headers under build/).
+    extra_include_paths=[
+        os.path.join(_PYTORCH_SRC, "torch", "csrc", "api", "include"),
+        _PYTORCH_SRC,
+        os.path.join(_PYTORCH_SRC, "build", "aten", "src"),
+        os.path.join(_PYTORCH_SRC, "build"),
+        os.path.join(_PYTORCH_SRC, "aten", "src"),
+        os.path.join(_PYTORCH_SRC, "third_party", "pybind11", "include"),
+    ],
 )
 
 
