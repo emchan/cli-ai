@@ -2015,7 +2015,7 @@ def _load_dummy_framepack_models(quant_mode=None):
     image_encoder.eval()
     transformer.eval()
 
-    if not high_vram and BACKEND != "cpu":
+    if not high_vram and BACKEND != "cpu" and os.environ.get("FRAMEPACK_VAE_TILING", "1") != "0":
         vae.enable_slicing()
         vae.enable_tiling()
 
@@ -2143,7 +2143,7 @@ def load_models(quant_mode=None):
     image_encoder.eval()
     transformer.eval()
 
-    if not high_vram and BACKEND != "cpu":
+    if not high_vram and BACKEND != "cpu" and os.environ.get("FRAMEPACK_VAE_TILING", "1") != "0":
         vae.enable_slicing()
         vae.enable_tiling()
 
@@ -2544,7 +2544,13 @@ def run_generation(
             try:
                 def _empty_cache_hook(_mod, _args, _out):
                     if torch.cuda.is_available():
-                        torch.cuda.empty_cache()
+                        if os.environ.get("FRAMEPACK_EMPTY_CACHE_MODE") == "release":
+                            try:
+                                torch.cuda.memory._release_cached_blocks()
+                            except Exception:
+                                torch.cuda.empty_cache()
+                        else:
+                            torch.cuda.empty_cache()
 
                 for _blk in list(getattr(transformer, "transformer_blocks", [])) + list(
                     getattr(transformer, "single_transformer_blocks", [])
