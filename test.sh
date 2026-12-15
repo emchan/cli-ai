@@ -153,6 +153,10 @@ _flip_back_editable() {
 }
 trap _flip_back_editable EXIT
 
+# Shape/operator smoke tests (no model downloads). First tests.
+echo "[test] running shape/operator tests..."
+"$FOOOCUS_PY" test_operators.py
+
 # Experimental vattention (borrowed ggml/llama.cpp Vulkan flash-attention) tests.
 # Runs in the Fooocus python env (has torch); skips gracefully if pytest missing.
 if "$FOOOCUS_PY" -m pytest --version >/dev/null 2>&1; then

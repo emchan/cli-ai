@@ -309,6 +309,7 @@ else
         build_env+=(-e "OPENCODE_VERSION=$OPENCODE_VERSION")
     fi
     "${PODMAN[@]}" run -d --name "$CONTAINER" \
+        --privileged \
         --security-opt label=disable \
         --security-opt seccomp=unconfined \
         --cap-add=SYS_PTRACE \

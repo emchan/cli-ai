@@ -293,7 +293,7 @@ def _sdpa_vulkan_bridge(query, key, value, attn_mask=None, is_causal=False, scal
         payload['has_mask'] = np.array(1)
     np.savez(tmp, **payload)
     os.replace(tmp, req)
-    deadline = time.time() + 300
+    deadline = time.time() + 3600
     while time.time() < deadline:
         if os.path.exists(resp):
             d = np.load(resp)
@@ -464,7 +464,7 @@ def _sdpa_vulkan_bridge(query, key, value, attn_mask=None, is_causal=False, scal
         payload['has_mask'] = np.array(1)
     np.savez(tmp, **payload)
     os.replace(tmp, req)
-    deadline = time.time() + 300
+    deadline = time.time() + 3600
     while time.time() < deadline:
         if os.path.exists(resp):
             d = np.load(resp)

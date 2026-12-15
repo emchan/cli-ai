@@ -5,6 +5,7 @@ set -euo pipefail
 if [[ "${CLI_AI_NO_CONTAINER:-}" != "1" && "${CLI_AI_IN_CONTAINER:-}" != "1" && ! -f /.dockerenv && ! -f /run/.containerenv ]]; then
   container_env=(env CLI_AI_IN_CONTAINER=1)
   [[ -n "${CLI_AI_BACKEND:-}" ]] && container_env+=("CLI_AI_BACKEND=$CLI_AI_BACKEND")
+  [[ -n "${CLI_AI_ATTENTION:-}" ]] && container_env+=("CLI_AI_ATTENTION=$CLI_AI_ATTENTION")
   exec ./cli-ai-podman.sh "${container_env[@]}" bash ./demo.sh "$@"
 fi
 
@@ -129,7 +130,9 @@ if [[ "${CLI_AI_BACKEND:-}" == "xpu" || "${CLI_AI_BACKEND:-}" == "intel" ]]; the
   fi
 fi
 
-[ -f beach.png ] || "$PY" packages/fooocus/fooocus-cli.py "idyllic beach scape with roaring waves and a lighthouse" --output beach.png
+ATTENTION_ARG=()
+if [[ -n "${CLI_AI_ATTENTION:-}" ]]; then ATTENTION_ARG=(--attention "$CLI_AI_ATTENTION"); echo "[demo] attention=${CLI_AI_ATTENTION}"; fi
+[ -f beach.png ] || "$PY" packages/fooocus/fooocus-cli.py "idyllic beach scape with roaring waves and a lighthouse" --output beach.png "${ATTENTION_ARG[@]}"
 mkdir -p artifacts
-"$PY" packages/framepack/framepack-cli.py beach.png "big waves crashing before a storm" "${EXTRA_ARGS[@]}" \
+"$PY" packages/framepack/framepack-cli.py beach.png "big waves crashing before a storm" "${ATTENTION_ARG[@]}" "${EXTRA_ARGS[@]}" \
   --seed 31337 --output "artifacts/big_waves_crashing_before_a_storm-31337-${GPU_TAG}-${PRECISION_TAG}.mp4"
