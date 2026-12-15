@@ -455,13 +455,15 @@ def test_quantized_weights(device=None):
 
 def main():
     torch.manual_seed(0)
+    global CURRENT_DEVICE, CURRENT_DEVICE_NAME
+    CURRENT_DEVICE = "cpu"
+    CURRENT_DEVICE_NAME = "CPU"
     test_fooocus_shapes()
     test_framepack_shapes()
     test_stable_audio_shapes()
 
     devices = _torch_devices()
     print(f"devices: {[str(d) for d in devices]}")
-    global CURRENT_DEVICE, CURRENT_DEVICE_NAME
     for dev in devices:
         CURRENT_DEVICE = str(dev)
         CURRENT_DEVICE_NAME = _gpu_name(dev) if dev.type != "cpu" else "CPU"
