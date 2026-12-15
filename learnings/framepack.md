@@ -109,3 +109,29 @@ Real-model check (`demo.sh`, 4 sections x 25 steps): with
 (~213 s/it) versus 5 h 52-53 min each (~1105 s/it) with SDPA for sections
 1-2 - a ~5x speedup on the GTX 1080 (weight paging through the 8 GB card
 remains the dominant cost).
+
+## 10. Quantization and memory-residency tuning (GTX 1080, 13 GB WSL VM)
+
+Weight-only quantization via torchao (torchao 0.9.0, torch 2.5.1+cu121):
+
+| mode | test-mode sampling | real-model outcome |
+|---|---|---|
+| none | 1.39 s/it | 213 s/it baseline (with chunked attn) |
+| nf4 | 1.38 s/it | unavailable in torchao 0.9 -> falls back to int4 |
+| int4 | 1.23 s/it | fails: TensorCoreTiled layout cannot move CPU->CUDA under DynamicSwap |
+| int8 | 1.22 s/it | OOM-killed during CPU quantization (anon-rss 13.2 GB) |
+| fp8 | 1.20 s/it | OOM-killed during CPU quantization |
+| int3 | 1.20 s/it | unsupported by this torchao build |
+| uint4 | - | completes all 4 sections, ~210 s/it (~1-3% faster) |
+
+Findings:
+- Quantization barely helps: the bottleneck is DynamicSwap layer-paging
+  overhead, not weight bandwidth, so 4x smaller weights do not speed it up.
+- Layout matters more than bit width: `UIntXWeightOnlyConfig(torch.uint4)` uses
+  a plain layout that DynamicSwap can page; `Int4WeightOnlyConfig` does not.
+- 1-byte modes cannot be quantized in a 13 GB VM (the int8 partial checkpoint
+  reached 14 GB and could not be resumed; partials were removed).
+- `--gpu-memory-preservation 2` keeps ~5 GB of the model resident but starves
+  activations: no sampling step completed in 20 min vs 7 min for step 1 at the
+  default. Less residency is better on this card.
+- The effective speedup remains chunked attention (~5x, section 9).

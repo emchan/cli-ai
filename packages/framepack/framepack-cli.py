@@ -642,7 +642,8 @@ try:
     from torchao.quantization import quantize_ as _torchao_quantize
     from torchao.quantization import Float8WeightOnlyConfig as _Float8Cfg
     from torchao.quantization import Int8WeightOnlyConfig as _Int8Cfg
-    from torchao.quantization import IntxWeightOnlyConfig as _IntxCfg
+    from torchao.quantization import Int4WeightOnlyConfig as _Int4Cfg
+    from torchao.quantization import UIntXWeightOnlyConfig as _UIntXCfg
     from torchao.quantization.quant_api import _is_linear as _torchao_is_linear
     from torchao.quantization.transform_module import _QUANTIZE_CONFIG_HANDLER as _TORCHAO_HANDLER
     try:
@@ -2051,18 +2052,23 @@ def load_models(quant_mode=None):
             mode = mode.lower()
             if mode == "nf4":
                 if _NF4_WEIGHT_ONLY_CONFIG is None:
-                    raise RuntimeError("NF4WeightOnlyConfig is not available in this torchao build")
+                    print("NF4WeightOnlyConfig is not available in this torchao build; using int4.", flush=True)
+                    return _Int4Cfg()
                 return _NF4_WEIGHT_ONLY_CONFIG()
             if mode == "int4":
-                return _IntxCfg(weight_dtype=torch.int4)
+                return _Int4Cfg()
             if mode == "int8":
-                return _IntxCfg(weight_dtype=torch.int8)
+                return _Int8Cfg()
             if mode == "fp8":
                 if _Float8Cfg is None:
                     raise RuntimeError("Float8WeightOnlyConfig is not available in this torchao build")
                 return _Float8Cfg()
             if mode == "int3":
-                return _IntxCfg(weight_dtype=torch.int3)
+                raise ValueError("int3 is not supported by this torchao build (no IntxWeightOnlyConfig)")
+            if mode == "uint4":
+                # Plain uint4 layout: DynamicSwap can page it CPU->CUDA,
+                # unlike Int4WeightOnlyConfig's tensor-core-tiled layout.
+                return _UIntXCfg(torch.uint4)
             raise ValueError(f"Unknown quantization mode: {mode}")
 
         _quant_cfg = _make_quant_cfg(quant_mode)
@@ -2724,7 +2730,7 @@ def main():
     parser.add_argument("--crf", type=int, default=16, help="MP4 CRF (lower = better quality).")
     parser.add_argument(
         "--quantization", "--quant", dest="quantization", default="nf4",
-        choices=["nf4", "int4", "int8", "fp8", "int3", "none"],
+        choices=["nf4", "int4", "int8", "fp8", "int3", "uint4", "none"],
         help="Transformer weight quantization mode. Default: nf4.",
     )
     parser.add_argument(
