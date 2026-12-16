@@ -2277,6 +2277,50 @@ def load_models(quant_mode=None):
         transformer.to(gpu)
 
 
+def _start_memstats_sampler():
+    """Env-gated (FRAMEPACK_MEMSTATS_LOG=1) periodic allocator sampler.
+
+    Prints cumulative allocated/freed bytes, current/peak allocated and
+    reserved bytes, segment and block counts from
+    torch.cuda.memory_stats every FRAMEPACK_MEMSTATS_INTERVAL seconds
+    (default 10). On a wedge (poisoned context spin), the last printed
+    snapshot before the hang is the allocation state at failure; the
+    daemon thread dies with the process when the trial kills it.
+    Note: memory_stats exposes cumulative *bytes* and current block
+    counts, not cumulative allocation/deallocation counts.
+    """
+    if os.environ.get("FRAMEPACK_MEMSTATS_LOG") != "1" or BACKEND == "cpu":
+        return None
+    import threading
+    import time as _time
+
+    _interval = float(os.environ.get("FRAMEPACK_MEMSTATS_INTERVAL", "10"))
+    _stop = threading.Event()
+
+    def _run():
+        while not _stop.wait(_interval):
+            try:
+                _s = torch.cuda.memory_stats(gpu)
+                print(
+                    "[memstats] "
+                    f"t={_time.strftime('%H:%M:%S')} "
+                    f"allocated={_s.get('allocated_bytes.all.current', 0)} "
+                    f"peak={_s.get('allocated_bytes.all.peak', 0)} "
+                    f"reserved={_s.get('reserved_bytes.all.current', 0)} "
+                    f"cum_alloc_bytes={_s.get('allocated_bytes.all.allocated', 0)} "
+                    f"cum_freed_bytes={_s.get('allocated_bytes.all.freed', 0)} "
+                    f"segments={_s.get('segment.all.current', 0)} "
+                    f"blocks={_s.get('block.all.current', 0)}",
+                    flush=True,
+                )
+            except Exception:
+                pass
+
+    _thread = threading.Thread(target=_run, daemon=True)
+    _thread.start()
+    return _stop
+
+
 def run_generation(
     input_image,
     prompt,
@@ -2294,6 +2338,7 @@ def run_generation(
     mp4_crf=16,
     checkpoint_path=None,
 ):
+    _start_memstats_sampler()
     global vae, text_encoder, text_encoder_2, image_encoder
     vae_force_cpu = FORCE_VAE_CPU
     # VAE decoding prefers GPU; the CUDA-OOM handler below falls back to CPU.
