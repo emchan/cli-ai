@@ -83,3 +83,21 @@ port is reachable under several likely directory names.
 Added/updated `README.md` files in each package noting the link to the original project,
 that this is a CLI port, and that the original license is retained. Created this
 `learnings/stableaudio.md`.
+## 11. First run attempt on gfx1103 (2026-12-15)
+
+- Installed torchaudio from the ROCm 7.2 wheel index into the
+  shared venv (`pip install --no-deps torchaudio --index-url
+  https://download.pytorch.org/whl/rocm7.2`); `stable_audio_3`
+  and its CLI then import cleanly (flash_attn absent -> SDPA
+  fallback, as expected on ROCm).
+- Ran: `stable-audio-3-cli.py -p "lo-fi hip hop beat, 90 BPM"
+  --model small-music --duration 5` with
+  `STABLE_AUDIO_CLI_SKIP_VENV=1` on the gfx1103 venv.
+- Result: rc=1. Model download/loading proceeded to conditioner
+  creation, then failed:
+  `ImportError: cannot import name 'T5GemmaEncoderModel' from
+  'transformers'` - the shared venv pins transformers 4.46.2
+  (FramePack), upstream needs >=4.57.
+- Next step: run via the CLI's own bootstrap venv
+  (`~/cli-ai/stable-audio-cli`, without SKIP_VENV) instead of
+  upgrading the shared FramePack venv's transformers.
