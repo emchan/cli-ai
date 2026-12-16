@@ -14,10 +14,12 @@
 # Stops the attempt at Sampling 6/25, on AcceleratorError, or process exit.
 set -u
 LABEL="${1:-trial}"
+PRESERVATION="${PRESERVATION:-20}"
 OUT=/tmp/opencode/gtt/wedge-trial-$LABEL
 mkdir -p "$OUT"
 LOG=$OUT/wedge-test.log
-echo "=== wedge trial $LABEL extra_env=[$EXTRA_ENV] start $(date -Is) out=$OUT"
+RESETS_BEFORE=$(journalctl -b -k --no-pager 2>/dev/null | grep -cE "GPU reset\(" || true)
+echo "=== wedge trial $LABEL preservation=$PRESERVATION extra_env=[$EXTRA_ENV] resets_before=$RESETS_BEFORE start $(date -Is) out=$OUT"
 
 # 1) Tight devcoredump watcher.
 (
@@ -45,7 +47,7 @@ setsid env \
   HSA_OVERRIDE_GFX_VERSION=11.0.3 TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=0 \
   $EXTRA_ENV \
   ROCM_PATH=/opt/rocm LD_LIBRARY_PATH="$PWD/build-gfx1103/install/lib:$PWD/build-gfx1103/src/pytorch/build/lib:/opt/rocm/lib" \
-  build-gfx1103/torch-venv/bin/python -u packages/framepack/framepack-cli.py beach.png "big waves crashing before a storm" --gpu-memory-preservation 20 --quantization int4 --seed 31337 --output "$OUT/wedge-test.mp4" > "$LOG" 2>&1 &
+  build-gfx1103/torch-venv/bin/python -u packages/framepack/framepack-cli.py beach.png "big waves crashing before a storm" --gpu-memory-preservation $PRESERVATION --quantization int4 --seed 31337 --output "$OUT/wedge-test.mp4" > "$LOG" 2>&1 &
 PID=$!
 
 # 3) Recorder sidecar (GTT churn / MemAvailable at 5s cadence).
@@ -66,6 +68,8 @@ kill $WPID $RPID 2>/dev/null
 journalctl -b -k --no-pager 2>/dev/null | tail -n 80 > "$OUT/journal-tail80.log" || true
 sudo -n dmesg > "$OUT/dmesg.log" 2>/dev/null || true
 grep -E "MES failed|REMOVE_QUEUE|doorbell|GPU reset|device wedged|coredump" "$OUT/journal-tail80.log" > "$OUT/wedge-context.txt" 2>/dev/null || true
+RESETS_AFTER=$(journalctl -b -k --no-pager 2>/dev/null | grep -cE "GPU reset\(" || true)
+echo "resets_delta=$((RESETS_AFTER-RESETS_BEFORE)) (before=$RESETS_BEFORE after=$RESETS_AFTER)"
 echo "last memstats before stop/end:"
 grep "\[memstats\]" "$LOG" | tail -n 3
 echo "done $(date -Is) -> $OUT"
