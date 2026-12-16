@@ -2357,6 +2357,13 @@ def run_generation(
     # FRAMEPACK_VAE_CPU=1 forces CPU decode (slower, but avoids GPU conv
     # allocation failures in the decoder on unified-memory APUs).
     vae_decode_on_cpu = os.environ.get("FRAMEPACK_VAE_CPU") == "1"
+    # FRAMEPACK_VAE_RESIDENT=1: keep the VAE (~492MiB fp16) on GPU
+    # between sections instead of unload-after-decode + reload-next-
+    # section (two bulk moves/section). Default off; tiling unchanged.
+    _vae_resident = os.environ.get("FRAMEPACK_VAE_RESIDENT", "0") == "1"
+    _vae_kept_on_gpu = False
+    if _vae_resident:
+        print("[vae-resident] FRAMEPACK_VAE_RESIDENT=1: VAE stays on GPU between sections", flush=True)
     if vae_force_cpu:
         print("Repeated GPU crashes detected in execution log; forcing VAE to CPU.", flush=True)
     total_latent_sections = (total_second_length * 30) / (latent_window_size * 4)
@@ -2720,7 +2727,11 @@ def run_generation(
             clean_latents = torch.cat([clean_latents_pre, clean_latents_post], dim=2)
 
             if dynamic_swap:
-                unload_complete_models()
+                if _vae_resident and _vae_kept_on_gpu:
+                    # Keep the resident VAE on GPU; unload only encoders.
+                    unload_complete_models(*[m for m in (text_encoder, text_encoder_2, image_encoder) if m is not None])
+                else:
+                    unload_complete_models()
                 move_model_to_device_with_memory_preservation(transformer, target_device=gpu, preserved_memory_gb=gpu_memory_preservation)
                 _alloc_order("transformer_preservation_load_done")
             if os.environ.get("FRAMEPACK_LOAD_ORDER") == "transformer_first" and not _conds_on_gpu[0]:
@@ -2783,7 +2794,12 @@ def run_generation(
                 except Exception:
                     pass
                 if not vae_force_cpu and not vae_decode_on_cpu:
-                    load_model_as_complete(vae, target_device=gpu)
+                    if _vae_resident and _vae_kept_on_gpu:
+                        print("[vae-resident] VAE already on GPU; skipping per-section reload", flush=True)
+                    else:
+                        load_model_as_complete(vae, target_device=gpu)
+                        if _vae_resident:
+                            _vae_kept_on_gpu = True
 
             set_status_stage(f"VAE decoding section {section_index + 1}/{len(latent_paddings)}")
             log_execution(f"STAGE: VAE decoding section {section_index + 1}/{len(latent_paddings)}")
@@ -2809,6 +2825,7 @@ def run_generation(
                     print("VAE decode OOM on GPU; falling back to CPU.", flush=True)
                     log_execution("GPU_CRASH: VAE decode OOM; falling back to CPU")
                     vae_force_cpu = True
+                    _vae_kept_on_gpu = False
                     try:
                         vae = vae.to("cpu")
                     except Exception:
@@ -2830,6 +2847,7 @@ def run_generation(
                     print("VAE decode OOM on GPU; falling back to CPU.", flush=True)
                     log_execution("GPU_CRASH: VAE decode OOM; falling back to CPU")
                     vae_force_cpu = True
+                    _vae_kept_on_gpu = False
                     try:
                         vae = vae.to("cpu")
                     except Exception:
@@ -2842,7 +2860,11 @@ def run_generation(
                 history_pixels = soft_append_bcthw(current_pixels, history_pixels, overlapped_frames)
 
             if dynamic_swap:
-                unload_complete_models()
+                if _vae_resident and _vae_kept_on_gpu and not vae_force_cpu:
+                    pass  # keep VAE resident on GPU for next section
+                else:
+                    unload_complete_models()
+                    _vae_kept_on_gpu = False
 
             set_status_stage("Saving video")
             os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)
