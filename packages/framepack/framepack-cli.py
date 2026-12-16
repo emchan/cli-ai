@@ -2313,8 +2313,14 @@ def _start_memstats_sampler():
                     f"reserved={_s.get('reserved_bytes.all.current', 0)} "
                     f"cum_alloc_bytes={_s.get('allocated_bytes.all.allocated', 0)} "
                     f"cum_freed_bytes={_s.get('allocated_bytes.all.freed', 0)} "
-                    f"segments={_s.get('segment.all.current', 0)} "
-                    f"blocks={_s.get('block.all.current', 0)}",
+                    # NOTE: block.* and num_allocs/num_frees keys are
+                    # ABSENT on this ROCm build (probed 2026-12-15);
+                    # -1 = absent, distinct from a real 0. Segment
+                    # counters read 0 under expandable_segments (the
+                    # CLI default) even with live allocations - also
+                    # probed; use reserved/allocated bytes there.
+                    f"segments={_s.get('segment.all.current', -1)} "
+                    f"blocks={_s.get('block.all.current', -1)}",
                     flush=True,
                 )
             except Exception:
