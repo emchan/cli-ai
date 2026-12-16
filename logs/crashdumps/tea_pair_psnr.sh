@@ -5,16 +5,25 @@
 # Each leg: flash env, preservation=20, memstats sampler on.
 # Legs run sequentially regardless of rc; PSNR only if both
 # mp4s exist. Outputs in /tmp/opencode/gtt/tea-pair/.
+#
+# Supervision (added after the 22:22 run wedged both legs and
+# each python spun at ~100% CPU in poisoned-context unload):
+# poll the leg log; on AcceleratorError wait a 20s grace for
+# natural exit, then TERM the process group, KILL after 6s.
+# One retry per leg if it wedged fast (<20 min, no mp4) -
+# boot-lottery wedges are cheap to retry on the same boot.
 set -u
 OUT=/tmp/opencode/gtt/tea-pair
 mkdir -p "$OUT"
 cd /home/emchan/cli-ai
 
-run_leg() {
-  local label="$1"; local thresh_env="$2"
+run_leg_once() {
+  local label="$1"; local thresh_env="$2"; local allow_retry="${3:-1}"
+  local logf="$OUT/$label.log"
   echo "=== leg $label start $(date -Is) thresh_env=[$thresh_env]"
   resets_before=$(journalctl -b -k --no-pager 2>/dev/null | grep -cE "GPU reset\(" || true)
-  env FRAMEPACK_MEMSTATS_LOG=1 CLI_AI_SKIP_VENV=1 FRAMEPACK_CLI_SKIP_VENV=1 \
+  local t0=$SECONDS
+  setsid env FRAMEPACK_MEMSTATS_LOG=1 CLI_AI_SKIP_VENV=1 FRAMEPACK_CLI_SKIP_VENV=1 \
     HSA_OVERRIDE_GFX_VERSION=11.0.3 \
     TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 \
     $thresh_env \
@@ -22,16 +31,43 @@ run_leg() {
     timeout 5400 build-gfx1103/torch-venv/bin/python -u packages/framepack/framepack-cli.py \
       beach.png "big waves crashing before a storm" \
       --gpu-memory-preservation 20 --quantization int4 --seed 31337 \
-      --seconds 1.2 --output "$OUT/$label.mp4" > "$OUT/$label.log" 2>&1
-  local rc=$?
+      --seconds 1.2 --output "$OUT/$label.mp4" > "$logf" 2>&1 &
+  local gpid=$!
+  local wedged=0
+  while kill -0 "$gpid" 2>/dev/null; do
+    if grep -q "AcceleratorError" "$logf" 2>/dev/null; then
+      wedged=1
+      echo "leg $label: AcceleratorError detected, 20s grace..."
+      sleep 20
+      if kill -0 "$gpid" 2>/dev/null; then
+        echo "leg $label: still alive, TERM process group -$gpid"
+        kill -TERM -"$gpid" 2>/dev/null
+        sleep 6
+        if kill -0 "$gpid" 2>/dev/null; then
+          echo "leg $label: still alive, KILL process group -$gpid"
+          kill -9 -"$gpid" 2>/dev/null
+        fi
+      fi
+      break
+    fi
+    sleep 5
+  done
+  wait "$gpid" 2>/dev/null; local rc=$?
   resets_after=$(journalctl -b -k --no-pager 2>/dev/null | grep -cE "GPU reset\(" || true)
-  echo "=== leg $label rc=$rc resets_delta=$((resets_after-resets_before)) end $(date -Is)"
+  local dur=$((SECONDS-t0))
+  echo "=== leg $label rc=$rc wedged=$wedged dur_s=$dur resets_delta=$((resets_after-resets_before)) end $(date -Is)"
   ls -lh "$OUT/$label.mp4" 2>/dev/null || echo "leg $label: NO MP4"
-  tr '\r' '\n' < "$OUT/$label.log" | grep -E "Sampling (25/25|1/25)|Saved|Error" | tail -n 4
+  tr '\r' '\n' < "$logf" | grep -E "Sampling (25/25|1/25)|Saved|Error" | tail -n 4
+  # retry-once on fast wedge (boot lottery), only if no mp4
+  if [ "$allow_retry" = 1 ] && [ "$wedged" = 1 ] && [ ! -f "$OUT/$label.mp4" ] && [ "$dur" -lt 1200 ]; then
+    echo "leg $label: fast wedge, one retry after 10s pause"
+    sleep 10
+    run_leg_once "$label" "$thresh_env" 0
+  fi
 }
 
-run_leg tea-ref15 ""
-run_leg tea-tea20 "FRAMEPACK_TEACACHE_THRESH=0.20"
+run_leg_once tea-ref15 ""
+run_leg_once tea-tea20 "FRAMEPACK_TEACACHE_THRESH=0.20"
 
 if [ -f "$OUT/tea-ref15.mp4" ] && [ -f "$OUT/tea-tea20.mp4" ]; then
   echo "=== PSNR tea20 vs ref15"
