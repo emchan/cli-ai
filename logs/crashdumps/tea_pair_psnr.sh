@@ -34,10 +34,28 @@ run_leg_once() {
       --seconds 1.2 --output "$OUT/$label.mp4" > "$logf" 2>&1 &
   local gpid=$!
   local wedged=0
+  local last_cum=-1 last_cum_change=$SECONDS
   while kill -0 "$gpid" 2>/dev/null; do
+    local trigger=""
     if grep -q "AcceleratorError" "$logf" 2>/dev/null; then
+      trigger="AcceleratorError"
+    elif grep -q "Start sampling" "$logf" 2>/dev/null; then
+      # Hang-without-error detection (ticket #6: ref and tea20-retry
+      # froze with cum_alloc_bytes byte-identical for 26+ min at
+      # ~101% CPU after a device reset, no error ever surfacing).
+      # Active sampling allocates continuously, so a frozen
+      # cum_alloc_bytes for >180s while alive = hung leg.
+      local cum
+      cum=$(grep -o "cum_alloc_bytes=[0-9]*" "$logf" 2>/dev/null | tail -n 1 | cut -d= -f2)
+      if [ -n "$cum" ] && [ "$cum" != "$last_cum" ]; then
+        last_cum=$cum; last_cum_change=$SECONDS
+      elif [ -n "$cum" ] && [ $((SECONDS-last_cum_change)) -gt 180 ]; then
+        trigger="memstats-freeze(cum=$cum)"
+      fi
+    fi
+    if [ -n "$trigger" ]; then
       wedged=1
-      echo "leg $label: AcceleratorError detected, 20s grace..."
+      echo "leg $label: $trigger detected, 20s grace..."
       sleep 20
       if kill -0 "$gpid" 2>/dev/null; then
         echo "leg $label: still alive, TERM process group -$gpid"
