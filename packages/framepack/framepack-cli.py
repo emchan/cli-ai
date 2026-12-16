@@ -2298,7 +2298,11 @@ def _start_memstats_sampler():
     _stop = threading.Event()
 
     def _run():
-        while not _stop.wait(_interval):
+        # Snapshot immediately (t=0), then every interval: a wedge in
+        # the first seconds (the pres8 trial wedged at ~11 s during
+        # text encoding with zero snapshots) must still leave an
+        # allocation record.
+        while True:
             try:
                 _s = torch.cuda.memory_stats(gpu)
                 print(
@@ -2315,6 +2319,8 @@ def _start_memstats_sampler():
                 )
             except Exception:
                 pass
+            if _stop.wait(_interval):
+                break
 
     _thread = threading.Thread(target=_run, daemon=True)
     _thread.start()
