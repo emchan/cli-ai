@@ -144,8 +144,15 @@ case "$ACCEL" in
             [[ -x /usr/bin/nvidia-smi ]] && gpu_args+=(-v /usr/bin/nvidia-smi:/usr/bin/nvidia-smi:ro)
             for lib in /usr/lib/x86_64-linux-gnu/libcuda.so* \
                        /usr/lib/x86_64-linux-gnu/libnvidia-*.so* \
+                       /usr/lib/x86_64-linux-gnu/libGLX_nvidia.so* \
+                       /usr/lib/x86_64-linux-gnu/libEGL_nvidia.so* \
+                       /usr/lib/x86_64-linux-gnu/libGLESv*_nvidia.so* \
                        /usr/lib/x86_64-linux-gnu/libcudadebugger.so*; do
                 [[ -e "$lib" ]] && gpu_args+=(-v "$lib:$lib:ro")
+            done
+            # Vulkan ICD for NVIDIA (needed by vattention-vulkan backend)
+            for icd in /usr/share/vulkan/icd.d/nvidia_icd*.json /usr/share/glvnd/egl_vendor.d/10_nvidia*.json; do
+                [[ -e "$icd" ]] && gpu_args+=(-v "$icd:$icd:ro")
             done
             progress "gpu: NVIDIA device nodes + driver libraries (no CDI)"
         fi
@@ -291,6 +298,7 @@ else
         fi
     elif [[ "$ACCEL" == "cuda" ]]; then
         build_env+=(-e "CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}")
+        build_env+=(-e "NVIDIA_DRIVER_CAPABILITIES=${NVIDIA_DRIVER_CAPABILITIES:-all}")
         if [[ "${WSL_GPU:-0}" == "1" ]]; then
             # WSL driver libraries (libcuda.so et al.) are not in the default
             # loader path of the image.
@@ -301,6 +309,7 @@ else
         build_env+=(-e "OPENCODE_VERSION=$OPENCODE_VERSION")
     fi
     "${PODMAN[@]}" run -d --name "$CONTAINER" \
+        --privileged \
         --security-opt label=disable \
         --security-opt seccomp=unconfined \
         --cap-add=SYS_PTRACE \

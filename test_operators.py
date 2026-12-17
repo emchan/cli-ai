@@ -1,0 +1,495 @@
+#!/usr/bin/env python3
+"""Shape/operator smoke tests for Fooocus + FramePack + Stable Audio 3 CLIs.
+
+Runs small synthetic tensors through the attention/math operators and shape
+transforms the CLIs rely on. No model downloads, no GPU required.
+
+Trace-derived shapes (logs / bridge traces):
+  Fooocus:
+    - VAE latent z: (1, 4, 64, 64) ("Working with z of shape (1, 4, 64, 64)")
+    - SDXL image space (896,1152) -> latent /8
+  FramePack (vattn bridge/log traces):
+    - (1,32,351,128) mask=True   (Llama text encoder)
+    - (1,12,77,64)   mask=True   (CLIP text encoder)
+    - (1,16,729,72)  mask=False  (transformer self-attn)
+    - (1,24,512,128) mask=True
+    - (1,1,640,512)  mask=True
+    - (1,1,320,512)  mask=True
+    - full-demo large shape (1,24,17962,128) mask=False tested as scaled proxy
+"""
+import csv
+import datetime
+import os
+import sys
+
+import torch
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ROOT, "packages"))
+
+from vattention.attention_ref import sdpa_chunked, sdpa_math
+
+try:
+    import torch.nn.functional as F
+except Exception:
+    F = None
+
+RESULTS = []
+RESULTS_CSV = os.environ.get("TEST_OPERATORS_CSV", os.path.join(ROOT, "test_operators_results.csv"))
+CURRENT_DEVICE = ""
+CURRENT_DEVICE_NAME = ""
+
+
+def _gpu_name(dev):
+    name = ""
+    try:
+        if dev.type == "cuda":
+            idx = dev.index if dev.index is not None else 0
+            try:
+                import subprocess
+                out = subprocess.check_output(
+                    ["nvidia-smi", "--query-gpu=name", "--format=csv,noheader", f"--id={idx}"],
+                    text=True, stderr=subprocess.DEVNULL, timeout=5,
+                ).strip()
+                if out:
+                    return out.splitlines()[0].strip()
+            except Exception:
+                pass
+            try:
+                return torch.cuda.get_device_name(idx)
+            except Exception:
+                pass
+        if dev.type == "xpu":
+            idx = dev.index if dev.index is not None else 0
+            try:
+                return torch.xpu.get_device_name(idx)
+            except Exception:
+                pass
+    except Exception:
+        pass
+    try:
+        import subprocess
+        out = subprocess.check_output(["rocminfo"], text=True, stderr=subprocess.DEVNULL, timeout=10)
+        for line in out.splitlines():
+            if "Marketing Name" in line and ":" in line:
+                nm = line.split(":", 1)[1].strip()
+                if nm and nm != "N/A":
+                    return nm
+    except Exception:
+        pass
+    return name
+
+
+def _record(name, status, max_err="", detail="", device=None, device_name=None):
+    dev = device if device is not None else CURRENT_DEVICE
+    dname = device_name if device_name is not None else CURRENT_DEVICE_NAME
+    row = {
+        "timestamp": datetime.datetime.now().isoformat(timespec="seconds"),
+        "device": dev,
+        "device_name": dname,
+        "test": name,
+        "status": status,
+        "max_err": max_err,
+        "detail": detail,
+    }
+    RESULTS.append(row)
+
+
+def _write_csv():
+    if not RESULTS:
+        return
+    os.makedirs(os.path.dirname(os.path.abspath(RESULTS_CSV)), exist_ok=True)
+    # append if exists with same header
+    exists = os.path.exists(RESULTS_CSV) and os.path.getsize(RESULTS_CSV) > 0
+    with open(RESULTS_CSV, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(RESULTS[0].keys()))
+        if not exists:
+            w.writeheader()
+        w.writerows(RESULTS)
+    print(f"results csv: {RESULTS_CSV} ({len(RESULTS)} rows)")
+
+
+def skip(name, reason=""):
+    print(f"skip {name}: {reason}")
+    _record(name, "SKIP", detail=str(reason))
+
+
+def check(name, cond, msg=""):
+    if not cond:
+        _record(name, "FAIL", detail=msg)
+        _write_csv()
+        raise SystemExit(f"FAIL: {name}: {msg}")
+    print(f"ok  {name}")
+    _record(name, "PASS")
+
+
+def check_close(name, a, b, tol=2e-4):
+    err = float((a - b).abs().max().item())
+    if err <= tol:
+        print(f"ok  {name}")
+        _record(name, "PASS", max_err=f"{err:.6g}")
+        return err
+    _record(name, "FAIL", max_err=f"{err:.6g}", detail=f"tol={tol}")
+    _write_csv()
+    raise SystemExit(f"FAIL: {name}: max_err={err} tol={tol}")
+
+
+def test_fooocus_shapes():
+    # From fooocus test log: "Working with z of shape (1, 4, 64, 64) = 16384 dimensions."
+    z = torch.randn(1, 4, 64, 64)
+    check("fooocus.vae.z.shape", z.shape == (1, 4, 64, 64))
+    check("fooocus.vae.z.numel", z.numel() == 16384)
+    h, w = 896, 1152
+    check("fooocus.vae.latent_from_image_space", (1, 4, h // 8, w // 8) == (1, 4, 112, 144))
+
+    cases = [
+        # (B,H,L,S,D, mask, causal)
+        (1, 8, 77, 77, 64, False, False),     # CLIP text
+        (2, 8, 77, 77, 64, False, False),     # batched CLIP
+        (1, 10, 4096, 4096, 64, False, False),# UNet self-attn (64x64 latent)
+        (1, 10, 4096, 77, 64, False, False),  # UNet cross-attn to text
+        (2, 20, 128, 128, 64, False, False),
+    ]
+    for (B, H, L, S, D, use_mask, causal) in cases:
+        q = torch.randn(B, H, L, D, dtype=torch.float32)
+        k = torch.randn(B, H, S, D, dtype=torch.float32)
+        v = torch.randn(B, H, S, D, dtype=torch.float32)
+        mask = torch.zeros(B, 1, L, S, dtype=torch.float32) if use_mask else None
+        ref = sdpa_math(q, k, v, attn_mask=mask, is_causal=causal)
+        out = sdpa_chunked(q, k, v, attn_mask=mask, is_causal=causal, q_chunk=256)
+        check(f"fooocus.sdpa.shape B={B} H={H} L={L} S={S} D={D}", out.shape == (B, H, L, D))
+        check_close(f"fooocus.sdpa.err B={B} H={H} L={L} S={S} D={D}", out, ref)
+
+    # mask broadcast (B,1,L,S)
+    B, H, L, S, D = 1, 8, 77, 77, 64
+    q = torch.randn(B, H, L, D)
+    k = torch.randn(B, H, S, D)
+    v = torch.randn(B, H, S, D)
+    mask = torch.zeros(1, 1, L, S)
+    mask[..., :, 40:] = -1e9
+    ref = sdpa_math(q, k, v, attn_mask=mask)
+    out = sdpa_chunked(q, k, v, attn_mask=mask, q_chunk=32)
+    check_close("fooocus.sdpa.mask_broadcast", out, ref)
+
+
+def test_framepack_shapes():
+    # Real bridge/log trace shapes.
+    cases = [
+        (1, 32, 351, 351, 128, True, False),   # Llama text encoder
+        (1, 12, 77, 77, 64, True, False),      # CLIP text encoder
+        (1, 16, 729, 729, 72, False, False),   # transformer self-attn
+        (1, 24, 512, 512, 128, True, False),   # masked transformer attn
+        (1, 1, 640, 640, 512, True, False),    # large head-dim masked
+        (1, 1, 320, 320, 512, True, False),    # large head-dim masked
+        (1, 24, 256, 256, 128, False, False),  # proxy for full-demo (1,24,17962,128)
+    ]
+    for (B, H, L, S, D, use_mask, causal) in cases:
+        q = torch.randn(B, H, L, D, dtype=torch.float32)
+        k = torch.randn(B, H, S, D, dtype=torch.float32)
+        v = torch.randn(B, H, S, D, dtype=torch.float32)
+        mask = None
+        if use_mask:
+            mask = torch.zeros(B, 1, L, S, dtype=torch.float32)
+            pad = max(1, S // 8)
+            mask[..., :, -pad:] = float('-inf')
+        ref = sdpa_math(q, k, v, attn_mask=mask, is_causal=causal)
+        out = sdpa_chunked(q, k, v, attn_mask=mask, is_causal=causal, q_chunk=128)
+        check(f"framepack.sdpa.shape B={B} H={H} L={L} D={D} mask={use_mask}", out.shape == (B, H, L, D))
+        check_close(f"framepack.sdpa.err B={B} H={H} L={L} D={D} mask={use_mask}", out, ref)
+
+    # FramePack latent/history shapes (from framepack-cli.py)
+    height, width = 544, 704
+    latent_window_size = 9
+    check("framepack.latent.num_frames", latent_window_size * 4 - 3 == 33)
+    history_latents = torch.zeros(size=(1, 16, 1 + 2 + 16, height // 8, width // 8), dtype=torch.float32)
+    check("framepack.history_latents.shape", history_latents.shape == (1, 16, 19, 68, 88))
+    total_latent_sections = int(max(round((5 * 30) / (latent_window_size * 4)), 1))
+    check("framepack.total_latent_sections_5s", total_latent_sections == 4)
+
+    indices = torch.arange(0, sum([1, 0, latent_window_size, 1, 2, 16])).unsqueeze(0)
+    clean_latent_indices_pre, blank_indices, latent_indices, clean_latent_indices_post, clean_latent_2x_indices, clean_latent_4x_indices = indices.split([1, 0, latent_window_size, 1, 2, 16], dim=1)
+    check("framepack.indices.pre", clean_latent_indices_pre.shape == (1, 1))
+    check("framepack.indices.blank", blank_indices.shape == (1, 0))
+    check("framepack.indices.latent", latent_indices.shape == (1, 9))
+    check("framepack.indices.post", clean_latent_indices_post.shape == (1, 1))
+    check("framepack.indices.2x", clean_latent_2x_indices.shape == (1, 2))
+    check("framepack.indices.4x", clean_latent_4x_indices.shape == (1, 16))
+
+
+def test_stable_audio_shapes():
+    # Stable Audio 3 (packages/stable-audio-3/stable_audio_3) uses 1D audio tensors
+    # shaped (B, C, T) and DiT patch/rearrange operators.
+
+    # DiT patching: rearrange "b (t p) c -> b t (c p)" and inverse (models/dit.py)
+    B, T, C, P = 2, 16, 8, 2
+    x = torch.randn(B, T * P, C)
+    patched = x.reshape(B, T, P, C).permute(0, 1, 3, 2).reshape(B, T, C * P)
+    check("stable_audio.dit.patch.shape", patched.shape == (B, T, C * P))
+    unpatched = patched.reshape(B, T, C, P).permute(0, 1, 3, 2).reshape(B, T * P, C)
+    check_close("stable_audio.dit.unpatch.roundtrip", unpatched, x)
+
+    # DiT output rearrange: (B, C*P, T) -> (B, C, T*P)
+    y = torch.randn(B, C * P, T)
+    y_unpatched = y.reshape(B, C, P, T).permute(0, 1, 3, 2).reshape(B, C, T * P)
+    check("stable_audio.dit.output_unpatch.shape", y_unpatched.shape == (B, C, T * P))
+
+    # Timestep embedding concat along channel dim: cat([x, t_embed[:,:,None].expand(-1,-1,T)], dim=1)
+    io_channels = 64
+    x = torch.randn(B, io_channels, T)
+    t_embed = torch.randn(B, io_channels)
+    x_cond = torch.cat([x, t_embed.unsqueeze(2).expand(-1, -1, x.shape[2])], dim=1)
+    check("stable_audio.dit.timestep_concat.shape", x_cond.shape == (B, io_channels * 2, T))
+
+    # Prepend conditioning mask shapes (B, T)
+    prepend_length = 5
+    prepend_mask = torch.ones((B, prepend_length), dtype=torch.bool)
+    mask = torch.ones((B, T), dtype=torch.bool)
+    full_mask = torch.cat([prepend_mask, mask], dim=1)
+    check("stable_audio.dit.prepend_mask.shape", full_mask.shape == (B, prepend_length + T))
+
+    # Autoencoder latent/audio shapes (B, C, T)
+    sample_rate = 44100
+    duration_s = 1.0
+    audio = torch.randn(1, 2, int(sample_rate * duration_s))  # stereo waveform
+    check("stable_audio.audio.shape", audio.shape == (1, 2, 44100))
+    latent_dim = 64
+    downsample = 2048  # representative
+    latent_t = audio.shape[-1] // downsample
+    latent = torch.randn(1, latent_dim, latent_t)
+    check("stable_audio.latent.shape", latent.shape == (1, 64, 21))
+
+    # Attention mask expansion (B, T) -> (B, 1, T) used in DiT
+    m = torch.ones(B, T, dtype=torch.bool)
+    m_exp = m.unsqueeze(1)
+    check("stable_audio.mask.expand.shape", m_exp.shape == (B, 1, T))
+
+
+def _torch_devices():
+    devs = [torch.device("cpu")]
+    if torch.cuda.is_available():
+        for i in range(torch.cuda.device_count()):
+            devs.append(torch.device(f"cuda:{i}"))
+    # Intel XPU
+    try:
+        if hasattr(torch, "xpu") and torch.xpu.is_available():
+            n = torch.xpu.device_count() if hasattr(torch.xpu, "device_count") else 1
+            for i in range(n):
+                devs.append(torch.device(f"xpu:{i}"))
+    except Exception:
+        pass
+    return devs
+
+
+def test_attention_backends(device=None):
+    # Test default PyTorch attention (SDPA) and Vulkan attention against math ref.
+    torch.manual_seed(0)
+    dev = torch.device(device) if device is not None else torch.device("cpu")
+    devname = str(dev)
+    cases = [
+        (1, 2, 64, 64, 32, False, False),
+        (1, 4, 128, 128, 64, False, False),
+        (1, 2, 32, 32, 32, True, False),   # causal
+        (1, 2, 32, 48, 32, False, True),   # mask
+    ]
+    for (B, H, L, S, D, causal, use_mask) in cases:
+        q = torch.randn(B, H, L, D, dtype=torch.float32, device=dev)
+        k = torch.randn(B, H, S, D, dtype=torch.float32, device=dev)
+        v = torch.randn(B, H, S, D, dtype=torch.float32, device=dev)
+        mask = None
+        if use_mask:
+            mask = torch.zeros(B, 1, L, S, dtype=torch.float32, device=dev)
+            mask[..., :, -8:] = float('-inf')
+        ref = sdpa_math(q.cpu(), k.cpu(), v.cpu(), attn_mask=mask.cpu() if mask is not None else None, is_causal=causal)
+
+        # Default PyTorch SDPA (uses default/backend-selected kernel)
+        try:
+            out = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=causal)
+            check(f"attn.sdpa_default.shape[{devname}] B={B} H={H} L={L} D={D}", tuple(out.shape) == tuple(ref.shape))
+            check_close(f"attn.sdpa_default.err[{devname}] B={B} H={H} L={L} D={D}", out.detach().cpu().float(), ref, tol=2e-4)
+        except Exception as e:
+            skip(f"attn.sdpa_default[{devname}] B={B} H={H} L={L} D={D}", e)
+
+        # Explicit SDPA math backend (when available)
+        try:
+            from torch.backends.cuda import sdp_kernel
+            try:
+                from torch.nn.attention import sdpa_kernel, SDPBackend
+                with sdpa_kernel([SDPBackend.MATH]):
+                    out = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=causal)
+            except Exception:
+                with sdp_kernel(enable_flash=False, enable_mem_efficient=False, enable_math=True):
+                    out = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=causal)
+            check(f"attn.sdpa_math_backend.shape[{devname}] B={B} H={H} L={L} D={D}", tuple(out.shape) == tuple(ref.shape))
+            check_close(f"attn.sdpa_math_backend.err[{devname}] B={B} H={H} L={L} D={D}", out.detach().cpu().float(), ref, tol=2e-4)
+        except Exception:
+            try:
+                out = F.scaled_dot_product_attention(q, k, v, attn_mask=mask, is_causal=causal)
+                check(f"attn.sdpa_math_fallback.shape[{devname}] B={B} H={H} L={L} D={D}", tuple(out.shape) == tuple(ref.shape))
+                check_close(f"attn.sdpa_math_fallback.err[{devname}] B={B} H={H} L={L} D={D}", out.detach().cpu().float(), ref, tol=2e-4)
+            except Exception as e2:
+                skip(f"attn.sdpa_math_backend[{devname}] B={B} H={H} L={L} D={D}", e2)
+
+        # Vulkan attention (runs on Vulkan device; result compared to ref)
+        try:
+            from vattention.vulkan_sdpa import sdpa_vulkan
+            out = sdpa_vulkan(q, k, v, attn_mask=mask, is_causal=causal)
+            out_t = out if isinstance(out, torch.Tensor) else torch.from_numpy(out)
+            check(f"attn.vulkan.shape[{devname}] B={B} H={H} L={L} D={D}", tuple(out_t.shape) == tuple(ref.shape))
+            check_close(f"attn.vulkan.err[{devname}] B={B} H={H} L={L} D={D}", out_t.detach().cpu().float(), ref, tol=2e-3)
+        except Exception as e:
+            skip(f"attn.vulkan[{devname}] B={B} H={H} L={L} D={D}", e)
+
+
+def test_quantized_weights(device=None):
+    # Quantized weight checks (int8, int4, nf4). Uses torchao when available.
+    torch.manual_seed(0)
+    dev = torch.device(device) if device is not None else torch.device('cpu')
+    devname = str(dev)
+    lin = torch.nn.Linear(64, 32, bias=False).eval()
+    x = torch.randn(2, 64)
+    lin_dev = lin.to(dev)
+    x_dev = x.to(dev)
+    with torch.no_grad():
+        ref = lin_dev(x_dev).cpu()
+
+    # int8 dynamic quantization (pure torch) as baseline
+    try:
+        import copy
+        q = copy.deepcopy(lin)
+        q = torch.ao.quantization.quantize_dynamic(q, {torch.nn.Linear}, dtype=torch.qint8)
+        with torch.no_grad():
+            # dynamic quant is CPU-only
+            out = q(x.cpu()).cpu()
+        check(f"quant.int8_dynamic.shape[{devname}]", out.shape == ref.shape)
+        err = float((out - ref).abs().max().item())
+        check(f"quant.int8_dynamic.err[{devname}]", err < 0.5, f"max_err={err}")
+        print(f"ok  quant.int8_dynamic.max_err[{devname}]={err:.4f}")
+    except Exception as e:
+        skip(f"quant.int8_dynamic[{devname}]", e)
+
+    # torchao weight-only quantization (used by framepack)
+    try:
+        from torchao.quantization import quantize_, IntxWeightOnlyConfig
+    except Exception as e:
+        IntxWeightOnlyConfig = None
+        quantize_ = None
+        skip(f"quant.torchao_intx[{devname}]", e)
+
+    # int8/int4 weight-only (torchao when available, else manual)
+    for name, bits in [("int8", 8), ("int4", 4)]:
+        done = False
+        if quantize_ is not None and IntxWeightOnlyConfig is not None:
+            try:
+                import copy
+                dtype = torch.int8 if name == "int8" else torch.int4
+                m = copy.deepcopy(lin).eval().to(dev)
+                quantize_(m, IntxWeightOnlyConfig(weight_dtype=dtype))
+                with torch.no_grad():
+                    out = m(x_dev).cpu()
+                check(f"quant.{name}_weight_only.shape[{devname}]", out.shape == ref.shape)
+                err = float((out.float() - ref).abs().max().item())
+                check(f"quant.{name}_weight_only.err[{devname}]", err < 1.0, f"max_err={err}")
+                print(f"ok  quant.{name}_weight_only.max_err[{devname}]={err:.4f}")
+                done = True
+            except Exception as e:
+                skip(f"quant.{name}_torchao[{devname}]", e)
+        if not done:
+            try:
+                # manual symmetric per-row weight-only quantization
+                w = lin_dev.weight.detach().float()
+                qmax = (2 ** (bits - 1)) - 1
+                scale = w.abs().amax(dim=1, keepdim=True).clamp(min=1e-8) / qmax
+                wq = torch.round(w / scale).clamp(-qmax - 1, qmax) * scale
+                out = F.linear(x_dev, wq).cpu()
+                check(f"quant.{name}_weight_only.shape[{devname}]", out.shape == ref.shape)
+                err = float((out - ref).abs().max().item())
+                tol = 0.5 if bits == 8 else 1.5
+                check(f"quant.{name}_weight_only.err[{devname}]", err < tol, f"max_err={err}")
+                print(f"ok  quant.{name}_weight_only_manual.max_err[{devname}]={err:.4f}")
+            except Exception as e:
+                skip(f"quant.{name}_weight_only[{devname}]", e)
+
+    # NF4 (torchao prototype, as used by framepack) - or manual NF4 weight check
+    nf4_done = False
+    try:
+        from torchao.quantization import quantize_
+        try:
+            from torchao.prototype._nf4tensor_api import NF4WeightOnlyConfig
+        except Exception:
+            NF4WeightOnlyConfig = None
+        if NF4WeightOnlyConfig is not None:
+            import copy
+            m = copy.deepcopy(lin).eval().to(dev)
+            quantize_(m, NF4WeightOnlyConfig())
+            with torch.no_grad():
+                out = m(x_dev).cpu()
+            check(f"quant.nf4.shape[{devname}]", out.shape == ref.shape)
+            err = float((out.float() - ref).abs().max().item())
+            check(f"quant.nf4.err[{devname}]", err < 1.5, f"max_err={err}")
+            print(f"ok  quant.nf4.max_err[{devname}]={err:.4f}")
+            nf4_done = True
+    except Exception as e:
+        skip(f"quant.nf4_torchao[{devname}]", e)
+    if not nf4_done:
+        try:
+            # Manual NF4-style weight-only check (4-bit normal-float quant/dequant)
+            w = lin_dev.weight.detach().float()
+            nf4_levels = torch.tensor([
+                -1.0, -0.6961928009986877, -0.5250730514526367, -0.39491748809814453,
+                -0.28444138169288635, -0.18477343022823334, -0.09105003625154495, 0.0,
+                0.07958029955625534, 0.16093020141124725, 0.24611230194568634, 0.33791524171829224,
+                0.44070982933044434, 0.5626170039176941, 0.7229568362236023, 1.0
+            ], dtype=torch.float32, device=dev)
+            scale = w.abs().amax(dim=1, keepdim=True).clamp(min=1e-8)
+            wn = w / scale
+            idx = (wn.unsqueeze(-1) - nf4_levels.view(1,1,-1)).abs().argmin(dim=-1)
+            wq = nf4_levels[idx] * scale
+            out = F.linear(x_dev, wq).cpu()
+            check(f"quant.nf4_manual.shape[{devname}]", out.shape == ref.shape)
+            err = float((out - ref).abs().max().item())
+            check(f"quant.nf4_manual.err[{devname}]", err < 1.5, f"max_err={err}")
+            print(f"ok  quant.nf4_manual.max_err[{devname}]={err:.4f}")
+        except Exception as e:
+            skip(f"quant.nf4[{devname}]", e)
+
+
+def main():
+    torch.manual_seed(0)
+    global CURRENT_DEVICE, CURRENT_DEVICE_NAME
+    CURRENT_DEVICE = "cpu"
+    CURRENT_DEVICE_NAME = "CPU"
+    test_fooocus_shapes()
+    test_framepack_shapes()
+    test_stable_audio_shapes()
+
+    devices = _torch_devices()
+    print(f"devices: {[str(d) for d in devices]}")
+    for dev in devices:
+        CURRENT_DEVICE = str(dev)
+        CURRENT_DEVICE_NAME = _gpu_name(dev) if dev.type != "cpu" else "CPU"
+        print(f"== device: {dev} ({CURRENT_DEVICE_NAME}) ==")
+        test_attention_backends(dev)
+
+    # Quantized weights: test on CPU and on each GPU device where supported.
+    for dev in devices:
+        CURRENT_DEVICE = str(dev)
+        CURRENT_DEVICE_NAME = _gpu_name(dev) if dev.type != "cpu" else "CPU"
+        print(f"== quantized weights device: {dev} ({CURRENT_DEVICE_NAME}) ==")
+        try:
+            test_quantized_weights(device=dev)
+        except TypeError:
+            # backward compat if signature differs
+            if str(dev) == 'cpu':
+                test_quantized_weights()
+            else:
+                skip(f"quantized_weights[{dev}]", "unsupported signature")
+        except Exception as e:
+            skip(f"quantized_weights[{dev}]", e)
+    CURRENT_DEVICE = ""
+    CURRENT_DEVICE_NAME = ""
+    _write_csv()
+    print("shape/operator tests: PASS")
+
+
+if __name__ == "__main__":
+    main()

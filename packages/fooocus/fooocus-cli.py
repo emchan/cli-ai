@@ -131,7 +131,7 @@ ROCM_AVAILABLE = BACKEND == "rocm"
 # Keep the choice stable across the os.execv() re-launch into the dedicated env.
 os.environ["CLI_AI_BACKEND"] = BACKEND
 
-ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage")
+ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage", "vattention", "vattention-vulkan")
 
 TORCH_INDEX_URL = {
     "cuda": "https://download.pytorch.org/whl/cu128",
@@ -453,7 +453,7 @@ if ROCM_AVAILABLE:
 # import). ROCm and TPU keep their existing fallback policy.
 requested_attention = CLI_ARGS.attention_backend
 if BACKEND == "cuda":
-    if requested_attention in ("sdpa", "flash", "sage"):
+    if requested_attention in ("sdpa", "flash", "sage", "vattention", "vattention-vulkan"):
         fooocus_flags = ["--disable-xformers", "--attention-pytorch"]
     else:
         fooocus_flags = []
@@ -467,7 +467,7 @@ elif BACKEND == "xpu":
     fooocus_flags = ["--disable-xformers", "--attention-split", "--disable-ipex-hijack"]
 else:
     fooocus_flags = ["--disable-xformers"]
-if BACKEND != "cuda" and requested_attention != "auto":
+if BACKEND != "cuda" and requested_attention not in ("auto", "vattention", "vattention-vulkan"):
     print(
         f"Attention backend '{requested_attention}' is only supported on CUDA; "
         f"keeping the existing {BACKEND} attention path.",
@@ -928,10 +928,55 @@ def _apply_fooocus_attention_backend():
     UNet/CLIP attention callables with a small adapter. Any tensor shape,
     dtype, mask or kernel failure falls back to the original SDPA function.
     """
+    requested = CLI_ARGS.attention_backend
+
+    if requested in ("vattention", "vattention-vulkan"):
+        # Experimental: monkey-patch SDPA to the borrowed vattention reference.
+        # "vattention" = pure-torch chunked reference. "vattention-vulkan" =
+        # minimal Vulkan compute dispatch (proof-of-concept; falls back to ref).
+        try:
+            import torch
+            import torch.nn.functional as _F
+            if requested == "vattention-vulkan":
+                from vattention.vulkan_sdpa import sdpa_vulkan as _vatt_impl
+            else:
+                from vattention.attention_ref import sdpa_chunked as _vatt_impl
+        except Exception as exc:
+            print(f"Fooocus attention: {requested} unavailable ({exc}); using defaults.", flush=True)
+            return
+
+        def _vatt_sdpa(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False, **kwargs):
+            if requested == "vattention-vulkan":
+                return _vatt_impl(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p, is_causal=is_causal, scale=scale)
+            q_chunk = int(os.environ.get("CLI_AI_VATTENTION_CHUNK", os.environ.get("CLI_AI_XPU_SDPA_CHUNK", "256")))
+            return _vatt_impl(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p,
+                              is_causal=is_causal, scale=scale, q_chunk=q_chunk)
+
+        _F.scaled_dot_product_attention = _vatt_sdpa
+        # Also patch fooocus module-level callables when present.
+        try:
+            from ldm_patched.ldm.modules import attention as fooocus_attention
+            def _vatt_kernel(q, k, v, heads, mask=None):
+                # q,k,v: (b, n, inner) in fooocus layout
+                b, _, inner = q.shape
+                dim_head = inner // heads
+                qh = q.view(b, -1, heads, dim_head).transpose(1, 2)
+                kh = k.view(b, -1, heads, dim_head).transpose(1, 2)
+                vh = v.view(b, -1, heads, dim_head).transpose(1, 2)
+                out = _vatt_sdpa(qh, kh, vh, attn_mask=mask, dropout_p=0.0, is_causal=False)
+                return out.transpose(1, 2).reshape(b, -1, inner)
+            fooocus_attention.optimized_attention = _vatt_kernel
+            fooocus_attention.optimized_attention_masked = _vatt_kernel
+            fooocus_attention.attention_pytorch = _vatt_kernel
+        except Exception:
+            pass
+        label = "vulkan compute (proof-of-concept, fallback to ref)" if requested == "vattention-vulkan" else "chunked reference"
+        print(f"Fooocus attention: {requested} ({label}, monkey-patched)", flush=True)
+        return
+
     if BACKEND != "cuda":
         return
 
-    requested = CLI_ARGS.attention_backend
     try:
         import torch
         from ldm_patched.ldm.modules import attention as fooocus_attention
@@ -1093,20 +1138,52 @@ if BACKEND == "xpu":
     import torch as _torch
     import torch.nn.functional as _F
 
+    # Prefer the experimental vattention reference/chunked implementation
+    # (borrowed flash-attention project; see packages/vattention/).
+    try:
+        from vattention.attention_ref import sdpa_chunked as _vatt_sdpa_chunked
+    except Exception:
+        _vatt_sdpa_chunked = None
+
     def _sdpa_math(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False):
+        q_chunk = int(os.environ.get("CLI_AI_XPU_SDPA_CHUNK", "256"))
+        if _vatt_sdpa_chunked is not None:
+            return _vatt_sdpa_chunked(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p,
+                                      is_causal=is_causal, scale=scale, q_chunk=q_chunk)
         scale = scale if scale is not None else 1.0 / _math.sqrt(query.size(-1))
-        attn = _torch.matmul(query, key.transpose(-2, -1)) * scale
-        if is_causal:
-            L, S = query.size(-2), key.size(-2)
-            causal = _torch.ones(L, S, dtype=_torch.bool, device=query.device).tril(0)
-            attn = attn.masked_fill(~causal, float("-inf"))
-        if attn_mask is not None:
-            if attn_mask.dtype == _torch.bool:
-                attn = attn.masked_fill(~attn_mask, float("-inf"))
-            else:
-                attn = attn + attn_mask
-        attn = _torch.softmax(attn.float(), dim=-1).to(query.dtype)
-        return _torch.matmul(attn, value)
+        # Fallback: chunked over query tokens to avoid materializing a full
+        # Nq x Nk score matrix (Gen9 iGPU OOM/hangs on large shapes).
+        L = query.size(-2)
+        if q_chunk <= 0 or q_chunk >= L:
+            q_chunk = L
+        outs = []
+        for q_start in range(0, L, q_chunk):
+            q_end = min(q_start + q_chunk, L)
+            q = query[..., q_start:q_end, :]
+            attn = _torch.matmul(q, key.transpose(-2, -1)) * scale
+            if is_causal:
+                S = key.size(-2)
+                q_idx = _torch.arange(q_start, q_end, device=query.device).unsqueeze(-1)
+                k_idx = _torch.arange(S, device=query.device).unsqueeze(0)
+                attn = attn.masked_fill(k_idx > q_idx, float("-inf"))
+            if attn_mask is not None:
+                m = attn_mask
+                if m.dim() >= 2 and m.size(-2) == L:
+                    m = m[..., q_start:q_end, :]
+                if m.dtype == _torch.bool:
+                    attn = attn.masked_fill(~m, float("-inf"))
+                else:
+                    attn = attn + m
+            attn = _torch.softmax(attn.float(), dim=-1).to(query.dtype)
+            outs.append(_torch.matmul(attn, value))
+        return outs[0] if len(outs) == 1 else _torch.cat(outs, dim=-2)
+
+    if os.environ.get("CLI_AI_XPU_SDPA_COMPILE", "0") == "1":
+        try:
+            _sdpa_math = _torch.compile(_sdpa_math, dynamic=True)
+            print("[XPU] compiled chunked SDPA", flush=True)
+        except Exception as e:
+            print(f"[XPU] SDPA compile failed, using eager: {e}", flush=True)
 
     _F.scaled_dot_product_attention = _sdpa_math
 

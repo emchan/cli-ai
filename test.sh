@@ -8,6 +8,9 @@ if [[ "${CLI_AI_NO_CONTAINER:-}" != "1" && "${CLI_AI_IN_CONTAINER:-}" != "1" && 
   [[ -n "${TRACE:-}" ]] && container_env+=("TRACE=$TRACE")
   [[ -n "${TRACE_INTERVAL:-}" ]] && container_env+=("TRACE_INTERVAL=$TRACE_INTERVAL")
   [[ -n "${TRACE_DIR:-}" ]] && container_env+=("TRACE_DIR=$TRACE_DIR")
+  [[ -n "${FRAMEPACK_ATTENTION_CHUNKED:-}" ]] && container_env+=("FRAMEPACK_ATTENTION_CHUNKED=$FRAMEPACK_ATTENTION_CHUNKED")
+  [[ -n "${FRAMEPACK_ATTENTION_CHUNK_SIZE:-}" ]] && container_env+=("FRAMEPACK_ATTENTION_CHUNK_SIZE=$FRAMEPACK_ATTENTION_CHUNK_SIZE")
+  [[ -n "${CLI_AI_ATTENTION:-}" ]] && container_env+=("CLI_AI_ATTENTION=$CLI_AI_ATTENTION")
   exec ./cli-ai-podman.sh "${container_env[@]}" bash ./test.sh "$@"
 fi
 
@@ -108,6 +111,12 @@ trace_env() {
   fi
 }
 
+ATTENTION_ARG=()
+if [[ -n "${CLI_AI_ATTENTION:-}" ]]; then
+  ATTENTION_ARG=(--attention "$CLI_AI_ATTENTION")
+  echo "[test] attention=${CLI_AI_ATTENTION}"
+fi
+
 echo "[test] backend=${CLI_AI_BACKEND:-auto} gpu=${GPU_TAG} trace=${TRACE} ts=${TS}"
 
 # XPU: use the prebuilt envs in the cli-ai-intel container when present
@@ -144,6 +153,19 @@ _flip_back_editable() {
 }
 trap _flip_back_editable EXIT
 
+# Shape/operator smoke tests (no model downloads). First tests.
+echo "[test] running shape/operator tests..."
+"$FOOOCUS_PY" test_operators.py
+
+# Experimental vattention (borrowed ggml/llama.cpp Vulkan flash-attention) tests.
+# Runs in the Fooocus python env (has torch); skips gracefully if pytest missing.
+if "$FOOOCUS_PY" -m pytest --version >/dev/null 2>&1; then
+  echo "[test] running vattention tests..."
+  "$FOOOCUS_PY" -m pytest -q packages/vattention/tests/test_vattention.py
+else
+  echo "[test] skipping vattention tests (pytest not installed in $FOOOCUS_PY)"
+fi
+
 trace_env "fooocus"
 # Stale wheel-bundle runtime/solver symlinks in install/lib shadow system
 # libraries in-container (dual HIP runtimes, rocSOLVER fatbin segfault in
@@ -162,11 +184,16 @@ fi
 # Fooocus also runs on the built gfx1103 stack in-container when present
 # (legacy bootstrap venvs abort on missing gfx1103 Tensile libraries).
 if [[ -n "$XPU_FOOOCUS_PY" ]]; then
-  "$FOOOCUS_PY" packages/fooocus/fooocus-cli.py "test image" --test --output test.png
-elif [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" && "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" ]]; then
+  "$FOOOCUS_PY" packages/fooocus/fooocus-cli.py "test image" --test --output test.png "${ATTENTION_ARG[@]}"
+elif [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" && "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" && "${CLI_AI_IN_CONTAINER:-}" != "1" && ! -f /.dockerenv && ! -f /run/.containerenv ]]; then
   ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|$PWD/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; test -e /opt/rocm/lib/libhipsolver.so.1 -a -e /opt/rocm/lib/libhipfft.so.0 -a -e /opt/rocm/lib/libhiprand.so.1 || apt-get install -y -qq hipfft rocfft hiprand hipsparse rccl rocrand hipsolver rocsolver libdw1 libglib2.0-0t64 >/dev/null 2>&1 || true; env FOOOCUS_NO_VENV=1 CLI_AI_DEBUG_CONV=sync CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/fooocus.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=/work/build-gfx1103/install-aotriton15/lib:/work/build-gfx1103/install/lib:/opt/rocm/lib ./build-gfx1103/torch-venv/bin/python packages/fooocus/fooocus-cli.py 'test image' --test --output test.png"
+elif [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" ]]; then
+  # Already in container (or CLI_AI_CONTAINER=0): run directly with the
+  # built stack. (Previously this fell through to bare `python`, whose
+  # bootstrap then pip-installed a stock torch wheel over torch-venv.)
+  env FOOOCUS_NO_VENV=1 CLI_AI_DEBUG_CONV=sync CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=${RUN_DIR}/fooocus.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=$PWD/build-gfx1103/install-aotriton15/lib:$PWD/build-gfx1103/install/lib:$PWD/build-gfx1103/src/pytorch/build/lib:/opt/rocm/lib "$PWD/build-gfx1103/torch-venv/bin/python" packages/fooocus/fooocus-cli.py "test image" --test --output test.png
 else
-  python packages/fooocus/fooocus-cli.py "test image" --test --output test.png
+  python packages/fooocus/fooocus-cli.py "test image" --test --output test.png "${ATTENTION_ARG[@]}"
 fi
 
 trace_env "framepack"
@@ -177,7 +204,7 @@ trace_env "framepack"
 # (including a newer AOTriton built for gfx1103 when available under
 # build-gfx1103/install-aotriton15/). Opt out with CLI_AI_CONTAINER=0.
 if [[ -n "$XPU_FRAMEPACK_PY" ]]; then
-  "$FRAMEPACK_PY" packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4
+  "$FRAMEPACK_PY" packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4 "${ATTENTION_ARG[@]}" 
 elif [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != "cpu" ]]; then
   # Rebuild AOTriton libraries if none are present yet.
   if ! compgen -G "$PWD/build-gfx1103/install-aotriton15/lib/libaotriton_v2.so*" >/dev/null \
@@ -200,22 +227,23 @@ elif [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" !
   # FP_ENV is expanded inside the container, where the repo is /work --
   # host $PWD paths do not exist there, so translate the AOTriton lib dir.
   AOTRITON_LIB_DIR_CTR="/work${AOTRITON_LIB_DIR#$PWD}"
-  FP_ENV="env FRAMEPACK_CLI_SKIP_VENV=1 CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/framepack.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=$AOTRITON_LIB_DIR_CTR:/work/build-gfx1103/install/lib:/opt/rocm/lib"
-  if [[ "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" ]]; then
+  FP_ENV="env FRAMEPACK_CLI_SKIP_VENV=1 FRAMEPACK_ATTENTION_CHUNKED=${FRAMEPACK_ATTENTION_CHUNKED:-} CLI_AI_TRACE=${CLI_AI_TRACE:-0} CLI_AI_TRACE_LOG=/work${RUN_DIR#$PWD}/framepack.jsonl CLI_AI_TRACE_INTERVAL=${CLI_AI_TRACE_INTERVAL:-2} HSA_OVERRIDE_GFX_VERSION=${HSA_OVERRIDE_GFX_VERSION:-11.0.3} TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0} ROCM_PATH=${ROCM_PATH:-/opt/rocm} LD_LIBRARY_PATH=$AOTRITON_LIB_DIR_CTR:/work/build-gfx1103/install/lib:/opt/rocm/lib"
+  if [[ "${CLI_AI_CONTAINER:-1}" == "1" && -x "$PWD/cli-ai-podman.sh" && "${CLI_AI_IN_CONTAINER:-}" != "1" && ! -f /.dockerenv && ! -f /run/.containerenv ]]; then
     # Inside the container the repo is /work and the torch-venv editable
     # finders must point there; flip them if they still carry the host path.
-    ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|$PWD/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; test -e /opt/rocm/lib/libhipsolver.so.1 -a -e /opt/rocm/lib/libhipfft.so.0 -a -e /opt/rocm/lib/libhiprand.so.1 || apt-get install -y -qq hipfft rocfft hiprand hipsparse rccl rocrand hipsolver rocsolver libdw1 libglib2.0-0t64 >/dev/null 2>&1 || true; $FP_ENV ./build-gfx1103/torch-venv/bin/python packages/framepack/framepack-cli.py test.png 'test video' --test --output test.mp4 --gpu-memory-preservation 20"
+    ./cli-ai-podman.sh bash -lc "cd /work && sed -i 's|$PWD/build-gfx1103|/work/build-gfx1103|g' build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.py build-gfx1103/torch-venv/lib/python3.12/site-packages/_editable_skbc_torch.pth build-gfx1103/torch-venv/lib/python3.12/site-packages/__editable__*torchvision*.py 2>/dev/null; test -e /opt/rocm/lib/libhipsolver.so.1 -a -e /opt/rocm/lib/libhipfft.so.0 -a -e /opt/rocm/lib/libhiprand.so.1 || apt-get install -y -qq hipfft rocfft hiprand hipsparse rccl rocrand hipsolver rocsolver libdw1 libglib2.0-0t64 >/dev/null 2>&1 || true; $FP_ENV ./build-gfx1103/torch-venv/bin/python packages/framepack/framepack-cli.py test.png 'test video' --test --output test.mp4 --gpu-memory-preservation 20 ${CLI_AI_ATTENTION:+--attention $CLI_AI_ATTENTION}"
   else
     env FRAMEPACK_CLI_SKIP_VENV=1 \
+        FRAMEPACK_ATTENTION_CHUNKED="${FRAMEPACK_ATTENTION_CHUNKED:-}" \
         HSA_OVERRIDE_GFX_VERSION="${HSA_OVERRIDE_GFX_VERSION:-11.0.3}" \
         TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL="${TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL:-0}" \
         ROCM_PATH="${ROCM_PATH:-/opt/rocm}" \
         LD_LIBRARY_PATH="$AOTRITON_LIB_DIR:$PWD/build-gfx1103/install/lib:$PWD/build-gfx1103/src/pytorch/build/lib:/opt/rocm/lib" \
         "$PWD/build-gfx1103/torch-venv/bin/python" \
-        packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4 --gpu-memory-preservation 20
+        packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4 --gpu-memory-preservation 20 "${ATTENTION_ARG[@]}" 
   fi
 else
-  python packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4
+  python packages/framepack/framepack-cli.py test.png "test video" --test --output test.mp4 "${ATTENTION_ARG[@]}" 
 fi
 
 if [[ "$TRACE" == "1" ]]; then

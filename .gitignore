@@ -9,3 +9,4 @@ PROGRESS.md
 framepack-gen-checkpoints/
 framepack-quant-cache/
 trace-runs/
+.vattn_bridge/
