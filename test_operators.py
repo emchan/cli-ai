@@ -340,6 +340,234 @@ def test_attention_backends(device=None):
             skip(f"attn.vulkan[{devname}] B={B} H={H} L={L} D={D}", e)
 
 
+def _classify_precision_path(kernel_name, dtype_label):
+    """Classify the execution path from a profiler kernel name + dtype.
+
+    Heuristic (documented so results are interpretable across vendors):
+      * NVIDIA names containing tf32/mma/xmma/tensor/cutlass/cublas are
+        tensor-core paths at the input bit width.
+      * AMD names containing wmma/mfma are matrix-core (WMMA) paths;
+        Tensile library GEMM names are matrix-core library kernels for
+        16/8-bit inputs (RDNA3 WMMA has no FP32-input format, so pure
+        FP32 GEMMs are necessarily vector/SIMT).
+      * Anything else is reported as SIMT/vector at the input width.
+    The raw kernel name is always recorded alongside the classification.
+    """
+    name = (kernel_name or "").lower()
+    bits = {"fp32": 32, "tf32": 32, "bf16": 16, "fp16": 16, "int8": 8}.get(dtype_label, 0)
+    if "tf32" in name:
+        return "tensor-core tf32 (32-bit in, 10-bit mantissa)"
+    if dtype_label == "fp32":
+        return "simt/vector 32-bit (no FP32-input matrix format)"
+    if any(m in name for m in ("wmma", "mfma", "mi16x16")):
+        return f"matrix-core WMMA/MFMA {bits}-bit"
+    if dtype_label == "int8" and any(m in name for m in ("imma", "int8", "s8", "i8")):
+        return "tensor-core 8-bit"
+    if any(m in name for m in ("mma", "xmma", "tensor", "cutlass", "cublas")):
+        return f"tensor-core {bits}-bit"
+    if "tensile" in name:
+        return f"matrix-core library GEMM (Tensile) {bits}-bit"
+    return f"simt/vector {bits}-bit (no matrix marker in kernel name)"
+
+
+def _profile_top_kernel(fn, dev):
+    """Run fn under torch.profiler; return (top_kernel_name, classification_hint)."""
+    from torch.profiler import ProfilerActivity, profile
+
+    sync = torch.cuda.synchronize if dev.type == "cuda" else (lambda: None)
+    acts = [ProfilerActivity.CPU]
+    if dev.type == "cuda":
+        acts.append(ProfilerActivity.CUDA)
+    with profile(activities=acts, record_shapes=True, with_stack=False) as prof:
+        for _ in range(3):
+            fn()
+        sync()
+    # Prefer actual device kernels over aten::* operator aggregates
+    # (operator events also carry device time via their children).
+    cands = [e for e in prof.key_averages()
+             if getattr(e, "self_device_time_total", 0) > 0
+             and not e.key.startswith(("aten::", "torch::", "prim::"))]
+    if not cands:
+        cands = [e for e in prof.key_averages()
+                 if getattr(e, "self_device_time_total", 0) > 0]
+    if not cands:  # ROCm profiler may only fill CPU-side averages
+        cands = [e for e in prof.key_averages() if getattr(e, "count", 0) > 0]
+    if not cands:
+        return "", ""
+    cands.sort(key=lambda e: getattr(e, "self_device_time_total", 0), reverse=True)
+    return cands[0].key, cands[0].key
+
+
+def _device_info_detail(dev):
+    parts = [f"name={_gpu_name(dev)}"]
+    try:
+        props = torch.cuda.get_device_properties(dev)
+        arch = getattr(props, "gcnArchName", "") or f"SM{props.major}{props.minor}"
+        parts.append(f"arch={arch}")
+        parts.append(f"multiprocessors={props.multi_processor_count}")
+        parts.append(f"total_mem={props.total_memory // 2**20}MiB")
+    except Exception as e:
+        parts.append(f"props_error={type(e).__name__}")
+    parts.append(f"torch={torch.__version__}")
+    parts.append(f"hip={getattr(torch.version, 'hip', None)}")
+    try:
+        parts.append(f"allow_tf32={torch.backends.cuda.matmul.allow_tf32}")
+    except Exception:
+        pass
+    return " ".join(parts)
+
+
+def test_gemm_throughput(device=None):
+    """Dense GEMM throughput (TFLOPS) with dummy GPU-resident weights.
+
+    Weights/inputs are created directly on the device, so the timed
+    loop measures math only - no host->device copies (unlike the
+    FramePack DynamicSwap path). Intended for cross-GPU comparison
+    (e.g. Radeon 780M WMMA vs RTX 3060 tensor cores) at identical
+    shapes/precisions: run on each machine and compare the
+    gemm.throughput rows (also written to the results CSV).
+
+    Shapes: the FramePack production GEMM (17226x3072 @ 3072x3072)
+    and a square 4096^3. Precisions: fp32 (TF32 off), bf16, fp16,
+    tf32 (NVIDIA only; RDNA3 has no TF32 tensor path), int8 via
+    torch._int_mm when available. Set TEST_OPERATORS_SKIP_GEMM=1 to
+    skip, TEST_OPERATORS_GEMM_ITERS=N to override iteration counts.
+
+    Profiling: for each precision, a short torch.profiler capture
+    identifies the top GPU kernel and classifies the execution path
+    (tensor-core TF32/8-bit, WMMA matrix-core 16-bit, library GEMM,
+    or SIMT/vector - see _classify_precision_path; the raw kernel
+    name is recorded alongside). One Chrome trace per device is
+    exported next to the results CSV, named
+    profile_<GPU type>_cuda<N>.json. Set
+    TEST_OPERATORS_SKIP_PROFILE=1 to disable profiling/export.
+    """
+    import time as _time
+
+    if os.environ.get("TEST_OPERATORS_SKIP_GEMM") == "1":
+        skip("gemm.throughput", "TEST_OPERATORS_SKIP_GEMM=1")
+        return
+    dev = torch.device(device) if device is not None else torch.device("cpu")
+    if dev.type == "cpu":
+        skip("gemm.throughput[cpu]", "GPU-only benchmark")
+        return
+    devname = str(dev)
+    is_rocm = getattr(torch.version, "hip", None) is not None
+    iters = int(os.environ.get("TEST_OPERATORS_GEMM_ITERS", "20"))
+    shapes = [(17226, 3072, 3072), (4096, 4096, 4096)]
+    sync = torch.cuda.synchronize if dev.type == "cuda" else lambda: None
+
+    def bench_mm(a, b, n):
+        with torch.no_grad():
+            for _ in range(2):
+                _ = torch.mm(a, b)
+            sync()
+            t0 = _time.perf_counter()
+            for _ in range(n):
+                _ = torch.mm(a, b)
+            sync()
+        return (_time.perf_counter() - t0) / n
+
+    def record(dtype_label, m, n, k, secs, profile_fn=None):
+        tflops = 2.0 * m * n * k / secs / 1e12
+        name = f"gemm.throughput[{devname}] {dtype_label} {m}x{n}x{k}"
+        path_detail = ""
+        if profile_fn is not None and os.environ.get("TEST_OPERATORS_SKIP_PROFILE") != "1":
+            try:
+                kern, _ = _profile_top_kernel(profile_fn, dev)
+                path_detail = f" path={_classify_precision_path(kern, dtype_label)} kernel={kern[:90]}"
+            except Exception as e:
+                path_detail = f" path=profile-unavailable({type(e).__name__})"
+        print(f"ok  {name}: {tflops:.2f} TFLOPS ({secs*1e3:.1f}ms){path_detail}")
+        _record(name, "PASS", max_err="", detail=f"{tflops:.2f} TFLOPS ({secs*1e3:.1f}ms){path_detail}")
+
+    # Hardware summary row for cross-machine CSV comparison.
+    _info = _device_info_detail(dev)
+    print(f"ok  gemm.device_info[{devname}]: {_info}")
+    _record(f"gemm.device_info[{devname}]", "PASS", detail=_info)
+
+    # Export one Chrome trace per device, uniquely named after the GPU
+    # type (sanitized) + device index, next to the results CSV.
+    if dev.type == "cuda" and os.environ.get("TEST_OPERATORS_SKIP_PROFILE") != "1":
+        try:
+            from torch.profiler import ProfilerActivity, profile
+
+            _san = "".join(ch if ch.isalnum() else "_" for ch in _gpu_name(dev)).strip("_")
+            while "__" in _san:
+                _san = _san.replace("__", "_")
+            _trace_path = os.path.join(
+                os.path.dirname(os.path.abspath(RESULTS_CSV)),
+                f"profile_{_san or 'gpu'}_{devname.replace(':', '_')}.json",
+            )
+            _pa = torch.randn(1024, 1024, device=dev, dtype=torch.bfloat16)
+            _pb = torch.randn(1024, 1024, device=dev, dtype=torch.bfloat16)
+            with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA], record_shapes=True) as _prof:
+                for _ in range(3):
+                    _ = torch.mm(_pa, _pb)
+                sync()
+            _prof.export_chrome_trace(_trace_path)
+            print(f"profile trace: {_trace_path}")
+            _record(f"gemm.profile_trace[{devname}]", "PASS", detail=_trace_path)
+            del _pa, _pb
+        except Exception as e:
+            skip(f"gemm.profile_trace[{devname}]", e)
+
+    prev_tf32 = torch.backends.cuda.matmul.allow_tf32
+    try:
+        for (m, n, k) in shapes:
+            # fp32 with TF32 disabled for a pure-FP32 number on NVIDIA.
+            try:
+                torch.backends.cuda.matmul.allow_tf32 = False
+                a = torch.randn(m, k, device=dev, dtype=torch.float32)
+                b = torch.randn(k, n, device=dev, dtype=torch.float32)
+                record("fp32", m, n, k, bench_mm(a, b, max(3, iters // 4)), profile_fn=lambda: torch.mm(a, b))
+                del a, b
+            except Exception as e:
+                skip(f"gemm.throughput[{devname}] fp32 {m}x{n}x{k}", e)
+            # TF32 tensor cores: NVIDIA only (RDNA3 WMMA has no TF32 format).
+            if not is_rocm:
+                try:
+                    torch.backends.cuda.matmul.allow_tf32 = True
+                    a = torch.randn(m, k, device=dev, dtype=torch.float32)
+                    b = torch.randn(k, n, device=dev, dtype=torch.float32)
+                    record("tf32", m, n, k, bench_mm(a, b, max(3, iters // 2)), profile_fn=lambda: torch.mm(a, b))
+                    del a, b
+                except Exception as e:
+                    skip(f"gemm.throughput[{devname}] tf32 {m}x{n}x{k}", e)
+                finally:
+                    torch.backends.cuda.matmul.allow_tf32 = False
+            for label, dt in [("bf16", torch.bfloat16), ("fp16", torch.float16)]:
+                try:
+                    a = torch.randn(m, k, device=dev, dtype=dt)
+                    b = torch.randn(k, n, device=dev, dtype=dt)
+                    record(label, m, n, k, bench_mm(a, b, iters), profile_fn=lambda: torch.mm(a, b))
+                    del a, b
+                except Exception as e:
+                    skip(f"gemm.throughput[{devname}] {label} {m}x{n}x{k}", e)
+            # int8 via torch._int_mm (int8 x int8 -> int32); layout/shape
+            # restrictions vary by backend, hence skip-on-failure.
+            try:
+                a = torch.randint(-8, 8, (m, k), device=dev, dtype=torch.int8)
+                b = torch.randint(-8, 8, (k, n), device=dev, dtype=torch.int8)
+                with torch.no_grad():
+                    for _ in range(2):
+                        _ = torch._int_mm(a, b)
+                    sync()
+                    t0 = _time.perf_counter()
+                    for _ in range(iters):
+                        _ = torch._int_mm(a, b)
+                    sync()
+                record("int8", m, n, k, (_time.perf_counter() - t0) / iters, profile_fn=lambda: torch._int_mm(a, b))
+                del a, b
+            except Exception as e:
+                skip(f"gemm.throughput[{devname}] int8 {m}x{n}x{k}", e)
+            sync()
+            if dev.type == "cuda":
+                torch.cuda.empty_cache()
+    finally:
+        torch.backends.cuda.matmul.allow_tf32 = prev_tf32
+
+
 def test_quantized_weights(device=None):
     # Quantized weight checks (int8, int4, nf4). Uses torchao when available.
     torch.manual_seed(0)
@@ -469,6 +697,18 @@ def main():
         CURRENT_DEVICE_NAME = _gpu_name(dev) if dev.type != "cpu" else "CPU"
         print(f"== device: {dev} ({CURRENT_DEVICE_NAME}) ==")
         test_attention_backends(dev)
+
+    # GEMM throughput (GPU only): dummy resident weights, math only.
+    for dev in devices:
+        if dev.type == "cpu":
+            continue
+        CURRENT_DEVICE = str(dev)
+        CURRENT_DEVICE_NAME = _gpu_name(dev)
+        print(f"== GEMM throughput device: {dev} ({CURRENT_DEVICE_NAME}) ==")
+        try:
+            test_gemm_throughput(device=dev)
+        except Exception as e:
+            skip(f"gemm.throughput[{dev}]", e)
 
     # Quantized weights: test on CPU and on each GPU device where supported.
     for dev in devices:

@@ -83,3 +83,66 @@ port is reachable under several likely directory names.
 Added/updated `README.md` files in each package noting the link to the original project,
 that this is a CLI port, and that the original license is retained. Created this
 `learnings/stableaudio.md`.
+## 11. First run attempt on gfx1103 (2026-12-15)
+
+- Installed torchaudio from the ROCm 7.2 wheel index into the
+  shared venv (`pip install --no-deps torchaudio --index-url
+  https://download.pytorch.org/whl/rocm7.2`); `stable_audio_3`
+  and its CLI then import cleanly (flash_attn absent -> SDPA
+  fallback, as expected on ROCm).
+- Ran: `stable-audio-3-cli.py -p "lo-fi hip hop beat, 90 BPM"
+  --model small-music --duration 5` with
+  `STABLE_AUDIO_CLI_SKIP_VENV=1` on the gfx1103 venv.
+- Result: rc=1. Model download/loading proceeded to conditioner
+  creation, then failed:
+  `ImportError: cannot import name 'T5GemmaEncoderModel' from
+  'transformers'` - the shared venv pins transformers 4.46.2
+  (FramePack), upstream needs >=4.57.
+- Next step: run via the CLI's own bootstrap venv
+  (`~/cli-ai/stable-audio-cli`, without SKIP_VENV) instead of
+  upgrading the shared FramePack venv's transformers.
+
+## 12. Podman runs on gfx1103 (2026-12-15, late) - CPU success, then GPU success
+
+Container: ./cli-ai-podman.sh (rocm/dev-ubuntu-24.04:7.2,
+GPU passthrough, repo at /work). Built gfx1103 torch venv
+used via the /work mount (/work/build-gfx1103/torch-venv)
+with an in-container symlink /home/emchan/cli-ai -> /work
+so editable paths resolve without flipping venv files.
+Runner record: logs/crashdumps/stable_podman.sh.
+
+Run 1 (CPU, rc=0): pip --target /work/stable-audio-deps
+"transformers>=4.57" accelerate soundfile einops... -
+resolved transformers 5.27.1 BUT pip also installed stock
+torch 2.15.0+cu132 into the target (accelerate dep),
+shadowing the built torch via PYTHONPATH. Generation
+therefore ran on CPU (torch.cuda unavailable for cu wheel
+in ROCm container): 8/8 steps, saved valid wav
+(5.00s, 44.1kHz stereo pcm_s16le, 862K). Proves the full
+pipeline + T5Gemma conditioner in podman; NOT a GPU run.
+Lesson: pip --target installs deps unconditionally - a
+torch dep in the target silently shadows the built torch.
+
+Run 2 (GPU, rc=0): fresh target /work/stable-audio-depsgpu
+with --no-deps pins: transformers==4.57.3,
+huggingface-hub==0.36.0, tokenizers==0.22.1,
+accelerate>=1.13, soundfile, einops, einops-exts
+(iterated through: hub ResolvedRevision, httpx2 in latest
+hub, tokenizers <=0.23.0 bound). Probe: built torch
+2.14.1a0 from /work/build-gfx1103/src/pytorch, cuda True
+(780M), transformers 4.57.3, T5Gemma OK, cli OK.
+Generation with --device cuda:0: rc=0, 8/8 steps
+(2.53s first step incl warmup, then ~3 it/s), SDPA
+experimental-on-AMD warnings from the built torch,
+saved valid wav (5.00s/44.1kHz/stereo, md5 differs from
+CPU run as expected), GPU resets unchanged (5->5).
+Artifacts: artifacts/stable-audio-3-podman-cpu.wav and
+artifacts/stable-audio-3-podman-gpu.wav.
+
+Verdict: Stable Audio 3 small-music E2E works in podman
+on CPU and on the gfx1103 GPU (built stack, SDPA fallback,
+exp=0 default so no AOTriton flash path - the SDPA
+experimental warning confirms MEM_EFFICIENCY disabled).
+Host-venv transformers pin remains the blocker for direct
+host runs; podman + isolated pinned deps is the working
+route. Longer durations / other models not yet trialed.

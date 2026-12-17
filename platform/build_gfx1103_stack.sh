@@ -585,7 +585,7 @@ build_aotriton() {
   # DT_NEEDED libaotriton_v2.so.0.13.0, while 0.15b's SONAME is
   # libaotriton_v2.so.0.15.0. Provide the old name as a symlink so those
   # binaries load the new lib (exported symbols and the dense-path params
-  # layout are compatible; verified on gfx1103 — see platform/GFX1103.md).
+  # layout are compatible; verified on gfx1103 — see learnings/GFX1103.md).
   # Remove this symlink once PyTorch is rebuilt against 0.15b headers.
   if [[ -f "$PREFIX/lib/libaotriton_v2.so.0.15.0" && ! -e "$PREFIX/lib/libaotriton_v2.so.0.13.0" ]]; then
     log "Adding SONAME shim: libaotriton_v2.so.0.13.0 -> libaotriton_v2.so.0.15.0 (for torch built against 0.13b)"

@@ -4,10 +4,10 @@
 # Rule (GFX1103.md): doc update + commit + push MUST run before each
 # reboot, so kernel experiments never lose their debug state with the
 # machine. This script:
-#   1. Appends a dated snapshot to platform/GFX1103.md (kernel, uptime,
+#   1. Appends a dated snapshot to learnings/GFX1103.md (kernel, uptime,
 #      GPU reset count this boot, demo supervisor tail, devcoredump
 #      captures, recent commits).
-#   2. Commits all tracked changes (git add -u) plus GFX1103.md.
+#   2. Commits all tracked changes (git add -u) plus learnings/GFX1103.md.
 #   3. Pushes the current branch to origin.
 #   4. Only with --reboot: reboots, and only if the push succeeded.
 #
@@ -45,12 +45,12 @@ SNAP="$(mktemp)"
   fi
   echo "- untracked-but-important (not committed): build-gfx1103/ trees, venvs,"
   echo "  patched .so binaries, kernel sources, logs/, framepack-gen-checkpoints/,"
-  echo "  framepack-quant-cache/ — see platform/patches/ + platform/GFX1103.md to rebuild."
-} >> platform/GFX1103.md
+  echo "  framepack-quant-cache/ — see platform/patches/ + learnings/GFX1103.md to rebuild."
+} >> learnings/GFX1103.md
 rm -f "$SNAP"
 
 git add -u
-git add platform/GFX1103.md
+git add learnings/GFX1103.md
 # Secret gate: refuse to commit/push anything matching credential patterns
 # (repo is PUBLIC). Patterns are value-shaped, not variable names.
 if git diff --cached -U0 | grep -E "^\+.*(BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|xox[bpas]-)" ; then

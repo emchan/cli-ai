@@ -842,6 +842,156 @@ elif BACKEND == "xpu":
 else:
     from diffusers_helper.memory import cpu, gpu, get_cuda_free_memory_gb, move_model_to_device_with_memory_preservation, offload_model_from_device_for_memory_preservation, fake_diffusers_current_device, DynamicSwapInstaller, unload_complete_models, load_model_as_complete
 from transformers import SiglipImageProcessor, SiglipVisionModel
+
+# DynamicSwap GPU-copy cache (ROCm/CUDA, opt-in): upstream hacked_get_attr
+# copies every parameter host->GPU on EVERY access and discards the copy.
+# Cache the moved tensor per module instead (weights are frozen at
+# inference, so a cached copy stays valid); caches are cleared at the
+# existing offload/unload points in run_generation. Microbench
+# (platform/bench_dynamic_swap.py) measured only ~2% at the production
+# GEMM shape for ~2x peak GPU memory of the accessed weights, so this is
+# OFF by default; enable with FRAMEPACK_DYNAMIC_SWAP_CACHE=1.
+_DYNAMIC_SWAP_CACHE = (
+    os.environ.get("FRAMEPACK_DYNAMIC_SWAP_CACHE", "0") == "1"
+    and BACKEND != "cpu"
+)
+
+
+def _clear_dynamic_swap_caches(*models):
+    try:
+        _wt_cache_clear()
+    except Exception:
+        pass
+    for _m in models:
+        if _m is None:
+            continue
+        try:
+            for _sub in _m.modules():
+                _cache = _sub.__dict__.get("_ds_cache")
+                if _cache:
+                    _cache.clear()
+        except Exception:
+            pass
+
+
+if _DYNAMIC_SWAP_CACHE:
+    def _ds_install_module_cached(module, **kwargs):
+        original_class = module.__class__
+        module.__dict__['forge_backup_original_class'] = original_class
+
+        def hacked_get_attr(self, name: str):
+            cache = self.__dict__.setdefault('_ds_cache', {})
+            if name in cache:
+                moved = cache[name]
+                _params = self.__dict__.get('_parameters', {})
+                if name in _params and _params[name] is not None \
+                        and _params[name].__class__ is torch.nn.Parameter:
+                    return torch.nn.Parameter(moved, requires_grad=_params[name].requires_grad)
+                return moved
+            if '_parameters' in self.__dict__:
+                _parameters = self.__dict__['_parameters']
+                if name in _parameters:
+                    p = _parameters[name]
+                    if p is None:
+                        return None
+                    moved = p.to(**kwargs)
+                    cache[name] = moved
+                    if p.__class__ is torch.nn.Parameter:
+                        return torch.nn.Parameter(moved, requires_grad=p.requires_grad)
+                    return moved
+            if '_buffers' in self.__dict__:
+                _buffers = self.__dict__['_buffers']
+                if name in _buffers:
+                    moved = _buffers[name].to(**kwargs)
+                    cache[name] = moved
+                    return moved
+            return super(original_class, self).__getattr__(name)
+
+        module.__class__ = type('DynamicSwap_' + original_class.__name__, (original_class,), {
+            '__getattr__': hacked_get_attr,
+        })
+        return
+
+    DynamicSwapInstaller._install_module = staticmethod(_ds_install_module_cached)
+    print("FramePack DynamicSwap: GPU-copy cache enabled", flush=True)
+
+
+# Transposed-weight Linear forward (ROCm/CUDA): F.linear's TN GEMM at the
+# production shape (17226x3072 @ 3072x3072 bf16) measures ~65ms, while
+# torch.mm(x, w.t().contiguous()) measures ~52ms cached / ~58ms with the
+# transpose materialized per call (platform/bench_gemm_shapes.py); the
+# transposed-view form is no faster, so the win is the contiguous NN
+# layout kernel selection. Per-call transpose retains nothing between
+# calls. Disable with FRAMEPACK_LINEAR_TRANSPOSE=0.
+_LINEAR_TRANSPOSE = (
+    os.environ.get("FRAMEPACK_LINEAR_TRANSPOSE", "1") == "1"
+    and BACKEND != "cpu"
+)
+_transpose_cls_cache = {}
+# Optional retained transposed-weight cache (MiB budget, 0 = per-call
+# transpose like the default). Cached form measured ~51.5ms vs ~58-61ms
+# per-call at the square production shape; retention costs GPU memory
+# (budgeted LRU, cleared at the dynamic-swap offload points).
+_WT_CACHE_MB = int(os.environ.get("FRAMEPACK_LINEAR_TRANSPOSE_CACHE_MB", "0") or 0)
+_wt_cache = {}
+_wt_cache_bytes = [0]
+
+
+def _wt_cache_clear():
+    _wt_cache.clear()
+    _wt_cache_bytes[0] = 0
+
+
+def _install_linear_transpose(model):
+    if not _LINEAR_TRANSPOSE:
+        return
+    for module in model.modules():
+        if not isinstance(module, torch.nn.Linear):
+            continue
+        # Per-call transpose only wins for square GEMMs at production
+        # shapes (17226x3072@3072x3072: ~58-61ms vs ~65ms). Non-square
+        # MLP GEMMs are SLOWER transposed per-call (up 394 vs 276ms,
+        # down 308 vs 254ms; platform/bench_gemm_shapes.py follow-up
+        # measurements), so leave them on the original forward.
+        if module.in_features != module.out_features:
+            continue
+        orig = module.__class__
+        if getattr(orig, "_ft_forward", None) is not None and orig.__dict__.get("_ft_forward") is not None:
+            continue
+        cls = _transpose_cls_cache.get(orig)
+        if cls is None:
+            def _ft_forward(self, x):
+                wt = _wt_cache.get(id(self)) if _WT_CACHE_MB > 0 else None
+                if wt is not None:
+                    _wt_cache[id(self)] = _wt_cache.pop(id(self))
+                else:
+                    w = self.weight
+                    try:
+                        wbf = w.dequantize()
+                    except Exception:
+                        wbf = w
+                    if wbf.dtype != x.dtype:
+                        wbf = wbf.to(x.dtype)
+                    wt = wbf.t().contiguous()
+                    if _WT_CACHE_MB > 0:
+                        _nbytes = wt.numel() * wt.element_size()
+                        _budget = _WT_CACHE_MB * 1024 * 1024
+                        if _nbytes <= _budget:
+                            while _wt_cache and _wt_cache_bytes[0] + _nbytes > _budget:
+                                _old_key, _old_wt = next(iter(_wt_cache.items()))
+                                del _wt_cache[_old_key]
+                                _wt_cache_bytes[0] -= _old_wt.numel() * _old_wt.element_size()
+                            _wt_cache[id(self)] = wt
+                            _wt_cache_bytes[0] += _nbytes
+                y = torch.matmul(x, wt)
+                if self.bias is not None:
+                    y = y + self.bias
+                return y
+
+            _ft_forward._ft = True
+            cls = type("TransposedLinear_" + orig.__name__, (orig,), {"forward": _ft_forward, "_ft_forward": _ft_forward})
+            _transpose_cls_cache[orig] = cls
+        module.__class__ = cls
 from diffusers_helper.clip_vision import hf_clip_vision_encode
 from diffusers_helper.bucket_tools import find_nearest_bucket
 
@@ -1059,6 +1209,14 @@ def configure_attention_backend(requested):
                     ):
                         _sdpa_dbg_pre("orig", query, key, value, args, kwargs)
                         return _sdpa_dbg("orig", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
+                    if os.environ.get("FRAMEPACK_FLASH_LONGSEQ", "0") == "1":
+                        # Long unmasked attention via the dispatcher (fused
+                        # flash/efficient kernels) instead of manual chunked
+                        # math: measured ~6-8x faster at S4096/H24/D128
+                        # (flash 25.8ms vs manual-1024 203ms). Masked/causal
+                        # and D>256 shapes still take the safe routes above.
+                        _sdpa_dbg_pre("flash-longseq", query, key, value, args, kwargs)
+                        return _sdpa_dbg("flash-longseq", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
                     scale = kwargs.get("scale", 1.0 / (query.shape[-1] ** 0.5))
                     outs = []
                     for _s in range(0, query.shape[-2], 512):
@@ -1920,7 +2078,7 @@ def _load_dummy_framepack_models(quant_mode=None):
     image_encoder.eval()
     transformer.eval()
 
-    if not high_vram and BACKEND != "cpu":
+    if not high_vram and BACKEND != "cpu" and os.environ.get("FRAMEPACK_VAE_TILING", "1") != "0":
         vae.enable_slicing()
         vae.enable_tiling()
 
@@ -1942,6 +2100,7 @@ def _load_dummy_framepack_models(quant_mode=None):
     if not high_vram and BACKEND != "cpu":
         # Same as real path for low-vram GPU execution.
         DynamicSwapInstaller.install_model(transformer, device=gpu)
+        _install_linear_transpose(transformer)
         DynamicSwapInstaller.install_model(text_encoder, device=gpu)
         _keep_output_capture_on_swapped_model(text_encoder)
     else:
@@ -2047,7 +2206,7 @@ def load_models(quant_mode=None):
     image_encoder.eval()
     transformer.eval()
 
-    if not high_vram and BACKEND != "cpu":
+    if not high_vram and BACKEND != "cpu" and os.environ.get("FRAMEPACK_VAE_TILING", "1") != "0":
         vae.enable_slicing()
         vae.enable_tiling()
 
@@ -2177,6 +2336,7 @@ def load_models(quant_mode=None):
         # accelerator. The TPU only has ~16 GiB HBM, so we cannot keep the
         # transformer, text encoders, VAE and image encoder resident together.
         DynamicSwapInstaller.install_model(transformer, device=gpu)
+        _install_linear_transpose(transformer)
         DynamicSwapInstaller.install_model(text_encoder, device=gpu)
         _keep_output_capture_on_swapped_model(text_encoder)
         # Do not force text_encoder_2 / image_encoder / vae onto the GPU here:
@@ -2189,6 +2349,62 @@ def load_models(quant_mode=None):
         image_encoder.to(gpu)
         vae.to(gpu)
         transformer.to(gpu)
+
+
+def _start_memstats_sampler():
+    """Env-gated (FRAMEPACK_MEMSTATS_LOG=1) periodic allocator sampler.
+
+    Prints cumulative allocated/freed bytes, current/peak allocated and
+    reserved bytes, segment and block counts from
+    torch.cuda.memory_stats every FRAMEPACK_MEMSTATS_INTERVAL seconds
+    (default 10). On a wedge (poisoned context spin), the last printed
+    snapshot before the hang is the allocation state at failure; the
+    daemon thread dies with the process when the trial kills it.
+    Note: memory_stats exposes cumulative *bytes* and current block
+    counts, not cumulative allocation/deallocation counts.
+    """
+    if os.environ.get("FRAMEPACK_MEMSTATS_LOG") != "1" or BACKEND == "cpu":
+        return None
+    import threading
+    import time as _time
+
+    _interval = float(os.environ.get("FRAMEPACK_MEMSTATS_INTERVAL", "10"))
+    _stop = threading.Event()
+
+    def _run():
+        # Snapshot immediately (t=0), then every interval: a wedge in
+        # the first seconds (the pres8 trial wedged at ~11 s during
+        # text encoding with zero snapshots) must still leave an
+        # allocation record.
+        while True:
+            try:
+                _s = torch.cuda.memory_stats(gpu)
+                print(
+                    "[memstats] "
+                    f"t={_time.strftime('%H:%M:%S')} "
+                    f"allocated={_s.get('allocated_bytes.all.current', 0)} "
+                    f"peak={_s.get('allocated_bytes.all.peak', 0)} "
+                    f"reserved={_s.get('reserved_bytes.all.current', 0)} "
+                    f"cum_alloc_bytes={_s.get('allocated_bytes.all.allocated', 0)} "
+                    f"cum_freed_bytes={_s.get('allocated_bytes.all.freed', 0)} "
+                    # NOTE: block.* and num_allocs/num_frees keys are
+                    # ABSENT on this ROCm build (probed 2026-12-15);
+                    # -1 = absent, distinct from a real 0. Segment
+                    # counters read 0 under expandable_segments (the
+                    # CLI default) even with live allocations - also
+                    # probed; use reserved/allocated bytes there.
+                    f"segments={_s.get('segment.all.current', -1)} "
+                    f"blocks={_s.get('block.all.current', -1)}",
+                    flush=True,
+                )
+            except Exception:
+                pass
+            if _stop.wait(_interval):
+                break
+
+    _thread = threading.Thread(target=_run, daemon=True)
+    _thread.start()
+    return _stop
 
 
 def run_generation(
@@ -2208,12 +2424,20 @@ def run_generation(
     mp4_crf=16,
     checkpoint_path=None,
 ):
+    _start_memstats_sampler()
     global vae, text_encoder, text_encoder_2, image_encoder
     vae_force_cpu = FORCE_VAE_CPU
     # VAE decoding prefers GPU; the CUDA-OOM handler below falls back to CPU.
     # FRAMEPACK_VAE_CPU=1 forces CPU decode (slower, but avoids GPU conv
     # allocation failures in the decoder on unified-memory APUs).
     vae_decode_on_cpu = os.environ.get("FRAMEPACK_VAE_CPU") == "1"
+    # FRAMEPACK_VAE_RESIDENT=1: keep the VAE (~492MiB fp16) on GPU
+    # between sections instead of unload-after-decode + reload-next-
+    # section (two bulk moves/section). Default off; tiling unchanged.
+    _vae_resident = os.environ.get("FRAMEPACK_VAE_RESIDENT", "0") == "1"
+    _vae_kept_on_gpu = False
+    if _vae_resident:
+        print("[vae-resident] FRAMEPACK_VAE_RESIDENT=1: VAE stays on GPU between sections", flush=True)
     if vae_force_cpu:
         print("Repeated GPU crashes detected in execution log; forcing VAE to CPU.", flush=True)
     total_latent_sections = (total_second_length * 30) / (latent_window_size * 4)
@@ -2234,7 +2458,7 @@ def run_generation(
         _completed_sections = 0
 
         # Allocation-order logging for reload-ordering experiments (see
-        # platform/GFX1103.md fragmentation notes): enable with
+        # learnings/GFX1103.md fragmentation notes): enable with
         # FRAMEPACK_ALLOC_ORDER_LOG=1 to trace the sequence of GPU
         # materializations (encoders freed, conds to GPU, history
         # restore, transformer load) so load-order variants can be
@@ -2436,6 +2660,7 @@ def run_generation(
         if dynamic_swap:
             try:
                 unload_complete_models(text_encoder, text_encoder_2, image_encoder)
+                _clear_dynamic_swap_caches(text_encoder, text_encoder_2, image_encoder)
             except Exception:
                 pass
             globals()["text_encoder"] = None
@@ -2457,7 +2682,13 @@ def run_generation(
             try:
                 def _empty_cache_hook(_mod, _args, _out):
                     if torch.cuda.is_available():
-                        torch.cuda.empty_cache()
+                        if os.environ.get("FRAMEPACK_EMPTY_CACHE_MODE") == "release":
+                            try:
+                                torch.cuda.memory._release_cached_blocks()
+                            except Exception:
+                                torch.cuda.empty_cache()
+                        else:
+                            torch.cuda.empty_cache()
 
                 for _blk in list(getattr(transformer, "transformer_blocks", [])) + list(
                     getattr(transformer, "single_transformer_blocks", [])
@@ -2570,14 +2801,18 @@ def run_generation(
             clean_latents = torch.cat([clean_latents_pre, clean_latents_post], dim=2)
 
             if dynamic_swap:
-                unload_complete_models()
+                if _vae_resident and _vae_kept_on_gpu:
+                    # Keep the resident VAE on GPU; unload only encoders.
+                    unload_complete_models(*[m for m in (text_encoder, text_encoder_2, image_encoder) if m is not None])
+                else:
+                    unload_complete_models()
                 move_model_to_device_with_memory_preservation(transformer, target_device=gpu, preserved_memory_gb=gpu_memory_preservation)
                 _alloc_order("transformer_preservation_load_done")
             if os.environ.get("FRAMEPACK_LOAD_ORDER") == "transformer_first" and not _conds_on_gpu[0]:
                 _move_conds_to_gpu()
 
             if use_teacache:
-                transformer.initialize_teacache(enable_teacache=True, num_steps=steps)
+                transformer.initialize_teacache(enable_teacache=True, num_steps=steps, rel_l1_thresh=float(os.environ.get("FRAMEPACK_TEACACHE_THRESH", "0.15")))
             else:
                 transformer.initialize_teacache(enable_teacache=False)
 
@@ -2627,8 +2862,18 @@ def run_generation(
 
             if dynamic_swap:
                 offload_model_from_device_for_memory_preservation(transformer, target_device=gpu, preserved_memory_gb=8)
+                _clear_dynamic_swap_caches(transformer)
+                try:
+                    torch.cuda.empty_cache()
+                except Exception:
+                    pass
                 if not vae_force_cpu and not vae_decode_on_cpu:
-                    load_model_as_complete(vae, target_device=gpu)
+                    if _vae_resident and _vae_kept_on_gpu:
+                        print("[vae-resident] VAE already on GPU; skipping per-section reload", flush=True)
+                    else:
+                        load_model_as_complete(vae, target_device=gpu)
+                        if _vae_resident:
+                            _vae_kept_on_gpu = True
 
             set_status_stage(f"VAE decoding section {section_index + 1}/{len(latent_paddings)}")
             log_execution(f"STAGE: VAE decoding section {section_index + 1}/{len(latent_paddings)}")
@@ -2654,6 +2899,7 @@ def run_generation(
                     print("VAE decode OOM on GPU; falling back to CPU.", flush=True)
                     log_execution("GPU_CRASH: VAE decode OOM; falling back to CPU")
                     vae_force_cpu = True
+                    _vae_kept_on_gpu = False
                     try:
                         vae = vae.to("cpu")
                     except Exception:
@@ -2675,6 +2921,7 @@ def run_generation(
                     print("VAE decode OOM on GPU; falling back to CPU.", flush=True)
                     log_execution("GPU_CRASH: VAE decode OOM; falling back to CPU")
                     vae_force_cpu = True
+                    _vae_kept_on_gpu = False
                     try:
                         vae = vae.to("cpu")
                     except Exception:
@@ -2687,7 +2934,11 @@ def run_generation(
                 history_pixels = soft_append_bcthw(current_pixels, history_pixels, overlapped_frames)
 
             if dynamic_swap:
-                unload_complete_models()
+                if _vae_resident and _vae_kept_on_gpu and not vae_force_cpu:
+                    pass  # keep VAE resident on GPU for next section
+                else:
+                    unload_complete_models()
+                    _vae_kept_on_gpu = False
 
             set_status_stage("Saving video")
             os.makedirs(os.path.dirname(os.path.abspath(output_path)), exist_ok=True)

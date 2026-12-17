@@ -1,0 +1,22 @@
+Dec 14 15:04:59 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 14 15:04:59 beelink kernel: amdgpu 0000:64:00.0: failed to remove hardware queue from MES, doorbell=0x1002
+Dec 14 15:04:59 beelink kernel: amdgpu 0000:64:00.0: MES might be in unrecoverable state, issue a GPU reset
+Dec 14 15:04:59 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  3
+Dec 14 15:05:01 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 14 15:05:03 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 14 15:05:03 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+Dec 14 15:05:03 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 14 15:05:03 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 14 15:05:03 beelink kernel: amdgpu 0000:64:00.0: GPU reset(13) succeeded!
+Dec 14 15:05:03 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 14 15:13:17 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 14 15:13:17 beelink kernel: amdgpu 0000:64:00.0: failed to remove hardware queue from MES, doorbell=0x1002
+Dec 14 15:13:17 beelink kernel: amdgpu 0000:64:00.0: MES might be in unrecoverable state, issue a GPU reset
+Dec 14 15:13:17 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  3
+Dec 14 15:13:19 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 14 15:13:21 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 14 15:13:21 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+Dec 14 15:13:21 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 14 15:13:21 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 14 15:13:21 beelink kernel: amdgpu 0000:64:00.0: GPU reset(14) succeeded!
+Dec 14 15:13:21 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset

@@ -1,0 +1,5 @@
+round 1 -> /home/emchan/cli-ai/logs/crashdumps/capture-01
+round 2 -> /home/emchan/cli-ai/logs/crashdumps/capture-02
+round 2 -> /home/emchan/cli-ai/logs/crashdumps/capture-03
+round 3 -> /home/emchan/cli-ai/logs/crashdumps/capture-04
+round 4 -> /home/emchan/cli-ai/logs/crashdumps/capture-05

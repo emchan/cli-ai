@@ -1,0 +1,264 @@
+Skipping import of cpp extensions due to incompatible torch version 2.14.1a0+git5c48869 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+W1214 13:03:48.787000 60371 torch/utils/flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+No --input given; using image from current folder: /home/emchan/cli-ai/test.png
+FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)
+FramePack attention: chunked SDPA for long sequences (ROCm)
+FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)
+FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
+Free VRAM 29.284526824951172 GB
+High-VRAM Mode: False
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards: 100%|██████████| 4/4 [00:00<00:00, 18477.11it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  5.84it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  5.87it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  5.85it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.92it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  5.89it/s]
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 95325.09it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 61.73it/s]
+Loading quantized transformer weights from temp cache: /home/emchan/cli-ai/framepack-quant-cache/transformer-int4-7a5a3922ae72808f.pt
+Quantized transformer cache loaded with mmap.
+transformer.high_quality_fp32_output_for_inference = False
+Output: /tmp/opencode/gtt/wedge-test-.mp4
+Generation checkpoint: /home/emchan/cli-ai/framepack-gen-checkpoints/generation-e195c4a20cf03938.ckpt.pt
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 150994944, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 94371840, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 2949120, provided ptr: 0 size: 0
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+latent_padding_size = 27, is_last_section = False
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 20.0 GB
+  0%|          | 0/25 [00:00<?, ?it/s]/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py:869: UserWarning: uncheckedSetDevice() ignoring error: CUDA error: unspecified launch failure
+Search for `hipErrorLaunchFailure' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
+Exception raised from SetDevice at /work/build-gfx1103/src/pytorch/c10/hip/HIPFunctions.cpp:334 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xb1 (0x78bdb6d79c61 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libc10.so)
+frame #1: <unknown function> + 0xd95a (0x78bdebf5295a in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libc10_hip.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0x7c (0x78bdebf9c0cc in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libc10_hip.so)
+frame #3: <unknown function> + 0xcc1492 (0x78bdd3cc1492 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #4: <unknown function> + 0x1bface0 (0x78bdd4bface0 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #5: <unknown function> + 0x1e10615 (0x78bddd610615 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #6: at::native::copy_(at::Tensor&, at::Tensor const&, bool) + 0x38 (0x78bddd612e18 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #7: at::_ops::copy_::call(at::Tensor&, at::Tensor const&, bool) + 0x15c (0x78bdde637a2c in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #8: <unknown function> + 0x1bfa78d (0x78bdd4bfa78d in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #9: <unknown function> + 0x1e10615 (0x78bddd610615 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #10: at::native::copy_(at::Tensor&, at::Tensor const&, bool) + 0x38 (0x78bddd612e18 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #11: at::_ops::copy_::call(at::Tensor&, at::Tensor const&, bool) + 0x15c (0x78bdde637a2c in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #12: at::native::_to_copy(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x1634 (0x78bddda33fb4 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #13: <unknown function> + 0x337f270 (0x78bddeb7f270 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #14: at::_ops::_to_copy::redispatch(c10::DispatchKeySet, at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0xfc (0x78bdde063bac in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #15: <unknown function> + 0x307ba80 (0x78bdde87ba80 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #16: at::_ops::_to_copy::call(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x1f7 (0x78bdde116257 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #17: at::native::to(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>) + 0xae (0x78bddda199be in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #18: <unknown function> + 0x359236e (0x78bdded9236e in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #19: <unknown function> + 0x6cf8b78 (0x78bde24f8b78 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #20: <unknown function> + 0xcf9288 (0x78bdeb2f9288 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #21: <unknown function> + 0xcf9970 (0x78bdeb2f9970 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #22: <unknown function> + 0xbb079f (0x78bdeb1b079f in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #23: <unknown function> + 0x4bab37 (0x78bdeaabab37 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #24: build-gfx1103/torch-venv/bin/python() [0x58212d]
+frame #25: _PyEval_EvalFrameDefault + 0x4af6 (0x5db056 in build-gfx1103/torch-venv/bin/python)
+frame #26: _PyObject_Call_Prepend + 0xc2 (0x54abb2 in build-gfx1103/torch-venv/bin/python)
+frame #27: build-gfx1103/torch-venv/bin/python() [0x5a35c8]
+frame #28: PyObject_Call + 0x9c (0x54b50c in build-gfx1103/torch-venv/bin/python)
+frame #29: _PyEval_EvalFrameDefault + 0x4af6 (0x5db056 in build-gfx1103/torch-venv/bin/python)
+frame #30: build-gfx1103/torch-venv/bin/python() [0x54ce9d]
+frame #31: PyObject_CallMethod + 0x14a (0x54a6aa in build-gfx1103/torch-venv/bin/python)
+frame #32: <unknown function> + 0x1004410 (0x78bdeb604410 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #33: <unknown function> + 0x8943b0 (0x78bdeae943b0 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #34: <unknown function> + 0x1c0472a (0x78bddd40472a in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #35: <unknown function> + 0x1c02f75 (0x78bddd402f75 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #36: <unknown function> + 0x2b5af7b (0x78bdde35af7b in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #37: at::_ops::to_device::call(at::Tensor const&, c10::Device, c10::ScalarType, bool, bool, std::optional<c10::MemoryFormat>) + 0x4d0 (0x78bdde2f31c0 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #38: <unknown function> + 0x582e49 (0x78bdeab82e49 in /home/emchan/cli-ai/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #39: build-gfx1103/torch-venv/bin/python() [0x551748]
+frame #40: PyObject_Vectorcall + 0x35 (0x549d65 in build-gfx1103/torch-venv/bin/python)
+frame #41: _PyEval_EvalFrameDefault + 0xa89 (0x5d6fe9 in build-gfx1103/torch-venv/bin/python)
+frame #42: build-gfx1103/torch-venv/bin/python() [0x54cf64]
+frame #43: PyObject_Call + 0x119 (0x54b589 in build-gfx1103/torch-venv/bin/python)
+frame #44: _PyEval_EvalFrameDefault + 0x4af6 (0x5db056 in build-gfx1103/torch-venv/bin/python)
+frame #45: build-gfx1103/torch-venv/bin/python() [0x54cf64]
+frame #46: PyObject_Call + 0x119 (0x54b589 in build-gfx1103/torch-venv/bin/python)
+frame #47: _PyEval_EvalFrameDefault + 0x4af6 (0x5db056 in build-gfx1103/torch-venv/bin/python)
+frame #48: _PyObject_Call_Prepend + 0x18a (0x54ac7a in build-gfx1103/torch-venv/bin/python)
+frame #49: build-gfx1103/torch-venv/bin/python() [0x5a35c8]
+frame #50: PyObject_Call + 0x9c (0x54b50c in build-gfx1103/torch-venv/bin/python)
+frame #51: _PyEval_EvalFrameDefault + 0x4af6 (0x5db056 in build-gfx1103/torch-venv/bin/python)
+frame #52: PyEval_EvalCode + 0x15b (0x5d550b in build-gfx1103/torch-venv/bin/python)
+frame #53: build-gfx1103/torch-venv/bin/python() [0x608782]
+frame #54: build-gfx1103/torch-venv/bin/python() [0x6b5553]
+frame #55: _PyRun_SimpleFileObject + 0x1aa (0x6b52ba in build-gfx1103/torch-venv/bin/python)
+frame #56: _PyRun_AnyFileObject + 0x4f (0x6b50ef in build-gfx1103/torch-venv/bin/python)
+frame #57: Py_RunMain + 0x3b5 (0x6bd155 in build-gfx1103/torch-venv/bin/python)
+frame #58: Py_BytesMain + 0x2d (0x6bcc3d in build-gfx1103/torch-venv/bin/python)
+frame #59: <unknown function> + 0x2a1ca (0x78bded42a1ca in /lib/x86_64-linux-gnu/libc.so.6)
+frame #60: __libc_start_main + 0x8b (0x78bded42a28b in /lib/x86_64-linux-gnu/libc.so.6)
+frame #61: _start + 0x25 (0x657c75 in build-gfx1103/torch-venv/bin/python)
+ (Triggered internally at /work/build-gfx1103/src/pytorch/c10/hip/impl/HIPGuardImpl.h:70.)
+  clean_latents_2x = clean_latents_2x.to(hidden_states)
+  0%|          | 0/25 [00:02<?, ?it/s]
+Traceback (most recent call last):
+  File "/home/emchan/cli-ai/packages/framepack/framepack-cli.py", line 2517, in run_generation
+    generated_latents = sample_hunyuan(
+                        ^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/pipelines/k_diffusion_hunyuan.py", line 116, in sample_hunyuan
+    results = sample_unipc(k_model, latents, sigmas, extra_args=sampler_kwargs, disable=False, callback=callback)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc_fm.py", line 141, in sample_unipc
+    return FlowMatchUniPC(model, extra_args=extra_args, variant=variant).sample(noise, sigmas=sigmas, callback=callback, disable_pbar=disable)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc_fm.py", line 118, in sample
+    model_prev_list = [self.model_fn(x, vec_t)]
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc_fm.py", line 23, in model_fn
+    return self.model(x, t, **self.extra_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/wrapper.py", line 37, in k_model
+    pred_positive = transformer(hidden_states=hidden_states, timestep=timestep, return_dict=False, **extra_args['positive'])[0].float()
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py", line 919, in forward
+    hidden_states, rope_freqs = self.process_input_hidden_states(hidden_states, latent_indices, clean_latents, clean_latent_indices, clean_latents_2x, clean_latent_2x_indices, clean_latents_4x, clean_latent_4x_indices)
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py", line 869, in process_input_hidden_states
+    clean_latents_2x = clean_latents_2x.to(hidden_states)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/packages/runtime_log.py", line 701, in __torch_dispatch__
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `hipErrorLaunchFailure' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Traceback (most recent call last):
+  File "/home/emchan/cli-ai/packages/framepack/framepack-cli.py", line 2851, in <module>
+    main()
+  File "/home/emchan/cli-ai/packages/framepack/framepack-cli.py", line 2817, in main
+    run_generation(
+  File "/home/emchan/cli-ai/packages/framepack/framepack-cli.py", line 2517, in run_generation
+    generated_latents = sample_hunyuan(
+                        ^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/utils/_contex    generated_latents = sample_hunyuan(
+    r                   ^^^^^^^^^^^^^^^
+  File "/home/e^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/pipelines/k_diffus    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/pipelines/k_diffusion_hunyuan.py", line ^^^^^^^^^^^^^^^^^^^^^^^    r^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc_f^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc_fm.py", line 141, in sample_unipc
+    return FlowMatchUniPC(model, extr^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffus    model_prev_list = [self.model_fn(x, vec_t)]
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/Frame^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffuse    return self.model(x, t, **self.extra_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/wrapper.py", line 37, in k_model
+    pred_positive = transformer(^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/nn/mo    return orig_call(self, *args, **kwargs)
+           return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py", line 919,
+               hidden_states, rope_freqs = self.process_input_hidden_states(hidden_states, latent_indices, clean_latents, clean_latent_indices, clean_latents_2x, cl    hidden_states, rope_freqs = self.process_input_hidden_states(hidden_states, latent_indices, clea^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py", lin^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^    clean_latents_2x = clean_latents_2x.to(hidden_states)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwar^^^^           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/packages/runtime_log.py", line 701, in __torch_dispatch__
+    result = func(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/emchan/cli-ai/build-gfx1103/src/pytorch/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `hipErrorLaunchFailure' in https://rocm.d^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `hipErrorLaunchFailure' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
