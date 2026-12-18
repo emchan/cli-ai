@@ -497,8 +497,12 @@ build_flydsl_wheel() {
   [[ "$llvm_sha" =~ ^[0-9a-fA-F]{40}$ ]] || die "could not parse LLVM sha from flydsl-llvm.txt pin: $llvm_line"
   [[ "$flydsl_commit" =~ ^[0-9a-fA-F]{40}$ ]] || die "could not parse FlyDSL commit from flydsl-compiler.txt pin: $flydsl_line"
   mkdir -p "$llvm_cache" "$flydsl_cache" "$scratch/llvm-scratch" "$scratch/flydsl-scratch" >&2
+  # NOTE: this function's stdout is captured by build_aotriton
+  # (flydsl_wheel="$(build_flydsl_wheel ...)"), so child processes must NOT
+  # write to stdout — otherwise their output becomes part of the wheel-path
+  # string and a huge capture breaks the later exec (E2BIG: argv >128 KB).
   if [[ ! -x "$venv/bin/python" ]]; then
-    run env "$PYTHON_BIN" -m venv "$venv"
+    run env "$PYTHON_BIN" -m venv "$venv" >&2
   fi
   local abi_tag cached tarball
   abi_tag="$("$PYTHON_BIN" -c 'import sysconfig; print("cp" + sysconfig.get_config_var("py_version_nodot"))')"
@@ -513,7 +517,7 @@ build_flydsl_wheel() {
     log "Building pinned LLVM tarball ($llvm_sha) — takes ~1h at JOBS=$JOBS; see $WORKDIR/logs via build log"
     run env PATH="$venv/bin:$PATH" LLVM_TARBALL_DISTRO=ubuntu \
       bash "$src/.ci/runc-build-llvm-tarball.sh" "$llvm_origin" "$llvm_sha" \
-        "$llvm_cache" "$scratch/llvm-scratch" "$JOBS"
+        "$llvm_cache" "$scratch/llvm-scratch" "$JOBS" >&2
     tarball="$(ls "$llvm_cache"/llvm-"${llvm_sha:0:12}"-*-x64.tar.gz 2>/dev/null | head -n1 || true)"
   fi
   [[ -n "$tarball" && -f "$tarball" ]] || die "FlyDSL LLVM tarball missing after build (expected llvm-${llvm_sha:0:12}-*-x64.tar.gz in $llvm_cache)"
@@ -531,7 +535,7 @@ build_flydsl_wheel() {
     AOTRITON_FLYDSL_PATCH_DIR="$src/.ci/flydsl-patch" \
     "${taskset_cmd[@]}" bash "$src/.ci/runc-build-flydsl-wheel.sh" \
       https://github.com/ROCm/FlyDSL "$flydsl_commit" "$tarball" "$flydsl_cache" \
-      "$suffix" "$scratch/flydsl-scratch" "$JOBS"
+      "$suffix" "$scratch/flydsl-scratch" "$JOBS" >&2
   cached="$(ls "$flydsl_cache"/flydsl-*+git"${flydsl_commit:0:8}"*"-${abi_tag}-"*.whl 2>/dev/null | head -n1 || true)"
   [[ -n "$cached" ]] || die "FlyDSL wheel build produced no wheel in $flydsl_cache"
   printf '%s\n' "$cached"
@@ -559,7 +563,9 @@ build_aotriton() {
     [[ -f "$flydsl_wheel" ]] || die "AOTRITON_FLYDSL_WHEEL does not exist: $flydsl_wheel"
     log "Using prebuilt FlyDSL wheel (AOTRITON_FLYDSL_WHEEL): $flydsl_wheel"
   elif [[ -f "$src/third_party/flydsl-llvm.txt" ]] && grep -qvE '^[[:space:]]*(#|$)' "$src/third_party/flydsl-llvm.txt"; then
-    flydsl_wheel="$(build_flydsl_wheel "$src")"
+    # tail -n1: only the final line is the wheel path (defense in depth
+    # against stray stdout from the helper; see build_flydsl_wheel note).
+    flydsl_wheel="$(build_flydsl_wheel "$src" | tail -n1)"
     pybin="$WORKDIR/flydsl-venv/bin/python"
   fi
   local pybin_abs
