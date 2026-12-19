@@ -1,0 +1,10 @@
+1371:Dec 17 13:50:42 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+1372:Dec 17 13:50:42 beelink kernel: amdgpu 0000:64:00.0: failed to remove hardware queue from MES, doorbell=0x1002
+1373:Dec 17 13:50:42 beelink kernel: amdgpu 0000:64:00.0: MES might be in unrecoverable state, issue a GPU reset
+1376:Dec 17 13:50:42 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  3
+1380:Dec 17 13:50:44 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+1382:Dec 17 13:50:46 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+1384:Dec 17 13:50:48 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+1388:Dec 17 13:50:48 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+1408:Dec 17 13:50:49 beelink kernel: amdgpu 0000:64:00.0: GPU reset(1) succeeded!
+1409:Dec 17 13:50:49 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset

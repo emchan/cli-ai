@@ -1,0 +1,95 @@
+dump                                   kernel               GRBM         RB rptr/wptr           fault status
+capture-01/devcd.bin.gz                7.0.0-31-generic     0x0000302c   0x00000600/0x00014600  Protection fault status register: 0x0
+capture-02/devcd.bin.gz                7.0.0-31-generic     0x0000302c   0x00000200/0x00001200  Protection fault status register: 0x0
+capture-03/devcd.bin.gz                7.0.0-31-generic     0xa840302c   0x00000400/0x0009dc00  Protection fault status register: 0x0
+capture-04/devcd.bin.gz                7.0.0-31-generic     0xa840302c   0x00000400/0x0009dc00  Protection fault status register: 0x0
+capture-05/devcd.bin.gz                7.0.0-31-generic     0xa840302c   0x00000200/0x00015200  Protection fault status register: 0x0
+capture-06-pres8/devcd.bin             7.0.0-31-generic     0x0000302c   0x00000500/0x0000bd00  Protection fault status register: 0x0
+capture-07-pres8fresh/devcd.bin        7.0.0-31-generic     0xa840302c   0x00000700/0x000d0700  Protection fault status register: 0x0
+capture-08-tea20/devcd.bin             7.0.0-31-generic     0x0000302c   0x00000600/0x00011e00  Protection fault status register: 0x0
+devcd-capture-20261214-12-58.bin.gz    7.0.0-31-generic     0xa840302c   0x00000600/0x00016600  Protection fault status register: 0x0
+
+== per-dump detail ==
+
+--- capture-01/devcd.bin.gz
+  time=4774.130589671 gtt=51539607552
+  fault: Faulty page starting at address: 0x0000000000000000 | Protection fault status register: 0x0
+  MES: instr=0x000074d4 dbg=0xfc000000 cntl=0x0c000000
+  SDMA0=0x46deed57 L2_fault_status=0x00000000
+  stalled rings: [{'name': 'gfx_0.0.0', 'rptr': '0x100', 'wptr': '0xd900'}, {'name': 'comp_1.2.0', 'rptr': '0x0', 'wptr': '0x1000'}, {'name': 'mes_kiq_3.1.0', 'rptr': '0x0', 'wptr': '0x440'}, {'name': 'mes_3.0.0', 'rptr': '0x0', 'wptr': '0x2380'}]
+  active HQDs (2): [{'id': 'mec0/p1/q0', 'vmid': '0x00000700', 'pq_rptr': '0x00000600', 'pq_wptr': '0x00000000', 'doorbell': '0x60000020', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p2/q0', 'vmid': '0x00000700', 'pq_rptr': '0x00000600', 'pq_wptr': '0x00000000', 'doorbell': '0x60000028', 'dequeue_req': '0x00000000'}]
+
+--- capture-02/devcd.bin.gz
+  time=5180.344500825 gtt=51539607552
+  fault: Faulty page starting at address: 0x0000000000000000 | Protection fault status register: 0x0
+  MES: instr=0x000074d4 dbg=0xfc000000 cntl=0x0c000000
+  SDMA0=0x46deed57 L2_fault_status=0x00000000
+  stalled rings: [{'name': 'gfx_0.0.0', 'rptr': '0x600', 'wptr': '0xe00'}, {'name': 'mes_kiq_3.1.0', 'rptr': '0x0', 'wptr': '0x440'}, {'name': 'mes_3.0.0', 'rptr': '0x0', 'wptr': '0x2080'}]
+  active HQDs (0): []
+
+--- capture-03/devcd.bin.gz
+  time=9677.585698128 gtt=51539607552
+  fault: Faulty page starting at address: 0x0000000000000000 | Protection fault status register: 0x0
+  MES: instr=0x000074d4 dbg=0xfc000000 cntl=0x0c000000
+  SDMA0=0x46deed57 L2_fault_status=0x00000000
+  stalled rings: [{'name': 'mes_kiq_3.1.0', 'rptr': '0x0', 'wptr': '0x440'}]
+  active HQDs (4): [{'id': 'mec0/p0/q2', 'vmid': '0x00000808', 'pq_rptr': '0x000002f0', 'pq_wptr': '0x00000000', 'doorbell': '0xe0004002', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p1/q0', 'vmid': '0x00000600', 'pq_rptr': '0x00000400', 'pq_wptr': '0x00000000', 'doorbell': '0x60000020', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p1/q2', 'vmid': '0x00000808', 'pq_rptr': '0x00024f90', 'pq_wptr': '0x00000000', 'doorbell': '0xe000400a', 'dequeue_req': '0x00000013'}, {'id': 'mec0/p2/q0', 'vmid': '0x00000600', 'pq_rptr': '0x00000400', 'pq_wptr': '0x00000000', 'doorbell': '0x60000028', 'dequeue_req': '0x00000000'}]
+
+--- capture-04/devcd.bin.gz
+  time=9677.585698128 gtt=51539607552
+  fault: Faulty page starting at address: 0x0000000000000000 | Protection fault status register: 0x0
+  MES: instr=0x000074d4 dbg=0xfc000000 cntl=0x0c000000
+  SDMA0=0x46deed57 L2_fault_status=0x00000000
+  stalled rings: [{'name': 'gfx_0.0.0', 'rptr': '0x700', 'wptr': '0x1f00'}, {'name': 'mes_kiq_3.1.0', 'rptr': '0x0', 'wptr': '0x440'}, {'name': 'mes_3.0.0', 'rptr': '0x0', 'wptr': '0x2380'}]
+  active HQDs (4): [{'id': 'mec0/p0/q2', 'vmid': '0x00000808', 'pq_rptr': '0x000002f0', 'pq_wptr': '0x00000000', 'doorbell': '0xe0004002', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p1/q0', 'vmid': '0x00000600', 'pq_rptr': '0x00000400', 'pq_wptr': '0x00000000', 'doorbell': '0x60000020', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p1/q2', 'vmid': '0x00000808', 'pq_rptr': '0x00024f90', 'pq_wptr': '0x00000000', 'doorbell': '0xe000400a', 'dequeue_req': '0x00000013'}, {'id': 'mec0/p2/q0', 'vmid': '0x00000600', 'pq_rptr': '0x00000400', 'pq_wptr': '0x00000000', 'doorbell': '0x60000028', 'dequeue_req': '0x00000000'}]
+
+--- capture-05/devcd.bin.gz
+  time=10175.199937318 gtt=51539607552
+  fault: Faulty page starting at address: 0x0000000000000000 | Protection fault status register: 0x0
+  MES: instr=0x000074d4 dbg=0xfc000000 cntl=0x0c000000
+  SDMA0=0x46deed57 L2_fault_status=0x00000000
+  stalled rings: [{'name': 'gfx_0.0.0', 'rptr': '0x0', 'wptr': '0x4000'}, {'name': 'mes_kiq_3.1.0', 'rptr': '0x0', 'wptr': '0x440'}, {'name': 'mes_3.0.0', 'rptr': '0x0', 'wptr': '0x2380'}]
+  active HQDs (2): [{'id': 'mec0/p0/q2', 'vmid': '0x00000808', 'pq_rptr': '0x000002f0', 'pq_wptr': '0x00000000', 'doorbell': '0xe0004002', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p1/q2', 'vmid': '0x00000808', 'pq_rptr': '0x00003630', 'pq_wptr': '0x00000000', 'doorbell': '0xe000400a', 'dequeue_req': '0x00000013'}]
+
+--- capture-06-pres8/devcd.bin
+  time=18765.020729884 gtt=51539607552
+  fault: Faulty page starting at address: 0x0000000000000000 | Protection fault status register: 0x0
+  MES: instr=0x000074d4 dbg=0xfc000000 cntl=0x0c000000
+  SDMA0=0x46deed57 L2_fault_status=0x00000000
+  stalled rings: [{'name': 'gfx_0.0.0', 'rptr': '0x0', 'wptr': '0x2000'}, {'name': 'mes_kiq_3.1.0', 'rptr': '0x0', 'wptr': '0x440'}, {'name': 'mes_3.0.0', 'rptr': '0x0', 'wptr': '0xa80'}]
+  active HQDs (2): [{'id': 'mec0/p1/q0', 'vmid': '0x00000700', 'pq_rptr': '0x00000100', 'pq_wptr': '0x00000000', 'doorbell': '0x60000020', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p2/q0', 'vmid': '0x00000700', 'pq_rptr': '0x00000300', 'pq_wptr': '0x00000000', 'doorbell': '0x60000028', 'dequeue_req': '0x00000000'}]
+
+--- capture-07-pres8fresh/devcd.bin
+  time=72.601383369 gtt=51539607552
+  fault: Faulty page starting at address: 0x0000000000000000 | Protection fault status register: 0x0
+  MES: instr=0x000074d4 dbg=0xfc000000 cntl=0x0c000000
+  SDMA0=0x46deed57 L2_fault_status=0x00000000
+  stalled rings: [{'name': 'mes_kiq_3.1.0', 'rptr': '0x0', 'wptr': '0x440'}, {'name': 'mes_3.0.0', 'rptr': '0x0', 'wptr': '0xa80'}]
+  active HQDs (5): [{'id': 'mec0/p0/q2', 'vmid': '0x00000808', 'pq_rptr': '0x0002d720', 'pq_wptr': '0x00000000', 'doorbell': '0xe000400a', 'dequeue_req': '0x00000013'}, {'id': 'mec0/p1/q0', 'vmid': '0x00000600', 'pq_rptr': '0x00000400', 'pq_wptr': '0x00000000', 'doorbell': '0x60000020', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p1/q2', 'vmid': '0x00000808', 'pq_rptr': '0x00000250', 'pq_wptr': '0x00000000', 'doorbell': '0x60004002', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p2/q0', 'vmid': '0x00000600', 'pq_rptr': '0x00000500', 'pq_wptr': '0x00000000', 'doorbell': '0x60000028', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p3/q0', 'vmid': '0x00000700', 'pq_rptr': '0x00000100', 'pq_wptr': '0x00000000', 'doorbell': '0x60000030', 'dequeue_req': '0x00000000'}]
+
+--- capture-08-tea20/devcd.bin
+  time=72.601383369 gtt=51539607552
+  fault: Faulty page starting at address: 0x0000000000000000 | Protection fault status register: 0x0
+  MES: instr=0x000074d4 dbg=0xfc000000 cntl=0x0c000000
+  SDMA0=0x46deed57 L2_fault_status=0x00000000
+  stalled rings: [{'name': 'gfx_0.0.0', 'rptr': '0x0', 'wptr': '0x6800'}, {'name': 'comp_1.2.0', 'rptr': '0x500', 'wptr': '0xd00'}, {'name': 'comp_1.3.0', 'rptr': '0x100', 'wptr': '0x900'}, {'name': 'mes_kiq_3.1.0', 'rptr': '0x0', 'wptr': '0x440'}, {'name': 'mes_3.0.0', 'rptr': '0x0', 'wptr': '0xa80'}]
+  active HQDs (1): [{'id': 'mec0/p1/q0', 'vmid': '0x00000600', 'pq_rptr': '0x00000300', 'pq_wptr': '0x00000000', 'doorbell': '0x60000020', 'dequeue_req': '0x00000000'}]
+
+--- devcd-capture-20261214-12-58.bin.gz
+  time=2055.056786427 gtt=51539607552
+  fault: Faulty page starting at address: 0x0000000000000000 | Protection fault status register: 0x0
+  MES: instr=0x000074d4 dbg=0xfc000000 cntl=0x0c000000
+  SDMA0=0x46deed57 L2_fault_status=0x00000000
+  stalled rings: [{'name': 'mes_kiq_3.1.0', 'rptr': '0x0', 'wptr': '0x440'}, {'name': 'mes_3.0.0', 'rptr': '0x0', 'wptr': '0x780'}]
+  active HQDs (6): [{'id': 'mec0/p0/q2', 'vmid': '0x00000808', 'pq_rptr': '0x000056e0', 'pq_wptr': '0x00000000', 'doorbell': '0xe000400a', 'dequeue_req': '0x00000013'}, {'id': 'mec0/p1/q0', 'vmid': '0x00000700', 'pq_rptr': '0x00000200', 'pq_wptr': '0x00000000', 'doorbell': '0xe0000020', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p1/q2', 'vmid': '0x00000808', 'pq_rptr': '0x00000290', 'pq_wptr': '0x00000000', 'doorbell': '0xe0004002', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p2/q0', 'vmid': '0x00000700', 'pq_rptr': '0x00000200', 'pq_wptr': '0x00000000', 'doorbell': '0xe0000028', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p2/q2', 'vmid': '0x00000909', 'pq_rptr': '0x000001f0', 'pq_wptr': '0x00000000', 'doorbell': '0xe0006002', 'dequeue_req': '0x00000000'}, {'id': 'mec0/p3/q2', 'vmid': '0x00000909', 'pq_rptr': '0x00009d70', 'pq_wptr': '0x00000000', 'doorbell': '0xe000600a', 'dequeue_req': '0x00000000'}]
+
+== consensus across dumps ==
+  kernels: {'7.0.0-31-generic'}
+  reported gtt size: {'51539607552'}
+  fault addresses: {'Faulty page starting at address: 0x0000000000000000'}
+  fault statuses: {'Protection fault status register: 0x0'}
+  SDMA0 status values: {'0x46deed57'}
+  MES instr ptrs: {'0x000074d4'}
+  L2 protection fault status: {'0x00000000'}
+  dumps with >=1 stalled ring: 9/9
+  dumps with active HQD VMIDs: 8/9

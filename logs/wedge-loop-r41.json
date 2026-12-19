@@ -1,0 +1,57 @@
+{
+  "results": [
+    [
+      "system/gpu-info",
+      "PASS",
+      "gttsize_cmdline=default; mem_info_gtt_total=31465189376; mem_info_vis_vram_total=4294967296; GPU[0]\t\t: Card Series: \t\tAMD Radeon 780M Graphics; GPU[0]\t\t: GFX Version: \t\tgfx1103; GPU[0]\t\t: VRAM Total Memory (B): 4294967296; rocminfo agents~0 gfx_targets=['gfx1103']; kernel=7.0.0-31-generic"
+    ],
+    [
+      "journal-resets",
+      "SKIP",
+      "in-container: host kernel journal not visible"
+    ],
+    [
+      "gpu-state",
+      "SKIP",
+      "in-container snapshot (host sysfs visible; journal/debugfs limited) debugfs: [Errno 2] No such file or directory: '/sys/kernel/debug/dri' | sudo ls /sys/kernel/debug/dri/<pci>/ ; sudo cat /sys/kernel/debug/dri/<pci>/amdgpu_fw_info; card1/mem_info_gtt_total=31465189376; card1/mem_info_gtt_used=47874048; card1/mem_info_vis_vram_total=4294967296; card1/mem_info_vis_vram_used=257003520; card1/power_state=D0; card1/gpu_busy_percent=53; card1/pp_dpm_sclk=0: 800Mhz *\n1: 1100Mhz \n2: 2700Mhz; card1/pp_dpm_mclk=0: 1000Mhz \n1: 2800Mhz *\n2: 2800Mhz *; card1/pp_dpm_fclk=0: 500Mhz \n1: 1400Mhz *\n2: 1960Mhz; card1/pp_cur_state=0; kfd={'0': {'simd_count': '0', 'gfx_target_version': '0', 'max_waves_per_simd': '0', 'lds_size_in_kb': '0', 'gds_size_in_kb': '0', 'num_gws': '0', 'vendor_id': '0', 'device_id': '0', 'wave_front_size': '0'}, '1': {'simd_count': '24', 'gfx_target_version': '110003', 'max_waves_pe"
+    ],
+    [
+      "vulkan-enumeration",
+      "SKIP",
+      "vulkaninfo not installed"
+    ],
+    [
+      "vulkan-compute",
+      "SKIP",
+      "glslangValidator/g++ missing (glslang=None g++=/usr/bin/g++); use --install-vulkan-deps in container"
+    ],
+    [
+      "hip-native",
+      "SKIP",
+      "compile failed (headers?):       |          ^~~~~~~~~~~~~~~~~~~ | 1 error generated when compiling for gfx1103. | failed to execute:/opt/rocm/lib/llvm/bin/clang++  --offload-arch=gfx1103 --driver-mode=g++ --hip-link  -O2 -std=c++17 -x hip /work/platform/hip_correctness_test.cpp -o \"/tmp/amd_gpu_tester_echec7r1/hip_correctness"
+    ],
+    [
+      "hip-mmap-gtt",
+      "PASS",
+      "5 checks passed"
+    ],
+    [
+      "rocm-torch-correctness",
+      "PASS",
+      "fp32-gemm err=0.00014; bf16-gemm err=0.36; conv2d err=2.7e-05; conv3d err=3.4e-05; sdpa-math err=3.6e-07; launch-churn-50 err=0"
+    ],
+    [
+      "stress-reset-delta",
+      "PASS",
+      "iters=20 kernel_fails=0 gpu_resets_during=unknown(in-container)"
+    ],
+    [
+      "generation-pattern",
+      "PASS",
+      "in-process 50 steps OK; kill phase skipped in-container (no host journal); gpu_resets_total=unknown(in-container); devcoredump_before=False devcoredump_after=False"
+    ]
+  ],
+  "pass": 5,
+  "fail": 0,
+  "skip": 5
+}
