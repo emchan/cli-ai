@@ -9,6 +9,9 @@ if [[ "${CLI_AI_NO_CONTAINER:-}" != "1" && "${CLI_AI_IN_CONTAINER:-}" != "1" && 
   [[ -n "${FRAMEPACK_FLASH_LONGSEQ:-}" ]] && container_env+=("FRAMEPACK_FLASH_LONGSEQ=$FRAMEPACK_FLASH_LONGSEQ")
   [[ -n "${FRAMEPACK_ATTENTION_CHUNKED:-}" ]] && container_env+=("FRAMEPACK_ATTENTION_CHUNKED=$FRAMEPACK_ATTENTION_CHUNKED")
   [[ -n "${FRAMEPACK_DYNAMIC_SWAP_CACHE:-}" ]] && container_env+=("FRAMEPACK_DYNAMIC_SWAP_CACHE=$FRAMEPACK_DYNAMIC_SWAP_CACHE")
+  [[ -n "${HIP_LAUNCH_BLOCKING:-}" ]] && container_env+=("HIP_LAUNCH_BLOCKING=$HIP_LAUNCH_BLOCKING")
+  [[ -n "${HSA_USERPTR_FOR_PAGED_MEM:-}" ]] && container_env+=("HSA_USERPTR_FOR_PAGED_MEM=$HSA_USERPTR_FOR_PAGED_MEM")
+  [[ -n "${AMD_SERIALIZE_KERNEL:-}" ]] && container_env+=("AMD_SERIALIZE_KERNEL=$AMD_SERIALIZE_KERNEL")
   exec ./cli-ai-podman.sh "${container_env[@]}" bash ./demo.sh "$@"
 fi
 
