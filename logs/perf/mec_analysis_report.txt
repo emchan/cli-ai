@@ -1,0 +1,45 @@
+=== gc_11_0_1_mec.bin: old(2026-05-19) vs fix(2026-10-09) ===
+size: 268160 -> 268160 (identical size)
+  image_size   0x00041780 -> 0x00041780
+  type         0x0000002c -> 0x0000002c
+  w2           0x00000001 -> 0x00000001
+  ip           0x0000000b -> 0x0000000b
+  ver          0x00000046 -> 0x00000046
+  payload      0x00041680 -> 0x00041680
+  hdr_extra    0x00000100 -> 0x00000100
+  cksum        0x6ebab615 -> 0x3bb3f909  <-- CHANGED
+  w8           0x00000023 -> 0x00000023
+  w9           0x000104c0 -> 0x000104c0
+
+genuinely-new content regions (>=512B, no48B match in old): 8
+  [  3600..  4464]    864B
+  [  5296..  6720]   1424B
+  [  8576..  9984]   1408B
+  [ 11568.. 43136]  31568B
+  [ 43696.. 50480]   6784B
+  [ 51136.. 53440]   2304B
+  [ 54480.. 74880]  20400B
+  [266976..268112]   1136B
+  total new-content bytes: 65888
+
+around w9 offset0x104c0=66752 (old vs new, first32B):
+  old: 0721008cbc063fc62600c0cf01003cc02600c0cf260040cf270040d8c2400080
+  new: 11c0cb7f0300f8521180bf7f0140027f01c0377f12c0e77f7f42008c0180377f
+
+structural listing of new region [3600..4464] (LE32 words, annotations):
+  000e10: 98c00002 d8400029 c40c0007 d9c00044
+  000e20: c4100034 95000009 d8400010 cd00000d
+  000e30: cd00000a dd00c000 c410005e 950034a2
+  000e40: d4400078 d840002f c4100033 9500000c
+  000e50: d8000010 cd00000c dd00c000 c410005e
+  000e60: 95003499 d4400078 c4100033 95000004
+  000e70: c410007d 99000002 80000312 d8000044
+  000e80: ccc00010 d800002f d800002b 90000000
+
+4KB pages byte-identical old->new: 45/65
+
+$PS1 sub-container @256 (16B per-build digest + magic):
+  old digest: e3a555e33263bd8da658dc249667700c  new: ec5fa776f6d7ed22e85eb970df21e31e  magic: b'$PS1'
+  fixed ID  : 00000000000000000000000000000000 == 00000000000000000000000000000000 True
+  footer(last256) old: 3e4b09678a1d758bd236f5f8a79f373c 
+                 new: a38a62d04bda01dc7ca8034075fde5ec

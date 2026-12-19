@@ -82,10 +82,16 @@ detect_gpu_tag() {
     # APU marketing names combine CPU+GPU ("AMD Ryzen 7 ... w/ Radeon
     # 780M Graphics") - the Ryzen filter below would discard them and
     # mislabel GPU runs as CPU. Check for the iGPU first.
-    if rocminfo 2>/dev/null | grep -q "780M"; then
+    # Capture rocminfo once: `rocminfo | grep -q` under `set -o pipefail`
+    # always fell through (grep -q's early exit SIGPIPEs rocminfo -> rc=141),
+    # and the awk fallback matched the CPU line (also contains "780M"),
+    # producing bogus "CPU" output tags during the2026-12-19 verification runs.
+    local out
+    out="$(rocminfo 2>/dev/null || true)"
+    if grep -q "gfx1103" <<<"$out"; then
       echo "AMD780M"; return
     fi
-    name="$(rocminfo 2>/dev/null | awk -F: '/Marketing Name/{gsub(/^[ \t]+|[ \t]+$/, "", $2); if ($2 != "" && $2 !~ /CPU|RyzenAI|NPU/i) {print $2; exit}}' | tr -d '\r' || true)"
+    name="$(printf '%s\n' "$out" | awk -F: '/Marketing Name/{gsub(/^[ \t]+|[ \t]+$/, "", $2); if ($2 != "" && $2 !~ /CPU|Ryzen|NPU/i) {print $2; exit}}' | tr -d '\r' || true)"
   fi
   case "$name" in
     *"780M"*) echo "AMD780M"; return ;;
