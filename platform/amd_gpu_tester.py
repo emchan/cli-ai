@@ -575,9 +575,12 @@ def section_generation_pattern():
     # Child-kill phase: spawn a subprocess looping the same workload,
     # SIGKILL it mid-flight (the suspected MES REMOVE_QUEUE trigger),
     # then probe kernel health in this process.
+    # Skipped in-container only because the host journal isn't visible;
+    # set AMD_GPU_TESTER_FORCE_KILL=1 to run it anyway (journal deltas
+    # become unknown; the host-side wedge_loop checks the journal).
     kill_info = ""
     resets_during_kill = None
-    if not _in_container():
+    if not _in_container() or os.environ.get("AMD_GPU_TESTER_FORCE_KILL") == "1":
         child_src = _gen_child_source()
         with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, dir="/tmp") as f:
             f.write(child_src)
@@ -635,8 +638,9 @@ def section_generation_pattern():
     detail_parts.append(kill_info)
     detail_parts.append(f"gpu_resets_total={delta if delta is not None else 'unknown(in-container)'}")
     failed = (not inproc_ok) or (resets_during_kill or 0) > 0 or (delta or 0) > 0
-    # post-kill health failure also counts (encoded in kill_info when in-process probe failed)
-    if "post-kill health=OK" not in kill_info and not _in_container():
+    # post-kill health failure also counts (encoded in kill_info when in-process
+    # probe failed) — apply in-container too when the kill phase was forced
+    if kill_info and "post-kill health=OK" not in kill_info:
         failed = True
     snap_after = gpu_state_snapshot()
     detail_parts.append(
