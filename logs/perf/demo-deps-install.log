@@ -1,0 +1,16 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /work/build-gfx1103/torch-venv/bin/python -m pip install --upgrade pip
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /work/build-gfx1103/torch-venv/bin/python -m pip install --upgrade pip
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+gradio 3.41.2 requires markupsafe~=2.0, but you have markupsafe 3.0.4 which is incompatible.
+gradio 3.41.2 requires numpy~=1.0, but you have numpy 2.5.5 which is incompatible.
+gradio 3.41.2 requires pandas<3.0,>=1.0, but you have pandas 3.1.2 which is incompatible.
+gradio 3.41.2 requires pillow<11.0,>=8.0, but you have pillow 13.0.0 which is incompatible.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /work/build-gfx1103/torch-venv/bin/python -m pip install --upgrade pip
+INSTALL_OK

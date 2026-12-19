@@ -1,0 +1,180 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+Installing requirements into current Python (FOOOCUS_NO_VENV=1) ...
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/rocm7.2
+Requirement already satisfied: torch in ./build-gfx1103/torch-venv/lib/python3.14/site-packages (from -r /work/packages/fooocus/requirements_rocm.txt (line 1)) (2.14.1a0+git5c48869)
+Collecting torchvision (from -r /work/packages/fooocus/requirements_rocm.txt (line 2))
+  Downloading torchvision-0.29.2-py3-none-manylinux_2_28_x86_64.whl.metadata (5.7 kB)
+Collecting gradio==3.41.2 (from -r /work/packages/fooocus/requirements_rocm.txt (line 3))
+  Downloading gradio-3.41.2-py3-none-any.whl.metadata (17 kB)
+Collecting gradio-client==0.5.0 (from -r /work/packages/fooocus/requirements_rocm.txt (line 4))
+  Downloading gradio_client-0.5.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting fastapi (from -r /work/packages/fooocus/requirements_rocm.txt (line 5))
+  Downloading fastapi-0.168.3-py3-none-any.whl.metadata (27 kB)
+Collecting starlette (from -r /work/packages/fooocus/requirements_rocm.txt (line 6))
+  Downloading starlette-1.11.1-py3-none-any.whl.metadata (6.8 kB)
+Requirement already satisfied: pydantic in /opt/miniforge3/lib/python3.14/site-packages (from -r /work/packages/fooocus/requirements_rocm.txt (line 7)) (2.14.3)
+Collecting websockets (from -r /work/packages/fooocus/requirements_rocm.txt (line 8))
+  Downloading websockets-17.4-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+Collecting ffmpeg-python (from -r /work/packages/fooocus/requirements_rocm.txt (line 9))
+  Downloading ffmpeg_python-0.2.0-py3-none-any.whl.metadata (1.7 kB)
+Collecting supervision (from -r /work/packages/fooocus/requirements_rocm.txt (line 10))
+  Downloading supervision-0.34.1-py3-none-any.whl.metadata (18 kB)
+Collecting rembg (from -r /work/packages/fooocus/requirements_rocm.txt (line 11))
+  Downloading rembg-2.0.94-py3-none-any.whl.metadata (31 kB)
+Collecting onnxruntime (from -r /work/packages/fooocus/requirements_rocm.txt (line 12))
+  Downloading onnxruntime-1.32.0-cp314-cp314-manylinux_2_28_x86_64.whl.metadata (5.8 kB)
+Collecting opencv-python-headless (from -r /work/packages/fooocus/requirements_rocm.txt (line 13))
+  Downloading opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting ffmpy (from -r /work/packages/fooocus/requirements_rocm.txt (line 14))
+  Downloading ffmpy-1.0.0-py3-none-any.whl.metadata (3.0 kB)
+Collecting pydub (from -r /work/packages/fooocus/requirements_rocm.txt (line 15))
+  Downloading pydub-0.25.1-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting semantic-version (from -r /work/packages/fooocus/requirements_rocm.txt (line 16))
+  Downloading semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+Collecting orjson (from -r /work/packages/fooocus/requirements_rocm.txt (line 17))
+  Downloading orjson-3.13.0-cp314-cp314-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (42 kB)
+Collecting importlib-resources (from -r /work/packages/fooocus/requirements_rocm.txt (line 18))
+  Downloading importlib_resources-7.1.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting numpy==1.26.4 (from -r /work/packages/fooocus/requirements_rocm.txt (line 19))
+  Downloading numpy-1.26.4.tar.gz (15.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.8/15.8 MB 5.1 MB/s  0:00:03
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting einops==0.8.0 (from -r /work/packages/fooocus/requirements_rocm.txt (line 20))
+  Downloading einops-0.8.0-py3-none-any.whl.metadata (12 kB)
+Collecting psutil==6.0.0 (from -r /work/packages/fooocus/requirements_rocm.txt (line 21))
+  Downloading psutil-6.0.0-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (21 kB)
+Collecting safetensors==0.4.3 (from -r /work/packages/fooocus/requirements_rocm.txt (line 22))
+  Downloading safetensors-0.4.3.tar.gz (69 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting transformers==4.42.4 (from -r /work/packages/fooocus/requirements_rocm.txt (line 23))
+  Downloading transformers-4.42.4-py3-none-any.whl.metadata (43 kB)
+Collecting torchsde==0.2.6 (from -r /work/packages/fooocus/requirements_rocm.txt (line 24))
+  Downloading torchsde-0.2.6-py3-none-any.whl.metadata (5.3 kB)
+Collecting groundingdino-py==0.4.0 (from -r /work/packages/fooocus/requirements_rocm.txt (line 25))
+  Downloading groundingdino-py-0.4.0.tar.gz (82 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting segment_anything==1.0 (from -r /work/packages/fooocus/requirements_rocm.txt (line 26))
+  Downloading segment_anything-1.0-py3-none-any.whl.metadata (487 bytes)
+Collecting accelerate==0.32.1 (from -r /work/packages/fooocus/requirements_rocm.txt (line 27))
+  Downloading accelerate-0.32.1-py3-none-any.whl.metadata (18 kB)
+Collecting pyyaml==6.0.1 (from -r /work/packages/fooocus/requirements_rocm.txt (line 28))
+  Downloading PyYAML-6.0.1.tar.gz (125 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pillow==10.4.0 (from -r /work/packages/fooocus/requirements_rocm.txt (line 29))
+  Downloading pillow-10.4.0.tar.gz (46.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.6/46.6 MB 5.6 MB/s  0:00:08
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting scipy==1.14.0 (from -r /work/packages/fooocus/requirements_rocm.txt (line 30))
+  Downloading scipy-1.14.0.tar.gz (58.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 58.6/58.6 MB 4.3 MB/s  0:00:13
+  Installing build dependencies: started
+  Installing build dependencies: still running...
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Preparing metadata (pyproject.toml) did not run successfully.
+  │ exit code: 1
+  ╰─> [45 lines of output]
+      + meson setup /tmp/pip-install-_li3fx9d/scipy_80bcdebe759c4dac8c3f58e05bfed6ba /tmp/pip-install-_li3fx9d/scipy_80bcdebe759c4dac8c3f58e05bfed6ba/.mesonpy-7mr0roxo -Dbuildtype=release -Db_ndebug=if-release -Db_vscrt=md --native-file=/tmp/pip-install-_li3fx9d/scipy_80bcdebe759c4dac8c3f58e05bfed6ba/.mesonpy-7mr0roxo/meson-python-native-file.ini
+      The Meson build system
+      Version: 1.12.1
+      Source dir: /tmp/pip-install-_li3fx9d/scipy_80bcdebe759c4dac8c3f58e05bfed6ba
+      Build dir: /tmp/pip-install-_li3fx9d/scipy_80bcdebe759c4dac8c3f58e05bfed6ba/.mesonpy-7mr0roxo
+      Build type: native build
+      Project name: scipy
+      Project version: 1.14.0
+      C compiler for the host machine: cc (gcc 13.3.0 "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0")
+      C linker for the host machine: cc ld.bfd 2.42
+      C++ compiler for the host machine: c++ (gcc 13.3.0 "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0")
+      C++ linker for the host machine: c++ ld.bfd 2.42
+      Cython compiler for the host machine: cython (cython 3.0.12)
+      Host machine cpu family: x86_64
+      Host machine cpu: x86_64
+      Program python found: YES (/work/build-gfx1103/torch-venv/bin/python)
+      Found pkg-config: YES (/usr/bin/pkg-config) 1.8.1
+      Run-time dependency python found: YES 3.14
+      Program cython found: YES (/tmp/pip-build-env-3cwpmsqz/overlay/bin/cython)
+      Compiler for C supports arguments -Wno-unused-but-set-variable: YES
+      Compiler for C supports arguments -Wno-unused-function: YES
+      Compiler for C supports arguments -Wno-conversion: YES
+      Compiler for C supports arguments -Wno-misleading-indentation: YES
+      Library m found: YES
+      Fortran compiler for the host machine: gfortran (gcc 13.3.0 "GNU Fortran (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0")
+      Fortran linker for the host machine: gfortran ld.bfd 2.42
+      Compiler for Fortran supports arguments -Wno-conversion: YES
+      Checking if "-Wl,--version-script" links: YES
+      Program tools/generate_f2pymod.py found: YES (/work/build-gfx1103/torch-venv/bin/python /tmp/pip-install-_li3fx9d/scipy_80bcdebe759c4dac8c3f58e05bfed6ba/tools/generate_f2pymod.py)
+      Program scipy/_build_utils/tempita.py found: YES (/work/build-gfx1103/torch-venv/bin/python /tmp/pip-install-_li3fx9d/scipy_80bcdebe759c4dac8c3f58e05bfed6ba/scipy/_build_utils/tempita.py)
+      Program pythran found: YES 0.16.1 0.16.1 (/tmp/pip-build-env-3cwpmsqz/overlay/bin/pythran)
+      Found CMake: /usr/bin/cmake (3.28.3)
+      Run-time dependency xsimd found: NO  (tried pkg-config and cmake)
+      Run-time dependency threads found: YES
+      Library npymath found: YES
+      pybind11-config found: YES (/tmp/pip-build-env-3cwpmsqz/overlay/bin/pybind11-config) 2.12.1
+      Run-time dependency pybind11 found: YES 2.12.1
+      Program f2py found: YES (/tmp/pip-build-env-3cwpmsqz/overlay/bin/f2py)
+      Run-time dependency scipy-openblas found: NO  (tried pkg-config)
+      Run-time dependency openblas found: NO  (tried pkg-config and cmake)
+      Run-time dependency openblas found: NO  (tried pkg-config and cmake)
+      
+      ../scipy/meson.build:216:9: ERROR: Dependency "OpenBLAS" not found (tried pkg-config and cmake)
+      
+      A full log can be found at /tmp/pip-install-_li3fx9d/scipy_80bcdebe759c4dac8c3f58e05bfed6ba/.mesonpy-7mr0roxo/meson-logs/meson-log.txt
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /work/build-gfx1103/torch-venv/bin/python -m pip install --upgrade pip
+error: metadata-generation-failed
+
+× Encountered error while generating package metadata.
+╰─> scipy
+
+note: This is an issue with the package mentioned above, not pip.
+hint: See above for details.
+Warning: could not auto-install requirements in current env: Command '['/work/build-gfx1103/torch-venv/bin/python', '-m', 'pip', 'install', '-r', '/work/packages/fooocus/requirements_rocm.txt', '--extra-index-url', 'https://download.pytorch.org/whl/rocm7.2']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/work/packages/fooocus/fooocus-cli.py", line 563, in <module>
+    import gradio as gr
+ModuleNotFoundError: No module named 'gradio'
+
+real	3m36.833s
+user	0m0.985s
+sys	0m0.601s
+DEMO_EXIT=1

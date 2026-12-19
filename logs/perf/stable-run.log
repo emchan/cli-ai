@@ -1,0 +1,22 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+No module named 'flash_attn'
+flash_attn not installed, disabling Flash Attention
+No module named 'flash_attn'
+flash_attn varlen/bert_padding not available, disabling varlen attention
+W1219 07:22:07.222000 750 torch/utils/flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+Stable Audio attention: auto (FlashAttention unavailable)
+Loading model 'small-music'…
+/work/build-gfx1103/src/pytorch/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+Generating…
+/work/stable-audio-depsgpu/transformers/integrations/sdpa_attention.py:96: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /work/build-gfx1103/src/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:498.)
+  attn_output = torch.nn.functional.scaled_dot_product_attention(
+  0%|          | 0/8 [00:00<?, ?it/s]/work/packages/stable-audio-3/stable_audio_3/models/transformer.py:699: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /work/build-gfx1103/src/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:438.)
+  out = F.scaled_dot_product_attention(q, k, v, is_causal=causal if causal is not None else False)
+ 12%|█▎        | 1/8 [00:02<00:15,  2.18s/it] 75%|███████▌  | 6/8 [00:02<00:00,  3.44it/s]100%|██████████| 8/8 [00:02<00:00,  3.19it/s]
+Saved: /work/stable-podman-gpu.wav
+
+real	13m15.579s
+user	0m1.722s
+sys	0m1.330s
+STABLE_EXIT=0

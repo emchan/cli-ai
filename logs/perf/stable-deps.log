@@ -1,0 +1,5 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /work/build-gfx1103/torch-venv/bin/python -m pip install --upgrade pip
+STABLE_DEPS_OK

@@ -1,0 +1,33 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+Obtaining file:///work/build-gfx1103/src/vision
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: numpy in ./build-gfx1103/torch-venv/lib/python3.14/site-packages (from torchvision==0.29.2+f122815) (2.5.5)
+Requirement already satisfied: torch>=2.14.0 in ./build-gfx1103/torch-venv/lib/python3.14/site-packages (from torchvision==0.29.2+f122815) (2.14.1a0+git5c48869)
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.29.2+f122815)
+  Downloading pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Requirement already satisfied: filelock in ./build-gfx1103/torch-venv/lib/python3.14/site-packages (from torch>=2.14.0->torchvision==0.29.2+f122815) (4.6.1)
+Requirement already satisfied: typing-extensions>=4.10.0 in /opt/miniforge3/lib/python3.14/site-packages (from torch>=2.14.0->torchvision==0.29.2+f122815) (4.16.0)
+Requirement already satisfied: setuptools>=77.0.3 in ./build-gfx1103/torch-venv/lib/python3.14/site-packages (from torch>=2.14.0->torchvision==0.29.2+f122815) (81.0.0)
+Requirement already satisfied: sympy>=1.13.3 in ./build-gfx1103/torch-venv/lib/python3.14/site-packages (from torch>=2.14.0->torchvision==0.29.2+f122815) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in ./build-gfx1103/torch-venv/lib/python3.14/site-packages (from torch>=2.14.0->torchvision==0.29.2+f122815) (3.7)
+Requirement already satisfied: jinja2 in /opt/miniforge3/lib/python3.14/site-packages (from torch>=2.14.0->torchvision==0.29.2+f122815) (3.1.6)
+Requirement already satisfied: fsspec>=0.8.5 in ./build-gfx1103/torch-venv/lib/python3.14/site-packages (from torch>=2.14.0->torchvision==0.29.2+f122815) (2026.9.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./build-gfx1103/torch-venv/lib/python3.14/site-packages (from sympy>=1.13.3->torch>=2.14.0->torchvision==0.29.2+f122815) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/miniforge3/lib/python3.14/site-packages (from jinja2->torch>=2.14.0->torchvision==0.29.2+f122815) (3.0.4)
+Downloading pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 4.9 MB/s  0:00:01
+Building wheels for collected packages: torchvision
+  Building editable for torchvision (pyproject.toml): started
+  Building editable for torchvision (pyproject.toml): finished with status 'done'
+  Created wheel for torchvision: filename=torchvision-0.29.2+f122815-0.editable-py3-none-linux_x86_64.whl size=5924 sha256=9aac25c9042cc8829b3e1909a16ed415e7d78bef2a981d1b683fce38281594d3
+  Stored in directory: /tmp/pip-ephem-wheel-cache-2feu02d3/wheels/e8/01/95/483a6665c3f82705d7147b147a3e5a9777f656872ef3141c3f
+Successfully built torchvision
+Installing collected packages: pillow, torchvision
+
+Successfully installed pillow-13.0.0 torchvision-0.29.2+f122815
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /work/build-gfx1103/torch-venv/bin/python -m pip install --upgrade pip

@@ -1,0 +1,262 @@
+Dec 18 22:41:02 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:47608 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:41:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:47608 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:41:12 beelink podman[339022]: 2026-12-18 22:41:12.888350463 -0800 PST m=+0.039856715 container exec b2fe15954c589ccf3bdca1ddbc9ba5e0a138a07f77a45328de3b77156934540d (image=docker.io/rocm/dev-ubuntu-24.04:7.2, name=cli-ai, maintainer=dl.mlsedevops@amd.com, org.opencontainers.image.ref.name=ubuntu, org.opencontainers.image.version=24.04)
+Dec 18 22:41:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42016 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:41:42 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 18 22:41:47 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42016 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:41:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42016 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:42:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:53304 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:42:32 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:53304 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:42:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:53304 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:43:02 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:43:02 beelink kernel: amdgpu 0000:64:00.0: failed to remove hardware queue from MES, doorbell=0x1002
+Dec 18 22:43:02 beelink kernel: amdgpu 0000:64:00.0: MES might be in unrecoverable state, issue a GPU reset
+Dec 18 22:43:02 beelink kernel: amdgpu 0000:64:00.0: Failed to evict queue 1
+Dec 18 22:43:02 beelink kernel: amdgpu 0000:64:00.0: Failed to evict process queues
+Dec 18 22:43:02 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  3
+Dec 18 22:43:02 beelink kernel: amdgpu 0000:64:00.0: remove_all_kfd_queues_mes: Failed to remove queue 0 for dev 63921
+Dec 18 22:43:02 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 18 22:43:02 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 18 22:43:02 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 18 22:43:04 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:43:04 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 18 22:43:05 beelink podman[339022]: 2026-12-18 22:43:05.084393335 -0800 PST m=+112.235899557 container exec_died b2fe15954c589ccf3bdca1ddbc9ba5e0a138a07f77a45328de3b77156934540d (image=docker.io/rocm/dev-ubuntu-24.04:7.2, name=cli-ai, maintainer=dl.mlsedevops@amd.com, org.opencontainers.image.ref.name=ubuntu, org.opencontainers.image.version=24.04)
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: MODE2 reset
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: SMU is resuming...
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: SMU is resumed successfully!
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: [drm] DMUB hardware initialized: version=0x08005700
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: GPU reset(2) succeeded!
+Dec 18 22:43:06 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 18 22:43:06 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 18 22:43:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:49054 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:43:17 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:49054 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:43:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:49054 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:43:49 beelink systemd[1]: Starting apt-daily.service - Daily apt download activities...
+Dec 18 22:43:49 beelink systemd[1]: apt-daily.service: Deactivated successfully.
+Dec 18 22:43:49 beelink systemd[1]: Finished apt-daily.service - Daily apt download activities.
+Dec 18 22:43:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:43168 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:44:02 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:43168 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:44:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:43168 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:44:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42282 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=30s
+Dec 18 22:44:47 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42282 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=35s
+Dec 18 22:44:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42282 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:45:01 beelink CRON[344239]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 18 22:45:01 beelink CRON[344240]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Dec 18 22:45:01 beelink CRON[344239]: pam_unix(cron:session): session closed for user root
+Dec 18 22:45:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:34116 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:45:32 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:34116 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:45:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:34116 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:46:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:37674 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:46:17 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:37674 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:46:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:37674 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:46:52 beelink podman[346775]: 2026-12-18 22:46:52.510677777 -0800 PST m=+0.048488420 container exec b2fe15954c589ccf3bdca1ddbc9ba5e0a138a07f77a45328de3b77156934540d (image=docker.io/rocm/dev-ubuntu-24.04:7.2, name=cli-ai, maintainer=dl.mlsedevops@amd.com, org.opencontainers.image.ref.name=ubuntu, org.opencontainers.image.version=24.04)
+Dec 18 22:46:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:47822 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:47:02 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:47822 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:47:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:47822 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:47:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:48332 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:47:47 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:48332 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:47:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:48332 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:48:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:58152 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:48:32 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:58152 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=34s
+Dec 18 22:48:34 beelink tailscaled[1459]: netcheck: DetectCaptivePortal(found=false)
+Dec 18 22:48:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:58152 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:49:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:60592 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:49:17 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:60592 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:49:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:60592 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:49:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:34572 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:50:01 beelink systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+Dec 18 22:50:01 beelink systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 18 22:50:01 beelink systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+Dec 18 22:50:02 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:34572 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:50:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:34572 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:50:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:38678 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:50:44 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:50:44 beelink kernel: amdgpu 0000:64:00.0: failed to remove hardware queue from MES, doorbell=0x1002
+Dec 18 22:50:44 beelink kernel: amdgpu 0000:64:00.0: MES might be in unrecoverable state, issue a GPU reset
+Dec 18 22:50:44 beelink kernel: amdgpu 0000:64:00.0: Failed to evict queue 1
+Dec 18 22:50:44 beelink kernel: amdgpu 0000:64:00.0: Failed to evict process queues
+Dec 18 22:50:44 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  3
+Dec 18 22:50:44 beelink kernel: amdgpu 0000:64:00.0: remove_all_kfd_queues_mes: Failed to remove queue 0 for dev 63921
+Dec 18 22:50:44 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 18 22:50:44 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 18 22:50:46 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:50:46 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 18 22:50:47 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:38678 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=34s
+Dec 18 22:50:48 beelink podman[346775]: 2026-12-18 22:50:48.355507152 -0800 PST m=+235.893317805 container exec_died b2fe15954c589ccf3bdca1ddbc9ba5e0a138a07f77a45328de3b77156934540d (image=docker.io/rocm/dev-ubuntu-24.04:7.2, name=cli-ai, maintainer=dl.mlsedevops@amd.com, org.opencontainers.image.ref.name=ubuntu, org.opencontainers.image.version=24.04)
+Dec 18 22:50:48 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:50:48 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 18 22:50:48 beelink kernel: amdgpu 0000:64:00.0: MODE2 reset
+Dec 18 22:50:48 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+Dec 18 22:50:48 beelink kernel: amdgpu 0000:64:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+Dec 18 22:50:48 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 18 22:50:48 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 18 22:50:48 beelink kernel: amdgpu 0000:64:00.0: SMU is resuming...
+Dec 18 22:50:48 beelink kernel: amdgpu 0000:64:00.0: SMU is resumed successfully!
+Dec 18 22:50:48 beelink kernel: amdgpu 0000:64:00.0: [drm] DMUB hardware initialized: version=0x08005700
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: GPU reset(3) succeeded!
+Dec 18 22:50:49 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 18 22:50:49 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 18 22:50:49 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 18 22:50:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:38678 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:51:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:35448 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:51:32 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:35448 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:51:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:35448 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:52:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:33084 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:52:17 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:33084 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:52:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:33084 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:52:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:60126 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:53:02 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:60126 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:53:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:60126 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:53:17 beelink podman[355391]: 2026-12-18 22:53:17.084254079 -0800 PST m=+0.041894193 container exec b2fe15954c589ccf3bdca1ddbc9ba5e0a138a07f77a45328de3b77156934540d (image=docker.io/rocm/dev-ubuntu-24.04:7.2, name=cli-ai, org.opencontainers.image.ref.name=ubuntu, org.opencontainers.image.version=24.04, maintainer=dl.mlsedevops@amd.com)
+Dec 18 22:53:41 beelink tailscaled[1459]: netcheck: DetectCaptivePortal(found=false)
+Dec 18 22:53:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42624 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:53:42 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 18 22:53:47 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42624 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:53:49 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 18 22:53:51 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+Dec 18 22:53:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42624 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:53:55 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+Dec 18 22:54:01 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+Dec 18 22:54:05 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 18 22:54:11 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:54:11 beelink kernel: amdgpu 0000:64:00.0: failed to remove hardware queue from MES, doorbell=0x1002
+Dec 18 22:54:11 beelink kernel: amdgpu 0000:64:00.0: MES might be in unrecoverable state, issue a GPU reset
+Dec 18 22:54:11 beelink kernel: amdgpu 0000:64:00.0: Failed to evict queue 1
+Dec 18 22:54:11 beelink kernel: amdgpu 0000:64:00.0: Failed to evict process queues
+Dec 18 22:54:11 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  3
+Dec 18 22:54:11 beelink kernel: amdgpu 0000:64:00.0: remove_all_kfd_queues_mes: Failed to remove queue 0 for dev 63921
+Dec 18 22:54:11 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 18 22:54:11 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 18 22:54:13 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:54:13 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 18 22:54:13 beelink podman[355391]: 2026-12-18 22:54:13.823143971 -0800 PST m=+56.780784065 container exec_died b2fe15954c589ccf3bdca1ddbc9ba5e0a138a07f77a45328de3b77156934540d (image=docker.io/rocm/dev-ubuntu-24.04:7.2, name=cli-ai, maintainer=dl.mlsedevops@amd.com, org.opencontainers.image.ref.name=ubuntu, org.opencontainers.image.version=24.04)
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: MODE2 reset
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: SMU is resuming...
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: SMU is resumed successfully!
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: [drm] DMUB hardware initialized: version=0x08005700
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: GPU reset(4) succeeded!
+Dec 18 22:54:15 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 18 22:54:15 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 18 22:54:15 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 18 22:54:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44218 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:54:32 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44218 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:54:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44218 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:54:52 beelink tailscaled[1459]: netcheck: netcheck: UDP is blocked, trying HTTPS
+Dec 18 22:54:52 beelink tailscaled[1459]: netcheck: UDP is blocked, trying ICMP
+Dec 18 22:54:54 beelink tailscaled[1459]: control: NetInfo: NetInfo{varies= ipv6=false ipv6os=true udp=false icmpv4=false derp=#10 portmap= link="" firewallmode="ipt-default"}
+Dec 18 22:55:01 beelink CRON[357897]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 18 22:55:01 beelink CRON[357898]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Dec 18 22:55:01 beelink CRON[357897]: pam_unix(cron:session): session closed for user root
+Dec 18 22:55:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:40384 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:55:17 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:40384 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:55:20 beelink tailscaled[1459]: netcheck: netcheck: UDP is blocked, trying HTTPS
+Dec 18 22:55:20 beelink tailscaled[1459]: netcheck: UDP is blocked, trying ICMP
+Dec 18 22:55:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:40384 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:55:39 beelink tailscaled[1459]: logtail: upload: log upload of 744 bytes compressed failed: Post "https://log.tailscale.com/c/tailnode.log.tailscale.io/b80943daf8fb6bb006d81dc063a7dc59c337c722b78953a9e54e6f6202cea041": context deadline exceeded
+Dec 18 22:55:50 beelink tailscaled[1459]: netcheck: netcheck: UDP is blocked, trying HTTPS
+Dec 18 22:55:50 beelink tailscaled[1459]: netcheck: UDP is blocked, trying ICMP
+Dec 18 22:55:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:34102 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:55:59 beelink tailscaled[1459]: control: map response long-poll timed out!
+Dec 18 22:55:59 beelink tailscaled[1459]: Received error: PollNetMap: context canceled
+Dec 18 22:56:02 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:34102 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:56:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:34102 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:56:19 beelink tailscaled[1459]: netcheck: netcheck: UDP is blocked, trying HTTPS
+Dec 18 22:56:19 beelink tailscaled[1459]: netcheck: UDP is blocked, trying ICMP
+Dec 18 22:56:23 beelink tailscaled[1459]: magicsock: [0x2a78c53358c0] derp.Recv(derp-10): derp.Recv: read tcp4 192.168.8.158:51610->192.73.240.132:443: i/o timeout
+Dec 18 22:56:23 beelink tailscaled[1459]: derphttp.Client.Recv: connecting to derp-10 (sea)
+Dec 18 22:56:26 beelink tailscaled[1459]: netcheck: netcheck: UDP is blocked, trying HTTPS
+Dec 18 22:56:26 beelink tailscaled[1459]: netcheck: UDP is blocked, trying ICMP
+Dec 18 22:56:27 beelink tailscaled[1459]: magicsock: [0x2a78c53358c0] derp.Recv(derp-10): derphttp.Client.Recv connect to region 10 (sea): context deadline exceeded
+Dec 18 22:56:27 beelink tailscaled[1459]: derphttp.Client.Recv: connecting to derp-10 (sea)
+Dec 18 22:56:31 beelink tailscaled[1459]: netcheck: netcheck: UDP is blocked, trying HTTPS
+Dec 18 22:56:31 beelink tailscaled[1459]: netcheck: UDP is blocked, trying ICMP
+Dec 18 22:56:32 beelink tailscaled[1459]: magicsock: [0x2a78c53358c0] derp.Recv(derp-10): derphttp.Client.Recv connect to region 10 (sea): context deadline exceeded
+Dec 18 22:56:32 beelink tailscaled[1459]: derphttp.Client.Recv: connecting to derp-10 (sea)
+Dec 18 22:56:36 beelink tailscaled[1459]: netcheck: netcheck: UDP is blocked, trying HTTPS
+Dec 18 22:56:36 beelink tailscaled[1459]: netcheck: UDP is blocked, trying ICMP
+Dec 18 22:56:37 beelink tailscaled[1459]: magicsock: [0x2a78c53358c0] derp.Recv(derp-10): derphttp.Client.Recv connect to region 10 (sea): context deadline exceeded
+Dec 18 22:56:37 beelink tailscaled[1459]: derphttp.Client.Recv: connecting to derp-10 (sea)
+Dec 18 22:56:38 beelink tailscaled[1459]: control: NetInfo: NetInfo{varies=false ipv6=false ipv6os=true udp=true icmpv4=false derp=#10 portmap= link="" firewallmode="ipt-default"}
+Dec 18 22:56:38 beelink tailscaled[1459]: magicsock: derp-10 connected; connGen=2
+Dec 18 22:56:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:51372 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:56:43 beelink tailscaled[1459]: logtail: upload succeeded after 1 failures and 1m4s
+Dec 18 22:56:47 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:51372 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:56:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:51372 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:56:54 beelink tailscaled[1459]: control: map response long-poll timed out!
+Dec 18 22:56:54 beelink tailscaled[1459]: control: lite map update error after 2m0.004s: Post "https://controlplane.tailscale.com/machine/map": context canceled
+Dec 18 22:57:25 beelink tailscaled[1459]: control: lite map update error after 30.698s: Post "https://controlplane.tailscale.com/machine/map": read tcp 192.168.8.158:33618->192.200.0.113:443: read: connection reset by peer
+Dec 18 22:57:25 beelink tailscaled[1459]: Received error: PollNetMap: Post "https://controlplane.tailscale.com/machine/map": read tcp 192.168.8.158:33618->192.200.0.113:443: read: connection reset by peer
+Dec 18 22:57:25 beelink tailscaled[1459]: control: controlhttp: forcing port 443 dial due to recent noise dial
+Dec 18 22:57:26 beelink tailscaled[1459]: control: netmap: got new dial plan from control
+Dec 18 22:57:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:52534 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:57:32 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:52534 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:57:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:52534 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:58:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:43858 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:58:17 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:43858 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:58:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:43858 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:58:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:47042 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:59:02 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:47042 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:59:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:47042 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:59:23 beelink sudo[363477]: opencode : PWD=/home/opencode/Documents/Default Project ; USER=root ; COMMAND=/usr/bin/cat /etc/default/grub
+Dec 18 22:59:23 beelink sudo[363477]: pam_unix(sudo:session): session opened for user root(uid=0) by opencode(uid=1000)
+Dec 18 22:59:23 beelink sudo[363477]: pam_unix(sudo:session): session closed for user root
+Dec 18 22:59:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:45528 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:59:47 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:45528 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:59:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:45528 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 23:00:01 beelink systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+Dec 18 23:00:01 beelink systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 18 23:00:01 beelink systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+Dec 18 23:00:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:58022 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 23:00:32 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:58022 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 23:00:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:58022 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s

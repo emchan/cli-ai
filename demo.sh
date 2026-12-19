@@ -6,6 +6,9 @@ if [[ "${CLI_AI_NO_CONTAINER:-}" != "1" && "${CLI_AI_IN_CONTAINER:-}" != "1" && 
   container_env=(env CLI_AI_IN_CONTAINER=1)
   [[ -n "${CLI_AI_BACKEND:-}" ]] && container_env+=("CLI_AI_BACKEND=$CLI_AI_BACKEND")
   [[ -n "${FRAMEPACK_PRESERVATION:-}" ]] && container_env+=("FRAMEPACK_PRESERVATION=$FRAMEPACK_PRESERVATION")
+  [[ -n "${FRAMEPACK_FLASH_LONGSEQ:-}" ]] && container_env+=("FRAMEPACK_FLASH_LONGSEQ=$FRAMEPACK_FLASH_LONGSEQ")
+  [[ -n "${FRAMEPACK_ATTENTION_CHUNKED:-}" ]] && container_env+=("FRAMEPACK_ATTENTION_CHUNKED=$FRAMEPACK_ATTENTION_CHUNKED")
+  [[ -n "${FRAMEPACK_DYNAMIC_SWAP_CACHE:-}" ]] && container_env+=("FRAMEPACK_DYNAMIC_SWAP_CACHE=$FRAMEPACK_DYNAMIC_SWAP_CACHE")
   exec ./cli-ai-podman.sh "${container_env[@]}" bash ./demo.sh "$@"
 fi
 

@@ -1,0 +1,181 @@
+Dec 18 22:15:01 beelink CRON[305309]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 18 22:15:01 beelink CRON[305310]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Dec 18 22:15:01 beelink CRON[305309]: pam_unix(cron:session): session closed for user root
+Dec 18 22:15:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:50106 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:15:31 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:50106 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:15:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:50106 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:16:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:41538 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:16:16 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:41538 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:16:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:41538 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:16:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42172 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:17:01 beelink CRON[307834]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 18 22:17:01 beelink CRON[307835]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Dec 18 22:17:01 beelink CRON[307834]: pam_unix(cron:session): session closed for user root
+Dec 18 22:17:01 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42172 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:17:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42172 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:17:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:52264 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:17:46 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:52264 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=34s
+Dec 18 22:17:52 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:52264 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:18:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:49036 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:18:31 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:49036 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:18:37 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:49036 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:19:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:56480 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:19:16 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:56480 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:19:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:56480 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:19:55 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 18 22:19:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42688 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:20:01 beelink systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+Dec 18 22:20:01 beelink systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 18 22:20:01 beelink systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+Dec 18 22:20:01 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42688 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:20:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:42688 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:20:22 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 18 22:20:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:35418 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:20:43 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:20:43 beelink kernel: amdgpu 0000:64:00.0: failed to remove hardware queue from MES, doorbell=0x1002
+Dec 18 22:20:43 beelink kernel: amdgpu 0000:64:00.0: MES might be in unrecoverable state, issue a GPU reset
+Dec 18 22:20:43 beelink kernel: amdgpu 0000:64:00.0: Failed to evict queue 1
+Dec 18 22:20:43 beelink kernel: amdgpu 0000:64:00.0: Failed to evict process queues
+Dec 18 22:20:43 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  3
+Dec 18 22:20:43 beelink kernel: amdgpu 0000:64:00.0: remove_all_kfd_queues_mes: Failed to remove queue 0 for dev 63921
+Dec 18 22:20:43 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 18 22:20:43 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 18 22:20:45 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:20:45 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 18 22:20:46 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:35418 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:20:47 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:20:47 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 18 22:20:48 beelink podman[312815]: 2026-12-18 22:20:48.713809181 -0800 PST m=+0.042835932 container exec_died b2fe15954c589ccf3bdca1ddbc9ba5e0a138a07f77a45328de3b77156934540d (image=docker.io/rocm/dev-ubuntu-24.04:7.2, name=cli-ai, org.opencontainers.image.version=24.04, maintainer=dl.mlsedevops@amd.com, org.opencontainers.image.ref.name=ubuntu)
+Dec 18 22:20:48 beelink podman[45559]: 2026-12-18 22:20:48.719541205 -0800 PST m=+12540.978392697 container exec_died b2fe15954c589ccf3bdca1ddbc9ba5e0a138a07f77a45328de3b77156934540d (image=docker.io/rocm/dev-ubuntu-24.04:7.2, name=cli-ai, maintainer=dl.mlsedevops@amd.com, org.opencontainers.image.ref.name=ubuntu, org.opencontainers.image.version=24.04)
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 18 22:20:49 beelink kernel: [drm:gfx_v11_0_cp_gfx_enable.isra.0 [amdgpu]] *ERROR* failed to halt cp gfx
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: MODE2 reset
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: SMU is resuming...
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: SMU is resumed successfully!
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: [drm] DMUB hardware initialized: version=0x08005700
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: GPU reset(1) succeeded!
+Dec 18 22:20:49 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 18 22:20:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:35418 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:21:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:33044 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:21:31 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:33044 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:21:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:33044 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:22:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44654 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:22:16 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44654 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:22:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44654 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:22:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:58010 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:23:01 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:58010 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:23:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:58010 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:23:39 beelink systemd[1]: Starting fwupd-refresh.service - Refresh fwupd metadata and update motd...
+Dec 18 22:23:39 beelink systemd[1]: fwupd-refresh.service: Deactivated successfully.
+Dec 18 22:23:39 beelink systemd[1]: Finished fwupd-refresh.service - Refresh fwupd metadata and update motd.
+Dec 18 22:23:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:54774 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:23:46 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:54774 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=34s
+Dec 18 22:23:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:54774 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:24:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44312 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:24:31 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44312 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:24:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44312 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:24:48 beelink wpa_supplicant[1169]: wlp2s0: CTRL-EVENT-BEACON-LOSS
+Dec 18 22:24:48 beelink wpa_supplicant[1169]: wlp2s0: CTRL-EVENT-BEACON-LOSS
+Dec 18 22:25:01 beelink CRON[318204]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 18 22:25:01 beelink CRON[318205]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Dec 18 22:25:01 beelink CRON[318204]: pam_unix(cron:session): session closed for user root
+Dec 18 22:25:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44012 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:25:16 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44012 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:25:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44012 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:25:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:40718 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:26:01 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:40718 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=34s
+Dec 18 22:26:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:40718 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:26:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:54850 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:26:46 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:54850 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=34s
+Dec 18 22:26:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:54850 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:27:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:36246 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:27:32 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:36246 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:27:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:36246 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:28:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44778 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:28:16 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44778 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:28:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:44778 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:28:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:53476 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:29:01 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:53476 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=34s
+Dec 18 22:29:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:53476 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:29:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:46444 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:29:46 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:46444 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:29:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:46444 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:30:01 beelink systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+Dec 18 22:30:01 beelink systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 18 22:30:01 beelink systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+Dec 18 22:30:01 beelink CRON[324555]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 18 22:30:01 beelink CRON[324556]: (root) CMD ([ -x /etc/init.d/anacron ] && if [ ! -d /run/systemd/system ]; then /usr/sbin/invoke-rc.d anacron start >/dev/null; fi)
+Dec 18 22:30:01 beelink CRON[324555]: pam_unix(cron:session): session closed for user root
+Dec 18 22:30:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:41016 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=39s
+Dec 18 22:30:31 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:41016 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:30:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:41016 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:31:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:46828 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:31:16 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:46828 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:31:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:46828 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:31:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:36084 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:32:02 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:36084 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:32:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:36084 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:32:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:60996 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:32:47 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:60996 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:32:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:60996 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:32:58 beelink systemd[1]: Started anacron.service - Run anacron jobs.
+Dec 18 22:32:58 beelink anacron[328262]: Anacron 2.3 started on 2026-12-18
+Dec 18 22:32:58 beelink anacron[328262]: Normal exit (0 jobs run)
+Dec 18 22:32:58 beelink systemd[1]: anacron.service: Deactivated successfully.
+Dec 18 22:33:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:48808 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:33:32 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:48808 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:33:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:48808 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:34:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:52492 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:34:16 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:52492 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:34:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:52492 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:34:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:39082 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:35:01 beelink CRON[330907]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Dec 18 22:35:01 beelink CRON[330908]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Dec 18 22:35:01 beelink CRON[330907]: pam_unix(cron:session): session closed for user root
+Dec 18 22:35:01 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:39082 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=34s
+Dec 18 22:35:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:39082 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:35:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:51418 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:35:46 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:51418 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=34s
+Dec 18 22:35:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:51418 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:36:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:36366 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:36:32 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:36366 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:36:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:36366 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:37:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:55586 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:37:17 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:55586 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:37:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:55586 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:37:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:46836 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:38:02 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:46836 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=34s
+Dec 18 22:38:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:46836 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:38:41 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:35814 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:38:47 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:35814 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:38:53 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:35814 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:39:26 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:33862 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:39:32 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:33862 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=0s
+Dec 18 22:39:38 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:33862 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:40:01 beelink systemd[1]: Starting sysstat-collect.service - system activity accounting tool...
+Dec 18 22:40:01 beelink systemd[1]: sysstat-collect.service: Deactivated successfully.
+Dec 18 22:40:01 beelink systemd[1]: Finished sysstat-collect.service - system activity accounting tool.
+Dec 18 22:40:11 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:58578 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=29s
+Dec 18 22:40:16 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:58578 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=34s
+Dec 18 22:40:23 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:58578 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=6s
+Dec 18 22:40:56 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:47608 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
+Dec 18 22:41:02 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:47608 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=10s
+Dec 18 22:41:08 beelink tailscaled[1459]: open-conn-track: timeout opening (TCP 100.110.3.124:47608 => 100.75.127.5:1234) to node [cPJU6]; online=yes, lastRecv=5s
