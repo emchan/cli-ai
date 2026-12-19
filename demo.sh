@@ -5,6 +5,7 @@ set -euo pipefail
 if [[ "${CLI_AI_NO_CONTAINER:-}" != "1" && "${CLI_AI_IN_CONTAINER:-}" != "1" && ! -f /.dockerenv && ! -f /run/.containerenv ]]; then
   container_env=(env CLI_AI_IN_CONTAINER=1)
   [[ -n "${CLI_AI_BACKEND:-}" ]] && container_env+=("CLI_AI_BACKEND=$CLI_AI_BACKEND")
+  [[ -n "${FRAMEPACK_PRESERVATION:-}" ]] && container_env+=("FRAMEPACK_PRESERVATION=$FRAMEPACK_PRESERVATION")
   exec ./cli-ai-podman.sh "${container_env[@]}" bash ./demo.sh "$@"
 fi
 
@@ -40,7 +41,9 @@ if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != 
   fi
   # Higher preservation keeps fewer DynamicSwap weights resident, avoiding
   # allocator/VA exhaustion failures during sampling on this APU.
-  EXTRA_ARGS+=(--gpu-memory-preservation 20)
+  # FRAMEPACK_PRESERVATION overrides for A/B (0 = weights resident, far
+  # less SVM/GTT churn; 20 = original wedge-era baseline).
+  EXTRA_ARGS+=(--gpu-memory-preservation "${FRAMEPACK_PRESERVATION:-20}")
   # torchao 0.14.1 is the newest version compatible with diffusers 0.33.1
   # (0.15+ lacks prototype._nf4tensor_api, 0.17+ breaks diffusers imports),
   # and it has no NF4 config; int4 weight-only is the available 4-bit mode.
