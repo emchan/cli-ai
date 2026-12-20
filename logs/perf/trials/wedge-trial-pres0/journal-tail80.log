@@ -1,80 +1,80 @@
-Dec 19 17:21:34 beelink kernel: [   1761]  1000  1761   359282     2195      599        2      1594   688128     4013             0 pcmanfm-qt
-Dec 19 17:21:34 beelink kernel: [   1762]  1000  1762    85076      432      430        2         0   253952      910             0 lxqt-globalkeys
-Dec 19 17:21:34 beelink kernel: [   1763]  1000  1763   249236     1048      992        2        54   602112     3766             0 lxqt-notificati
-Dec 19 17:21:34 beelink kernel: [   1764]  1000  1764   580327     3594     3532        2        60   790528     6211             0 lxqt-panel
-Dec 19 17:21:34 beelink kernel: [   1766]  1000  1766   121915      550      548        2         0   262144      744             0 lxqt-policykit-
-Dec 19 17:21:34 beelink kernel: [   1767]  1000  1767   342897     1349     1347        2         0   368640     2119             0 lxqt-runner
-Dec 19 17:21:34 beelink kernel: [   1769]  1000  1769     1198       30       28        2         0    49152       65         -1000 xscreensaver
-Dec 19 17:21:34 beelink kernel: [   1774]  1000  1774     4702       59       57        2         0    77824      173             0 picom
-Dec 19 17:21:34 beelink kernel: [   1777]  1000  1777     1966        7        5        2         0    61440       99             0 xscreensaver-sy
-Dec 19 17:21:34 beelink kernel: [   1778]  1000  1778    15863     2171     2169        2         0   163840     1871             0 applet.py
-Dec 19 17:21:34 beelink kernel: [   1812]  1000  1812    59017      140      138        2         0    90112       70             0 at-spi2-registr
-Dec 19 17:21:34 beelink kernel: [   1815]  1000  1815    78543       18       16        2         0   114688      199           200 gvfsd
-Dec 19 17:21:34 beelink kernel: [   1826]  1000  1826   114929      137      135        2         0   126976       64           200 gvfsd-fuse
-Dec 19 17:21:34 beelink kernel: [   1827]  1000  1827 13773617      453      451        2         0   421888     2075             0 ai.opencode
-Dec 19 17:21:34 beelink kernel: [   1828]  1000  1828   133897      235      233        2         0   143360       34           200 gvfsd-trash
-Dec 19 17:21:34 beelink kernel: [   1829]  1000  1829 13773614      865      863        2         0   434176     1643             0 ai.opencode
-Dec 19 17:21:34 beelink kernel: [   1857]  1000  1857    97271      300      297        2         1   126976      121           200 gvfs-udisks2-vo
-Dec 19 17:21:34 beelink kernel: [   1859]  1000  1859 13773622      855      853        2         0   278528     1679             0 ai.opencode
-Dec 19 17:21:34 beelink kernel: [   1872]  1000  1872    77482      132      130        2         0   106496       61           200 gvfs-mtp-volume
-Dec 19 17:21:34 beelink kernel: [   1880]  1000  1880    97347      257      255        2         0   126976       10           200 gvfs-afc-volume
-Dec 19 17:21:34 beelink kernel: [   1892]  1000  1892    77724      147      145        2         0   114688       76           200 gvfs-gphoto2-vo
-Dec 19 17:21:34 beelink kernel: [   1902]  1000  1902    77445      145      143        2         0   106496        0           200 gvfs-goa-volume
-Dec 19 17:21:34 beelink kernel: [   1914]     0  1914    79358      431      429        2         0   122880      153             0 upowerd
-Dec 19 17:21:34 beelink kernel: [   1925]  1000  1925    12271      140      138        2         0    90112       49           200 obexd
-Dec 19 17:21:34 beelink kernel: [   1929]  1000  1929    88973      261      257        4         0   188416     3142             0 blueman-tray
-Dec 19 17:21:34 beelink kernel: [   1990]  1000  1990 13914941     5868     5802       18        48  1368064     9411           200 ai.opencode
-Dec 19 17:21:34 beelink kernel: [   1993]  1000  1993 13733347     2004     1479        3       522   585728     1751             0 ai.opencode
-Dec 19 17:21:34 beelink kernel: [   2018]  1000  2018 380145154    33203    32534        2       667  1851392     6277           300 ai.opencode
-Dec 19 17:21:34 beelink kernel: [   2034]  1000  2034   177793      485      482        2         1   200704      363           200 xdg-desktop-por
-Dec 19 17:21:34 beelink kernel: [   2049]  1000  2049   152576      123      121        2         0   143360       70           200 xdg-document-po
-Dec 19 17:21:34 beelink kernel: [   2064]  1000  2064    77329      112      110        2         0   106496       15           200 xdg-permission-
-Dec 19 17:21:34 beelink kernel: [   2085]  1000  2085      678       18       17        1         0    45056       12           200 fusermount3
-Dec 19 17:21:34 beelink kernel: [   2088]  1000  2088   102733      163      160        2         1   163840      604           200 xdg-desktop-por
-Dec 19 17:21:34 beelink kernel: [   2117]  1000  2117    69119      882      880        2         0   262144      500           200 xdg-desktop-por
-Dec 19 17:21:34 beelink kernel: [   2138]  1000  2138      702        2        1        1         0    53248       25           200 sh
-Dec 19 17:21:34 beelink kernel: [   2139]  1000  2139    65812        3        1        2         0   233472     1168           200 xdg-desktop-por
-Dec 19 17:21:34 beelink kernel: [   2166]  1000  2166    79093        3        1        2         0   114688      212           200 gnome-keyring-d
-Dec 19 17:21:34 beelink kernel: [   2167]  1000  2167   116002      195      193        2         0   135168       99           200 gnome-keyring-d
-Dec 19 17:21:34 beelink kernel: [   2179]  1000  2179  2126569   229370   229352       16         2  4530176    11808             0 opencode-cli
-Dec 19 17:21:34 beelink kernel: [   2183]  1000  2183   135127      919      917        2         0   249856      780           200 gcr-prompter
-Dec 19 17:21:34 beelink kernel: [   2199]  1000  2199    86812      202      200        2         0   262144     1267             0 lxqt-powermanag
-Dec 19 17:21:34 beelink kernel: [   2201]  1000  2201    69060       72       69        2         1   249856     1359             0 qlipper
-Dec 19 17:21:34 beelink kernel: [   2203]  1000  2203    69412      297      295        2         0   253952     1190             0 nm-tray
-Dec 19 17:21:34 beelink kernel: [   2232]  1000  2232 13635671        3        1        2         0    81920       88             0 chrome_crashpad
-Dec 19 17:21:34 beelink kernel: [   2318]   115  2318    67263      824      822        2         0   159744       80             0 cups-browsed
-Dec 19 17:21:34 beelink kernel: [   2322]   106  2322     3189       28       26        2         0    65536       94             0 kerneloops
-Dec 19 17:21:34 beelink kernel: [   2344]   106  2344     3189       40       38        2         0    69632       83             0 kerneloops
-Dec 19 17:21:34 beelink kernel: [   2463]  1000  2463   653101     3412     3410        2         0   581632     3347             0 opencode-pty
-Dec 19 17:21:34 beelink kernel: [   2535]  1000  2535      284        2        1        1         0    40960       12             0 catatonit
-Dec 19 17:21:34 beelink kernel: [   2553]  1000  2553     1710      124      122        2         0    65536       37             0 slirp4netns
-Dec 19 17:21:34 beelink kernel: [   2561]  1000  2561     3698        5        5        0         0    61440       75             0 conmon
-Dec 19 17:21:34 beelink kernel: [   2564]  1000  2564      676        1        0        1         0    49152       24             0 sleep
-Dec 19 17:21:34 beelink kernel: [   2594]  1000  2594     2487       66       50       16         0    69632       30             0 bash
-Dec 19 17:21:34 beelink kernel: [  33086]  1000 33086 13739947      313      309        2         2   548864     2467             0 ai.opencode
-Dec 19 17:21:34 beelink kernel: [  62940]     0 62940   101420     1976     1969        7         0   245760      134             0 fwupd
-Dec 19 17:21:34 beelink kernel: [ 612972]  1000 612972     2487       70       70        0         0    53248        0             0 bash
-Dec 19 17:21:34 beelink kernel: [ 612975]  1000 612975     2487       77       75        2         0    65536        0             0 bash
-Dec 19 17:21:34 beelink kernel: [ 614039]  1000 614039   650013     2388     2369        3        16   356352        3             0 podman
-Dec 19 17:21:34 beelink kernel: [ 614040]  1000 614040     2076       29       28        1         0    57344        0             0 tee
-Dec 19 17:21:34 beelink kernel: [ 614097]  1000 614097     3698       84       84        0         0    65536        0             0 conmon
-Dec 19 17:21:34 beelink kernel: [ 614104]  1000 614104 27869399  6994870  6951730       19     43121 58605568     9514             0 python
-Dec 19 17:21:34 beelink kernel: [ 621227]  1000 621227     5124     2037     2035        2         0    77824        0             0 python
-Dec 19 17:21:34 beelink kernel: [ 711563]  1000 711563     2487       72       70        2         0    65536        0             0 bash
-Dec 19 17:21:34 beelink kernel: [ 711568]  1000 711568     2074       28       27        1         0    61440        0             0 sleep
-Dec 19 17:21:34 beelink kernel: [1418374]  1000 1418374     2520       95       92        3         0    61440        0             0 bash
-Dec 19 17:21:34 beelink kernel: [1418380]  1000 1418380     2522       79       79        0         0    53248        0             0 bash
-Dec 19 17:21:34 beelink kernel: [1418381]  1000 1418381     2520       94       92        2         0    65536        0             0 bash
-Dec 19 17:21:34 beelink kernel: [1418383]  1000 1418383     2649      229      226        3         0    61440        0             0 bash
-Dec 19 17:21:34 beelink kernel: [1419815]  1000 1419815   613339     2329     2310        3        16   339968        0             0 podman
-Dec 19 17:21:34 beelink kernel: [1419816]  1000 1419816     2076       31       30        1         0    61440        0             0 tee
-Dec 19 17:21:34 beelink kernel: [1419873]  1000 1419873     3698       83       83        0         0    65536        0             0 conmon
-Dec 19 17:21:34 beelink kernel: [1419883]  1000 1419883 31329744  3967574  3941366        4     26204 36605952        0             0 python
-Dec 19 17:21:34 beelink kernel: [1427504]  1000 1427504     5124     2036     2034        2         0    81920        0             0 python
-Dec 19 17:21:34 beelink kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=NetworkManager.service,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/user@1000.service/user.slice/libpod-b2fe15954c589ccf3bdca1ddbc9ba5e0a138a07f77a45328de3b77156934540d.scope/container,task=python,pid=614104,uid=1000
-Dec 19 17:21:34 beelink kernel: Out of memory: Killed process 614104 (python) total-vm:111477596kB, anon-rss:27806920kB, file-rss:76kB, shmem-rss:172484kB, UID:1000 pgtables:57232kB oom_score_adj:0
-Dec 19 17:21:35 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
-Dec 19 17:21:36 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
-Dec 19 17:21:47 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
-Dec 19 17:33:59 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 1027 times, consider switching to WQ_UNBOUND
-Dec 19 17:40:43 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:24:38 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 19 21:25:20 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 19 21:37:21 beelink kernel: hrtimer: interrupt took 5811 ns

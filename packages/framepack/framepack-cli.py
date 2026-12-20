@@ -2604,7 +2604,13 @@ def run_generation(
         # DynamicSwap's per-access weight copies fragment the caching
         # allocator over a long sampling run until GEMM/SDPA workspace
         # allocations start failing (observed on gfx1103/APU).
-        if dynamic_swap and BACKEND != "cpu":
+        # FRAMEPACK_EMPTY_CACHE=0 disables the per-block hooks entirely
+        # (post-fix A/B gate; default keeps today's behavior).
+        if (
+            dynamic_swap
+            and BACKEND != "cpu"
+            and os.environ.get("FRAMEPACK_EMPTY_CACHE", "1") != "0"
+        ):
             try:
                 def _empty_cache_hook(_mod, _args, _out):
                     if torch.cuda.is_available():
