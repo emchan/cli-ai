@@ -1,0 +1,1720 @@
+[    0.000000] Linux version 7.0.0-31-generic (buildd@lcy02-amd64-060) (x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #31~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon Aug 10 09:38:02 UTC 2 (Ubuntu 7.0.0-31.31~24.04.1-generic 7.0.14)
+[    0.000000] Command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-31-generic root=UUID=8f576d2a-0d4c-4f7f-9ff8-f06b6244eabe ro amdgpu.gttsize=49152 quiet splash vt.handoff=7
+[    0.000000] KERNEL supported cpus:
+[    0.000000]   Intel GenuineIntel
+[    0.000000]   AMD AuthenticAMD
+[    0.000000]   Hygon HygonGenuine
+[    0.000000]   Centaur CentaurHauls
+[    0.000000]   zhaoxin   Shanghai  
+[    0.000000] BIOS-provided physical RAM map:
+[    0.000000] BIOS-e820: [mem 0x0000000000000000-0x000000000009ffff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x00000000000a0000-0x00000000000fffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000000100000-0x0000000009a7efff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x0000000009a7f000-0x0000000009ffffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x000000000a000000-0x000000000a1fffff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x000000000a200000-0x000000000a23bfff]  ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x000000000a23c000-0x0000000091f00fff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x0000000091f01000-0x0000000094908fff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000094909000-0x0000000094983fff]  ACPI data
+[    0.000000] BIOS-e820: [mem 0x0000000094984000-0x00000000953fefff]  ACPI NVS
+[    0.000000] BIOS-e820: [mem 0x00000000953ff000-0x0000000098ffefff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000098fff000-0x0000000099ff8fff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x0000000099ff9000-0x0000000099ffcfff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000099ffd000-0x0000000099ffefff]  System RAM
+[    0.000000] BIOS-e820: [mem 0x0000000099fff000-0x000000009bffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x000000009c000000-0x000000009d78ffff]
+[    0.000000] BIOS-e820: [mem 0x000000009d790000-0x000000009d7effff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x000000009d7f0000-0x000000009d7f4fff]
+[    0.000000] BIOS-e820: [mem 0x000000009d7f5000-0x000000009fffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000a0000000-0x00000000dfffffff]
+[    0.000000] BIOS-e820: [mem 0x00000000e0000000-0x00000000efffffff]  device reserved
+[    0.000000] BIOS-e820: [gap 0x00000000f0000000-0x00000000fcffffff]
+[    0.000000] BIOS-e820: [mem 0x00000000fd000000-0x00000000ffffffff]  device reserved
+[    0.000000] BIOS-e820: [mem 0x0000000100000000-0x0000000f5e2fffff]  System RAM
+[    0.000000] BIOS-e820: [gap 0x0000000f5e300000-0x0000000f5f33ffff]
+[    0.000000] BIOS-e820: [mem 0x0000000f5f340000-0x00000010801fffff]  device reserved
+[    0.000000] NX (Execute Disable) protection: active
+[    0.000000] APIC: Static calls initialized
+[    0.000000] efi: EFI v2.8 by American Megatrends Inc.
+[    0.000000] efi: ACPI=0x94983000 ACPI 2.0=0x94983014 TPMFinalLog=0x953b3000 SMBIOS=0x98d6c000 SMBIOS 3.0=0x98d6b000 MEMATTR=0x8e78c018 ESRT=0x8e806d18 MOKvar=0x98d57000 INITRD=0x866a6418 RNG=0x94920018 TPMEventLog=0x94910018 
+[    0.000000] random: crng init done
+[    0.000000] efi: Remove mem59: MMIO range=[0xe0000000-0xefffffff] (256MB) from e820 map
+[    0.000000] e820: remove [mem 0xe0000000-0xefffffff] device reserved
+[    0.000000] efi: Remove mem60: MMIO range=[0xfd000000-0xfedfffff] (30MB) from e820 map
+[    0.000000] e820: remove [mem 0xfd000000-0xfedfffff] device reserved
+[    0.000000] efi: Not removing mem61: MMIO range=[0xfee00000-0xfee00fff] (4KB) from e820 map
+[    0.000000] efi: Remove mem62: MMIO range=[0xfee01000-0xffffffff] (17MB) from e820 map
+[    0.000000] e820: remove [mem 0xfee01000-0xffffffff] device reserved
+[    0.000000] efi: Remove mem64: MMIO range=[0x1060000000-0x10801fffff] (514MB) from e820 map
+[    0.000000] e820: remove [mem 0x1060000000-0x10801fffff] device reserved
+[    0.000000] SMBIOS 3.5.0 present.
+[    0.000000] DMI: AZW SER/SER, BIOS HPT.2xx.SERMP.V035.P8C0M0C15.08.BLink 04/15/2026
+[    0.000000] DMI: Memory slots populated: 2/2
+[    0.000000] secureboot: Secure boot disabled
+[    0.000000] tsc: Fast TSC calibration using PIT
+[    0.000000] tsc: Detected 3792.916 MHz processor
+[    0.000070] e820: update [mem 0x00000000-0x00000fff] System RAM ==> device reserved
+[    0.000071] e820: remove [mem 0x000a0000-0x000fffff] System RAM
+[    0.000076] last_pfn = 0xf5e300 max_arch_pfn = 0x400000000
+[    0.000081] MTRR map: 5 entries (3 fixed + 2 variable; max 20), built from 9 variable MTRRs
+[    0.000083] x86/PAT: Configuration [0-7]: WB  WC  UC- UC  WB  WP  UC- WT  
+[    0.000309] e820: update [mem 0xa0000000-0xffffffff] System RAM ==> device reserved
+[    0.000315] last_pfn = 0x99fff max_arch_pfn = 0x400000000
+[    0.002750] esrt: Reserving ESRT space from 0x000000008e806d18 to 0x000000008e806d50.
+[    0.002755] e820: update [mem 0x8e806000-0x8e806fff] System RAM ==> device reserved
+[    0.002766] Using GB pages for direct mapping
+[    0.003013] secureboot: Secure boot disabled
+[    0.003014] RAMDISK: [mem 0x73d5c000-0x7950efff]
+[    0.003282] ACPI: Early table checksum verification disabled
+[    0.003284] ACPI: RSDP 0x0000000094983014 000024 (v02 ALASKA)
+[    0.003287] ACPI: XSDT 0x0000000094982728 00017C (v01 ALASKA A M I    01072009 AMI  01000013)
+[    0.003292] ACPI: FACP 0x0000000094976000 000114 (v06 ALASKA A M I    01072009 AMI  00010013)
+[    0.003295] ACPI: DSDT 0x000000009496B000 00A76F (v02 ALASKA A M I    01072009 INTL 20220331)
+[    0.003296] ACPI: FACS 0x0000000094BA0000 000040
+[    0.003298] ACPI: MSDM 0x0000000094981000 000055 (v03 ALASKA A M I    01072009 AMI  01000013)
+[    0.003299] ACPI: SSDT 0x0000000094978000 008416 (v02 AMD    AmdTable 00000002 MSFT 02000002)
+[    0.003300] ACPI: SSDT 0x0000000094977000 000221 (v02 ALASKA CPUSSDT  01072009 AMI  01072009)
+[    0.003301] ACPI: FIDT 0x000000009496A000 00009C (v01 ALASKA A M I    01072009 AMI  00010013)
+[    0.003303] ACPI: MCFG 0x0000000094969000 00003C (v01 ALASKA A M I    01072009 MSFT 00010013)
+[    0.003304] ACPI: HPET 0x0000000094968000 000038 (v01 ALASKA A M I    01072009 AMI  00000005)
+[    0.003305] ACPI: UEFI 0x0000000094B9F000 000048 (v01 ALASKA A M I    01072009 AMI  01000013)
+[    0.003307] ACPI: FPDT 0x0000000094967000 000044 (v01 ALASKA A M I    01072009 AMI  01000013)
+[    0.003308] ACPI: VFCT 0x0000000094962000 004284 (v01 ALASKA A M I    00000001 AMD  33504F47)
+[    0.003309] ACPI: BGRT 0x0000000094961000 000038 (v01 ALASKA A M I    01072009 AMI  00010013)
+[    0.003310] ACPI: TPM2 0x0000000094960000 000044 (v05 ALASKA A M I    00000001 AMI  00000000)
+[    0.003311] ACPI: SSDT 0x000000009495A000 00547E (v02 AMD    AmdTable 00000001 AMD  00000001)
+[    0.003313] ACPI: CRAT 0x0000000094959000 000EE8 (v01 AMD    AmdTable 00000001 AMD  00000001)
+[    0.003314] ACPI: CDIT 0x0000000094958000 000029 (v01 AMD    AmdTable 00000001 AMD  00000001)
+[    0.003315] ACPI: SSDT 0x0000000094956000 0015C8 (v02 AMD    CPMDFIG2 00000001 INTL 20220331)
+[    0.003316] ACPI: SSDT 0x0000000094953000 002A9E (v02 AMD    CDFAAIG2 00000001 INTL 20220331)
+[    0.003317] ACPI: SSDT 0x0000000094952000 000475 (v02 AMD    OEMACP   00000001 INTL 20220331)
+[    0.003319] ACPI: SSDT 0x0000000094948000 009902 (v02 AMD    CPMCMN   00000001 INTL 20220331)
+[    0.003320] ACPI: SSDT 0x0000000094947000 000BD9 (v01 AMD    WLAN     00000001 INTL 20220331)
+[    0.003321] ACPI: SSDT 0x0000000094946000 000757 (v02 AMD    NVME     00000001 INTL 20220331)
+[    0.003322] ACPI: SSDT 0x0000000094945000 000707 (v02 AMD    GpMsSsdt 00000001 INTL 20220331)
+[    0.003324] ACPI: SSDT 0x0000000094944000 000057 (v02 AMD    GPP0     00000001 INTL 20220331)
+[    0.003325] ACPI: SSDT 0x0000000094942000 001702 (v02 AMD    UPEP     00000001 INTL 20220331)
+[    0.003326] ACPI: WSMT 0x0000000094941000 000028 (v01 ALASKA A M I    01072009 AMI  00010013)
+[    0.003327] ACPI: APIC 0x0000000094940000 0000E8 (v05 ALASKA A M I    01072009 AMI  00010013)
+[    0.003328] ACPI: MHSP 0x000000009493F000 0000C8 (v04 AMD    AGESA    20505348 ?    00000001)
+[    0.003330] ACPI: SSDT 0x000000009493E000 0000E5 (v02 MSFT   MHSP     00000004 INTL 20220331)
+[    0.003331] ACPI: SSDT 0x000000009493B000 002370 (v02 AMD    AOD      00000001 INTL 20220331)
+[    0.003332] ACPI: SSDT 0x000000009493A000 000051 (v02 AMD    DRTM     00000001 INTL 20220331)
+[    0.003333] ACPI: IVRS 0x0000000094939000 0001F8 (v02 AMD    AmdTable 00000001 AMD  00000001)
+[    0.003334] ACPI: SSDT 0x0000000094938000 000968 (v02 AMD    CPMMSOSC 00000001 INTL 20220331)
+[    0.003336] ACPI: SSDT 0x0000000094937000 000FF5 (v02 AMD    CPMACPV5 00000001 INTL 20220331)
+[    0.003337] ACPI: SSDT 0x0000000094936000 000608 (v02 AMD    TOUCHPNL 00000001 INTL 20220331)
+[    0.003338] ACPI: SSDT 0x0000000094935000 000609 (v02 AMD    TOUCHPAD 00000001 INTL 20220331)
+[    0.003339] ACPI: SSDT 0x0000000094934000 0007DD (v02 AMD    THERMAL0 00000001 INTL 20220331)
+[    0.003340] ACPI: SSDT 0x0000000094933000 000FF7 (v02 AMD    GPP_PME_ 00000001 INTL 20220331)
+[    0.003341] ACPI: SSDT 0x000000009492A000 0089EC (v02 AMD    INTGPP03 00000001 INTL 20220331)
+[    0.003343] ACPI: SSDT 0x0000000094925000 004FEB (v02 AMD    INTGPP01 00000001 INTL 20220331)
+[    0.003344] ACPI: SSDT 0x0000000094924000 000D3D (v02 AMD    CPMGPIO0 00000001 INTL 20220331)
+[    0.003345] ACPI: SSDT 0x0000000094923000 00008D (v02 AMD    CPMMSLPI 00000001 INTL 20220331)
+[    0.003346] ACPI: SSDT 0x0000000094922000 000501 (v02 AMD    CPMSFAML 00000001 INTL 20220331)
+[    0.003348] ACPI: SSDT 0x0000000094921000 000CE7 (v02 AMD    WwanSsdt 00000001 INTL 20220331)
+[    0.003349] ACPI: Reserving FACP table memory at [mem 0x94976000-0x94976113]
+[    0.003349] ACPI: Reserving DSDT table memory at [mem 0x9496b000-0x9497576e]
+[    0.003350] ACPI: Reserving FACS table memory at [mem 0x94ba0000-0x94ba003f]
+[    0.003350] ACPI: Reserving MSDM table memory at [mem 0x94981000-0x94981054]
+[    0.003350] ACPI: Reserving SSDT table memory at [mem 0x94978000-0x94980415]
+[    0.003351] ACPI: Reserving SSDT table memory at [mem 0x94977000-0x94977220]
+[    0.003351] ACPI: Reserving FIDT table memory at [mem 0x9496a000-0x9496a09b]
+[    0.003351] ACPI: Reserving MCFG table memory at [mem 0x94969000-0x9496903b]
+[    0.003352] ACPI: Reserving HPET table memory at [mem 0x94968000-0x94968037]
+[    0.003352] ACPI: Reserving UEFI table memory at [mem 0x94b9f000-0x94b9f047]
+[    0.003352] ACPI: Reserving FPDT table memory at [mem 0x94967000-0x94967043]
+[    0.003353] ACPI: Reserving VFCT table memory at [mem 0x94962000-0x94966283]
+[    0.003353] ACPI: Reserving BGRT table memory at [mem 0x94961000-0x94961037]
+[    0.003353] ACPI: Reserving TPM2 table memory at [mem 0x94960000-0x94960043]
+[    0.003354] ACPI: Reserving SSDT table memory at [mem 0x9495a000-0x9495f47d]
+[    0.003354] ACPI: Reserving CRAT table memory at [mem 0x94959000-0x94959ee7]
+[    0.003354] ACPI: Reserving CDIT table memory at [mem 0x94958000-0x94958028]
+[    0.003355] ACPI: Reserving SSDT table memory at [mem 0x94956000-0x949575c7]
+[    0.003355] ACPI: Reserving SSDT table memory at [mem 0x94953000-0x94955a9d]
+[    0.003355] ACPI: Reserving SSDT table memory at [mem 0x94952000-0x94952474]
+[    0.003356] ACPI: Reserving SSDT table memory at [mem 0x94948000-0x94951901]
+[    0.003356] ACPI: Reserving SSDT table memory at [mem 0x94947000-0x94947bd8]
+[    0.003356] ACPI: Reserving SSDT table memory at [mem 0x94946000-0x94946756]
+[    0.003357] ACPI: Reserving SSDT table memory at [mem 0x94945000-0x94945706]
+[    0.003357] ACPI: Reserving SSDT table memory at [mem 0x94944000-0x94944056]
+[    0.003357] ACPI: Reserving SSDT table memory at [mem 0x94942000-0x94943701]
+[    0.003358] ACPI: Reserving WSMT table memory at [mem 0x94941000-0x94941027]
+[    0.003358] ACPI: Reserving APIC table memory at [mem 0x94940000-0x949400e7]
+[    0.003358] ACPI: Reserving MHSP table memory at [mem 0x9493f000-0x9493f0c7]
+[    0.003359] ACPI: Reserving SSDT table memory at [mem 0x9493e000-0x9493e0e4]
+[    0.003359] ACPI: Reserving SSDT table memory at [mem 0x9493b000-0x9493d36f]
+[    0.003359] ACPI: Reserving SSDT table memory at [mem 0x9493a000-0x9493a050]
+[    0.003359] ACPI: Reserving IVRS table memory at [mem 0x94939000-0x949391f7]
+[    0.003360] ACPI: Reserving SSDT table memory at [mem 0x94938000-0x94938967]
+[    0.003360] ACPI: Reserving SSDT table memory at [mem 0x94937000-0x94937ff4]
+[    0.003360] ACPI: Reserving SSDT table memory at [mem 0x94936000-0x94936607]
+[    0.003361] ACPI: Reserving SSDT table memory at [mem 0x94935000-0x94935608]
+[    0.003361] ACPI: Reserving SSDT table memory at [mem 0x94934000-0x949347dc]
+[    0.003361] ACPI: Reserving SSDT table memory at [mem 0x94933000-0x94933ff6]
+[    0.003362] ACPI: Reserving SSDT table memory at [mem 0x9492a000-0x949329eb]
+[    0.003362] ACPI: Reserving SSDT table memory at [mem 0x94925000-0x94929fea]
+[    0.003362] ACPI: Reserving SSDT table memory at [mem 0x94924000-0x94924d3c]
+[    0.003363] ACPI: Reserving SSDT table memory at [mem 0x94923000-0x9492308c]
+[    0.003363] ACPI: Reserving SSDT table memory at [mem 0x94922000-0x94922500]
+[    0.003364] ACPI: Reserving SSDT table memory at [mem 0x94921000-0x94921ce6]
+[    0.003440] No NUMA configuration found
+[    0.003441] Faking a node at [mem 0x0000000000000000-0x0000000f5e2fffff]
+[    0.003446] NODE_DATA(0) allocated [mem 0xf5e2d5280-0xf5e2fffff]
+[    0.003748] ACPI: PM-Timer IO Port: 0x808
+[    0.003752] ACPI: LAPIC_NMI (acpi_id[0xff] high edge lint[0x1])
+[    0.003764] IOAPIC[0]: apic_id 33, version 33, address 0xfec00000, GSI 0-23
+[    0.003769] IOAPIC[1]: apic_id 34, version 33, address 0xfec01000, GSI 24-55
+[    0.003770] ACPI: INT_SRC_OVR (bus 0 bus_irq 0 global_irq 2 dfl dfl)
+[    0.003771] ACPI: INT_SRC_OVR (bus 0 bus_irq 1 global_irq 1 low edge)
+[    0.003772] ACPI: INT_SRC_OVR (bus 0 bus_irq 9 global_irq 9 low level)
+[    0.003774] ACPI: Using ACPI (MADT) for SMP configuration information
+[    0.003775] ACPI: HPET id: 0x10228201 base: 0xfed00000
+[    0.003778] e820: update [mem 0x8df92000-0x8e580fff] System RAM ==> device reserved
+[    0.003785] CPU topo: Max. logical packages:   1
+[    0.003785] CPU topo: Max. logical nodes:      1
+[    0.003785] CPU topo: Num. nodes per package:  1
+[    0.003787] CPU topo: Max. logical dies:       1
+[    0.003787] CPU topo: Max. dies per package:   1
+[    0.003789] CPU topo: Max. threads per core:   2
+[    0.003789] CPU topo: Num. cores per package:     8
+[    0.003789] CPU topo: Num. threads per package:  16
+[    0.003790] CPU topo: Allowing 16 present CPUs plus 0 hotplug CPUs
+[    0.003800] PM: hibernation: Registered nosave memory: [mem 0x00000000-0x00000fff]
+[    0.003801] PM: hibernation: Registered nosave memory: [mem 0x000a0000-0x000fffff]
+[    0.003802] PM: hibernation: Registered nosave memory: [mem 0x09a7f000-0x09ffffff]
+[    0.003803] PM: hibernation: Registered nosave memory: [mem 0x0a200000-0x0a23bfff]
+[    0.003804] PM: hibernation: Registered nosave memory: [mem 0x8df92000-0x8e580fff]
+[    0.003804] PM: hibernation: Registered nosave memory: [mem 0x8e806000-0x8e806fff]
+[    0.003805] PM: hibernation: Registered nosave memory: [mem 0x91f01000-0x98ffefff]
+[    0.003806] PM: hibernation: Registered nosave memory: [mem 0x99ff9000-0x99ffcfff]
+[    0.003807] PM: hibernation: Registered nosave memory: [mem 0x99fff000-0xffffffff]
+[    0.003808] [gap 0xa0000000-0xfedfffff] available for PCI devices
+[    0.003808] Booting paravirtualized kernel on bare hardware
+[    0.003810] clocksource: refined-jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1910969940391419 ns
+[    0.003854] Zone ranges:
+[    0.003854]   DMA      [mem 0x0000000000001000-0x0000000000ffffff]
+[    0.003855]   DMA32    [mem 0x0000000001000000-0x00000000ffffffff]
+[    0.003856]   Normal   [mem 0x0000000100000000-0x0000000f5e2fffff]
+[    0.003856]   Device   empty
+[    0.003857] Movable zone start for each node
+[    0.003857] Early memory node ranges
+[    0.003858]   node   0: [mem 0x0000000000001000-0x000000000009ffff]
+[    0.003858]   node   0: [mem 0x0000000000100000-0x0000000009a7efff]
+[    0.003859]   node   0: [mem 0x000000000a000000-0x000000000a1fffff]
+[    0.003859]   node   0: [mem 0x000000000a23c000-0x0000000091f00fff]
+[    0.003860]   node   0: [mem 0x0000000098fff000-0x0000000099ff8fff]
+[    0.003860]   node   0: [mem 0x0000000099ffd000-0x0000000099ffefff]
+[    0.003860]   node   0: [mem 0x0000000100000000-0x0000000f5e2fffff]
+[    0.003863] Initmem setup node 0 [mem 0x0000000000001000-0x0000000f5e2fffff]
+[    0.003868] On node 0, zone DMA: 1 pages in unavailable ranges
+[    0.003876] On node 0, zone DMA: 96 pages in unavailable ranges
+[    0.003934] On node 0, zone DMA32: 1409 pages in unavailable ranges
+[    0.005147] On node 0, zone DMA32: 60 pages in unavailable ranges
+[    0.005221] On node 0, zone DMA32: 28926 pages in unavailable ranges
+[    0.005221] On node 0, zone DMA32: 4 pages in unavailable ranges
+[    0.044152] On node 0, zone Normal: 24577 pages in unavailable ranges
+[    0.044173] On node 0, zone Normal: 7424 pages in unavailable ranges
+[    0.044187] setup_percpu: NR_CPUS:8192 nr_cpumask_bits:16 nr_cpu_ids:16 nr_node_ids:1
+[    0.044569] percpu: Embedded 85 pages/cpu s225280 r8192 d114688 u524288
+[    0.044573] pcpu-alloc: s225280 r8192 d114688 u524288 alloc=1*2097152
+[    0.044575] pcpu-alloc: [0] 00 01 02 03 [0] 04 05 06 07 
+[    0.044577] pcpu-alloc: [0] 08 09 10 11 [0] 12 13 14 15 
+[    0.044591] Kernel command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-31-generic root=UUID=8f576d2a-0d4c-4f7f-9ff8-f06b6244eabe ro amdgpu.gttsize=49152 quiet splash vt.handoff=7
+[    0.044650] Unknown kernel command line parameters "splash", will be passed to user space.
+[    0.044841] printk: log buffer data + meta data: 262144 + 1114112 = 1376256 bytes
+[    0.047154] Dentry cache hash table entries: 8388608 (order: 14, 67108864 bytes, linear)
+[    0.048307] Inode-cache hash table entries: 4194304 (order: 13, 33554432 bytes, linear)
+[    0.048405] software IO TLB: area num 16.
+[    0.053140] Fallback order for Node 0: 0 
+[    0.053146] Built 1 zonelists, mobility grouping on.  Total pages: 15666143
+[    0.053147] Policy zone: Normal
+[    0.053155] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.108783] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=16, Nodes=1
+[    0.118302] ftrace: allocating 63856 entries in 252 pages
+[    0.118303] ftrace: allocated 252 pages with 6 groups
+[    0.118755] Dynamic Preempt: lazy
+[    0.118813] rcu: Preemptible hierarchical RCU implementation.
+[    0.118814] rcu: 	RCU restricting CPUs from NR_CPUS=8192 to nr_cpu_ids=16.
+[    0.118815] 	Trampoline variant of Tasks RCU enabled.
+[    0.118815] 	Rude variant of Tasks RCU enabled.
+[    0.118815] 	Tracing variant of Tasks RCU enabled.
+[    0.118816] rcu: RCU calculated value of scheduler-enlistment delay is 100 jiffies.
+[    0.118816] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=16
+[    0.118824] RCU Tasks: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=16.
+[    0.118826] RCU Tasks Rude: Setting shift to 4 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=16.
+[    0.120707] NR_IRQS: 524544, nr_irqs: 1096, preallocated irqs: 16
+[    0.120896] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.120925] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 1911260446275000 ns
+[    0.121040] Console: colour dummy device 80x25
+[    0.121042] printk: legacy console [tty0] enabled
+[    0.121080] ACPI: Core revision 20251212
+[    0.121306] clocksource: hpet: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 133484873504 ns
+[    0.121327] APIC: Switch to symmetric I/O mode setup
+[    0.121568] AMD-Vi: ivrs, add hid:AMDI0020, uid:\_SB.FUR0, rdevid:0xa0
+[    0.121570] AMD-Vi: ivrs, add hid:AMDI0020, uid:\_SB.FUR1, rdevid:0xa0
+[    0.121570] AMD-Vi: ivrs, add hid:AMDI0020, uid:\_SB.FUR2, rdevid:0xa0
+[    0.121571] AMD-Vi: ivrs, add hid:AMDI0020, uid:\_SB.FUR3, rdevid:0xa0
+[    0.121571] AMD-Vi: Using global IVHD EFR:0x246577efa2054ada, EFR2:0x0
+[    0.122164] x2apic: IRQ remapping doesn't support X2APIC mode
+[    0.122933] ..TIMER: vector=0x30 apic1=0 pin1=2 apic2=-1 pin2=-1
+[    0.127326] clocksource: tsc-early: mask: 0xffffffffffffffff max_cycles: 0x6d586a62afb, max_idle_ns: 881590896515 ns
+[    0.127330] Calibrating delay loop (skipped), value calculated using timer frequency.. 7585.83 BogoMIPS (lpj=3792916)
+[    0.127345] x86/cpu: User Mode Instruction Prevention (UMIP) activated
+[    0.127374] LVT offset 1 assigned for vector 0xf9
+[    0.127374] LVT offset 2 assigned for vector 0xf4
+[    0.127527] Last level iTLB entries: 4KB 512, 2MB 512, 4MB 256
+[    0.127528] Last level dTLB entries: 4KB 3072, 2MB 3072, 4MB 1536, 1GB 0
+[    0.127531] process: using mwait in idle threads
+[    0.127533] mitigations: Enabled attack vectors: user_kernel, user_user, guest_host, guest_guest, SMT mitigations: auto
+[    0.127536] Speculative Store Bypass: Mitigation: Speculative Store Bypass disabled via prctl
+[    0.127537] Transient Scheduler Attacks: Mitigation: Clear CPU buffers
+[    0.127538] Spectre V2 : Mitigation: Enhanced / Automatic IBRS
+[    0.127538] Spectre V2 : User space: Mitigation: STIBP always-on protection
+[    0.127539] Speculative Return Stack Overflow: Mitigation: Safe RET
+[    0.127539] VMSCAPE: Mitigation: IBPB before exit to userspace
+[    0.127540] Spectre V1 : Mitigation: usercopy/swapgs barriers and __user pointer sanitization
+[    0.127542] Spectre V2 : Enabling IBPB for BPF
+[    0.127543] Spectre V2 : mitigation: Enabling conditional Indirect Branch Prediction Barrier
+[    0.127544] active return thunk: srso_alias_return_thunk
+[    0.127550] x86/fpu: Supporting XSAVE feature 0x001: 'x87 floating point registers'
+[    0.127551] x86/fpu: Supporting XSAVE feature 0x002: 'SSE registers'
+[    0.127552] x86/fpu: Supporting XSAVE feature 0x004: 'AVX registers'
+[    0.127552] x86/fpu: Supporting XSAVE feature 0x020: 'AVX-512 opmask'
+[    0.127553] x86/fpu: Supporting XSAVE feature 0x040: 'AVX-512 Hi256'
+[    0.127553] x86/fpu: Supporting XSAVE feature 0x080: 'AVX-512 ZMM_Hi256'
+[    0.127554] x86/fpu: Supporting XSAVE feature 0x200: 'Protection Keys User registers'
+[    0.127554] x86/fpu: Supporting XSAVE feature 0x800: 'Control-flow User registers'
+[    0.127555] x86/fpu: Supporting XSAVE feature 0x1000: 'Control-flow Kernel registers (KVM only)'
+[    0.127556] x86/fpu: xstate_offset[2]:  576, xstate_sizes[2]:  256
+[    0.127556] x86/fpu: xstate_offset[5]:  832, xstate_sizes[5]:   64
+[    0.127557] x86/fpu: xstate_offset[6]:  896, xstate_sizes[6]:  512
+[    0.127557] x86/fpu: xstate_offset[7]: 1408, xstate_sizes[7]: 1024
+[    0.127558] x86/fpu: xstate_offset[9]: 2432, xstate_sizes[9]:    8
+[    0.127559] x86/fpu: xstate_offset[11]: 2440, xstate_sizes[11]:   16
+[    0.127559] x86/fpu: xstate_offset[12]: 2456, xstate_sizes[12]:   24
+[    0.127560] x86/fpu: Enabled xstate features 0x1ae7, context size is 2480 bytes, using 'compacted' format.
+[    0.153644] Freeing SMP alternatives memory: 56K
+[    0.153649] pid_max: default: 32768 minimum: 301
+[    0.153786] landlock: Up and running.
+[    0.153787] Yama: becoming mindful.
+[    0.153896] AppArmor: AppArmor initialized
+[    0.153897] AppArmor: AppArmor secmark mediation reserved: ready to be enabled
+[    0.154022] Mount-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.154061] Mountpoint-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.154144] VFS: Finished mounting rootfs on nullfs
+[    0.256580] smpboot: CPU0: AMD Ryzen 7 260 w/ Radeon 780M Graphics (family: 0x19, model: 0x75, stepping: 0x2)
+[    0.256774] Performance Events: Fam17h+ 16-deep LBR, core perfctr, AMD PMU driver.
+[    0.256807] ... version:                   2
+[    0.256808] ... bit width:                 48
+[    0.256809] ... generic counters:          6
+[    0.256810] ... generic bitmap:            000000000000003f
+[    0.256811] ... fixed-purpose counters:    0
+[    0.256812] ... fixed-purpose bitmap:      0000000000000000
+[    0.256813] ... value mask:                0000ffffffffffff
+[    0.256814] ... max period:                00007fffffffffff
+[    0.256815] ... global_ctrl mask:          000000000000003f
+[    0.256929] signal: max sigframe size: 3376
+[    0.256967] rcu: Hierarchical SRCU implementation.
+[    0.256969] rcu: 	Max phase no-delay instances is 400.
+[    0.257016] Timer migration: 2 hierarchy levels; 8 children per group; 2 crossnode level
+[    0.261763] NMI watchdog: Enabled. Permanently consumes one hw-PMU counter.
+[    0.261899] smp: Bringing up secondary CPUs ...
+[    0.262026] smpboot: x86: Booting SMP configuration:
+[    0.262027] .... node  #0, CPUs:        #1  #2  #3  #4  #5  #6  #7  #8  #9 #10 #11 #12 #13 #14 #15
+[    0.273448] Spectre V2 : Update user space SMT mitigation: STIBP always-on
+[    0.280368] smp: Brought up 1 node, 16 CPUs
+[    0.280368] smpboot: Total of 16 processors activated (121373.31 BogoMIPS)
+[    0.282378] Memory: 56305312K/62664572K available (23168K kernel code, 4936K rwdata, 16692K rodata, 5424K init, 5744K bss, 6331268K reserved, 0K cma-reserved)
+[    0.283495] devtmpfs: initialized
+[    0.283495] x86/mm: Memory block size: 128MB
+[    0.289597] ACPI: PM: Registering ACPI NVS region [mem 0x0a200000-0x0a23bfff] (245760 bytes)
+[    0.289597] ACPI: PM: Registering ACPI NVS region [mem 0x94984000-0x953fefff] (10989568 bytes)
+[    0.289597] posixtimers hash table entries: 8192 (order: 5, 131072 bytes, linear)
+[    0.289597] futex hash table entries: 4096 (262144 bytes on 1 NUMA nodes, total 256 KiB, linear).
+[    0.289597] PM: RTC time: 11:26:51, date: 2026-12-19
+[    0.290360] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.290619] DMA: preallocated 4096 KiB GFP_KERNEL pool for atomic allocations
+[    0.290734] DMA: preallocated 4096 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.290888] DMA: preallocated 4096 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.290898] audit: initializing netlink subsys (disabled)
+[    0.290905] audit: type=2000 audit(1797679610.168:1): state=initialized audit_enabled=0 res=1
+[    0.290905] thermal_sys: Registered thermal governor 'fair_share'
+[    0.290905] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.290905] thermal_sys: Registered thermal governor 'step_wise'
+[    0.290905] thermal_sys: Registered thermal governor 'user_space'
+[    0.290905] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.290905] cpuidle: using governor ladder
+[    0.290905] cpuidle: using governor menu
+[    0.296237] efi: Freeing EFI boot services memory: 137264K
+[    0.296241] acpiphp: ACPI Hot Plug PCI Controller Driver version: 0.5
+[    0.296352] PCI: ECAM [mem 0xe0000000-0xefffffff] (base 0xe0000000) for domain 0000 [bus 00-ff]
+[    0.296366] PCI: Using configuration type 1 for base access
+[    0.296497] kprobes: kprobe jump-optimization is enabled. All kprobes are optimized if possible.
+[    0.296501] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.296501] HugeTLB: 16380 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.296501] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.296501] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.297896] ACPI: Added _OSI(Module Device)
+[    0.297898] ACPI: Added _OSI(Processor Device)
+[    0.297900] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.318574] ACPI BIOS Error (bug): Failure creating named object [\_SB.PCI0.GPP5.DEV0], AE_ALREADY_EXISTS (20251212/dswload2-326)
+[    0.318584] ACPI Error: AE_ALREADY_EXISTS, During name lookup/catalog (20251212/psobject-220)
+[    0.318587] ACPI: Skipping parse of AML opcode: Device (0x5B82)
+[    0.324530] ACPI: 28 ACPI AML tables successfully acquired and loaded
+[    0.339400] ACPI: \_SB_: platform _OSC: OS support mask [006e7eff]
+[    0.339753] ACPI: \_SB_: platform _OSC: OS control mask [006e7e7f]
+[    0.340081] ACPI: USB4 _OSC: OS supports USB3+ DisplayPort+ PCIe+ XDomain+
+[    0.340082] ACPI: USB4 _OSC: OS controls USB3+ DisplayPort+ PCIe+ XDomain+
+[    0.341895] ACPI: Interpreter enabled
+[    0.341909] ACPI: PM: (supports S0 S4 S5)
+[    0.341910] ACPI: Using IOAPIC for interrupt routing
+[    0.343497] PCI: Using host bridge windows from ACPI; if necessary, use "pci=nocrs" and report a bug
+[    0.343498] PCI: Ignoring E820 reservations for host bridge windows
+[    0.344083] ACPI: Enabled 3 GPEs in block 00 to 1F
+[    0.346217] ACPI: \_SB_.PCI0.GPP6.PWSR: New power resource
+[    0.347229] ACPI: \_SB_.PCI0.GPP7.P0WW: New power resource
+[    0.347967] ACPI: \_SB_.PCI0.GPP8.P0NV: New power resource
+[    0.350221] ACPI: \_SB_.PCI0.GP11.PWRS: New power resource
+[    0.351792] ACPI: \_SB_.PCI0.GP11.SWUS.PWRS: New power resource
+[    0.352483] ACPI: \_SB_.PCI0.GP12.PWRS: New power resource
+[    0.353221] ACPI: \_SB_.PCI0.GP12.SWUS.PWRS: New power resource
+[    0.353509] ACPI: \_SB_.PCI0.GP17.PWRS: New power resource
+[    0.353808] ACPI: \_SB_.PCI0.GP17.VGA_.PWRS: New power resource
+[    0.354175] ACPI: \_SB_.PCI0.GP17.HDAU.PWRS: New power resource
+[    0.354485] ACPI: \_SB_.PCI0.GP17.ACP_.PWRS: New power resource
+[    0.355127] ACPI: \_SB_.PCI0.GP17.AZAL.PWRS: New power resource
+[    0.355845] ACPI: \_SB_.PCI0.GP17.XHC0.PWRS: New power resource
+[    0.359152] ACPI: \_SB_.PCI0.GP17.XHC1.PWRS: New power resource
+[    0.362622] ACPI: \_SB_.PCI0.GP19.XHC3.PWRS: New power resource
+[    0.364358] ACPI: \_SB_.PCI0.GP19.XHC4.PWRS: New power resource
+[    0.366082] ACPI: \_SB_.PCI0.GP19.NHI0.PWRS: New power resource
+[    0.367037] ACPI: \_SB_.PCI0.GP19.NHI1.PWRS: New power resource
+[    0.380370] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.380375] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI EDR HPX-Type3]
+[    0.380481] acpi PNP0A08:00: _OSC: platform does not support [SHPCHotplug AER LTR DPC]
+[    0.380672] acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug PME PCIeCapability]
+[    0.381373] PCI host bridge to bus 0000:00
+[    0.381377] pci_bus 0000:00: root bus resource [io  0x0000-0x03af window]
+[    0.381379] pci_bus 0000:00: root bus resource [io  0x03e0-0x0cf7 window]
+[    0.381381] pci_bus 0000:00: root bus resource [io  0x03b0-0x03df window]
+[    0.381382] pci_bus 0000:00: root bus resource [io  0x0d00-0xffff window]
+[    0.381384] pci_bus 0000:00: root bus resource [mem 0x000a0000-0x000dffff window]
+[    0.381385] pci_bus 0000:00: root bus resource [mem 0xfa000000-0xfcffffff window]
+[    0.381387] pci_bus 0000:00: root bus resource [mem 0xf0000000-0xf9ffffff window]
+[    0.381388] pci_bus 0000:00: root bus resource [mem 0xa0000000-0xdfffffff window]
+[    0.381391] pci_bus 0000:00: root bus resource [mem 0x1060000000-0x7fffffffff window]
+[    0.381393] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.381408] pci 0000:00:00.0: [1022:14e8] type 00 class 0x060000 conventional PCI endpoint
+[    0.381538] pci 0000:00:00.2: [1022:14e9] type 00 class 0x080600 conventional PCI endpoint
+[    0.381646] pci 0000:00:01.0: [1022:14ea] type 00 class 0x060000 conventional PCI endpoint
+[    0.381729] pci 0000:00:01.3: [1022:14ee] type 01 class 0x060400 PCIe Root Port
+[    0.381747] pci 0000:00:01.3: PCI bridge to [bus 01]
+[    0.381753] pci 0000:00:01.3:   bridge window [mem 0xdc000000-0xdc4fffff]
+[    0.381841] pci 0000:00:01.3: PME# supported from D0 D3hot D3cold
+[    0.381996] pci 0000:00:02.0: [1022:14ea] type 00 class 0x060000 conventional PCI endpoint
+[    0.382078] pci 0000:00:02.2: [1022:14ee] type 01 class 0x060400 PCIe Root Port
+[    0.382095] pci 0000:00:02.2: PCI bridge to [bus 02]
+[    0.382101] pci 0000:00:02.2:   bridge window [mem 0xdd100000-0xdd1fffff]
+[    0.382115] pci 0000:00:02.2: enabling Extended Tags
+[    0.382189] pci 0000:00:02.2: PME# supported from D0 D3hot D3cold
+[    0.382345] pci 0000:00:02.4: [1022:14ee] type 01 class 0x060400 PCIe Root Port
+[    0.382362] pci 0000:00:02.4: PCI bridge to [bus 03]
+[    0.382368] pci 0000:00:02.4:   bridge window [mem 0xdd000000-0xdd0fffff]
+[    0.382382] pci 0000:00:02.4: enabling Extended Tags
+[    0.382457] pci 0000:00:02.4: PME# supported from D0 D3hot D3cold
+[    0.382605] pci 0000:00:03.0: [1022:14ea] type 00 class 0x060000 conventional PCI endpoint
+[    0.382687] pci 0000:00:03.1: [1022:14ef] type 01 class 0x060400 PCIe Root Port
+[    0.382796] pci 0000:00:03.1: PCI bridge to [bus 04-63]
+[    0.382802] pci 0000:00:03.1:   bridge window [io  0xb000-0xefff]
+[    0.382805] pci 0000:00:03.1:   bridge window [mem 0xc4000000-0xdbffffff]
+[    0.382830] pci 0000:00:03.1:   bridge window [mem 0x6c00000000-0x7bffffffff 64bit pref]
+[    0.382842] pci 0000:00:03.1: enabling Extended Tags
+[    0.383149] pci 0000:00:03.1: PME# supported from D0 D3hot D3cold
+[    0.384730] pci 0000:00:04.0: [1022:14ea] type 00 class 0x060000 conventional PCI endpoint
+[    0.384809] pci 0000:00:08.0: [1022:14ea] type 00 class 0x060000 conventional PCI endpoint
+[    0.384879] pci 0000:00:08.1: [1022:14eb] type 01 class 0x060400 PCIe Root Port
+[    0.384893] pci 0000:00:08.1: PCI bridge to [bus 64]
+[    0.384897] pci 0000:00:08.1:   bridge window [io  0xf000-0xffff]
+[    0.384900] pci 0000:00:08.1:   bridge window [mem 0xdc600000-0xdcbfffff]
+[    0.384906] pci 0000:00:08.1:   bridge window [mem 0x7c00000000-0x7c107fffff 64bit pref]
+[    0.384913] pci 0000:00:08.1: enabling Extended Tags
+[    0.384953] pci 0000:00:08.1: PME# supported from D0 D3hot D3cold
+[    0.385253] pci 0000:00:08.2: [1022:14eb] type 01 class 0x060400 PCIe Root Port
+[    0.385285] pci 0000:00:08.2: PCI bridge to [bus 65]
+[    0.385290] pci 0000:00:08.2:   bridge window [mem 0xdcf00000-0xdcffffff]
+[    0.385296] pci 0000:00:08.2:   bridge window [mem 0x7c10900000-0x7c109fffff 64bit pref]
+[    0.385302] pci 0000:00:08.2: enabling Extended Tags
+[    0.385348] pci 0000:00:08.2: PME# supported from D0 D3hot D3cold
+[    0.385461] pci 0000:00:08.3: [1022:14eb] type 01 class 0x060400 PCIe Root Port
+[    0.385476] pci 0000:00:08.3: PCI bridge to [bus 66]
+[    0.385481] pci 0000:00:08.3:   bridge window [mem 0xdcc00000-0xdcefffff]
+[    0.385492] pci 0000:00:08.3: enabling Extended Tags
+[    0.385533] pci 0000:00:08.3: PME# supported from D0 D3hot D3cold
+[    0.385858] pci 0000:00:14.0: [1022:790b] type 00 class 0x0c0500 conventional PCI endpoint
+[    0.385988] pci 0000:00:14.3: [1022:790e] type 00 class 0x060100 conventional PCI endpoint
+[    0.386128] pci 0000:00:18.0: [1022:14f0] type 00 class 0x060000 conventional PCI endpoint
+[    0.386168] pci 0000:00:18.1: [1022:14f1] type 00 class 0x060000 conventional PCI endpoint
+[    0.386211] pci 0000:00:18.2: [1022:14f2] type 00 class 0x060000 conventional PCI endpoint
+[    0.386250] pci 0000:00:18.3: [1022:14f3] type 00 class 0x060000 conventional PCI endpoint
+[    0.386289] pci 0000:00:18.4: [1022:14f4] type 00 class 0x060000 conventional PCI endpoint
+[    0.386331] pci 0000:00:18.5: [1022:14f5] type 00 class 0x060000 conventional PCI endpoint
+[    0.386369] pci 0000:00:18.6: [1022:14f6] type 00 class 0x060000 conventional PCI endpoint
+[    0.386411] pci 0000:00:18.7: [1022:14f7] type 00 class 0x060000 conventional PCI endpoint
+[    0.386569] pci 0000:01:00.0: [1d6a:04c0] type 00 class 0x020000 PCIe Endpoint
+[    0.386606] pci 0000:01:00.0: BAR 0 [mem 0xdc400000-0xdc47ffff 64bit]
+[    0.386610] pci 0000:01:00.0: BAR 2 [mem 0xdc4a0000-0xdc4a0fff 64bit]
+[    0.386613] pci 0000:01:00.0: BAR 4 [mem 0xdc000000-0xdc3fffff 64bit]
+[    0.386615] pci 0000:01:00.0: ROM [mem 0xdc480000-0xdc49ffff pref]
+[    0.386705] pci 0000:01:00.0: supports D1 D2
+[    0.386707] pci 0000:01:00.0: PME# supported from D0 D1 D3hot D3cold
+[    0.386857] pci 0000:01:00.0: 15.753 Gb/s available PCIe bandwidth, limited by 16.0 GT/s PCIe x1 link at 0000:00:01.3 (capable of 63.012 Gb/s with 16.0 GT/s PCIe x4 link)
+[    0.386951] pci 0000:00:01.3: PCI bridge to [bus 01]
+[    0.387087] pci 0000:02:00.0: [8086:2723] type 00 class 0x028000 PCIe Endpoint
+[    0.387140] pci 0000:02:00.0: BAR 0 [mem 0xdd100000-0xdd103fff 64bit]
+[    0.387235] pci 0000:02:00.0: PME# supported from D0 D3hot D3cold
+[    0.387724] pci 0000:00:02.2: PCI bridge to [bus 02]
+[    0.387880] pci 0000:03:00.0: [c0a9:560b] type 00 class 0x010802 PCIe Endpoint
+[    0.387915] pci 0000:03:00.0: BAR 0 [mem 0xdd000000-0xdd003fff 64bit]
+[    0.388348] pci 0000:00:02.4: PCI bridge to [bus 03]
+[    0.388450] pci 0000:00:03.1: PCI bridge to [bus 04-63]
+[    0.388579] pci 0000:64:00.0: [1002:1900] type 00 class 0x030000 PCIe Legacy Endpoint
+[    0.388607] pci 0000:64:00.0: BAR 0 [mem 0x7c00000000-0x7c0fffffff 64bit pref]
+[    0.388611] pci 0000:64:00.0: BAR 2 [mem 0xdc600000-0xdc7fffff 64bit pref]
+[    0.388613] pci 0000:64:00.0: BAR 4 [io  0xf000-0xf0ff]
+[    0.388615] pci 0000:64:00.0: BAR 5 [mem 0xdcb00000-0xdcb7ffff]
+[    0.388621] pci 0000:64:00.0: enabling Extended Tags
+[    0.388686] pci 0000:64:00.0: PME# supported from D1 D2 D3hot D3cold
+[    0.389014] pci 0000:64:00.1: [1002:1640] type 00 class 0x040300 PCIe Legacy Endpoint
+[    0.389040] pci 0000:64:00.1: BAR 0 [mem 0xdcbc8000-0xdcbcbfff]
+[    0.389050] pci 0000:64:00.1: enabling Extended Tags
+[    0.389090] pci 0000:64:00.1: PME# supported from D1 D2 D3hot D3cold
+[    0.389375] pci 0000:64:00.2: [1022:15c7] type 00 class 0x108000 PCIe Endpoint
+[    0.389402] pci 0000:64:00.2: BAR 2 [mem 0xdca00000-0xdcafffff]
+[    0.389406] pci 0000:64:00.2: BAR 5 [mem 0xdcbcc000-0xdcbcdfff]
+[    0.389412] pci 0000:64:00.2: enabling Extended Tags
+[    0.389556] pci 0000:64:00.3: [1022:15b9] type 00 class 0x0c0330 PCIe Endpoint
+[    0.389584] pci 0000:64:00.3: BAR 0 [mem 0xdc900000-0xdc9fffff 64bit]
+[    0.389593] pci 0000:64:00.3: enabling Extended Tags
+[    0.389636] pci 0000:64:00.3: PME# supported from D0 D3hot D3cold
+[    0.389924] pci 0000:64:00.4: [1022:15ba] type 00 class 0x0c0330 PCIe Endpoint
+[    0.389952] pci 0000:64:00.4: BAR 0 [mem 0xdc800000-0xdc8fffff 64bit]
+[    0.389962] pci 0000:64:00.4: enabling Extended Tags
+[    0.390004] pci 0000:64:00.4: PME# supported from D0 D3hot D3cold
+[    0.390278] pci 0000:64:00.5: [1022:15e2] type 00 class 0x048000 PCIe Endpoint
+[    0.390304] pci 0000:64:00.5: BAR 0 [mem 0xdcb80000-0xdcbbffff]
+[    0.390307] pci 0000:64:00.5: BAR 2 [mem 0x7c10000000-0x7c107fffff 64bit pref]
+[    0.390315] pci 0000:64:00.5: enabling Extended Tags
+[    0.390356] pci 0000:64:00.5: PME# supported from D0 D3hot D3cold
+[    0.390637] pci 0000:64:00.6: [1022:15e3] type 00 class 0x040300 PCIe Endpoint
+[    0.390663] pci 0000:64:00.6: BAR 0 [mem 0xdcbc0000-0xdcbc7fff]
+[    0.390673] pci 0000:64:00.6: enabling Extended Tags
+[    0.390713] pci 0000:64:00.6: PME# supported from D0 D3hot D3cold
+[    0.390995] pci 0000:00:08.1: PCI bridge to [bus 64]
+[    0.391056] pci 0000:65:00.0: [1022:14ec] type 00 class 0x130000 PCIe Endpoint
+[    0.391089] pci 0000:65:00.0: enabling Extended Tags
+[    0.391141] pci 0000:65:00.0: PME# supported from D3hot D3cold
+[    0.391258] pci 0000:65:00.1: [1022:1502] type 00 class 0x118000 PCIe Endpoint
+[    0.391292] pci 0000:65:00.1: BAR 0 [mem 0xdcf00000-0xdcf7ffff]
+[    0.391294] pci 0000:65:00.1: BAR 1 [mem 0xdcfc0000-0xdcfc1fff]
+[    0.391296] pci 0000:65:00.1: BAR 2 [mem 0x7c10900000-0x7c1093ffff 64bit pref]
+[    0.391299] pci 0000:65:00.1: BAR 4 [mem 0xdcf80000-0xdcfbffff]
+[    0.391306] pci 0000:65:00.1: enabling Extended Tags
+[    0.391477] pci 0000:00:08.2: PCI bridge to [bus 65]
+[    0.391565] pci 0000:66:00.0: [1022:14ec] type 00 class 0x130000 PCIe Endpoint
+[    0.391598] pci 0000:66:00.0: enabling Extended Tags
+[    0.391772] pci 0000:66:00.3: [1022:15c0] type 00 class 0x0c0330 PCIe Endpoint
+[    0.391800] pci 0000:66:00.3: BAR 0 [mem 0xdcd00000-0xdcdfffff 64bit]
+[    0.391809] pci 0000:66:00.3: enabling Extended Tags
+[    0.391852] pci 0000:66:00.3: PME# supported from D0 D3hot D3cold
+[    0.392324] pci 0000:66:00.4: [1022:15c1] type 00 class 0x0c0330 PCIe Endpoint
+[    0.392355] pci 0000:66:00.4: BAR 0 [mem 0xdcc00000-0xdccfffff 64bit]
+[    0.392364] pci 0000:66:00.4: enabling Extended Tags
+[    0.392407] pci 0000:66:00.4: PME# supported from D0 D3hot D3cold
+[    0.392889] pci 0000:66:00.5: [1022:1668] type 00 class 0x0c0340 PCIe Endpoint
+[    0.392921] pci 0000:66:00.5: BAR 0 [mem 0xdce00000-0xdce7ffff 64bit]
+[    0.392930] pci 0000:66:00.5: enabling Extended Tags
+[    0.392973] pci 0000:66:00.5: PME# supported from D0 D3hot D3cold
+[    0.393444] pci 0000:00:08.3: PCI bridge to [bus 66]
+[    0.401206] ACPI: PCI: Interrupt link LNKA configured for IRQ 0
+[    0.401267] ACPI: PCI: Interrupt link LNKB configured for IRQ 0
+[    0.401320] ACPI: PCI: Interrupt link LNKC configured for IRQ 0
+[    0.401393] ACPI: PCI: Interrupt link LNKD configured for IRQ 0
+[    0.401452] ACPI: PCI: Interrupt link LNKE configured for IRQ 0
+[    0.401502] ACPI: PCI: Interrupt link LNKF configured for IRQ 0
+[    0.401551] ACPI: PCI: Interrupt link LNKG configured for IRQ 0
+[    0.401599] ACPI: PCI: Interrupt link LNKH configured for IRQ 0
+[    0.403121] Low-power S0 idle used by default for system suspend
+[    0.403679] iommu: Default domain type: Translated
+[    0.403679] iommu: DMA domain TLB invalidation policy: lazy mode
+[    0.403679] SCSI subsystem initialized
+[    0.403679] libata version 3.00 loaded.
+[    0.403679] ACPI: bus type USB registered
+[    0.403679] usbcore: registered new interface driver usbfs
+[    0.403679] usbcore: registered new interface driver hub
+[    0.403679] usbcore: registered new device driver usb
+[    0.403679] pps_core: LinuxPPS API ver. 1 registered
+[    0.403679] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.403679] PTP clock support registered
+[    0.404370] EDAC MC: Ver: 3.0.0
+[    0.404429] efivars: Registered efivars operations
+[    0.404824] NetLabel: Initializing
+[    0.404826] NetLabel:  domain hash size = 128
+[    0.404827] NetLabel:  protocols = UNLABELED CIPSOv4 CALIPSO
+[    0.404845] NetLabel:  unlabeled traffic allowed by default
+[    0.405352] mctp: management component transport protocol core
+[    0.405352] NET: Registered PF_MCTP protocol family
+[    0.405352] PCI: Using ACPI for IRQ routing
+[    0.414807] PCI: pci_cache_line_size set to 64 bytes
+[    0.414921] e820: register RAM buffer resource [mem 0x09a7f000-0x0bffffff]
+[    0.414923] e820: register RAM buffer resource [mem 0x0a200000-0x0bffffff]
+[    0.414924] e820: register RAM buffer resource [mem 0x8df92000-0x8fffffff]
+[    0.414926] e820: register RAM buffer resource [mem 0x8e806000-0x8fffffff]
+[    0.414927] e820: register RAM buffer resource [mem 0x91f01000-0x93ffffff]
+[    0.414928] e820: register RAM buffer resource [mem 0x99ff9000-0x9bffffff]
+[    0.414929] e820: register RAM buffer resource [mem 0x99fff000-0x9bffffff]
+[    0.414930] e820: register RAM buffer resource [mem 0xf5e300000-0xf5fffffff]
+[    0.414981] pci 0000:64:00.0: vgaarb: setting as boot VGA device
+[    0.414981] pci 0000:64:00.0: vgaarb: bridge control possible
+[    0.414981] pci 0000:64:00.0: vgaarb: VGA device added: decodes=io+mem,owns=none,locks=none
+[    0.414981] vgaarb: loaded
+[    0.414981] hpet0: at MMIO 0xfed00000, IRQs 2, 8, 0
+[    0.414981] hpet0: 3 comparators, 32-bit 14.318180 MHz counter
+[    0.421593] clocksource: Switched to clocksource tsc-early
+[    0.421825] VFS: Disk quotas dquot_6.6.0
+[    0.421838] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.421861] AppArmor: AppArmor Filesystem Enabled
+[    0.421902] acpi PNP0C01:00: Reserved [mem 0xe0000000-0xefffffff]
+[    0.421932] acpi PNP0C02:00: Reserved [mem 0xfd300000-0xfd3fffff]
+[    0.422087] acpi PNP0C02:01: Reserved [io  0x0a00-0x0a0f]
+[    0.422088] acpi PNP0C02:01: Reserved [io  0x0a10-0x0a1f]
+[    0.422090] acpi PNP0C02:01: Reserved [io  0x0a20-0x0a2f]
+[    0.422282] acpi PNP0C02:02: Skipped [io  0x0010-0x001f]
+[    0.422284] acpi PNP0C02:02: Skipped [io  0x0022-0x003f]
+[    0.422285] acpi PNP0C02:02: Skipped [io  0x0063]
+[    0.422287] acpi PNP0C02:02: Skipped [io  0x0065]
+[    0.422288] acpi PNP0C02:02: Skipped [io  0x0067-0x006f]
+[    0.422289] acpi PNP0C02:02: Skipped [io  0x0072-0x007f]
+[    0.422291] acpi PNP0C02:02: Skipped [io  0x0080]
+[    0.422292] acpi PNP0C02:02: Skipped [io  0x0084-0x0086]
+[    0.422293] acpi PNP0C02:02: Skipped [io  0x0088]
+[    0.422294] acpi PNP0C02:02: Skipped [io  0x008c-0x008e]
+[    0.422296] acpi PNP0C02:02: Skipped [io  0x0090-0x009f]
+[    0.422297] acpi PNP0C02:02: Skipped [io  0x00a2-0x00bf]
+[    0.422298] acpi PNP0C02:02: Skipped [io  0x00b1]
+[    0.422300] acpi PNP0C02:02: Skipped [io  0x00e0-0x00ef]
+[    0.422301] acpi PNP0C02:02: Reserved [io  0x04d0-0x04d1]
+[    0.422303] acpi PNP0C02:02: Reserved [io  0x040b]
+[    0.422304] acpi PNP0C02:02: Reserved [io  0x04d6]
+[    0.422306] acpi PNP0C02:02: Reserved [io  0x0c00-0x0c01]
+[    0.422307] acpi PNP0C02:02: Reserved [io  0x0c14]
+[    0.422308] acpi PNP0C02:02: Reserved [io  0x0c50-0x0c51]
+[    0.422310] acpi PNP0C02:02: Reserved [io  0x0c52]
+[    0.422311] acpi PNP0C02:02: Reserved [io  0x0c6c]
+[    0.422313] acpi PNP0C02:02: Reserved [io  0x0c6f]
+[    0.422314] acpi PNP0C02:02: Reserved [io  0x0cd0-0x0cd1]
+[    0.422315] acpi PNP0C02:02: Reserved [io  0x0cd2-0x0cd3]
+[    0.422317] acpi PNP0C02:02: Reserved [io  0x0cd4-0x0cd5]
+[    0.422318] acpi PNP0C02:02: Reserved [io  0x0cd6-0x0cd7]
+[    0.422320] acpi PNP0C02:02: Reserved [io  0x0cd8-0x0cdf]
+[    0.422321] acpi PNP0C02:02: Reserved [io  0x0800-0x089f]
+[    0.422323] acpi PNP0C02:02: Reserved [io  0x0b00-0x0b0f]
+[    0.422324] acpi PNP0C02:02: Reserved [io  0x0b20-0x0b3f]
+[    0.422326] acpi PNP0C02:02: Reserved [io  0x0900-0x090f]
+[    0.422327] acpi PNP0C02:02: Reserved [io  0x0910-0x091f]
+[    0.422329] acpi PNP0C02:02: Could not reserve [mem 0xfec00000-0xfec00fff]
+[    0.422330] acpi PNP0C02:02: Could not reserve [mem 0xfec01000-0xfec01fff]
+[    0.422332] acpi PNP0C02:02: Reserved [mem 0xfedc0000-0xfedc0fff]
+[    0.422333] acpi PNP0C02:02: Reserved [mem 0xfee00000-0xfee00fff]
+[    0.422335] acpi PNP0C02:02: Could not reserve [mem 0xfed80000-0xfed8ffff]
+[    0.422336] acpi PNP0C02:02: Reserved [mem 0xfec10000-0xfec10fff]
+[    0.422338] acpi PNP0C02:02: Reserved [mem 0xff000000-0xffffffff]
+[    0.422399] pnp: PnP ACPI init
+[    0.425579] ACPI: IRQ 1 override to edge, low(!)
+[    0.425954] pnp 00:03: [dma 0 disabled]
+[    0.427406] pnp: PnP ACPI: found 4 devices
+[    0.433384] clocksource: acpi_pm: mask: 0xffffff max_cycles: 0xffffff, max_idle_ns: 2085701024 ns
+[    0.433503] NET: Registered PF_INET protocol family
+[    0.433615] IP idents hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.446735] tcp_listen_portaddr_hash hash table entries: 32768 (order: 7, 524288 bytes, linear)
+[    0.446766] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.446924] TCP established hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.447169] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.447229] TCP: Hash tables configured (established 524288 bind 65536)
+[    0.447365] MPTCP token hash table entries: 65536 (order: 9, 1572864 bytes, linear)
+[    0.447477] UDP hash table entries: 32768 (order: 9, 2097152 bytes, linear)
+[    0.447609] UDP-Lite hash table entries: 32768 (order: 9, 2097152 bytes, linear)
+[    0.447738] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.447746] NET: Registered PF_XDP protocol family
+[    0.447767] pci 0000:00:01.3: PCI bridge to [bus 01]
+[    0.447777] pci 0000:00:01.3:   bridge window [mem 0xdc000000-0xdc4fffff]
+[    0.447804] pci 0000:00:02.2: PCI bridge to [bus 02]
+[    0.447807] pci 0000:00:02.2:   bridge window [mem 0xdd100000-0xdd1fffff]
+[    0.447838] pci 0000:00:02.4: PCI bridge to [bus 03]
+[    0.447841] pci 0000:00:02.4:   bridge window [mem 0xdd000000-0xdd0fffff]
+[    0.447867] pci 0000:00:03.1: PCI bridge to [bus 04-63]
+[    0.447870] pci 0000:00:03.1:   bridge window [io  0xb000-0xefff]
+[    0.447879] pci 0000:00:03.1:   bridge window [mem 0xc4000000-0xdbffffff]
+[    0.447892] pci 0000:00:03.1:   bridge window [mem 0x6c00000000-0x7bffffffff 64bit pref]
+[    0.447922] pci 0000:00:08.1: PCI bridge to [bus 64]
+[    0.447923] pci 0000:00:08.1:   bridge window [io  0xf000-0xffff]
+[    0.447929] pci 0000:00:08.1:   bridge window [mem 0xdc600000-0xdcbfffff]
+[    0.447931] pci 0000:00:08.1:   bridge window [mem 0x7c00000000-0x7c107fffff 64bit pref]
+[    0.447936] pci 0000:00:08.2: PCI bridge to [bus 65]
+[    0.447939] pci 0000:00:08.2:   bridge window [mem 0xdcf00000-0xdcffffff]
+[    0.447941] pci 0000:00:08.2:   bridge window [mem 0x7c10900000-0x7c109fffff 64bit pref]
+[    0.447945] pci 0000:00:08.3: PCI bridge to [bus 66]
+[    0.447948] pci 0000:00:08.3:   bridge window [mem 0xdcc00000-0xdcefffff]
+[    0.447955] pci_bus 0000:00: resource 4 [io  0x0000-0x03af window]
+[    0.447957] pci_bus 0000:00: resource 5 [io  0x03e0-0x0cf7 window]
+[    0.447958] pci_bus 0000:00: resource 6 [io  0x03b0-0x03df window]
+[    0.447960] pci_bus 0000:00: resource 7 [io  0x0d00-0xffff window]
+[    0.447961] pci_bus 0000:00: resource 8 [mem 0x000a0000-0x000dffff window]
+[    0.447963] pci_bus 0000:00: resource 9 [mem 0xfa000000-0xfcffffff window]
+[    0.447964] pci_bus 0000:00: resource 10 [mem 0xf0000000-0xf9ffffff window]
+[    0.447966] pci_bus 0000:00: resource 11 [mem 0xa0000000-0xdfffffff window]
+[    0.447968] pci_bus 0000:00: resource 12 [mem 0x1060000000-0x7fffffffff window]
+[    0.447969] pci_bus 0000:01: resource 1 [mem 0xdc000000-0xdc4fffff]
+[    0.447971] pci_bus 0000:02: resource 1 [mem 0xdd100000-0xdd1fffff]
+[    0.447973] pci_bus 0000:03: resource 1 [mem 0xdd000000-0xdd0fffff]
+[    0.447974] pci_bus 0000:04: resource 0 [io  0xb000-0xefff]
+[    0.447976] pci_bus 0000:04: resource 1 [mem 0xc4000000-0xdbffffff]
+[    0.447977] pci_bus 0000:04: resource 2 [mem 0x6c00000000-0x7bffffffff 64bit pref]
+[    0.447979] pci_bus 0000:64: resource 0 [io  0xf000-0xffff]
+[    0.447980] pci_bus 0000:64: resource 1 [mem 0xdc600000-0xdcbfffff]
+[    0.447982] pci_bus 0000:64: resource 2 [mem 0x7c00000000-0x7c107fffff 64bit pref]
+[    0.447983] pci_bus 0000:65: resource 1 [mem 0xdcf00000-0xdcffffff]
+[    0.447985] pci_bus 0000:65: resource 2 [mem 0x7c10900000-0x7c109fffff 64bit pref]
+[    0.447986] pci_bus 0000:66: resource 1 [mem 0xdcc00000-0xdcefffff]
+[    0.448193] pci 0000:64:00.1: D0 power state depends on 0000:64:00.0
+[    0.448705] PCI: CLS 64 bytes, default 64
+[    0.448737] pci 0000:00:00.2: AMD-Vi: IOMMU performance counters supported
+[    0.448778] Trying to unpack rootfs image as initramfs...
+[    0.448818] pci 0000:00:01.0: Adding to iommu group 0
+[    0.448833] pci 0000:00:01.3: Adding to iommu group 1
+[    0.448866] pci 0000:00:02.0: Adding to iommu group 2
+[    0.448884] pci 0000:00:02.2: Adding to iommu group 3
+[    0.448899] pci 0000:00:02.4: Adding to iommu group 4
+[    0.448925] pci 0000:00:03.0: Adding to iommu group 5
+[    0.448938] pci 0000:00:03.1: Adding to iommu group 5
+[    0.448960] pci 0000:00:04.0: Adding to iommu group 6
+[    0.449004] pci 0000:00:08.0: Adding to iommu group 7
+[    0.449020] pci 0000:00:08.1: Adding to iommu group 8
+[    0.449035] pci 0000:00:08.2: Adding to iommu group 9
+[    0.449052] pci 0000:00:08.3: Adding to iommu group 10
+[    0.449080] pci 0000:00:14.0: Adding to iommu group 11
+[    0.449093] pci 0000:00:14.3: Adding to iommu group 11
+[    0.449157] pci 0000:00:18.0: Adding to iommu group 12
+[    0.449171] pci 0000:00:18.1: Adding to iommu group 12
+[    0.449185] pci 0000:00:18.2: Adding to iommu group 12
+[    0.449199] pci 0000:00:18.3: Adding to iommu group 12
+[    0.449213] pci 0000:00:18.4: Adding to iommu group 12
+[    0.449226] pci 0000:00:18.5: Adding to iommu group 12
+[    0.449240] pci 0000:00:18.6: Adding to iommu group 12
+[    0.449254] pci 0000:00:18.7: Adding to iommu group 12
+[    0.449275] pci 0000:01:00.0: Adding to iommu group 13
+[    0.449292] pci 0000:02:00.0: Adding to iommu group 14
+[    0.449307] pci 0000:03:00.0: Adding to iommu group 15
+[    0.449340] pci 0000:64:00.0: Adding to iommu group 16
+[    0.449355] pci 0000:64:00.1: Adding to iommu group 17
+[    0.449371] pci 0000:64:00.2: Adding to iommu group 18
+[    0.449387] pci 0000:64:00.3: Adding to iommu group 19
+[    0.449402] pci 0000:64:00.4: Adding to iommu group 20
+[    0.449422] pci 0000:64:00.5: Adding to iommu group 21
+[    0.449438] pci 0000:64:00.6: Adding to iommu group 22
+[    0.449454] pci 0000:65:00.0: Adding to iommu group 23
+[    0.449471] pci 0000:65:00.1: Adding to iommu group 24
+[    0.449487] pci 0000:66:00.0: Adding to iommu group 25
+[    0.449502] pci 0000:66:00.3: Adding to iommu group 26
+[    0.449518] pci 0000:66:00.4: Adding to iommu group 27
+[    0.449537] pci 0000:66:00.5: Adding to iommu group 28
+[    0.452678] AMD-Vi: Extended features (0x246577efa2054ada, 0x0): PPR NX GT IA GA PC
+[    0.452689] AMD-Vi: Interrupt remapping enabled
+[    0.452893] PCI-DMA: Using software bounce buffering for IO (SWIOTLB)
+[    0.452894] software IO TLB: mapped [mem 0x0000000082189000-0x0000000086189000] (64MB)
+[    0.452956] LVT offset 0 assigned for vector 0x400
+[    0.459321] perf: AMD IBS detected (0x00000bff)
+[    0.459334] perf/amd_iommu: Detected AMD IOMMU #0 (2 banks, 4 counters/bank).
+[    0.460354] Initialise system trusted keyrings
+[    0.460362] Key type blacklist registered
+[    0.460398] workingset: timestamp_bits=36 max_order=24 bucket_order=0
+[    0.460710] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.460805] fuse: init (API version 7.45)
+[    0.460949] integrity: Platform Keyring initialized
+[    0.460953] integrity: Machine keyring initialized
+[    0.468638] Key type asymmetric registered
+[    0.468643] Asymmetric key parser 'x509' registered
+[    0.468670] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 242)
+[    0.468741] io scheduler mq-deadline registered
+[    0.471197] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.471389] pcieport 0000:00:01.3: PME: Signaling with IRQ 42
+[    0.471618] pcieport 0000:00:02.2: PME: Signaling with IRQ 43
+[    0.471835] pcieport 0000:00:02.4: PME: Signaling with IRQ 44
+[    0.472107] pcieport 0000:00:03.1: PME: Signaling with IRQ 45
+[    0.472142] pcieport 0000:00:03.1: pciehp: Slot #0 AttnBtn- PwrCtrl- MRL- AttnInd- PwrInd- HotPlug+ Surprise+ Interlock- NoCompl+ IbPresDis- LLActRep+
+[    0.472671] pcieport 0000:00:08.1: PME: Signaling with IRQ 46
+[    0.472959] pcieport 0000:00:08.2: PME: Signaling with IRQ 47
+[    0.473159] pcieport 0000:00:08.3: PME: Signaling with IRQ 48
+[    0.473459] input: Power Button as /devices/platform/PNP0C0C:00/input/input0
+[    0.473477] ACPI: button: Power Button [PWRB]
+[    0.473509] Monitor-Mwait will be used to enter C-1 state
+[    0.477496] Estimated ratio of average max frequency by base frequency (times 1024): 1199
+[    0.477929] acpi LNXTHERM:00: registered as thermal_zone0
+[    0.477933] ACPI: thermal: Thermal Zone [TZ01] (20 C)
+[    0.478216] Serial: 8250/16550 driver, 32 ports, IRQ sharing enabled
+[    0.499418] 00:03: ttyS0 at I/O 0x3f8 (irq = 4, base_baud = 115200) is a 16550A
+[    0.504478] Linux agpgart interface v0.103
+[    0.522717] loop: module loaded
+[    0.522958] ACPI: bus type drm_connector registered
+[    0.523778] tun: Universal TUN/TAP device driver, 1.6
+[    0.523821] PPP generic driver version 2.4.2
+[    0.524012] xhci_hcd 0000:64:00.3: xHCI Host Controller
+[    0.524018] xhci_hcd 0000:64:00.3: new USB bus registered, assigned bus number 1
+[    0.524488] xhci_hcd 0000:64:00.3: hcc params 0x0128ffc5 hci version 0x120 quirks 0x0000000200000010
+[    0.524833] xhci_hcd 0000:64:00.3: xHCI Host Controller
+[    0.524836] xhci_hcd 0000:64:00.3: new USB bus registered, assigned bus number 2
+[    0.524839] xhci_hcd 0000:64:00.3: Host supports USB 3.1 Enhanced SuperSpeed
+[    0.524883] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.00
+[    0.524886] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.524888] usb usb1: Product: xHCI Host Controller
+[    0.524889] usb usb1: Manufacturer: Linux 7.0.0-31-generic xhci-hcd
+[    0.524890] usb usb1: SerialNumber: 0000:64:00.3
+[    0.524992] hub 1-0:1.0: USB hub found
+[    0.525012] hub 1-0:1.0: 5 ports detected
+[    0.529267] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    0.529292] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.00
+[    0.529294] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.529298] usb usb2: Product: xHCI Host Controller
+[    0.529300] usb usb2: Manufacturer: Linux 7.0.0-31-generic xhci-hcd
+[    0.529301] usb usb2: SerialNumber: 0000:64:00.3
+[    0.529388] hub 2-0:1.0: USB hub found
+[    0.529404] hub 2-0:1.0: 2 ports detected
+[    0.531383] xhci_hcd 0000:64:00.4: xHCI Host Controller
+[    0.531390] xhci_hcd 0000:64:00.4: new USB bus registered, assigned bus number 3
+[    0.531847] xhci_hcd 0000:64:00.4: hcc params 0x0110ffc5 hci version 0x120 quirks 0x0000000200000010
+[    0.532236] xhci_hcd 0000:64:00.4: xHCI Host Controller
+[    0.532239] xhci_hcd 0000:64:00.4: new USB bus registered, assigned bus number 4
+[    0.532242] xhci_hcd 0000:64:00.4: Host supports USB 3.1 Enhanced SuperSpeed
+[    0.532284] usb usb3: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.00
+[    0.532286] usb usb3: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.532288] usb usb3: Product: xHCI Host Controller
+[    0.532289] usb usb3: Manufacturer: Linux 7.0.0-31-generic xhci-hcd
+[    0.532291] usb usb3: SerialNumber: 0000:64:00.4
+[    0.532397] hub 3-0:1.0: USB hub found
+[    0.532416] hub 3-0:1.0: 1 port detected
+[    0.533364] usb usb4: We don't know the algorithms for LPM for this host, disabling LPM.
+[    0.533390] usb usb4: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.00
+[    0.533392] usb usb4: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.533393] usb usb4: Product: xHCI Host Controller
+[    0.533394] usb usb4: Manufacturer: Linux 7.0.0-31-generic xhci-hcd
+[    0.533396] usb usb4: SerialNumber: 0000:64:00.4
+[    0.533479] hub 4-0:1.0: USB hub found
+[    0.533495] hub 4-0:1.0: 1 port detected
+[    0.534526] xhci_hcd 0000:66:00.3: xHCI Host Controller
+[    0.534531] xhci_hcd 0000:66:00.3: new USB bus registered, assigned bus number 5
+[    0.534928] xhci_hcd 0000:66:00.3: hcc params 0x0110ffc5 hci version 0x120 quirks 0x0000000200000010
+[    0.535223] Freeing initrd memory: 89804K
+[    0.535450] xhci_hcd 0000:66:00.3: xHCI Host Controller
+[    0.535453] xhci_hcd 0000:66:00.3: new USB bus registered, assigned bus number 6
+[    0.535456] xhci_hcd 0000:66:00.3: Host supports USB 3.1 Enhanced SuperSpeed
+[    0.535497] usb usb5: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.00
+[    0.535499] usb usb5: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.535500] usb usb5: Product: xHCI Host Controller
+[    0.535502] usb usb5: Manufacturer: Linux 7.0.0-31-generic xhci-hcd
+[    0.535503] usb usb5: SerialNumber: 0000:66:00.3
+[    0.535584] hub 5-0:1.0: USB hub found
+[    0.535598] hub 5-0:1.0: 1 port detected
+[    0.536499] usb usb6: We don't know the algorithms for LPM for this host, disabling LPM.
+[    0.536522] usb usb6: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.00
+[    0.536524] usb usb6: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.536526] usb usb6: Product: xHCI Host Controller
+[    0.536527] usb usb6: Manufacturer: Linux 7.0.0-31-generic xhci-hcd
+[    0.536529] usb usb6: SerialNumber: 0000:66:00.3
+[    0.536606] hub 6-0:1.0: USB hub found
+[    0.536617] hub 6-0:1.0: 1 port detected
+[    0.537786] xhci_hcd 0000:66:00.4: xHCI Host Controller
+[    0.537790] xhci_hcd 0000:66:00.4: new USB bus registered, assigned bus number 7
+[    0.538133] xhci_hcd 0000:66:00.4: hcc params 0x0110ffc5 hci version 0x120 quirks 0x0000000200000010
+[    0.538586] xhci_hcd 0000:66:00.4: xHCI Host Controller
+[    0.538589] xhci_hcd 0000:66:00.4: new USB bus registered, assigned bus number 8
+[    0.538591] xhci_hcd 0000:66:00.4: Host supports USB 3.1 Enhanced SuperSpeed
+[    0.538627] usb usb7: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 7.00
+[    0.538629] usb usb7: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.538631] usb usb7: Product: xHCI Host Controller
+[    0.538632] usb usb7: Manufacturer: Linux 7.0.0-31-generic xhci-hcd
+[    0.538633] usb usb7: SerialNumber: 0000:66:00.4
+[    0.538710] hub 7-0:1.0: USB hub found
+[    0.538727] hub 7-0:1.0: 1 port detected
+[    0.539678] usb usb8: We don't know the algorithms for LPM for this host, disabling LPM.
+[    0.539701] usb usb8: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 7.00
+[    0.539703] usb usb8: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    0.539704] usb usb8: Product: xHCI Host Controller
+[    0.539706] usb usb8: Manufacturer: Linux 7.0.0-31-generic xhci-hcd
+[    0.539707] usb usb8: SerialNumber: 0000:66:00.4
+[    0.539782] hub 8-0:1.0: USB hub found
+[    0.539805] hub 8-0:1.0: 1 port detected
+[    0.540951] i8042: PNP: PS/2 Controller [PNP0303:PS2K,PNP0f03:PS2M] at 0x60,0x64 irq 1,12
+[    0.541650] serio: i8042 KBD port at 0x60,0x64 irq 1
+[    0.541655] serio: i8042 AUX port at 0x60,0x64 irq 12
+[    0.541753] mousedev: PS/2 mouse device common for all mice
+[    0.541830] rtc_cmos 00:00: RTC can wake from S4
+[    0.542117] rtc_cmos 00:00: registered as rtc0
+[    0.542153] rtc_cmos 00:00: setting system clock to 2026-12-19T11:26:51 UTC (1797679611)
+[    0.542180] rtc_cmos 00:00: alarms up to one month, y3k, 114 bytes nvram
+[    0.542188] i2c_dev: i2c /dev entries driver
+[    0.542210] device-mapper: core: CONFIG_IMA_DISABLE_HTABLE is disabled. Duplicate IMA measurements will not be recorded in the IMA log.
+[    0.542230] device-mapper: uevent: version 1.0.3
+[    0.542277] device-mapper: ioctl: 4.50.0-ioctl (2025-04-28) initialised: dm-devel@lists.linux.dev
+[    0.543363] simple-framebuffer simple-framebuffer.0: [drm] Registered 1 planes with drm panic
+[    0.543379] [drm] Initialized simpledrm 1.0.0 for simple-framebuffer.0 on minor 0
+[    0.545039] fbcon: Deferring console take-over
+[    0.545041] simple-framebuffer simple-framebuffer.0: [drm] fb0: simpledrmdrmfb frame buffer device
+[    0.545105] drop_monitor: Initializing network drop monitor service
+[    0.545215] NET: Registered PF_INET6 protocol family
+[    0.545739] Segment Routing with IPv6
+[    0.545755] In-situ OAM (IOAM) with IPv6
+[    0.545796] NET: Registered PF_PACKET protocol family
+[    0.545844] Key type dns_resolver registered
+[    0.548124] x86/amd: Previous system reset reason [0x00080800]: software wrote 0x6 to reset control register 0xCF9
+[    0.548143] microcode: Current revision: 0x0a70520a
+[    0.548549] resctrl: L3 allocation detected
+[    0.548553] resctrl: MB allocation detected
+[    0.548555] resctrl: SMBA allocation detected
+[    0.548557] resctrl: L3 monitoring detected
+[    0.548595] IPI shorthand broadcast: enabled
+[    0.551692] sched_clock: Marking stable (550178244, 1403838)->(568474175, -16892093)
+[    0.552107] registered taskstats version 1
+[    0.552825] Loading compiled-in X.509 certificates
+[    0.553363] Loaded X.509 cert 'Build time autogenerated kernel key: 251ddf0e743deb0379229f4068f1b78d3b84e2b3'
+[    0.553777] Loaded X.509 cert 'Canonical Ltd. Live Patch Signing 2025 Kmod: d541cef61dc7e793b7eb7e899970a2eef0b5dc8c'
+[    0.554189] Loaded X.509 cert 'Canonical Ltd. Live Patch Signing: 14df34d1a87cf37625abec039ef2bf521249b969'
+[    0.554605] Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing 2025 Kmod: 4627603d2357a2a3f81006370894c221175893e9'
+[    0.555019] Loaded X.509 cert 'Canonical Ltd. Kernel Module Signing: 88f752e560a1e0737e31163a466ad7b70a850c19'
+[    0.555021] blacklist: Loading compiled-in revocation X.509 certificates
+[    0.555042] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing: 61482aa2830d0ab2ad5af10b7250da9033ddcef0'
+[    0.555054] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2017): 242ade75ac4a15e50d50c84b0d45ff3eae707a03'
+[    0.555066] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (ESM 2018): 365188c1d374d6b07c3c8f240f8ef722433d6a8b'
+[    0.555077] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2019): c0746fd6c5da3ae827864651ad66ae47fe24b3e8'
+[    0.555089] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v1): a8d54bbb3825cfb94fa13c9f8a594a195c107b8d'
+[    0.555100] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v2): 4cf046892d6fd3c9a5b03f98d845f90851dc6a8c'
+[    0.555112] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (2021 v3): 100437bb6de6e469b581e61cd66bce3ef4ed53af'
+[    0.555125] Loaded X.509 cert 'Canonical Ltd. Secure Boot Signing (Ubuntu Core 2019): c1d57b8f6b743f23ee41f4f7ee292f06eecadfb9'
+[    0.561654] Demotion targets for Node 0: null
+[    0.561710] Key type .fscrypt registered
+[    0.561711] Key type fscrypt-provisioning registered
+[    0.561774] Key type big_key registered
+[    0.561776] Key type trusted registered
+[    0.573297] Key type encrypted registered
+[    0.573303] AppArmor: AppArmor sha256 policy hashing enabled
+[    0.573312] Loading compiled-in module X.509 certificates
+[    0.573937] Loaded X.509 cert 'Build time autogenerated kernel key: 251ddf0e743deb0379229f4068f1b78d3b84e2b3'
+[    0.573941] ima: Allocated hash algorithm: sha256
+[    0.625499] ima: No architecture policies found
+[    0.625529] evm: Initialising EVM extended attributes:
+[    0.625531] evm: security.selinux
+[    0.625533] evm: security.SMACK64
+[    0.625535] evm: security.SMACK64EXEC
+[    0.625537] evm: security.SMACK64TRANSMUTE
+[    0.625539] evm: security.SMACK64MMAP
+[    0.625541] evm: security.apparmor
+[    0.625543] evm: security.ima
+[    0.625545] evm: security.capability
+[    0.625547] evm: HMAC attrs: 0x1
+[    0.625641] integrity: Loading X.509 certificate: UEFI:db
+[    0.625664] integrity: Loaded X.509 cert 'Microsoft UEFI CA 2023: 81aa6b3244c935bce0d6628af39827421e32497d'
+[    0.625666] integrity: Loading X.509 certificate: UEFI:db
+[    0.625685] integrity: Loaded X.509 cert 'Microsoft Corporation: Windows UEFI CA 2023: aefc5fbbbe055d8f8daa585473499417ab5a5272'
+[    0.625688] integrity: Loading X.509 certificate: UEFI:db
+[    0.625707] integrity: Loaded X.509 cert 'Microsoft Corporation UEFI CA 2011: 13adbf4309bd82709c8cd54f316ed522988a1bd4'
+[    0.625710] integrity: Loading X.509 certificate: UEFI:db
+[    0.625727] integrity: Loaded X.509 cert 'Microsoft Windows Production PCA 2011: a92902398e16c49778cd90f99e4f9ae17c55af53'
+[    0.627573] PM:   Magic number: 6:7:429
+[    0.627597] thermal cooling_device21: hash matches
+[    0.627954] RAS: Correctable Errors collector initialized.
+[    0.629556] clk: Disabling unused clocks
+[    0.629559] PM: genpd: Disabling unused power domains
+[    0.630727] Freeing unused decrypted memory: 2028K
+[    0.631356] Freeing unused kernel image (initmem) memory: 5424K
+[    0.631373] Write protecting the kernel read-only data: 43008k
+[    0.631986] Freeing unused kernel image (text/rodata gap) memory: 1404K
+[    0.632287] Freeing unused kernel image (rodata/data gap) memory: 1740K
+[    0.672033] x86/mm: Checked W+X mappings: passed, no W+X pages found.
+[    0.672038] Run /init as init process
+[    0.672039]   with arguments:
+[    0.672041]     /init
+[    0.672042]     splash
+[    0.672043]   with environment:
+[    0.672044]     HOME=/
+[    0.672045]     TERM=linux
+[    0.766449] usb 1-5: new full-speed USB device number 2 using xhci_hcd
+[    0.774163] usb 5-1: new high-speed USB device number 2 using xhci_hcd
+[    0.810869] hid: raw HID events driver (C) Jiri Kosina
+[    0.816103] MACsec IEEE 802.1AE
+[    0.817262] ACPI: video: Video Device [VGA] (multi-head: yes  rom: no  post: no)
+[    0.817737] input: Video Bus as /devices/pci0000:00/0000:00:08.1/acpi.video_bus.0/input/input3
+[    0.818255] Key type psk registered
+[    0.831803] ACPI: bus type thunderbolt registered
+[    0.834085] nvme 0000:03:00.0: platform quirk: setting simple suspend
+[    0.834334] nvme nvme0: pci function 0000:03:00.0
+[    0.851631] nvme nvme0: allocated 64 MiB host memory buffer (1 segment).
+[    0.881340] nvme nvme0: 16/0/0 default/read/poll queues
+[    0.886896]  nvme0n1: p1 p2 p3 p4 p5
+[    0.901481] usb 5-1: New USB device found, idVendor=413c, idProduct=2011, bcdDevice= 1.00
+[    0.901488] usb 5-1: New USB device strings: Mfr=1, Product=2, SerialNumber=3
+[    0.901493] usb 5-1: Product: Dell Computer Corp. Multimedia Pro Keyboard
+[    0.901496] usb 5-1: Manufacturer: Dell Inc
+[    0.918813] usb 1-5: New USB device found, idVendor=8087, idProduct=0029, bcdDevice= 0.01
+[    0.918821] usb 1-5: New USB device strings: Mfr=0, Product=0, SerialNumber=0
+[    0.937630] atlantic: Detect ATL2FW 105002d
+[    0.938485] usb-storage 5-1:1.7: USB Mass Storage device detected
+[    0.938664] scsi host0: usb-storage 5-1:1.7
+[    0.938795] usbcore: registered new interface driver usb-storage
+[    0.942376] usbcore: registered new interface driver usbhid
+[    0.942378] usbhid: USB HID core driver
+[    0.942411] usbcore: registered new interface driver uas
+[    0.944800] input: Dell Inc Dell Computer Corp. Multimedia Pro Keyboard as /devices/pci0000:00/0000:00:08.3/0000:66:00.3/usb5/5-1/5-1:1.3/0003:413C:2011.0001/input/input6
+[    0.945822] atlantic 0000:01:00.0 eno1: renamed from eth0
+[    0.996085] hid-generic 0003:413C:2011.0001: input,hidraw0: USB HID v1.01 Keyboard [Dell Inc Dell Computer Corp. Multimedia Pro Keyboard] on usb-0000:66:00.3-1/input3
+[    0.996218] input: Dell Inc Dell Computer Corp. Multimedia Pro Keyboard as /devices/pci0000:00/0000:00:08.3/0000:66:00.3/usb5/5-1/5-1:1.4/0003:413C:2011.0002/input/input7
+[    0.996357] hid-generic 0003:413C:2011.0002: input,hidraw1: USB HID v1.01 Mouse [Dell Inc Dell Computer Corp. Multimedia Pro Keyboard] on usb-0000:66:00.3-1/input4
+[    0.996457] input: Dell Inc Dell Computer Corp. Multimedia Pro Keyboard as /devices/pci0000:00/0000:00:08.3/0000:66:00.3/usb5/5-1/5-1:1.5/0003:413C:2011.0003/input/input8
+[    0.996580] hid-generic 0003:413C:2011.0003: input,hidraw2: USB HID v1.01 Mouse [Dell Inc Dell Computer Corp. Multimedia Pro Keyboard] on usb-0000:66:00.3-1/input5
+[    0.996676] input: Dell Inc Dell Computer Corp. Multimedia Pro Keyboard as /devices/pci0000:00/0000:00:08.3/0000:66:00.3/usb5/5-1/5-1:1.6/0003:413C:2011.0004/input/input9
+[    0.996795] hid-generic 0003:413C:2011.0004: input,hidraw3: USB HID v1.01 Device [Dell Inc Dell Computer Corp. Multimedia Pro Keyboard] on usb-0000:66:00.3-1/input6
+[    1.167416] raid6: avx512x4 gen() 47560 MB/s
+[    1.184406] raid6: avx512x2 gen() 49683 MB/s
+[    1.201428] raid6: avx512x1 gen() 50072 MB/s
+[    1.218429] raid6: avx2x4   gen() 52898 MB/s
+[    1.235429] raid6: avx2x2   gen() 55138 MB/s
+[    1.252428] raid6: avx2x1   gen() 40432 MB/s
+[    1.252430] raid6: using algorithm avx2x2 gen() 55138 MB/s
+[    1.269513] raid6: .... xor() 47289 MB/s, rmw enabled
+[    1.269515] raid6: using avx512x2 recovery algorithm
+[    1.270487] xor: automatically using best checksumming function   avx       
+[    1.360520] Btrfs loaded, zoned=yes, fsverity=yes
+[    1.413951] EXT4-fs (nvme0n1p5): mounted filesystem 8f576d2a-0d4c-4f7f-9ff8-f06b6244eabe ro with ordered data mode. Quota mode: none.
+[    1.497424] tsc: Refined TSC clocksource calibration: 3792.891 MHz
+[    1.497437] clocksource: tsc: mask: 0xffffffffffffffff max_cycles: 0x6d5838c3168, max_idle_ns: 881590614068 ns
+[    1.497489] clocksource: Switched to clocksource tsc
+[    1.517804] systemd[1]: Inserted module 'autofs4'
+[    1.548083] systemd[1]: systemd 255.4-1ubuntu8.18 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[    1.548091] systemd[1]: Detected architecture x86-64.
+[    1.548794] systemd[1]: Hostname set to <beelink>.
+[    1.660856] systemd[1]: Queued start job for default target graphical.target.
+[    1.675864] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[    1.676522] systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+[    1.676872] systemd[1]: Created slice user.slice - User and Session Slice.
+[    1.676936] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[    1.677099] systemd[1]: Set up automount proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point.
+[    1.677116] systemd[1]: Expecting device dev-disk-by\x2duuid-2422\x2d91C4.device - /dev/disk/by-uuid/2422-91C4...
+[    1.677133] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[    1.677149] systemd[1]: Reached target nss-user-lookup.target - User and Group Name Lookups.
+[    1.677160] systemd[1]: Reached target remote-fs.target - Remote File Systems.
+[    1.677168] systemd[1]: Reached target slices.target - Slice Units.
+[    1.677178] systemd[1]: Reached target snapd.mounts-pre.target - Mounting snaps.
+[    1.677194] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[    1.677261] systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.
+[    1.677515] systemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+[    1.677617] systemd[1]: Listening on syslog.socket - Syslog Socket.
+[    1.677699] systemd[1]: Listening on systemd-fsckd.socket - fsck to fsckd communication Socket.
+[    1.677744] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[    1.677836] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[    1.677941] systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+[    1.677980] systemd[1]: systemd-pcrextend.socket - TPM2 PCR Extension (Varlink) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    1.678246] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[    1.678326] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[    1.679330] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+[    1.680452] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+[    1.681167] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+[    1.682192] systemd[1]: Mounting sys-kernel-tracing.mount - Kernel Trace File System...
+[    1.684825] systemd[1]: Starting systemd-journald.service - Journal Service...
+[    1.684899] systemd[1]: Finished blk-availability.service - Availability of block devices.
+[    1.685820] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+[    1.686567] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+[    1.687145] systemd[1]: Starting lvm2-monitor.service - Monitoring of LVM2 mirrors, snapshots etc. using dmeventd or progress polling...
+[    1.687777] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+[    1.688345] systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+[    1.688936] systemd[1]: Starting modprobe@drm.service - Load Kernel Module drm...
+[    1.689586] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    1.690357] systemd[1]: Starting modprobe@fuse.service - Load Kernel Module fuse...
+[    1.691109] systemd[1]: Starting modprobe@loop.service - Load Kernel Module loop...
+[    1.691230] systemd[1]: systemd-fsck-root.service - File System Check on Root Device was skipped because of an unmet condition check (ConditionPathExists=!/run/initramfs/fsck-root).
+[    1.692579] systemd[1]: Starting systemd-modules-load.service - Load Kernel Modules...
+[    1.692593] systemd[1]: systemd-pcrmachine.service - TPM2 PCR Machine ID Measurement was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    1.693267] systemd[1]: Starting systemd-remount-fs.service - Remount Root and Kernel File Systems...
+[    1.693300] systemd[1]: systemd-tpm2-setup-early.service - TPM2 SRK Setup (Early) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    1.693960] systemd[1]: Starting systemd-udev-trigger.service - Coldplug All udev Devices...
+[    1.694682] pstore: Using crash dump compression: deflate
+[    1.694930] systemd-journald[411]: Collecting audit messages is disabled.
+[    1.695183] systemd[1]: Mounted dev-hugepages.mount - Huge Pages File System.
+[    1.695282] systemd[1]: Mounted dev-mqueue.mount - POSIX Message Queue File System.
+[    1.695357] systemd[1]: Mounted sys-kernel-debug.mount - Kernel Debug File System.
+[    1.695440] systemd[1]: Mounted sys-kernel-tracing.mount - Kernel Trace File System.
+[    1.695716] systemd[1]: Finished kmod-static-nodes.service - Create List of Static Device Nodes.
+[    1.695781] pstore: Registered efi_pstore as persistent store backend
+[    1.695973] systemd[1]: modprobe@configfs.service: Deactivated successfully.
+[    1.696117] systemd[1]: Finished modprobe@configfs.service - Load Kernel Module configfs.
+[    1.696372] systemd[1]: modprobe@dm_mod.service: Deactivated successfully.
+[    1.696532] systemd[1]: Finished modprobe@dm_mod.service - Load Kernel Module dm_mod.
+[    1.696761] systemd[1]: modprobe@drm.service: Deactivated successfully.
+[    1.696901] systemd[1]: Finished modprobe@drm.service - Load Kernel Module drm.
+[    1.697119] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    1.697255] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    1.697498] systemd[1]: modprobe@fuse.service: Deactivated successfully.
+[    1.697635] systemd[1]: Finished modprobe@fuse.service - Load Kernel Module fuse.
+[    1.697856] systemd[1]: modprobe@loop.service: Deactivated successfully.
+[    1.697985] systemd[1]: Finished modprobe@loop.service - Load Kernel Module loop.
+[    1.699032] systemd[1]: Mounting sys-fs-fuse-connections.mount - FUSE Control File System...
+[    1.699604] systemd[1]: Mounting sys-kernel-config.mount - Kernel Configuration File System...
+[    1.699637] systemd[1]: systemd-repart.service - Repartition Root Disk was skipped because no trigger condition checks were met.
+[    1.700332] systemd[1]: Starting systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully...
+[    1.703181] systemd[1]: Mounted sys-fs-fuse-connections.mount - FUSE Control File System.
+[    1.703265] systemd[1]: Mounted sys-kernel-config.mount - Kernel Configuration File System.
+[    1.703472] lp: driver loaded but no devices found
+[    1.705508] ppdev: user-space parallel port driver
+[    1.711255] EXT4-fs (nvme0n1p5): re-mounted 8f576d2a-0d4c-4f7f-9ff8-f06b6244eabe r/w.
+[    1.712291] systemd[1]: Finished systemd-remount-fs.service - Remount Root and Kernel File Systems.
+[    1.713032] systemd[1]: Activating swap swapfile.swap - /swapfile...
+[    1.713374] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database was skipped because of an unmet condition check (ConditionNeedsUpdate=/etc).
+[    1.713399] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival was skipped because of an unmet condition check (ConditionDirectoryNotEmpty=/sys/fs/pstore).
+[    1.713995] systemd[1]: Starting systemd-random-seed.service - Load/Save OS Random Seed...
+[    1.714007] systemd[1]: systemd-tpm2-setup.service - TPM2 SRK Setup was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    1.714208] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    1.714287] systemd[1]: systemd-sysusers.service - Create System Users was skipped because no trigger condition checks were met.
+[    1.714872] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[    1.717796] Adding 524284k swap on /swapfile.  Priority:-1 extents:1 across:524284k SS
+[    1.717950] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    1.718020] systemd[1]: Activated swap swapfile.swap - /swapfile.
+[    1.718112] systemd[1]: Reached target swap.target - Swaps.
+[    1.718843] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    1.719061] systemd[1]: Finished keyboard-setup.service - Set the console keyboard layout.
+[    1.722399] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[    1.722711] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[    1.723892] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[    1.732112] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    1.736151] systemd[1]: Started systemd-journald.service - Journal Service.
+[    1.742705] systemd-journald[411]: Received client request to flush runtime journal.
+[    1.748670] systemd-journald[411]: /var/log/journal/809811c632a3476aac6c9fd243e553ec/system.journal: Journal file uses a different sequence number ID, rotating.
+[    1.748675] systemd-journald[411]: Rotating system journal.
+[    1.753486] loop0: detected capacity change from 0 to 136816
+[    1.753645] loop1: detected capacity change from 0 to 8
+[    1.754106] loop2: detected capacity change from 0 to 534192
+[    1.755359] loop3: detected capacity change from 0 to 33792
+[    1.757012] loop4: detected capacity change from 0 to 1258560
+[    1.759205] loop5: detected capacity change from 0 to 187776
+[    1.759328] loop6: detected capacity change from 0 to 823256
+[    1.761054] loop7: detected capacity change from 0 to 102952
+[    1.906119] ccp 0000:64:00.2: enabling device (0000 -> 0002)
+[    1.909796] ccp 0000:64:00.2: tee enabled
+[    1.912589] ccp 0000:64:00.2: psp enabled
+[    1.924298] mc: Linux media interface: v0.10
+[    1.926803] piix4_smbus 0000:00:14.0: SMBus Host Controller at 0xb00, revision 0
+[    1.926808] piix4_smbus 0000:00:14.0: Using register 0x02 for SMBus port selection
+[    1.928765] RAPL PMU: API unit is 2^-32 Joules, 2 fixed counters, 163840 ms ovfl timer
+[    1.928768] RAPL PMU: hw unit of domain package 2^-16 Joules
+[    1.928769] RAPL PMU: hw unit of domain core 2^-16 Joules
+[    1.930183] i2c i2c-0: Successfully instantiated SPD at 0x50
+[    1.930839] i2c i2c-0: Successfully instantiated SPD at 0x51
+[    1.930972] piix4_smbus 0000:00:14.0: Auxiliary SMBus Host Controller at 0xb20
+[    1.946317] scsi 0:0:0:0: Direct-Access     Dell     Flash Drive      1.00 PQ: 0 ANSI: 2
+[    1.947026] sd 0:0:0:0: Attached scsi generic sg0 type 0
+[    1.947234] sd 0:0:0:0: Power-on or device reset occurred
+[    1.947486] sd 0:0:0:0: [sda] Media removed, stopped polling
+[    1.953969] cfg80211: Loading compiled-in X.509 certificates for regulatory database
+[    1.954174] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
+[    1.954283] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
+[    1.968432] Bluetooth: Core ver 2.22
+[    1.968469] NET: Registered PF_BLUETOOTH protocol family
+[    1.968471] Bluetooth: HCI device and connection manager initialized
+[    1.968481] Bluetooth: HCI socket layer initialized
+[    1.968485] Bluetooth: L2CAP socket layer initialized
+[    1.968492] Bluetooth: SCO socket layer initialized
+[    1.975507] sd 0:0:0:0: [sda] Attached SCSI removable disk
+[    1.976606] spd5118 0-0050: DDR5 temperature sensor: vendor 0x06:0x32 revision 1.6
+[    1.981092] spd5118 0-0051: DDR5 temperature sensor: vendor 0x06:0x32 revision 1.6
+[    2.003465] iwlwifi 0000:02:00.0: enabling device (0000 -> 0002)
+[    2.004400] usbcore: registered new interface driver btusb
+[    2.007825] Bluetooth: hci0: Bootloader revision 0.3 build 0 week 24 2017
+[    2.009484] amdxdna 0000:65:00.1: [drm] Load firmware amdnpu/1502_00/npu.sbin
+[    2.009497] amdxdna 0000:65:00.1: enabling device (0000 -> 0002)
+[    2.009597] iwlwifi 0000:02:00.0: Detected crf-id 0x3617, cnv-id 0x100530 wfpm id 0x80000000
+[    2.009605] iwlwifi 0000:02:00.0: PCI dev 2723/0084, rev=0x340, rfid=0x10a100
+[    2.009607] iwlwifi 0000:02:00.0: Detected Intel(R) Wi-Fi 6 AX200 160MHz
+[    2.011843] Bluetooth: hci0: Device revision is 1
+[    2.011850] Bluetooth: hci0: Secure boot is enabled
+[    2.011851] Bluetooth: hci0: OTP lock is enabled
+[    2.011852] Bluetooth: hci0: API lock is enabled
+[    2.011854] Bluetooth: hci0: Debug lock is disabled
+[    2.011855] Bluetooth: hci0: Minimum firmware build 1 week 10 2014
+[    2.014630] Bluetooth: hci0: Found device firmware: intel/ibt-20-1-3.sfi
+[    2.014647] Bluetooth: hci0: Boot Address: 0x24800
+[    2.014649] Bluetooth: hci0: Firmware Version: 132-3.24
+[    2.015139] iwlwifi 0000:02:00.0: loaded firmware version 77.f39cc7f9.0 cc-a0-77.ucode op_mode iwlmvm
+[    2.058458] amdgpu: loading out-of-tree module taints kernel.
+[    2.058520] amdgpu: module verification failed: signature and/or required key missing - tainting kernel
+[    2.064130] usb 5-1: 1:1 : invalid channels 0
+[    2.067202] kvm_amd: TSC scaling supported
+[    2.067204] kvm_amd: Nested Virtualization enabled
+[    2.067206] kvm_amd: Nested Paging enabled
+[    2.067208] kvm_amd: LBR virtualization supported
+[    2.067211] kvm_amd: [Firmware Bug]: Cannot enable x2AVIC, AVIC is unsupported
+[    2.067212] kvm_amd: Virtual GIF supported
+[    2.067213] kvm_amd: Virtual NMI enabled
+[    2.078000] usbcore: registered new interface driver snd-usb-audio
+[    2.108347] MCE: In-kernel MCE decoding enabled.
+[    2.108848] snd_hda_intel 0000:64:00.1: enabling device (0000 -> 0002)
+[    2.108926] snd_hda_intel 0000:64:00.1: Handle vga_switcheroo audio client
+[    2.108977] snd_hda_intel 0000:64:00.6: enabling device (0000 -> 0002)
+[    2.119077] snd_pci_ps 0000:64:00.5: enabling device (0000 -> 0002)
+[    2.130798] [drm] Initialized amdxdna_accel_driver 0.7.0 for 0000:65:00.1 on minor 0
+[    3.429201] input: HD-Audio Generic HDMI/DP,pcm=3 as /devices/pci0000:00/0000:00:08.1/0000:64:00.1/sound/card0/input10
+[    3.429286] input: HD-Audio Generic HDMI/DP,pcm=7 as /devices/pci0000:00/0000:00:08.1/0000:64:00.1/sound/card0/input11
+[    3.429366] input: HD-Audio Generic HDMI/DP,pcm=8 as /devices/pci0000:00/0000:00:08.1/0000:64:00.1/sound/card0/input12
+[    3.429416] input: HD-Audio Generic HDMI/DP,pcm=9 as /devices/pci0000:00/0000:00:08.1/0000:64:00.1/sound/card0/input13
+[    3.439451] amdgpu: Virtual CRAT table created for CPU
+[    3.439468] amdgpu: Topology: Add CPU node
+[    3.439585] amdgpu 0000:64:00.0: enabling device (0006 -> 0007)
+[    3.439620] amdgpu 0000:64:00.0: initializing kernel modesetting (IP DISCOVERY 0x1002:0x1900 0x1F66:0x0031 0xB6).
+[    3.439630] amdgpu 0000:64:00.0: register mmio base: 0xDCB00000
+[    3.439631] amdgpu 0000:64:00.0: register mmio size: 524288
+[    3.442922] amdgpu 0000:64:00.0: detected ip block number 0 <common_v1_0_0> (soc21_common)
+[    3.442931] amdgpu 0000:64:00.0: detected ip block number 1 <gmc_v11_0_0> (gmc_v11_0)
+[    3.442936] amdgpu 0000:64:00.0: detected ip block number 2 <ih_v6_0_0> (ih_v6_0)
+[    3.442941] amdgpu 0000:64:00.0: detected ip block number 3 <psp_v13_0_4> (psp)
+[    3.442944] amdgpu 0000:64:00.0: detected ip block number 4 <smu_v13_0_0> (smu)
+[    3.442949] amdgpu 0000:64:00.0: detected ip block number 5 <dce_v1_0_0> (dm)
+[    3.442954] amdgpu 0000:64:00.0: detected ip block number 6 <gfx_v11_0_0> (gfx_v11_0)
+[    3.442960] amdgpu 0000:64:00.0: detected ip block number 7 <sdma_v6_0_0> (sdma_v6_0)
+[    3.442964] amdgpu 0000:64:00.0: detected ip block number 8 <vcn_v4_0_0> (vcn_v4_0)
+[    3.442968] amdgpu 0000:64:00.0: detected ip block number 9 <jpeg_v4_0_0> (jpeg_v4_0)
+[    3.442972] amdgpu 0000:64:00.0: detected ip block number 10 <mes_v11_0_0> (mes_v11_0)
+[    3.442983] amdgpu 0000:64:00.0: Fetched VBIOS from VFCT
+[    3.442988] amdgpu 0000:64:00.0: [drm] ATOM BIOS: 113-PHXGENERIC-001
+[    3.447218] snd_hda_codec_alc662 hdaudioC2D0: autoconfig for ALC897: line_outs=1 (0x14/0x0/0x0/0x0/0x0) type:line
+[    3.447224] snd_hda_codec_alc662 hdaudioC2D0:    speaker_outs=1 (0x15/0x0/0x0/0x0/0x0)
+[    3.447226] snd_hda_codec_alc662 hdaudioC2D0:    hp_outs=1 (0x1b/0x0/0x0/0x0/0x0)
+[    3.447228] snd_hda_codec_alc662 hdaudioC2D0:    mono: mono_out=0x0
+[    3.447230] snd_hda_codec_alc662 hdaudioC2D0:    inputs:
+[    3.447231] snd_hda_codec_alc662 hdaudioC2D0:      Rear Mic=0x18
+[    3.447233] snd_hda_codec_alc662 hdaudioC2D0:      Front Mic=0x19
+[    3.452031] intel_rapl_common: Found RAPL domain package
+[    3.452035] intel_rapl_common: Found RAPL domain core
+[    3.452085] Bluetooth: hci0: Waiting for firmware download to complete
+[    3.452299] amd_atl: AMD Address Translation Library initialized
+[    3.452784] Bluetooth: hci0: Firmware loaded in 1404441 usecs
+[    3.452829] Bluetooth: hci0: Waiting for device to boot
+[    3.460824] audit: type=1400 audit(1797679614.417:2): apparmor="STATUS" operation="profile_load" profile="unconfined" name="ch-checkns" pid=752 comm="apparmor_parser"
+[    3.460857] audit: type=1400 audit(1797679614.417:3): apparmor="STATUS" operation="profile_load" profile="unconfined" name="1password" pid=743 comm="apparmor_parser"
+[    3.460884] audit: type=1400 audit(1797679614.417:4): apparmor="STATUS" operation="profile_load" profile="unconfined" name="ch-run" pid=754 comm="apparmor_parser"
+[    3.460925] audit: type=1400 audit(1797679614.417:5): apparmor="STATUS" operation="profile_load" profile="unconfined" name="cam" pid=751 comm="apparmor_parser"
+[    3.460958] audit: type=1400 audit(1797679614.417:6): apparmor="STATUS" operation="profile_load" profile="unconfined" name="Discord" pid=744 comm="apparmor_parser"
+[    3.460995] audit: type=1400 audit(1797679614.417:7): apparmor="STATUS" operation="profile_load" profile="unconfined" name="vscode" pid=756 comm="apparmor_parser"
+[    3.461302] audit: type=1400 audit(1797679614.417:8): apparmor="STATUS" operation="profile_load" profile="unconfined" name="crun" pid=757 comm="apparmor_parser"
+[    3.461306] audit: type=1400 audit(1797679614.417:9): apparmor="STATUS" operation="profile_load" profile="unconfined" name=4D6F6E676F444220436F6D70617373 pid=745 comm="apparmor_parser"
+[    3.461308] audit: type=1400 audit(1797679614.417:10): apparmor="STATUS" operation="profile_load" profile="unconfined" name="ai.opencode" pid=747 comm="apparmor_parser"
+[    3.462446] input: HD-Audio Generic Rear Mic as /devices/pci0000:00/0000:00:08.1/0000:64:00.6/sound/card2/input14
+[    3.462543] input: HD-Audio Generic Front Mic as /devices/pci0000:00/0000:00:08.1/0000:64:00.6/sound/card2/input15
+[    3.462630] input: HD-Audio Generic Line Out as /devices/pci0000:00/0000:00:08.1/0000:64:00.6/sound/card2/input16
+[    3.462701] input: HD-Audio Generic Front Headphone as /devices/pci0000:00/0000:00:08.1/0000:64:00.6/sound/card2/input17
+[    3.465395] amdgpu 0000:64:00.0: vgaarb: deactivate vga console
+[    3.465401] amdgpu 0000:64:00.0: Trusted Memory Zone (TMZ) feature enabled
+[    3.465612] amdgpu 0000:64:00.0: vm size is 262144 GB, 4 levels, block size is 9-bit, fragment size is 9-bit
+[    3.465626] amdgpu 0000:64:00.0: VRAM: 4096M 0x0000008000000000 - 0x00000080FFFFFFFF (4096M used)
+[    3.465629] amdgpu 0000:64:00.0: GART: 512M 0x00007FFF00000000 - 0x00007FFF1FFFFFFF
+[    3.465649] amdgpu 0000:64:00.0: [drm] Detected VRAM RAM=4096M, BAR=4096M
+[    3.465652] amdgpu 0000:64:00.0: [drm] RAM width 128bits DDR5
+[    3.466159] amdgpu 0000:64:00.0:  4096M of VRAM memory ready
+[    3.466163] amdgpu 0000:64:00.0: [drm] Configuring gttsize via module parameter is deprecated, please use ttm.pages_limit
+[    3.466165] amdgpu 0000:64:00.0: [drm] GTT size has been set as 51539607552 but TTM size has been set as 31465189376, this is unusual
+[    3.466168] amdgpu 0000:64:00.0:  49152M of GTT memory ready.
+[    3.466208] amdgpu 0000:64:00.0: [drm] GART: num cpu pages 131072, num gpu pages 131072
+[    3.466569] amdgpu 0000:64:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+[    3.466956] amdgpu 0000:64:00.0: [drm] Loading DMUB firmware via PSP: version=0x08005700
+[    3.467610] amdgpu 0000:64:00.0: [VCN instance 0] Found VCN firmware Version ENC: 1.19 DEC: 7 VEP: 0 Revision: 0
+[    3.467689] amdgpu 0000:64:00.0: MES: vmid_mask_mmhub 0x0000ff00, vmid_mask_gfxhub 0x0000ff00
+[    3.467692] amdgpu 0000:64:00.0: MES: gfx_hqd_mask 0x00000002, compute_hqd_mask 0x0000000c, sdma_hqd_mask 0x000000fc
+[    3.472805] Bluetooth: hci0: Device booted in 19532 usecs
+[    3.473842] Bluetooth: hci0: Found Intel DDC parameters: intel/ibt-20-1-3.ddc
+[    3.481812] Bluetooth: hci0: Applying Intel DDC parameters completed
+[    3.485821] Bluetooth: hci0: Firmware revision 0.3 build 132 week 3 2024
+[    3.491599] amdgpu 0000:64:00.0: reserve 0x4000000 from 0x80f8000000 for PSP TMR
+[    3.493814] Bluetooth: hci0: HCI LE Coded PHY feature bit is set, but its usage is not supported.
+[    3.570518] iwlwifi 0000:02:00.0: Detected RF HR B3, rfid=0x10a100
+[    3.635604] iwlwifi 0000:02:00.0: base HW address: a8:59:5f:fd:40:67
+[    3.655842] iwlwifi 0000:02:00.0 wlp2s0: renamed from wlan0
+[    4.022462] amdgpu 0000:64:00.0: RAS: optional ras ta ucode is not available
+[    4.030348] amdgpu 0000:64:00.0: RAP: optional rap ta ucode is not available
+[    4.030352] amdgpu 0000:64:00.0: SECUREDISPLAY: optional securedisplay ta ucode is not available
+[    4.059468] amdgpu 0000:64:00.0: SMU is initialized successfully!
+[    4.059978] amdgpu 0000:64:00.0: [drm] Display Core v3.2.369 initialized on DCN 3.1.4
+[    4.059982] amdgpu 0000:64:00.0: [drm] DP-HDMI FRL PCON supported
+[    4.061630] amdgpu 0000:64:00.0: [drm] DMUB hardware initialized: version=0x08005700
+[    4.064140] snd_hda_intel 0000:64:00.1: bound 0000:64:00.0 (ops amdgpu_dm_audio_component_bind_ops [amdgpu])
+[    4.065687] amdgpu 0000:64:00.0: [drm] DP-1: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[    4.065791] amdgpu 0000:64:00.0: [drm] HDMI-A-1: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[    4.301744] amdgpu 0000:64:00.0: [drm] DP-2: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[    4.302038] amdgpu 0000:64:00.0: [drm] DP-3: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[    4.302215] amdgpu 0000:64:00.0: [drm] DP-4: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[    4.302383] amdgpu 0000:64:00.0: [drm] DP-5: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[    4.302553] amdgpu 0000:64:00.0: [drm] DP-6: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[    4.302712] amdgpu 0000:64:00.0: [drm] DP-7: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[    4.302835] amdgpu 0000:64:00.0: [drm] DP-8: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+[    4.309341] kfd kfd: Allocated 3969056 bytes on gart
+[    4.309357] kfd kfd: Total number of KFD nodes to be created: 1
+[    4.309473] amdgpu: Virtual CRAT table created for GPU
+[    4.310056] amdgpu: Topology: Add GPU node [0x1002:0x1900]
+[    4.310062] kfd kfd: added device 1002:1900
+[    4.310070] amdgpu 0000:64:00.0: SE 1, SH per SE 2, CU per SH 6, active_cu_number 12
+[    4.310073] amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+[    4.310075] amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+[    4.310076] amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+[    4.310078] amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+[    4.310079] amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+[    4.310080] amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+[    4.310082] amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+[    4.310083] amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+[    4.310084] amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+[    4.310086] amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+[    4.310087] amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+[    4.310089] amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+[    4.310090] amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+[    4.310747] amdgpu 0000:64:00.0: Runtime PM not available
+[    4.312581] amdgpu 0000:64:00.0: [drm] Registered 4 planes with drm panic
+[    4.312584] [drm] Initialized amdgpu 3.64.0 for 0000:64:00.0 on minor 1
+[    4.315255] fbcon: amdgpudrmfb (fb0) is primary device
+[    4.315257] fbcon: Deferring console take-over
+[    4.315259] amdgpu 0000:64:00.0: [drm] fb0: amdgpudrmfb frame buffer device
+[    4.322738] [drm] pre_validate_dsc:1667 MST_DSC dsc precompute is not needed
+[    4.549264] Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+[    4.549270] Bluetooth: BNEP filters: protocol multicast
+[    4.549275] Bluetooth: BNEP socket layer initialized
+[    4.555022] Bluetooth: MGMT ver 1.23
+[    4.562745] NET: Registered PF_ALG protocol family
+[    4.595754] nvme nvme0: using unchecked data buffer
+[    4.607048] block nvme0n1: No UUID available providing old NGUID
+[    4.654937] NET: Registered PF_QIPCRTR protocol family
+[    4.689476] evm: overlay not supported
+[    4.730542] loop8: detected capacity change from 0 to 8
+[    5.351598] kauditd_printk_skb: 141 callbacks suppressed
+[    5.351603] audit: type=1400 audit(1797679616.308:152): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=1459 comm="cupsd" capability=12  capname="net_admin"
+[    6.545722] systemd-journald[411]: /var/log/journal/809811c632a3476aac6c9fd243e553ec/user-1000.journal: Journal file uses a different sequence number ID, rotating.
+[    6.936684] Bluetooth: RFCOMM TTY layer initialized
+[    6.936692] Bluetooth: RFCOMM socket layer initialized
+[    6.936696] Bluetooth: RFCOMM ver 1.11
+[    9.014788] wlp2s0: authenticate with 96:83:c4:07:c0:a4 (local address=a8:59:5f:fd:40:67)
+[    9.015509] wlp2s0: send auth to 96:83:c4:07:c0:a4 (try 1/3)
+[    9.045709] wlp2s0: authenticated
+[    9.046427] wlp2s0: associate with 96:83:c4:07:c0:a4 (try 1/3)
+[    9.048606] wlp2s0: RX AssocResp from 96:83:c4:07:c0:a4 (capab=0x11 status=0 aid=1)
+[    9.053835] wlp2s0: associated
+[    9.276509] warning: `ThreadPoolForeg' uses wireless extensions which will stop working for Wi-Fi 7 hardware; use nl80211
+[   39.548896] overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/compat4273257901/lower1' does not support file handles, falling back to xino=off.
+[   39.570570] overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/metacopy-check3921745964/l1' does not support file handles, falling back to xino=off.
+[   39.576361] overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/opaque-bug-check524872314/l2' does not support file handles, falling back to xino=off.
+[   39.600339] overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/l/A6HU4IS7OK7XKB45KJBHUZOEJ6' does not support file handles, falling back to xino=off.
+[  388.872457] overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/volatile-check1591514371/lower' does not support file handles, falling back to xino=off.
+[ 1043.949279] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+[ 3510.370648] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+[ 3510.925657] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+[ 3518.306790] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+[ 3531.853037] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+[ 9192.174638] audit: type=1400 audit(1797688802.684:153): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=102316 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[ 9840.763580] perf: interrupt took too long (2529 > 2500), lowering kernel.perf_event_max_sample_rate to 79000
+[ 9918.406101] hrtimer: interrupt took 3136 ns
+[14196.954373] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+[14204.085566] workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+[14300.856061] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+[14737.292152] workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+[17886.873301] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 131 times, consider switching to WQ_UNBOUND
+[19992.110300] audit: type=1400 audit(1797699602.401:154): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=219226 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[28032.783686] workqueue: delayed_fput hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+[28133.338412] workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+[28159.468869] workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+[28427.434723] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 259 times, consider switching to WQ_UNBOUND
+[30792.302870] audit: type=1400 audit(1797710402.383:155): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=336655 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[31391.032303] workqueue: delayed_fput hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+[31628.347396] workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+[33014.951732] loop8: detected capacity change from 0 to 26152
+[33015.662975] audit: type=1400 audit(1797712625.725:156): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/snap/snapd/27738/usr/lib/snapd/snap-confine" pid=363499 comm="apparmor_parser"
+[33015.845885] audit: type=1400 audit(1797712625.908:157): apparmor="STATUS" operation="profile_replace" profile="unconfined" name="snap.firmware-updater.hook.configure" pid=363505 comm="apparmor_parser"
+[33015.971659] audit: type=1400 audit(1797712626.033:158): apparmor="STATUS" operation="profile_replace" profile="unconfined" name="snap.firmware-updater.firmware-updater" pid=363503 comm="apparmor_parser"
+[33016.040854] audit: type=1400 audit(1797712626.103:159): apparmor="STATUS" operation="profile_replace" profile="unconfined" name="snap.firmware-updater.firmware-notifier" pid=363502 comm="apparmor_parser"
+[33016.076971] audit: type=1400 audit(1797712626.139:160): apparmor="STATUS" operation="profile_replace" profile="unconfined" name="snap.firmware-updater.firmware-updater-app" pid=363504 comm="apparmor_parser"
+[33016.164699] audit: type=1400 audit(1797712626.226:161): apparmor="STATUS" operation="profile_replace" profile="unconfined" name="snap-update-ns.firmware-updater" pid=363501 comm="apparmor_parser"
+[33016.171524] audit: type=1400 audit(1797712626.233:162): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="snap-update-ns.mesa-2404" pid=363507 comm="apparmor_parser"
+[33016.172111] audit: type=1400 audit(1797712626.234:163): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="snap.mesa-2404.component-monitor" pid=363508 comm="apparmor_parser"
+[33016.172141] audit: type=1400 audit(1797712626.234:164): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="snap.mesa-2404.hook.post-refresh" pid=363512 comm="apparmor_parser"
+[33016.172214] audit: type=1400 audit(1797712626.234:165): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="snap.mesa-2404.hook.connect-plug-kernel-gpu-2404" pid=363509 comm="apparmor_parser"
+[38824.759725] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 515 times, consider switching to WQ_UNBOUND
+[41592.667137] kauditd_printk_skb: 2 callbacks suppressed
+[41592.667144] audit: type=1400 audit(1797721202.523:168): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=456085 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+[45589.712333] workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+[45589.810339] workqueue: delayed_fput hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+[48957.309917] workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+[49032.019677] workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+[50072.439254] workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+[50084.542942] python: page allocation failure: order:0, mode:0x104dc2(GFP_HIGHUSER|__GFP_ZERO|__GFP_RETRY_MAYFAIL), nodemask=(null),cpuset=user.slice,mems_allowed=0
+[50084.542957] CPU: 5 UID: 1000 PID: 614104 Comm: python Tainted: G           OE       7.0.0-31-generic #31~24.04.1-Ubuntu PREEMPT(lazy) 
+[50084.542961] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+[50084.542961] Hardware name: AZW SER/SER, BIOS HPT.2xx.SERMP.V035.P8C0M0C15.08.BLink 04/15/2026
+[50084.542963] Call Trace:
+[50084.542965]  <TASK>
+[50084.542967]  dump_stack_lvl+0x76/0xa0
+[50084.542973]  dump_stack+0x10/0x20
+[50084.542976]  warn_alloc+0x171/0x1f0
+[50084.542982]  __alloc_pages_slowpath.constprop.0+0x609/0xa00
+[50084.542985]  __alloc_frozen_pages_noprof+0x34a/0x370
+[50084.542989]  __alloc_pages_noprof+0xe/0x30
+[50084.542993]  ttm_pool_alloc_page+0x7f/0x1e0 [ttm]
+[50084.543001]  __ttm_pool_alloc+0x1fc/0x440 [ttm]
+[50084.543007]  ? __kvmalloc_node_noprof+0x1c0/0x7b0
+[50084.543011]  ttm_pool_alloc+0x75/0xb0 [ttm]
+[50084.543018]  amdgpu_ttm_tt_populate+0xb4/0xf0 [amdgpu]
+[50084.543251]  ttm_tt_populate+0xa3/0x140 [ttm]
+[50084.543258]  ttm_bo_populate+0x38/0xb0 [ttm]
+[50084.543263]  ttm_bo_handle_move_mem+0x1a6/0x1e0 [ttm]
+[50084.543269]  ttm_bo_validate+0xd7/0x190 [ttm]
+[50084.543276]  ttm_bo_init_reserved+0x157/0x1c0 [ttm]
+[50084.543281]  ? dma_resv_init+0x12/0x30
+[50084.543285]  amdgpu_bo_create+0x1f5/0x500 [amdgpu]
+[50084.543470] NetworkManager invoked oom-killer: gfp_mask=0xcc0(GFP_KERNEL), order=0, oom_score_adj=0
+[50084.543509]  ? __pfx_amdgpu_bo_user_destroy+0x10/0x10 [amdgpu]
+[50084.543730]  amdgpu_bo_create_user+0x3f/0x70 [amdgpu]
+[50084.543946]  amdgpu_gem_object_create+0x8c/0xd0 [amdgpu]
+[50084.544172]  ? __pfx_amdgpu_bo_user_destroy+0x10/0x10 [amdgpu]
+[50084.544389]  amdgpu_amdkfd_gpuvm_alloc_memory_of_gpu+0x2c2/0xd90 [amdgpu]
+[50084.544648]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.544653]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.544655]  ? flush_work+0x1c/0x30
+[50084.544659]  kfd_ioctl_alloc_memory_of_gpu+0x187/0x3f0 [amdgpu]
+[50084.544917]  kfd_ioctl+0x532/0x680 [amdgpu]
+[50084.545154]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.545157]  ? __pfx_kfd_ioctl_alloc_memory_of_gpu+0x10/0x10 [amdgpu]
+[50084.545390]  __x64_sys_ioctl+0xa5/0x100
+[50084.545394]  x64_sys_call+0x1250/0x26e0
+[50084.545397]  do_syscall_64+0xd9/0x5b0
+[50084.545400]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.545401]  ? irqentry_exit+0x9d/0x640
+[50084.545405]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.545406]  ? exc_page_fault+0x92/0x1c0
+[50084.545409]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[50084.545410] RIP: 0033:0x7dc8b0440e1d
+[50084.545415] Code: Unable to access opcode bytes at 0x7dc8b0440df3.
+[50084.545416] RSP: 002b:00007ffea0d52720 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
+[50084.545418] RAX: ffffffffffffffda RBX: 0000000000000000 RCX: 00007dc8b0440e1d
+[50084.545419] RDX: 00007ffea0d527f0 RSI: 00000000c0284b16 RDI: 0000000000000004
+[50084.545420] RBP: 00007ffea0d52770 R08: 00007dc811898e20 R09: 00007ffea0d52980
+[50084.545421] R10: 0000000000000007 R11: 0000000000000246 R12: 00007ffea0d527f0
+[50084.545421] R13: 0000000000000004 R14: 0000000000000000 R15: 0000000000000000
+[50084.545426]  </TASK>
+[50084.547444] Mem-Info:
+[50084.547449] active_anon:5051665 inactive_anon:6269351 isolated_anon:0
+                active_file:149 inactive_file:352 isolated_file:0
+                unevictable:12 dirty:0 writeback:0
+                slab_reclaimable:24054 slab_unreclaimable:122496
+                mapped:71948 shmem:79000 pagetables:30636
+                sec_pagetables:1085 bounce:0
+                kernel_misc_reclaimable:0
+                free:77488 free_pcp:395 free_cma:1491
+[50084.547453] Node 0 active_anon:19891588kB inactive_anon:25392476kB active_file:596kB inactive_file:1408kB unevictable:48kB isolated(anon):0kB isolated(file):0kB mapped:287792kB dirty:0kB writeback:0kB shmem:316000kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:0kB kernel_stack:16448kB pagetables:122544kB sec_pagetables:4340kB all_unreclaimable? yes Balloon:0kB
+[50084.547457] Node 0 DMA free:11264kB boost:0kB min:16kB low:28kB high:40kB reserved_highatomic:0KB free_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB zspages:0kB present:15996kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[50084.547461] lowmem_reserve[]: 0 2259 60000 60000 60000
+[50084.547467] Node 0 DMA32 free:234604kB boost:0kB min:2288kB low:4200kB high:6112kB reserved_highatomic:0KB free_highatomic:0KB active_anon:340708kB inactive_anon:1011780kB active_file:132kB inactive_file:492kB unevictable:0kB writepending:0kB zspages:0kB present:2385152kB managed:2313436kB mlocked:0kB bounce:0kB free_pcp:852kB local_pcp:0kB free_cma:4728kB
+[50084.547471] lowmem_reserve[]: 0 0 57740 57740 57740
+[50084.547476] Node 0 Normal free:64816kB boost:0kB min:65276kB low:119816kB high:174356kB reserved_highatomic:0KB free_highatomic:0KB active_anon:19551104kB inactive_anon:24380472kB active_file:0kB inactive_file:892kB unevictable:48kB writepending:0kB zspages:0kB present:60263424kB managed:59126652kB mlocked:48kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:1236kB
+[50084.547480] lowmem_reserve[]: 0 0 0 0 0
+[50084.547485] Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 2*4096kB (M) = 11264kB
+[50084.547498] Node 0 DMA32: 92*4kB (UMC) 90*8kB (C) 85*16kB (MC) 44*32kB (MC) 22*64kB (UMC) 33*128kB (UMC) 16*256kB (UMC) 11*512kB (UMC) 2*1024kB (U) 2*2048kB (U) 51*4096kB (U) = 234256kB
+[50084.547515] Node 0 Normal: 1160*4kB (UMEC) 418*8kB (UMEC) 410*16kB (UMEC) 331*32kB (UMEC) 558*64kB (UME) 11*128kB (UM) 10*256kB (UMC) 0*512kB 0*1024kB 0*2048kB 0*4096kB = 64816kB
+[50084.547534] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+[50084.547536] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+[50084.547538] 82646 total pagecache pages
+[50084.547539] 3047 pages in swap cache
+[50084.547540] Free swap  = 4kB
+[50084.547542] Total swap = 524284kB
+[50084.547543] 15666143 pages RAM
+[50084.547544] 0 pages HighMem/MovableOnly
+[50084.547544] CPU: 8 UID: 0 PID: 1173 Comm: NetworkManager Tainted: G           OE       7.0.0-31-generic #31~24.04.1-Ubuntu PREEMPT(lazy) 
+[50084.547546] 302281 pages reserved
+[50084.547548] 0 pages cma reserved
+[50084.547548] Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+[50084.547549] Hardware name: AZW SER/SER, BIOS HPT.2xx.SERMP.V035.P8C0M0C15.08.BLink 04/15/2026
+[50084.547549] 0 pages hwpoisoned
+[50084.547550] Call Trace:
+[50084.547551] Memory cgroup min protection 0kB -- low protection 0kB
+[50084.547551]  <TASK>
+[50084.547553]  dump_stack_lvl+0x76/0xa0
+[50084.547557]  dump_stack+0x10/0x20
+[50084.547560]  dump_header+0x48/0x210
+[50084.547564]  oom_kill_process+0xd7/0x250
+[50084.547565]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547567]  ? oom_evaluate_task+0x105/0x200
+[50084.547569]  out_of_memory+0x101/0x340
+[50084.547571]  __alloc_pages_may_oom+0x109/0x1d0
+[50084.547575]  __alloc_pages_slowpath.constprop.0+0x442/0xa00
+[50084.547579]  __alloc_frozen_pages_noprof+0x34a/0x370
+[50084.547582]  alloc_pages_mpol+0x7e/0x1a0
+[50084.547586]  alloc_pages_noprof+0x5c/0xd0
+[50084.547588]  ? _raw_spin_lock_irqsave+0xe/0x20
+[50084.547591]  get_free_pages_noprof+0x11/0x50
+[50084.547594]  __pollwait+0xb6/0x110
+[50084.547597]  __ep_eventpoll_poll.isra.0+0x64/0x180
+[50084.547601]  ep_eventpoll_poll+0xe/0x20
+[50084.547603]  do_poll.constprop.0+0x11b/0x350
+[50084.547607]  do_sys_poll+0x19f/0x280
+[50084.547609]  ? iommu_map_nosync+0xd5/0x190
+[50084.547617]  ? __pfx___pollwait+0x10/0x10
+[50084.547620]  ? __pfx_pollwake+0x10/0x10
+[50084.547623]  ? __pfx_pollwake+0x10/0x10
+[50084.547625]  ? __pfx_pollwake+0x10/0x10
+[50084.547628]  ? __pfx_pollwake+0x10/0x10
+[50084.547631]  ? __pfx_pollwake+0x10/0x10
+[50084.547633]  ? __pfx_pollwake+0x10/0x10
+[50084.547636]  ? __pfx_pollwake+0x10/0x10
+[50084.547638]  ? __pfx_pollwake+0x10/0x10
+[50084.547641]  ? __pfx_pollwake+0x10/0x10
+[50084.547644]  __x64_sys_poll+0xc6/0x150
+[50084.547647]  x64_sys_call+0x16a9/0x26e0
+[50084.547650]  do_syscall_64+0xd9/0x5b0
+[50084.547652]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547654]  ? lruvec_stat_mod_folio+0x8b/0xf0
+[50084.547657]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547659]  ? xas_find+0x90/0x1c0
+[50084.547661]  ? folio_add_file_rmap_ptes+0x41/0x1d0
+[50084.547664]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547666]  ? next_uptodate_folio+0xa9/0x370
+[50084.547669]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547670]  ? filemap_map_pages+0x32e/0x4a0
+[50084.547674]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547676]  ? do_read_fault+0x10d/0x220
+[50084.547679]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547681]  ? do_fault+0x16e/0x2a0
+[50084.547683]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547685]  ? handle_pte_fault+0x15e/0x200
+[50084.547688]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547689]  ? __handle_mm_fault+0x56a/0x760
+[50084.547693]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547695]  ? count_memcg_events+0x101/0x1d0
+[50084.547698]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547700]  ? restore_fpregs_from_fpstate+0x3d/0xc0
+[50084.547703]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547705]  ? switch_fpu_return+0x62/0x110
+[50084.547707]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547709]  ? arch_exit_to_user_mode_prepare.isra.0+0xc3/0x100
+[50084.547713]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547715]  ? irqentry_exit+0x9d/0x640
+[50084.547718]  ? srso_alias_return_thunk+0x5/0xfbef5
+[50084.547720]  ? exc_page_fault+0x92/0x1c0
+[50084.547722]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[50084.547724] RIP: 0033:0x71c94731b3dd
+[50084.547727] Code: Unable to access opcode bytes at 0x71c94731b3b3.
+[50084.547728] RSP: 002b:00007fff8a12c390 EFLAGS: 00000293 ORIG_RAX: 0000000000000007
+[50084.547730] RAX: ffffffffffffffda RBX: 0000604eb65fdfc0 RCX: 000071c94731b3dd
+[50084.547732] RDX: 0000000000000dd6 RSI: 000000000000000b RDI: 000071c93c004120
+[50084.547733] RBP: 00007fff8a12c3b0 R08: 0000000000000000 R09: 000000007fffffff
+[50084.547734] R10: 0000604eb65fdfc0 R11: 0000000000000293 R12: 000000007fffffff
+[50084.547735] R13: 000071c947591c80 R14: 000000000000000b R15: 000071c93c004120
+[50084.547739]  </TASK>
+[50084.547757] Mem-Info:
+[50084.547760] active_anon:6321086 inactive_anon:4999930 isolated_anon:0
+                active_file:335 inactive_file:337 isolated_file:0
+                unevictable:12 dirty:0 writeback:0
+                slab_reclaimable:24054 slab_unreclaimable:122496
+                mapped:71975 shmem:79000 pagetables:30636
+                sec_pagetables:1085 bounce:0
+                kernel_misc_reclaimable:0
+                free:78136 free_pcp:1593 free_cma:1491
+[50084.547765] Node 0 active_anon:25284344kB inactive_anon:19999720kB active_file:1340kB inactive_file:1348kB unevictable:48kB isolated(anon):0kB isolated(file):0kB mapped:287900kB dirty:0kB writeback:0kB shmem:316000kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:0kB kernel_stack:16448kB pagetables:122544kB sec_pagetables:4340kB all_unreclaimable? yes Balloon:0kB
+[50084.547770] Node 0 DMA free:11264kB boost:0kB min:16kB low:28kB high:40kB reserved_highatomic:0KB free_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB zspages:0kB present:15996kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[50084.547776] lowmem_reserve[]: 0 2259 60000 60000 60000
+[50084.547782] Node 0 DMA32 free:234840kB boost:0kB min:2288kB low:4200kB high:6112kB reserved_highatomic:0KB free_highatomic:0KB active_anon:1012552kB inactive_anon:339936kB active_file:704kB inactive_file:340kB unevictable:0kB writepending:0kB zspages:0kB present:2385152kB managed:2313436kB mlocked:0kB bounce:0kB free_pcp:1312kB local_pcp:0kB free_cma:4728kB
+[50084.547788] lowmem_reserve[]: 0 0 57740 57740 57740
+[50084.547794] Node 0 Normal free:66440kB boost:0kB min:65276kB low:119816kB high:174356kB reserved_highatomic:0KB free_highatomic:0KB active_anon:24343276kB inactive_anon:19588300kB active_file:0kB inactive_file:968kB unevictable:48kB writepending:0kB zspages:0kB present:60263424kB managed:59126652kB mlocked:48kB bounce:0kB free_pcp:6168kB local_pcp:0kB free_cma:1236kB
+[50084.547800] lowmem_reserve[]: 0 0 0 0 0
+[50084.547805] Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 1*1024kB (U) 1*2048kB (M) 2*4096kB (M) = 11264kB
+[50084.547823] Node 0 DMA32: 169*4kB (UMC) 143*8kB (UMC) 124*16kB (UMC) 42*32kB (MC) 22*64kB (UMC) 33*128kB (UMC) 16*256kB (UMC) 11*512kB (UMC) 2*1024kB (U) 2*2048kB (U) 51*4096kB (U) = 235548kB
+[50084.547849] Node 0 Normal: 288*4kB (UEC) 145*8kB (UMEC) 242*16kB (UMEC) 341*32kB (UMEC) 566*64kB (UME) 11*128kB (UM) 12*256kB (UMC) 0*512kB 1*1024kB (U) 0*2048kB 0*4096kB = 58824kB
+[50084.547973] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+[50084.547975] Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+[50084.547976] 82777 total pagecache pages
+[50084.547977] 3047 pages in swap cache
+[50084.547979] Free swap  = 4kB
+[50084.547980] Total swap = 524284kB
+[50084.547981] 15666143 pages RAM
+[50084.547982] 0 pages HighMem/MovableOnly
+[50084.547984] 302281 pages reserved
+[50084.547985] 0 pages cma reserved
+[50084.547986] 0 pages hwpoisoned
+[50084.547987] Memory cgroup min protection 0kB -- low protection 0kB
+[50084.547988] Tasks state (memory values in pages):
+[50084.547990] [  pid  ]   uid  tgid total_vm      rss rss_anon rss_file rss_shmem pgtables_bytes swapents oom_score_adj name
+[50084.548007] [    411]     0   411    16851      156      147        7         2   122880      208          -250 systemd-journal
+[50084.548013] [    451]     0   451     7725      868      866        2         0    86016       71         -1000 systemd-udevd
+[50084.548021] [    866]   991   866     5369      546      544        2         0    86016       20             0 systemd-resolve
+[50084.548026] [    867]   996   867    22766      225      223        2         0    77824       23             0 systemd-timesyn
+[50084.548034] [   1083]     0  1083    78325      177      175        2         0   110592       41             0 accounts-daemon
+[50084.548038] [   1086]   108  1086     2180       59       57        2         0    65536       55             0 avahi-daemon
+[50084.548043] [   1088]     0  1088     3416      158      156        2         0    73728       23             0 bluetoothd
+[50084.548048] [   1089]     0  1089     2358       63       61        2         0    57344        0             0 cron
+[50084.548053] [   1090]   101  1090     2774      462      460        2         0    69632       66          -900 dbus-daemon
+[50084.548058] [   1099]   989  1099    96088      554      552        2         0   114688      188             0 polkitd
+[50084.548063] [   1109]     0  1109   703092     2436     2434        2         0   397312     1593          -900 snapd
+[50084.548068] [   1111]     0  1111    77432       69       67        2         0   102400       81             0 switcheroo-cont
+[50084.548073] [   1118]     0  1118     4542      286      284        2         0    86016       12             0 systemd-logind
+[50084.548077] [   1121]     0  1121   117360      587      585        2         0   139264       90             0 udisksd
+[50084.548082] [   1132]   108  1132     2112       16       16        0         0    57344       73             0 avahi-daemon
+[50084.548087] [   1173]     0  1173    84146      759      757        2         0   159744       60             0 NetworkManager
+[50084.548092] [   1176]     0  1176     4543      110      108        2         0    86016      290             0 wpa_supplicant
+[50084.548097] [   1216]   102  1216    55630      300      298        2         0    81920      271             0 rsyslogd
+[50084.548102] [   1243]     0  1243    98027      370      368        2         0   131072      151             0 ModemManager
+[50084.548107] [   1244]     0  1244    78382      161      159        2         0   114688       43             0 boltd
+[50084.548112] [   1459]     0  1459     9716      428      426        2         0   114688      163             0 cupsd
+[50084.548116] [   1462]     0  1462   339976     7432     7428        4         0   307200     1476             0 tailscaled
+[50084.548121] [   1465]     0  1465    29517     1809     1807        2         0   139264      683             0 unattended-upgr
+[50084.548126] [   1484]     0  1484    35654       71       69        2         0   139264      288             0 sddm
+[50084.548130] [   1486]     0  1486   299138     3734     2021        3      1710   663552    10560             0 Xorg
+[50084.548134] [   1593]     0  1593    16256      211      209        2         0   131072      100             0 sddm-helper
+[50084.548139] [   1596]  1000  1596     5296      674      672        2         0    86016       70           100 systemd
+[50084.548143] [   1597]  1000  1597     5303      437      437        0         0    77824        2           100 (sd-pam)
+[50084.548147] [   1611]  1000  1611    29079     1093     1084        2         7   106496      444           200 pipewire
+[50084.548151] [   1612]  1000  1612    24437       69       67        2         0    77824      153           200 pipewire
+[50084.548155] [   1613]  1000  1613   101789     1056     1054        2         0   147456      300           200 wireplumber
+[50084.548159] [   1614]  1000  1614    85109      192      190        2         0   262144     1161             0 lxqt-session
+[50084.548162] [   1615]  1000  1615    28861     1658     1656        2         0   118784      187           200 pipewire-pulse
+[50084.548166] [   1629]  1000  1629     2787      312      310        2         0    69632      244           200 dbus-daemon
+[50084.548170] [   1643]   117  1643     5738       69       67        2         0    57344        7             0 rtkit-daemon
+[50084.548174] [   1709]  1000  1709     2078       17       15        2         0    57344      175             0 ssh-agent
+[50084.548177] [   1736]  1000  1736    37198      365      363        2         0   143360      794             0 openbox
+[50084.548181] [   1742]  1000  1742 379617761    12535    12454       18        63  1499136    10330             0 ai.opencode
+[50084.548185] [   1744]  1000  1744    95710       82       79        2         1   110592      127             0 at-spi-bus-laun
+[50084.548189] [   1746]  1000  1746   318165     2911     2908        2         1   618496     4767             0 blueman-applet
+[50084.548193] [   1752]  1000  1752     2363       28       26        2         0    61440      124             0 dbus-daemon
+[50084.548196] [   1754]  1000  1754    77567        4        2        2         0   110592      129             0 agent
+[50084.548200] [   1756]  1000  1756   341728     1976     1974        2         0   372736     1465             0 lubuntu-update
+[50084.548203] [   1761]  1000  1761   359282     2195      599        2      1594   688128     4013             0 pcmanfm-qt
+[50084.548207] [   1762]  1000  1762    85076      432      430        2         0   253952      910             0 lxqt-globalkeys
+[50084.548211] [   1763]  1000  1763   249236     1048      992        2        54   602112     3766             0 lxqt-notificati
+[50084.548215] [   1764]  1000  1764   580327     3594     3532        2        60   790528     6211             0 lxqt-panel
+[50084.548220] [   1766]  1000  1766   121915      550      548        2         0   262144      744             0 lxqt-policykit-
+[50084.548224] [   1767]  1000  1767   342897     1349     1347        2         0   368640     2119             0 lxqt-runner
+[50084.548229] [   1769]  1000  1769     1198       30       28        2         0    49152       65         -1000 xscreensaver
+[50084.548233] [   1774]  1000  1774     4702       59       57        2         0    77824      173             0 picom
+[50084.548238] [   1777]  1000  1777     1966        7        5        2         0    61440       99             0 xscreensaver-sy
+[50084.548243] [   1778]  1000  1778    15863     2171     2169        2         0   163840     1871             0 applet.py
+[50084.548248] [   1812]  1000  1812    59017      140      138        2         0    90112       70             0 at-spi2-registr
+[50084.548252] [   1815]  1000  1815    78543       18       16        2         0   114688      199           200 gvfsd
+[50084.548255] [   1826]  1000  1826   114929      137      135        2         0   126976       64           200 gvfsd-fuse
+[50084.548259] [   1827]  1000  1827 13773617      453      451        2         0   421888     2075             0 ai.opencode
+[50084.548262] [   1828]  1000  1828   133897      235      233        2         0   143360       34           200 gvfsd-trash
+[50084.548266] [   1829]  1000  1829 13773614      865      863        2         0   434176     1643             0 ai.opencode
+[50084.548269] [   1857]  1000  1857    97271      300      297        2         1   126976      121           200 gvfs-udisks2-vo
+[50084.548272] [   1859]  1000  1859 13773622      855      853        2         0   278528     1679             0 ai.opencode
+[50084.548275] [   1872]  1000  1872    77482      132      130        2         0   106496       61           200 gvfs-mtp-volume
+[50084.548278] [   1880]  1000  1880    97347      257      255        2         0   126976       10           200 gvfs-afc-volume
+[50084.548282] [   1892]  1000  1892    77724      147      145        2         0   114688       76           200 gvfs-gphoto2-vo
+[50084.548285] [   1902]  1000  1902    77445      145      143        2         0   106496        0           200 gvfs-goa-volume
+[50084.548288] [   1914]     0  1914    79358      431      429        2         0   122880      153             0 upowerd
+[50084.548291] [   1925]  1000  1925    12271      140      138        2         0    90112       49           200 obexd
+[50084.548294] [   1929]  1000  1929    88973      261      257        4         0   188416     3142             0 blueman-tray
+[50084.548297] [   1990]  1000  1990 13914941     5868     5802       18        48  1368064     9411           200 ai.opencode
+[50084.548300] [   1993]  1000  1993 13733347     2004     1479        3       522   585728     1751             0 ai.opencode
+[50084.548303] [   2018]  1000  2018 380145154    33203    32534        2       667  1851392     6277           300 ai.opencode
+[50084.548307] [   2034]  1000  2034   177793      485      482        2         1   200704      363           200 xdg-desktop-por
+[50084.548310] [   2049]  1000  2049   152576      123      121        2         0   143360       70           200 xdg-document-po
+[50084.548313] [   2064]  1000  2064    77329      112      110        2         0   106496       15           200 xdg-permission-
+[50084.548317] [   2085]  1000  2085      678       18       17        1         0    45056       12           200 fusermount3
+[50084.548320] [   2088]  1000  2088   102733      163      160        2         1   163840      604           200 xdg-desktop-por
+[50084.548323] [   2117]  1000  2117    69119      882      880        2         0   262144      500           200 xdg-desktop-por
+[50084.548327] [   2138]  1000  2138      702        2        1        1         0    53248       25           200 sh
+[50084.548330] [   2139]  1000  2139    65812        3        1        2         0   233472     1168           200 xdg-desktop-por
+[50084.548333] [   2166]  1000  2166    79093        3        1        2         0   114688      212           200 gnome-keyring-d
+[50084.548336] [   2167]  1000  2167   116002      195      193        2         0   135168       99           200 gnome-keyring-d
+[50084.548339] [   2179]  1000  2179  2126569   229370   229352       16         2  4530176    11808             0 opencode-cli
+[50084.548343] [   2183]  1000  2183   135127      919      917        2         0   249856      780           200 gcr-prompter
+[50084.548346] [   2199]  1000  2199    86812      202      200        2         0   262144     1267             0 lxqt-powermanag
+[50084.548349] [   2201]  1000  2201    69060       72       69        2         1   249856     1359             0 qlipper
+[50084.548352] [   2203]  1000  2203    69412      297      295        2         0   253952     1190             0 nm-tray
+[50084.548356] [   2232]  1000  2232 13635671        3        1        2         0    81920       88             0 chrome_crashpad
+[50084.548359] [   2318]   115  2318    67263      824      822        2         0   159744       80             0 cups-browsed
+[50084.548362] [   2322]   106  2322     3189       28       26        2         0    65536       94             0 kerneloops
+[50084.548365] [   2344]   106  2344     3189       40       38        2         0    69632       83             0 kerneloops
+[50084.548369] [   2463]  1000  2463   653101     3412     3410        2         0   581632     3347             0 opencode-pty
+[50084.548373] [   2535]  1000  2535      284        2        1        1         0    40960       12             0 catatonit
+[50084.548376] [   2553]  1000  2553     1710      124      122        2         0    65536       37             0 slirp4netns
+[50084.548380] [   2561]  1000  2561     3698        5        5        0         0    61440       75             0 conmon
+[50084.548383] [   2564]  1000  2564      676        1        0        1         0    49152       24             0 sleep
+[50084.548386] [   2594]  1000  2594     2487       66       50       16         0    69632       30             0 bash
+[50084.548389] [  33086]  1000 33086 13739947      313      309        2         2   548864     2467             0 ai.opencode
+[50084.548393] [  62940]     0 62940   101420     1976     1969        7         0   245760      134             0 fwupd
+[50084.548399] [ 612972]  1000 612972     2487       70       70        0         0    53248        0             0 bash
+[50084.548402] [ 612975]  1000 612975     2487       77       75        2         0    65536        0             0 bash
+[50084.548405] [ 614039]  1000 614039   650013     2388     2369        3        16   356352        3             0 podman
+[50084.548409] [ 614040]  1000 614040     2076       29       28        1         0    57344        0             0 tee
+[50084.548413] [ 614097]  1000 614097     3698       84       84        0         0    65536        0             0 conmon
+[50084.548416] [ 614104]  1000 614104 27869399  6994870  6951730       19     43121 58605568     9514             0 python
+[50084.548419] [ 621227]  1000 621227     5124     2037     2035        2         0    77824        0             0 python
+[50084.548424] [ 711563]  1000 711563     2487       72       70        2         0    65536        0             0 bash
+[50084.548427] [ 711568]  1000 711568     2074       28       27        1         0    61440        0             0 sleep
+[50084.548432] [1418374]  1000 1418374     2520       95       92        3         0    61440        0             0 bash
+[50084.548435] [1418380]  1000 1418380     2522       79       79        0         0    53248        0             0 bash
+[50084.548439] [1418381]  1000 1418381     2520       94       92        2         0    65536        0             0 bash
+[50084.548442] [1418383]  1000 1418383     2649      229      226        3         0    61440        0             0 bash
+[50084.548445] [1419815]  1000 1419815   613339     2329     2310        3        16   339968        0             0 podman
+[50084.548448] [1419816]  1000 1419816     2076       31       30        1         0    61440        0             0 tee
+[50084.548451] [1419873]  1000 1419873     3698       83       83        0         0    65536        0             0 conmon
+[50084.548454] [1419883]  1000 1419883 31329744  3967574  3941366        4     26204 36605952        0             0 python
+[50084.548458] [1427504]  1000 1427504     5124     2036     2034        2         0    81920        0             0 python
+[50084.548463] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=NetworkManager.service,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/user@1000.service/user.slice/libpod-b2fe15954c589ccf3bdca1ddbc9ba5e0a138a07f77a45328de3b77156934540d.scope/container,task=python,pid=614104,uid=1000
+[50084.548639] Out of memory: Killed process 614104 (python) total-vm:111477596kB, anon-rss:27806920kB, file-rss:76kB, shmem-rss:172484kB, UID:1000 pgtables:57232kB oom_score_adj:0
+[50086.272797] workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+[50086.407797] workqueue: delayed_fput hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+[50098.298249] workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+[50830.012722] workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 1027 times, consider switching to WQ_UNBOUND
+[51233.908720] workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+[51400.525732] [drm:gfx_v11_0_priv_reg_irq [amdgpu]] *ERROR* Illegal register access in command stream
+[51402.554631] amdgpu 0000:64:00.0: Dumping IP State
+[51402.557094] amdgpu 0000:64:00.0: Dumping IP State Completed
+[51402.557223] amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+[51402.557226] amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+[51402.557229] amdgpu 0000:64:00.0: ring gfx_0.0.0 timeout, signaled seq=2717840, emitted seq=2717842
+[51402.557235] amdgpu 0000:64:00.0:  Process ai.opencode pid 1990 thread ai.opencod:cs0 pid 2035
+[51402.557239] amdgpu 0000:64:00.0: Starting gfx_0.0.0 ring reset
+[51404.561120] amdgpu 0000:64:00.0: MES failed to respond to msg=RESET
+[51404.561128] amdgpu 0000:64:00.0: failed to reset legacy queue
+[51404.561130] amdgpu 0000:64:00.0: reset via MES failed and try pipe reset -110
+[51404.561132] amdgpu 0000:64:00.0: The CPFW hasn't support pipe reset yet.
+[51404.561134] amdgpu 0000:64:00.0: Ring gfx_0.0.0 reset failed
+[51404.561137] amdgpu 0000:64:00.0: GPU reset begin!. Source:  1
+[51404.561150] amdgpu 0000:64:00.0: Failed to evict queue 2
+[51404.561152] amdgpu: Failed to suspend process pid 2334250
+[51404.561156] amdgpu 0000:64:00.0: Failed to evict queue 2
+[51404.561157] amdgpu: Failed to suspend process pid 1419883
+[51404.561160] amdgpu 0000:64:00.0: remove_all_kfd_queues_mes: Failed to remove queue 1 for dev 14363
+[51406.654017] amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+[51406.654027] amdgpu 0000:64:00.0: failed to unmap legacy queue
+[51406.863294] [drm:gfx_v11_0_cp_gfx_enable.isra.0 [amdgpu]] *ERROR* failed to halt cp gfx
+[51406.864883] amdgpu 0000:64:00.0: MODE2 reset
+[51406.897910] amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+[51406.898354] amdgpu 0000:64:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+[51406.898433] amdgpu 0000:64:00.0: SMU is resuming...
+[51406.901201] amdgpu 0000:64:00.0: SMU is resumed successfully!
+[51406.907332] amdgpu 0000:64:00.0: [drm] DMUB hardware initialized: version=0x08005700
+[51407.045904] amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+[51407.045910] amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+[51407.045912] amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+[51407.045914] amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+[51407.045915] amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+[51407.045917] amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+[51407.045918] amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+[51407.045919] amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+[51407.045921] amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+[51407.045923] amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+[51407.045924] amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+[51407.045926] amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+[51407.045927] amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+[51407.047658] amdgpu 0000:64:00.0: GPU reset(1) succeeded!
+[51407.047662] amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+[51407.049509] amdgpu 0000:64:00.0: [drm] *ERROR* Failed to initialize parser -125!
+[51407.136737] workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+[51461.846311] workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+[51617.013906] workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 131 times, consider switching to WQ_UNBOUND

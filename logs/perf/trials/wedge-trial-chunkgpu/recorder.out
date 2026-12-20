@@ -1,0 +1,2 @@
+record-amd-perf: interval=5s duration=0s pid=2332827 card=/sys/class/drm/card1/device out=/home/opencode/Documents/Default Project/cli-ai/logs/perf/trials/wedge-trial-chunkgpu/amd-perf.csv
+record-amd-perf: stopped after 24 samples -> /home/opencode/Documents/Default Project/cli-ai/logs/perf/trials/wedge-trial-chunkgpu/amd-perf.csv

@@ -15,7 +15,11 @@
 set -u
 LABEL="${1:-trial}"
 PRESERVATION="${PRESERVATION:-20}"
-OUT=/tmp/opencode/gtt/wedge-trial-$LABEL
+# Repo-relative (bind-mounted at /work in-container): post-reinstall the
+# torch-venv interpreter is in-container-only (home=/opt/miniforge3), so
+# the CLI must launch via cli-ai-podman.sh; host tools (journal/sudo/
+# recorder) and the container share this path.
+OUT="$PWD/logs/perf/trials/wedge-trial-$LABEL"
 mkdir -p "$OUT"
 LOG=$OUT/wedge-test.log
 RESETS_BEFORE=$(journalctl -b -k --no-pager 2>/dev/null | grep -cE "GPU reset\(" || true)
@@ -42,12 +46,17 @@ echo "=== wedge trial $LABEL preservation=$PRESERVATION extra_env=[$EXTRA_ENV] r
 WPID=$!
 
 # 2) Demo attempt with allocator memstats sampling enabled.
-setsid env \
+# Launch via the container: the venv interpreter only resolves in-container
+# (post-reinstall home=/opt/miniforge3); repo is mounted at /work.
+COUT="/work/${OUT#"$PWD"/}"
+setsid ./cli-ai-podman.sh env \
   FRAMEPACK_MEMSTATS_LOG=1 CLI_AI_SKIP_VENV=1 FRAMEPACK_CLI_SKIP_VENV=1 \
   HSA_OVERRIDE_GFX_VERSION=11.0.3 TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=0 \
   $EXTRA_ENV \
-  ROCM_PATH=/opt/rocm LD_LIBRARY_PATH="$PWD/build-gfx1103/install/lib:$PWD/build-gfx1103/src/pytorch/build/lib:/opt/rocm/lib" \
-  build-gfx1103/torch-venv/bin/python -u packages/framepack/framepack-cli.py beach.png "big waves crashing before a storm" --gpu-memory-preservation $PRESERVATION --quantization int4 --seed 31337 --output "$OUT/wedge-test.mp4" > "$LOG" 2>&1 &
+  ROCM_PATH=/opt/rocm LD_LIBRARY_PATH=/work/build-gfx1103/install/lib:/work/build-gfx1103/src/pytorch/build/lib:/opt/rocm/lib \
+  /work/build-gfx1103/torch-venv/bin/python -u /work/packages/framepack/framepack-cli.py \
+  /work/beach.png "big waves crashing before a storm" --gpu-memory-preservation $PRESERVATION --quantization int4 --seed 31337 \
+  --output "$COUT/wedge-test.mp4" > "$LOG" 2>&1 &
 PID=$!
 
 # 3) Recorder sidecar (GTT churn / MemAvailable at 5s cadence).

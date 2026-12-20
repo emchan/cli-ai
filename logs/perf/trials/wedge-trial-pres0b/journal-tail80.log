@@ -1,0 +1,80 @@
+Dec 19 17:21:34 beelink kernel: [   2535]  1000  2535      284        2        1        1         0    40960       12             0 catatonit
+Dec 19 17:21:34 beelink kernel: [   2553]  1000  2553     1710      124      122        2         0    65536       37             0 slirp4netns
+Dec 19 17:21:34 beelink kernel: [   2561]  1000  2561     3698        5        5        0         0    61440       75             0 conmon
+Dec 19 17:21:34 beelink kernel: [   2564]  1000  2564      676        1        0        1         0    49152       24             0 sleep
+Dec 19 17:21:34 beelink kernel: [   2594]  1000  2594     2487       66       50       16         0    69632       30             0 bash
+Dec 19 17:21:34 beelink kernel: [  33086]  1000 33086 13739947      313      309        2         2   548864     2467             0 ai.opencode
+Dec 19 17:21:34 beelink kernel: [  62940]     0 62940   101420     1976     1969        7         0   245760      134             0 fwupd
+Dec 19 17:21:34 beelink kernel: [ 612972]  1000 612972     2487       70       70        0         0    53248        0             0 bash
+Dec 19 17:21:34 beelink kernel: [ 612975]  1000 612975     2487       77       75        2         0    65536        0             0 bash
+Dec 19 17:21:34 beelink kernel: [ 614039]  1000 614039   650013     2388     2369        3        16   356352        3             0 podman
+Dec 19 17:21:34 beelink kernel: [ 614040]  1000 614040     2076       29       28        1         0    57344        0             0 tee
+Dec 19 17:21:34 beelink kernel: [ 614097]  1000 614097     3698       84       84        0         0    65536        0             0 conmon
+Dec 19 17:21:34 beelink kernel: [ 614104]  1000 614104 27869399  6994870  6951730       19     43121 58605568     9514             0 python
+Dec 19 17:21:34 beelink kernel: [ 621227]  1000 621227     5124     2037     2035        2         0    77824        0             0 python
+Dec 19 17:21:34 beelink kernel: [ 711563]  1000 711563     2487       72       70        2         0    65536        0             0 bash
+Dec 19 17:21:34 beelink kernel: [ 711568]  1000 711568     2074       28       27        1         0    61440        0             0 sleep
+Dec 19 17:21:34 beelink kernel: [1418374]  1000 1418374     2520       95       92        3         0    61440        0             0 bash
+Dec 19 17:21:34 beelink kernel: [1418380]  1000 1418380     2522       79       79        0         0    53248        0             0 bash
+Dec 19 17:21:34 beelink kernel: [1418381]  1000 1418381     2520       94       92        2         0    65536        0             0 bash
+Dec 19 17:21:34 beelink kernel: [1418383]  1000 1418383     2649      229      226        3         0    61440        0             0 bash
+Dec 19 17:21:34 beelink kernel: [1419815]  1000 1419815   613339     2329     2310        3        16   339968        0             0 podman
+Dec 19 17:21:34 beelink kernel: [1419816]  1000 1419816     2076       31       30        1         0    61440        0             0 tee
+Dec 19 17:21:34 beelink kernel: [1419873]  1000 1419873     3698       83       83        0         0    65536        0             0 conmon
+Dec 19 17:21:34 beelink kernel: [1419883]  1000 1419883 31329744  3967574  3941366        4     26204 36605952        0             0 python
+Dec 19 17:21:34 beelink kernel: [1427504]  1000 1427504     5124     2036     2034        2         0    81920        0             0 python
+Dec 19 17:21:34 beelink kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=NetworkManager.service,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/user@1000.service/user.slice/libpod-b2fe15954c589ccf3bdca1ddbc9ba5e0a138a07f77a45328de3b77156934540d.scope/container,task=python,pid=614104,uid=1000
+Dec 19 17:21:34 beelink kernel: Out of memory: Killed process 614104 (python) total-vm:111477596kB, anon-rss:27806920kB, file-rss:76kB, shmem-rss:172484kB, UID:1000 pgtables:57232kB oom_score_adj:0
+Dec 19 17:21:35 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 19 17:21:36 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 19 17:21:47 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 19 17:33:59 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 1027 times, consider switching to WQ_UNBOUND
+Dec 19 17:40:43 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+Dec 19 17:43:30 beelink kernel: [drm:gfx_v11_0_priv_reg_irq [amdgpu]] *ERROR* Illegal register access in command stream
+Dec 19 17:43:32 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 19 17:43:32 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 19 17:43:32 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 19 17:43:32 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 19 17:43:32 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 timeout, signaled seq=2717840, emitted seq=2717842
+Dec 19 17:43:32 beelink kernel: amdgpu 0000:64:00.0:  Process ai.opencode pid 1990 thread ai.opencod:cs0 pid 2035
+Dec 19 17:43:32 beelink kernel: amdgpu 0000:64:00.0: Starting gfx_0.0.0 ring reset
+Dec 19 17:43:34 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=RESET
+Dec 19 17:43:34 beelink kernel: amdgpu 0000:64:00.0: failed to reset legacy queue
+Dec 19 17:43:34 beelink kernel: amdgpu 0000:64:00.0: reset via MES failed and try pipe reset -110
+Dec 19 17:43:34 beelink kernel: amdgpu 0000:64:00.0: The CPFW hasn't support pipe reset yet.
+Dec 19 17:43:34 beelink kernel: amdgpu 0000:64:00.0: Ring gfx_0.0.0 reset failed
+Dec 19 17:43:34 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  1
+Dec 19 17:43:34 beelink kernel: amdgpu 0000:64:00.0: Failed to evict queue 2
+Dec 19 17:43:34 beelink kernel: amdgpu: Failed to suspend process pid 2334250
+Dec 19 17:43:34 beelink kernel: amdgpu 0000:64:00.0: Failed to evict queue 2
+Dec 19 17:43:34 beelink kernel: amdgpu: Failed to suspend process pid 1419883
+Dec 19 17:43:34 beelink kernel: amdgpu 0000:64:00.0: remove_all_kfd_queues_mes: Failed to remove queue 1 for dev 14363
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 19 17:43:36 beelink kernel: [drm:gfx_v11_0_cp_gfx_enable.isra.0 [amdgpu]] *ERROR* failed to halt cp gfx
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: MODE2 reset
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: SMU is resuming...
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: SMU is resumed successfully!
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: [drm] DMUB hardware initialized: version=0x08005700
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: GPU reset(1) succeeded!
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: [drm] *ERROR* Failed to initialize parser -125!
+Dec 19 17:43:36 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 19 17:44:31 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 19 17:47:06 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 131 times, consider switching to WQ_UNBOUND
+Dec 19 18:00:02 beelink kernel: audit: type=1400 audit(1797732002.364:169): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=2419649 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0

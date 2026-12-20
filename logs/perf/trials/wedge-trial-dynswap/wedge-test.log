@@ -1,0 +1,221 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+FramePack DynamicSwap: GPU-copy cache enabled
+FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)
+FramePack attention: chunked SDPA for long sequences (ROCm)
+FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)
+FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
+Free VRAM 29.30030059814453 GB
+High-VRAM Mode: False
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 47.04it/s]
+You are using a model of type clip_text_model to instantiate a model of type clip. This is not supported for all configurations of models and can yield errors.
+You are using a model of type siglip_vision_model to instantiate a model of type siglip. This is not supported for all configurations of models and can yield errors.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1682.88it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 14.24it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 16.50it/s]
+transformer.high_quality_fp32_output_for_inference = False
+Output: /work/logs/perf/trials/wedge-trial-dynswap/wedge-test.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-62597bd8d7c8645a.ckpt.pt
+[memstats] t=01:44:14 allocated=0 peak=0 reserved=0 cum_alloc_bytes=0 cum_freed_bytes=0 segments=0 blocks=-1
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+[memstats] t=01:44:24 allocated=14175260160 peak=14175260160 reserved=14283702272 cum_alloc_bytes=20098985472 cum_freed_bytes=5923725312 segments=0 blocks=-1
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 150994944, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 94371840, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 2949120, provided ptr: 0 size: 0
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+Generation checkpoint could not be loaded ('history_latents'); starting over.
+latent_padding_size = 27, is_last_section = False
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 20.0 GB
+  0%|          | 0/25 [00:00<?, ?it/s][memstats] t=01:44:34 allocated=2120362496 peak=17061176832 reserved=2961178624 cum_alloc_bytes=62656534016 cum_freed_bytes=60536171520 segments=0 blocks=-1
+[memstats] t=01:44:44 allocated=3476587008 peak=17061176832 reserved=4324327424 cum_alloc_bytes=81131560448 cum_freed_bytes=77654973440 segments=0 blocks=-1
+[memstats] t=01:44:54 allocated=4979505664 peak=17061176832 reserved=5708447744 cum_alloc_bytes=99787927040 cum_freed_bytes=94808421376 segments=0 blocks=-1
+[memstats] t=01:45:04 allocated=6063999488 peak=17061176832 reserved=6421479424 cum_alloc_bytes=120653408768 cum_freed_bytes=114589409280 segments=0 blocks=-1
+[memstats] t=01:45:14 allocated=8234232320 peak=17061176832 reserved=9273606144 cum_alloc_bytes=145794152960 cum_freed_bytes=137559920640 segments=0 blocks=-1
+[memstats] t=01:45:24 allocated=9593559552 peak=17061176832 reserved=10699669504 cum_alloc_bytes=164269179392 cum_freed_bytes=154675619840 segments=0 blocks=-1
+[memstats] t=01:45:34 allocated=10952886784 peak=17061176832 reserved=12125732864 cum_alloc_bytes=182744205824 cum_freed_bytes=171791319040 segments=0 blocks=-1
+[memstats] t=01:45:44 allocated=12312214016 peak=17061176832 reserved=13574864896 cum_alloc_bytes=201219232256 cum_freed_bytes=188907018240 segments=0 blocks=-1
+[memstats] t=01:45:54 allocated=13671541248 peak=17061176832 reserved=15000928256 cum_alloc_bytes=219694258688 cum_freed_bytes=206022717440 segments=0 blocks=-1
+[memstats] t=01:46:04 allocated=15030868480 peak=17061176832 reserved=16426991616 cum_alloc_bytes=238169285120 cum_freed_bytes=223138416640 segments=0 blocks=-1
+[memstats] t=01:46:14 allocated=16787415552 peak=17102823936 reserved=18146656256 cum_alloc_bytes=257223390720 cum_freed_bytes=240435975168 segments=0 blocks=-1
+[memstats] t=01:46:24 allocated=17353783808 peak=17669192192 reserved=18775801856 cum_alloc_bytes=274150034944 cum_freed_bytes=256796251136 segments=0 blocks=-1
+[memstats] t=01:46:35 allocated=17721246208 peak=18235560448 reserved=18691915776 cum_alloc_bytes=292864401920 cum_freed_bytes=275143155712 segments=0 blocks=-1
+[memstats] t=01:46:45 allocated=18769704448 peak=19085112832 reserved=20327694336 cum_alloc_bytes=316466645504 cum_freed_bytes=297696941056 segments=0 blocks=-1
+[memstats] t=01:46:56 allocated=19241700864 peak=19651481088 reserved=20893925376 cum_alloc_bytes=333298917888 cum_freed_bytes=314057217024 segments=0 blocks=-1
+[memstats] t=01:47:06 allocated=19539447296 peak=20217849344 reserved=20810039296 cum_alloc_bytes=352422751744 cum_freed_bytes=332883304448 segments=0 blocks=-1
+[memstats] t=01:47:16 allocated=20216180224 peak=20784217600 reserved=21525168128 cum_alloc_bytes=369793723904 cum_freed_bytes=349577543680 segments=0 blocks=-1
+[memstats] t=01:47:26 allocated=19710862848 peak=21350585856 reserved=20916994048 cum_alloc_bytes=384504304128 cum_freed_bytes=364793441280 segments=0 blocks=-1
+[memstats] t=01:47:37 allocated=21507173888 peak=21916954112 reserved=23873978368 cum_alloc_bytes=401005494784 cum_freed_bytes=379498320896 segments=0 blocks=-1
+[memstats] t=01:47:47 allocated=22073542144 peak=22483322368 reserved=24377294848 cum_alloc_bytes=417932139008 cum_freed_bytes=395858596864 segments=0 blocks=-1
+[memstats] t=01:47:58 allocated=22639910400 peak=23049690624 reserved=25069355008 cum_alloc_bytes=434858783232 cum_freed_bytes=412218872832 segments=0 blocks=-1
+[memstats] t=01:48:09 allocated=23206278656 peak=23616058880 reserved=25677529088 cum_alloc_bytes=451785427456 cum_freed_bytes=428579148800 segments=0 blocks=-1
+[memstats] t=01:48:20 allocated=23772646912 peak=24182427136 reserved=26390560768 cum_alloc_bytes=468712071680 cum_freed_bytes=444939424768 segments=0 blocks=-1
+[memstats] t=01:48:32 allocated=24339015168 peak=24748795392 reserved=26872905728 cum_alloc_bytes=485638715904 cum_freed_bytes=461299700736 segments=0 blocks=-1
+[memstats] t=01:48:43 allocated=24905383424 peak=25315163648 reserved=27543994368 cum_alloc_bytes=502565360128 cum_freed_bytes=477659976704 segments=0 blocks=-1
+[memstats] t=01:48:55 allocated=25471751680 peak=25881531904 reserved=27963424768 cum_alloc_bytes=519492004352 cum_freed_bytes=494020252672 segments=0 blocks=-1
+[W1220 01:49:04.795001930 HIPCachingAllocator.cpp:529] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17543168, total: 31465189376).
+[W1220 01:49:04.034436158 HIPCachingAllocator.cpp:529] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 17543168, total: 31465189376).
+  0%|          | 0/25 [04:33<?, ?it/s]
+Traceback (most recent call last):
+  File "/work/packages/framepack/framepack-cli.py", line 2752, in run_generation
+    generated_latents = sample_hunyuan(
+        transformer=transformer,
+    ...<25 lines>...
+        callback=callback,
+    )
+  File "/work/build-gfx1103/src/pytorch/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/pipelines/k_diffusion_hunyuan.py", line 116, in sample_hunyuan
+    results = sample_unipc(k_model, latents, sigmas, extra_args=sampler_kwargs, disable=False, callback=callback)
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc_fm.py", line 141, in sample_unipc
+    return FlowMatchUniPC(model, extra_args=extra_args, variant=variant).sample(noise, sigmas=sigmas, callback=callback, disable_pbar=disable)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc_fm.py", line 118, in sample
+    model_prev_list = [self.model_fn(x, vec_t)]
+                       ~~~~~~~~~~~~~^^^^^^^^^^
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc_fm.py", line 23, in model_fn
+    return self.model(x, t, **self.extra_args)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/wrapper.py", line 37, in k_model
+    pred_positive = transformer(hidden_states=hidden_states, timestep=timestep, return_dict=False, **extra_args['positive'])[0].float()
+                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py", line 1082, in forward
+    hidden_states, encoder_hidden_states = self.gradient_checkpointing_method(
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        block,
+        ^^^^^^
+    ...<4 lines>...
+        rope_freqs
+        ^^^^^^^^^^
+    )
+    ^
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py", line 932, in gradient_checkpointing_method
+    result = block(*args)
+  File "/work/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1889, in _call_impl
+    return inner()
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1837, in inner
+    result = forward_call(*args, **kwargs)
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py", line 676, in forward
+    mlp_hidden_states = self.act_mlp(self.proj_mlp(norm_hidden_states))
+                                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/work/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+  File "/work/packages/runtime_log.py", line 701, in __torch_dispatch__
+    result = func(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 422.00 MiB. GPU 0 has a total capacity of 29.30 GiB of which 416.73 MiB is free. Of the allocated memory 23.33 GiB is allocated by PyTorch, and 1.52 GiB is reserved by PyTorch but unallocated.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Out of memory during generation; cleaning up and resuming from checkpoint.
+[memstats] t=01:49:05 allocated=24566150144 peak=26447900160 reserved=26684162048 cum_alloc_bytes=537417874944 cum_freed_bytes=512851724800 segments=0 blocks=-1
+Traceback (most recent call last):
+  File "/work/packages/framepack/framepack-cli.py", line 2375, in run_generation
+    unload_complete_models(text_encoder, text_encoder_2, image_encoder, vae, transformer)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/memory.py", line 118, in unload_complete_models
+    m.to(device=cpu)
+    ^^^^
+AttributeError: 'NoneType' object has no attribute 'to'
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Traceback (most recent call last):
+  File "/work/packages/framepack/framepack-cli.py", line 3102, in <module>
+    main()
+    ~~~~^^
+  File "/work/packages/framepack/framepack-cli.py", line 3068, in main
+    run_generation(
+    ~~~~~~~~~~~~~~^
+        input_image=input_image,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+        checkpoint_path=checkpoint_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/work/packages/framepack/framepack-cli.py", line 2375, in run_generation
+    unload_complete_models(text_encoder, text_encoder_2, image_encoder, vae, transformer)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/memory.py", line 118, in unload_complete_models
+    m.to(device=cpu)
+    ^^^^
+AttributeError: 'NoneType' object has no attribute 'to'

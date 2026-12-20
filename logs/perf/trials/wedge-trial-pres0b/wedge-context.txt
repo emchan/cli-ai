@@ -1,0 +1,9 @@
+Dec 19 17:43:32 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 19 17:43:32 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 19 17:43:34 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=RESET
+Dec 19 17:43:34 beelink kernel: amdgpu 0000:64:00.0: reset via MES failed and try pipe reset -110
+Dec 19 17:43:34 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  1
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: GPU reset(1) succeeded!
+Dec 19 17:43:36 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
