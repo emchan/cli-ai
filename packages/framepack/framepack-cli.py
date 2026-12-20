@@ -810,7 +810,7 @@ from transformers import SiglipImageProcessor, SiglipVisionModel
 # Cache the moved tensor per module instead (weights are frozen at
 # inference, so a cached copy stays valid); caches are cleared at the
 # existing offload/unload points in run_generation. Microbench
-# (platform/bench_dynamic_swap.py) measured only ~2% at the production
+# (platform/benchmark/bench_dynamic_swap.py) measured only ~2% at the production
 # GEMM shape for ~2x peak GPU memory of the accessed weights, so this is
 # OFF by default; enable with FRAMEPACK_DYNAMIC_SWAP_CACHE=1.
 _DYNAMIC_SWAP_CACHE = (
@@ -881,7 +881,7 @@ if _DYNAMIC_SWAP_CACHE:
 # Transposed-weight Linear forward (ROCm/CUDA): F.linear's TN GEMM at the
 # production shape (17226x3072 @ 3072x3072 bf16) measures ~65ms, while
 # torch.mm(x, w.t().contiguous()) measures ~52ms cached / ~58ms with the
-# transpose materialized per call (platform/bench_gemm_shapes.py); the
+# transpose materialized per call (platform/benchmark/bench_gemm_shapes.py); the
 # transposed-view form is no faster, so the win is the contiguous NN
 # layout kernel selection. Per-call transpose retains nothing between
 # calls. Disable with FRAMEPACK_LINEAR_TRANSPOSE=0.
@@ -913,7 +913,7 @@ def _install_linear_transpose(model):
         # Per-call transpose only wins for square GEMMs at production
         # shapes (17226x3072@3072x3072: ~58-61ms vs ~65ms). Non-square
         # MLP GEMMs are SLOWER transposed per-call (up 394 vs 276ms,
-        # down 308 vs 254ms; platform/bench_gemm_shapes.py follow-up
+        # down 308 vs 254ms; platform/benchmark/bench_gemm_shapes.py follow-up
         # measurements), so leave them on the original forward.
         if module.in_features != module.out_features:
             continue

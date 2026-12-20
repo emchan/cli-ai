@@ -106,7 +106,7 @@ Key points from that log (summary; confirm details in the file before acting):
   bash platform/pre_reboot_checkpoint.sh --reboot
   ```
 - Crash/wedge capture (safe mode): `platform/collect_gpu_crash_dump.sh` (collects devcoredump/journal/sysfs; debugfs opt-in). Devcoredump is brief/consumed on read; use tight watcher as documented.
-- Reproducer/tester: `platform/amd_gpu_tester.py` (generation-pattern / stress sections). Run in the project container when ROCm userspace is needed.
+- Reproducer/tester: `platform/benchmark/tester/amd_gpu_tester.py` (generation-pattern / stress sections). Run in the project container when ROCm userspace is needed.
 
 ## 5) Rebuild/runtime artifacts NOT in git (must be recreated)
 
@@ -229,7 +229,7 @@ default with `GRUB_DEFAULT=0` + hidden menu). Reset + hardened:
   structurally validated but NOT boot-tested. Validate with a one-shot
   `sudo grub-reboot '<fallback entry>'` + reboot, then reboot back to
   default. If the machine fails to boot: pick the other fallback entry from
-  the (now visible) GRUB menu.
+  the (now visible) GRUB menu. See §9 for why this caveat mattered.
 
 To refresh the fallback after promoting a new known-good kernel:
 ```bash
@@ -239,3 +239,52 @@ sudo chmod a-w /boot/*gfx1103-fallback*
 sudo cp -a /boot/vmlinuz-<ver> /boot/initrd.img-<ver> /root/boot-backup-gfx1103/
 sudo update-grub
 ```
+
+**Windows-partition fallback (added 2026-12-20):** the known-good pair is
+also stored at `C:\gfx1103-fallback\vmlinuz` and
+`C:\gfx1103-fallback\initrd.img` on `/dev/nvme0n1p4` (NTFS UUID
+`004E24FD4E24ED5A`), with a manual GRUB entry `Ubuntu (gfx1103 fallback from
+Windows)` that reads them via `insmod ntfs`. Default stays pinned to `-31`;
+this entry is manual-only and not boot-tested. GRUB's NTFS access is read-only
+and fails if Windows is hibernated — disable Fast Startup if relying on it.
+
+## 9) Why the fallback failed twice (post-mortem, recorded 2026-12-20)
+
+Two different fallback mechanisms failed before this reinstall; neither was
+the manual menuentry as configured in §8.
+
+1. **GRUB's automatic `recordfail` fallback chose the wrong entry.** During
+   the 7.4 kernel experiments (2026-12-16) the custom kernel hung before
+   journald. GRUB did not fall back to the pinned known-good `-31`:
+   - `learnings/GFX1103.md:4290-4292`: `recordfail` skipped the failed 7.4
+     and booted the distro top entry `-44` (the known-worse kernel).
+   - `learnings/GFX1103.md:4521-4523`: another attempt booted
+     `-31 recovery` (`recovery nomodeset dis_ucode_ldr`), which lacks the
+     ramoops/memmap params needed for harvest.
+
+   The custom fallback entries in `40_custom` are **manual-only**: they do not
+   participate in `recordfail`. If the default fails, GRUB again picks the top
+   or recovery entry unless you select the fallback by hand or use
+   `sudo grub-reboot '<entry title>'` before the reboot.
+
+2. **The pinned initrd copies were made from an unboot-tested, freshly
+   regenerated initrd.** The §8 caveat already said the `-31` initrd was
+   regenerated 2026-12-17 06:49 and that both primary and fallback copies were
+   only structurally validated, NOT boot-tested. Copying that initrd to
+   `initrd.img-gfx1103-fallback` duplicates the artifact that may itself be
+   corrupt — a fallback made from the broken initramfs cannot recover you.
+
+Both failures required a reinstall because the boot artifacts and GRUB config
+live in `/boot` and `/etc/grub.d/`, which a reinstall wipes.
+`/root/boot-backup-gfx1103/` survives a boot-config failure but not a full OS
+reinstall; keep a copy off-host (or on another filesystem/partition that the
+reinstall does not format) if it must survive reinstall.
+
+Rules derived from this:
+- Never treat `recordfail` as the fallback. Use the menu entry manually or a
+  one-shot `grub-reboot`, then verify `/proc/cmdline` shows the fallback image.
+- Boot-test a new fallback once immediately after creating it; "byte-identical
+  to the current initrd" is not proof (see §8 caveat).
+- Re-test after every `update-grub`, kernel update, or GRUB cmdline edit:
+  `update-grub` regenerates entries and drops hand-patched tweaks.
+- Store recovery copies somewhere the reinstall will not erase.

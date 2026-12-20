@@ -43,15 +43,15 @@ Sections (each reports PASS / FAIL / SKIP):
 Usage:
   # on host, with built torch venv:
   LD_LIBRARY_PATH=$PWD/build-gfx1103/install/lib:$PWD/build-gfx1103/src/pytorch/build/lib:/opt/rocm/lib \
-    ./build-gfx1103/torch-venv/bin/python platform/amd_gpu_tester.py
+    ./build-gfx1103/torch-venv/bin/python platform/benchmark/tester/amd_gpu_tester.py
 
   # HIP/Vulkan sections are most reliable inside the ROCm dev container
   # (host ROCm 10.2 core ships no HIP headers; host has no Vulkan shader
   # toolchain). --install-vulkan-deps apt-installs the Vulkan toolkit
   # (vulkan-tools, mesa-vulkan-drivers, libvulkan-dev, glslang-tools):
-  ./cli-ai-podman.sh bash -lc 'python3 /work/platform/amd_gpu_tester.py --install-vulkan-deps --skip-torch'
+  ./cli-ai-podman.sh bash -lc 'python3 /work/platform/benchmark/tester/amd_gpu_tester.py --install-vulkan-deps --skip-torch'
   # full run in container including torch correctness (built venv):
-  ./cli-ai-podman.sh bash -lc 'apt-get install -y -qq vulkan-tools mesa-vulkan-drivers libvulkan-dev glslang-tools && /work/build-gfx1103/torch-venv/bin/python /work/platform/amd_gpu_tester.py'
+  ./cli-ai-podman.sh bash -lc 'apt-get install -y -qq vulkan-tools mesa-vulkan-drivers libvulkan-dev glslang-tools && /work/build-gfx1103/torch-venv/bin/python /work/platform/benchmark/tester/amd_gpu_tester.py'
 
 Exit code: 0 = all executed sections PASS, 1 = any FAIL.
 """
@@ -85,7 +85,7 @@ def run(cmd, timeout=300, env=None):
 
 
 def repo_root():
-    return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
 
 def journal_resets(since="today"):
@@ -362,8 +362,8 @@ def section_vulkan_compute():
         report(name, "SKIP", f"glslangValidator/g++ missing (glslang={glslang} g++={gxx}); use --install-vulkan-deps in container")
         return
     root = repo_root()
-    shader = os.path.join(root, "platform", "vulkan_compute.comp")
-    src = os.path.join(root, "platform", "vulkan_compute_test.cpp")
+    shader = os.path.join(root, "platform", "benchmark", "tester", "vulkan_compute.comp")
+    src = os.path.join(root, "platform", "benchmark", "tester", "vulkan_compute_test.cpp")
     if not (os.path.isfile(shader) and os.path.isfile(src)):
         report(name, "SKIP", "vulkan_compute.comp/cpp missing")
         return
@@ -422,12 +422,12 @@ def section_hip():
     root = repo_root()
     install_lib = os.path.join(root, "build-gfx1103", "install", "lib")
     extra = [install_lib, "/opt/rocm/lib", "/opt/rocm-7.2.0/lib"]
-    src = os.path.join(root, "platform", "hip_correctness_test.cpp")
+    src = os.path.join(root, "platform", "benchmark", "tester", "hip_correctness_test.cpp")
     if os.path.isfile(src):
         report("hip-native", *_compile_and_run_cpp(src, "hip_correctness_test", extra))
     else:
         report("hip-native", "SKIP", "hip_correctness_test.cpp missing")
-    src = os.path.join(root, "platform", "hip_mmap_gtt_test.cpp")
+    src = os.path.join(root, "platform", "benchmark", "tester", "hip_mmap_gtt_test.cpp")
     if os.path.isfile(src):
         report("hip-mmap-gtt", *_compile_and_run_cpp(src, "hip_mmap_gtt_test", extra))
     else:

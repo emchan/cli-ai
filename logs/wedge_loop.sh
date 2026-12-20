@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Multi-round wedge-repro loop (HOST side).
-# Runs platform/amd_gpu_tester.py generation-pattern rounds inside the cli-ai
+# Runs platform/benchmark/tester/amd_gpu_tester.py generation-pattern rounds inside the cli-ai
 # container and checks the HOST kernel journal for wedge signatures after each
 # round (the in-container tester cannot see the host journal).
 set -u

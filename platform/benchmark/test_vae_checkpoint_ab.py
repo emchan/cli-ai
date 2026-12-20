@@ -16,7 +16,7 @@ import torch
 import torch.nn.functional as F
 from PIL import Image
 
-sys.path.insert(0, "/work/platform")
+sys.path.insert(0, "/work/platform/benchmark")
 from test_conv3d_decomp import conv3d_current, conv3d_fp32acc, _orig_conv3d  # noqa: E402
 
 CKPT = "/work/framepack-gen-checkpoints/generation-18bb1dcc578be753.ckpt.pt"

@@ -9,8 +9,8 @@ every access) against the cache-patched installer from framepack-cli.py
 (env FRAMEPACK_DYNAMIC_SWAP_CACHE=1, the default on CUDA/ROCm).
 
 Usage (run twice, compare the JSON lines):
-  FRAMEPACK_DYNAMIC_SWAP_CACHE=0 python platform/bench_dynamic_swap.py
-  FRAMEPACK_DYNAMIC_SWAP_CACHE=1 python platform/bench_dynamic_swap.py
+  FRAMEPACK_DYNAMIC_SWAP_CACHE=0 python platform/benchmark/bench_dynamic_swap.py
+  FRAMEPACK_DYNAMIC_SWAP_CACHE=1 python platform/benchmark/bench_dynamic_swap.py
 """
 import importlib.util
 import json
@@ -26,7 +26,7 @@ os.environ.setdefault("FRAMEPACK_CLI_SKIP_VENV", "1")
 os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "11.0.3")
 
 spec = importlib.util.spec_from_file_location(
-    "framepack_cli", os.path.join(os.path.dirname(__file__), "..", "packages", "framepack", "framepack-cli.py")
+    "framepack_cli", os.path.join(os.path.dirname(__file__), "..", "..", "packages", "framepack", "framepack-cli.py")
 )
 cli = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(cli)

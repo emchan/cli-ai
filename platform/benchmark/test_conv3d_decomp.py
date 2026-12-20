@@ -20,7 +20,7 @@ Run in-container:
   ./cli-ai-podman.sh bash -lc "cd /work && \
     LD_LIBRARY_PATH=/work/build-gfx1103/install-aotriton15/lib:/work/build-gfx1103/install/lib:/opt/rocm/lib \
     HSA_OVERRIDE_GFX_VERSION=11.0.3 HF_HOME=/work/hf_downloads \
-    ./build-gfx1103/torch-venv/bin/python platform/test_conv3d_decomp.py"
+    ./build-gfx1103/torch-venv/bin/python platform/benchmark/test_conv3d_decomp.py"
 """
 import torch
 import torch.nn.functional as F

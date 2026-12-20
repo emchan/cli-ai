@@ -10,7 +10,7 @@ for the tiny tensor-wrapping extension):
   ./cli-ai-podman.sh bash -lc "cd /work && \
     LD_LIBRARY_PATH=/work/build-gfx1103/install-aotriton15/lib:/work/build-gfx1103/install/lib:/opt/rocm/lib \
     HSA_OVERRIDE_GFX_VERSION=11.0.3 \
-    ./build-gfx1103/torch-venv/bin/python platform/bench_mapped_gemm.py"
+    ./build-gfx1103/torch-venv/bin/python platform/benchmark/bench_mapped_gemm.py"
 """
 import ctypes
 import os
@@ -45,7 +45,7 @@ hip.hipMallocManaged.argtypes = [ctypes.POINTER(ctypes.c_void_p), ctypes.c_size_
 HIP_HOST_MALLOC_MAPPED = 0x02
 
 _PYTORCH_SRC = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
     "build-gfx1103", "src", "pytorch",
 )
 _ext = load_inline(

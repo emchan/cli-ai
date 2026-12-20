@@ -132,7 +132,7 @@ recovered"). One variable per iteration, always in this order:
 
 **1. Find a crash (smallest reproducer first).**
 Run the cheapest trigger that reproduces, escalating only as needed:
-unit sanity (small GEMM) → `platform/amd_gpu_tester.py` sections
+unit sanity (small GEMM) → `platform/benchmark/tester/amd_gpu_tester.py` sections
 (generation-pattern) → alloc-churn reproducer (~25 GiB live, clean
 OOM, next launch wedges) → real workload under a retry supervisor.
 Record the signature every time: failure step/op, journal messages,

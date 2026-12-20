@@ -3,7 +3,7 @@
 
 Usage: TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL={0,1} \
   LD_LIBRARY_PATH=<aotriton-lib>:<torch-build-lib>:/opt/rocm/lib \
-  python platform/test_aotriton_matrix.py
+  python platform/benchmark/test_aotriton_matrix.py
 Distinguishes AOTriton dispatch (maxerr ~1e-3) from MATH fallback
 (maxerr ~1e-6 vs the fp32 reference computed here).
 """

@@ -11,7 +11,7 @@ the mp4 writer casts to pure-black 64px tiles.
 Usage (container):
   env FRAMEPACK_CLI_SKIP_VENV=1 HSA_OVERRIDE_GFX_VERSION=11.0.3 \
     LD_LIBRARY_PATH=/work/build-gfx1103/install-aotriton15/lib:/work/build-gfx1103/install/lib:/opt/rocm/lib \
-    ./build-gfx1103/torch-venv/bin/python platform/verify_vae_tiled_decode.py
+    ./build-gfx1103/torch-venv/bin/python platform/benchmark/verify_vae_tiled_decode.py
 
 Set FRAMEPACK_SDPA_MASKED_MATH=0 to reproduce the bug (control).
 Exits non-zero if any NaN/Inf or full-black 64px tile is found.
@@ -30,7 +30,7 @@ os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 
 
 def main():
-    root = os.getcwd()
+    root = os.path.dirname(os.path.dirname(os.getcwd()))
     spec = importlib.util.spec_from_file_location(
         "fpcli", os.path.join(root, "packages/framepack/framepack-cli.py")
     )

@@ -4,7 +4,7 @@
 // (windowed) variants, and compares against a CPU fp32 reference.
 // Build (in container, spike lib installed to a test prefix first):
 //   hipcc -std=c++17 -O2 -I<clone>/include -I<build>/include \
-//     platform/test_aotriton_spike.cpp -L<spike-lib-dir> -laotriton_v2 \
+//     platform/benchmark/test_aotriton_spike.cpp -L<spike-lib-dir> -laotriton_v2 \
 //     -Wl,-rpath,<spike-lib-dir> -o /tmp/aotriton_spike_test
 // Run: LD_LIBRARY_PATH=<spike-lib-dir>:$LD_LIBRARY_PATH /tmp/aotriton_spike_test
 #include <aotriton/flash.h>

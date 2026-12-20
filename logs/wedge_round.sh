@@ -9,6 +9,6 @@ cd /work
 PY=/work/build-gfx1103/torch-venv/bin/python
 i="${1:-1}"
 AMD_GPU_TESTER_FORCE_KILL=1 \
-$PY platform/amd_gpu_tester.py --gen-hold-gb 4 --gen-steps 50 --gen-kill-delay 30 \
+$PY platform/benchmark/tester/amd_gpu_tester.py --gen-hold-gb 4 --gen-steps 50 --gen-kill-delay 30 \
   --json-out "logs/wedge-loop-r$i.json" 2>&1 |
   grep -E 'PASS|FAIL|SKIP|SUMMARY|OutOfMemory|wedge|kill phase|Error'

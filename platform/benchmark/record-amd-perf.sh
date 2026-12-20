@@ -7,7 +7,7 @@
 # Defaults: 5 s interval, run until Ctrl-C, ./amd-perf-<timestamp>.csv,
 # no per-process I/O columns unless PID is given.
 # Example (sidecar during a demo trial, incl. process disk I/O):
-#   ./platform/record-amd-perf.sh 5 0 amd-perf-<cell>-trial<N>.csv <demo-pid> &
+#   ./platform/benchmark/record-amd-perf.sh 5 0 amd-perf-<cell>-trial<N>.csv <demo-pid> &
 #
 # Columns: timestamp,elapsed_s,gpu_util_pct,power_w,temp_edge_c,
 #   sclk_mhz,mclk_mhz,fclk_mhz,socclk_mhz,gtt_used_b,gtt_delta_b,

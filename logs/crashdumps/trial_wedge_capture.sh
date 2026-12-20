@@ -60,7 +60,7 @@ setsid ./cli-ai-podman.sh env \
 PID=$!
 
 # 3) Recorder sidecar (GTT churn / MemAvailable at 5s cadence).
-bash platform/record-amd-perf.sh 5 0 "$OUT/amd-perf.csv" $PID > "$OUT/recorder.out" 2>&1 &
+bash platform/benchmark/record-amd-perf.sh 5 0 "$OUT/amd-perf.csv" $PID > "$OUT/recorder.out" 2>&1 &
 RPID=$!
 
 for i in $(seq 1 700); do
