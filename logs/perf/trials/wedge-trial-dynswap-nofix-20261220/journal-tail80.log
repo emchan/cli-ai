@@ -1,0 +1,80 @@
+Dec 20 15:22:47 beelink kernel: [   2231]  1000  2231  1351557     3952     3950        2         0   741376     3527             0 opencode-pty
+Dec 20 15:22:47 beelink kernel: [   4076]  1000  4076      284        7        6        1         0    40960        7             0 catatonit
+Dec 20 15:22:47 beelink kernel: [  22827]  1000 22827     4094     2325     2323        2         0    77824        0             0 slirp4netns
+Dec 20 15:22:47 beelink kernel: [  22834]  1000 22834     3698       81       81        0         0    69632        0             0 conmon
+Dec 20 15:22:47 beelink kernel: [  22836]  1000 22836      676       25       24        1         0    45056        0             0 sleep
+Dec 20 15:22:47 beelink kernel: [  80311]     0 80311   141040     1278     1276        2         0   286720     1114             0 fwupd
+Dec 20 15:22:47 beelink kernel: [ 301386]  1000 301386   594714     2000     1982        2        16   331776      318             0 podman
+Dec 20 15:22:47 beelink kernel: [ 302027]  1000 302027     3698       83       83        0         0    61440        0             0 conmon
+Dec 20 15:22:47 beelink kernel: [ 302030]  1000 302030     1182      182      180        2         0    53248        1             0 bash
+Dec 20 15:22:47 beelink kernel: [ 302357]  1000 302357      678       26       25        1         0    45056        0             0 tee
+Dec 20 15:22:47 beelink kernel: [ 523642]  1000 523642    79093      216      214        2         0   122880        0           200 gnome-keyring-d
+Dec 20 15:22:47 beelink kernel: [ 523643]  1000 523643    79126      251      249        2         0   118784        8           200 gnome-keyring-d
+Dec 20 15:22:47 beelink kernel: [ 545233]  1000 545233    17974      491      489        2         0   131072        4             0 cmake
+Dec 20 15:22:47 beelink kernel: [ 545234]  1000 545234    20952    19198    19196        2         0   208896      123             0 ninja
+Dec 20 15:22:47 beelink kernel: [ 714306]  1000 714306     2487       71       69        2         0    61440        0             0 bash
+Dec 20 15:22:47 beelink kernel: [ 714313]  1000 714313  4144306    27592    27580       12         0 22810624     3028             0 lake
+Dec 20 15:22:47 beelink kernel: [ 714314]  1000 714314     2327       73       72        1         0    57344        0             0 grep
+Dec 20 15:22:47 beelink kernel: [ 714315]  1000 714315     2077       30       29        1         0    57344        0             0 head
+Dec 20 15:22:47 beelink kernel: [ 714386]  1000 714386 18295675 14171465 14171454       11         0 184627200      806             0 lean
+Dec 20 15:22:47 beelink kernel: [ 724646]  1000 724646      702       30       29        1         0    45056        0             0 sh
+Dec 20 15:22:47 beelink kernel: [ 724647]  1000 724647    17941      471      469        2         0   135168        0             0 cmake
+Dec 20 15:22:47 beelink kernel: [ 724648]  1000 724648    82629    34247    34245        2         0   679936        0             0 python
+Dec 20 15:22:47 beelink kernel: [ 724662]  1000 724662      702       31       30        1         0    45056        0             0 sh
+Dec 20 15:22:47 beelink kernel: [ 724663]  1000 724663    17941      470      468        2         0   131072        0             0 cmake
+Dec 20 15:22:47 beelink kernel: [ 724664]  1000 724664    67215    18693    18691        2         0   552960        0             0 python
+Dec 20 15:22:47 beelink kernel: [ 724665]  1000 724665      702       30       29        1         0    45056        0             0 sh
+Dec 20 15:22:47 beelink kernel: [ 724666]  1000 724666    17941      471      469        2         0   126976        0             0 cmake
+Dec 20 15:22:47 beelink kernel: [ 724667]  1000 724667    64216    15784    15782        2         0   528384        0             0 python
+Dec 20 15:22:47 beelink kernel: [ 724668]  1000 724668      702       30       29        1         0    45056        0             0 sh
+Dec 20 15:22:47 beelink kernel: [ 724669]  1000 724669    17941      470      468        2         0   122880        0             0 cmake
+Dec 20 15:22:47 beelink kernel: [ 724670]  1000 724670    57816     9765     9763        2         0   446464        0             0 python
+Dec 20 15:22:47 beelink kernel: [ 724671]  1000 724671      702       30       29        1         0    49152        0             0 sh
+Dec 20 15:22:47 beelink kernel: [ 724672]  1000 724672    17941      471      469        2         0   131072        0             0 cmake
+Dec 20 15:22:47 beelink kernel: [ 724673]  1000 724673    57999    10016    10014        2         0   471040        0             0 python
+Dec 20 15:22:47 beelink kernel: [ 724674]  1000 724674      702       30       29        1         0    45056        0             0 sh
+Dec 20 15:22:47 beelink kernel: [ 724675]  1000 724675    17941      471      469        2         0   135168        0             0 cmake
+Dec 20 15:22:47 beelink kernel: [ 724676]  1000 724676    57471     9265     9263        2         0   421888        0             0 python
+Dec 20 15:22:47 beelink kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=user.slice,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/session-1.scope,task=lean,pid=714386,uid=1000
+Dec 20 15:22:47 beelink kernel: Out of memory: Killed process 714386 (lean) total-vm:73182700kB, anon-rss:56685816kB, file-rss:44kB, shmem-rss:0kB, UID:1000 pgtables:180300kB oom_score_adj:0
+Dec 20 15:22:49 beelink kernel: oom_reaper: reaped process 714386 (lean), now anon-rss:0kB, file-rss:36kB, shmem-rss:0kB
+Dec 20 17:06:18 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+Dec 20 17:20:24 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 20 17:20:25 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 20 17:20:27 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 20 17:20:27 beelink kernel: amdgpu 0000:64:00.0: failed to remove hardware queue from MES, doorbell=0x1002
+Dec 20 17:20:27 beelink kernel: amdgpu 0000:64:00.0: MES might be in unrecoverable state, issue a GPU reset
+Dec 20 17:20:27 beelink kernel: amdgpu 0000:64:00.0: Failed to evict queue 1
+Dec 20 17:20:27 beelink kernel: amdgpu 0000:64:00.0: Failed to evict process queues
+Dec 20 17:20:27 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  3
+Dec 20 17:20:27 beelink kernel: amdgpu 0000:64:00.0: remove_all_kfd_queues_mes: Failed to remove queue 0 for dev 41702
+Dec 20 17:20:27 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 20 17:20:27 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 20 17:20:27 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 20 17:20:29 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 20 17:20:29 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: MODE2 reset
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: SMU is resuming...
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: SMU is resumed successfully!
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: [drm] DMUB hardware initialized: version=0x08004800
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: GPU reset(1) succeeded!
+Dec 20 17:20:31 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset

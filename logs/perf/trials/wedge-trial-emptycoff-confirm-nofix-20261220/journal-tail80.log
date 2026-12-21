@@ -1,0 +1,80 @@
+Dec 20 17:21:15 beelink kernel: amdgpu 0000:64:00.0: GPU reset(2) succeeded!
+Dec 20 17:21:15 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 20 17:21:48 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+Dec 20 17:21:48 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 20 17:21:48 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 20 17:21:54 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 20 17:21:54 beelink kernel: amdgpu 0000:64:00.0: failed to remove hardware queue from MES, doorbell=0x1002
+Dec 20 17:21:54 beelink kernel: amdgpu 0000:64:00.0: MES might be in unrecoverable state, issue a GPU reset
+Dec 20 17:21:54 beelink kernel: amdgpu 0000:64:00.0: Failed to evict queue 1
+Dec 20 17:21:54 beelink kernel: amdgpu 0000:64:00.0: Failed to evict process queues
+Dec 20 17:21:54 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  3
+Dec 20 17:21:54 beelink kernel: amdgpu 0000:64:00.0: remove_all_kfd_queues_mes: Failed to remove queue 0 for dev 41702
+Dec 20 17:21:54 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 20 17:21:54 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 20 17:21:54 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+Dec 20 17:21:54 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 20 17:21:56 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 20 17:21:56 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: MODE2 reset
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: SMU is resuming...
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: SMU is resumed successfully!
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: [drm] DMUB hardware initialized: version=0x08004800
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: GPU reset(3) succeeded!
+Dec 20 17:21:58 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 20 17:22:36 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 20 17:22:36 beelink kernel: amdgpu 0000:64:00.0: failed to remove hardware queue from MES, doorbell=0x1002
+Dec 20 17:22:36 beelink kernel: amdgpu 0000:64:00.0: MES might be in unrecoverable state, issue a GPU reset
+Dec 20 17:22:36 beelink kernel: amdgpu 0000:64:00.0: Failed to evict queue 1
+Dec 20 17:22:36 beelink kernel: amdgpu 0000:64:00.0: Failed to evict process queues
+Dec 20 17:22:36 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  3
+Dec 20 17:22:36 beelink kernel: amdgpu 0000:64:00.0: remove_all_kfd_queues_mes: Failed to remove queue 0 for dev 41702
+Dec 20 17:22:36 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 20 17:22:36 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 20 17:22:38 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 20 17:22:38 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 20 17:22:40 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 20 17:22:40 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 20 17:22:40 beelink kernel: amdgpu 0000:64:00.0: MODE2 reset
+Dec 20 17:22:40 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+Dec 20 17:22:40 beelink kernel: amdgpu 0000:64:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+Dec 20 17:22:40 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 20 17:22:40 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 20 17:22:40 beelink kernel: amdgpu 0000:64:00.0: SMU is resuming...
+Dec 20 17:22:40 beelink kernel: amdgpu 0000:64:00.0: SMU is resumed successfully!
+Dec 20 17:22:40 beelink kernel: amdgpu 0000:64:00.0: [drm] DMUB hardware initialized: version=0x08004800
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: GPU reset(4) succeeded!
+Dec 20 17:22:41 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 20 17:22:41 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND

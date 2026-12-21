@@ -1,0 +1,2 @@
+record-amd-perf: interval=5s duration=0s pid=782349 card=/sys/class/drm/card1/device out=/home/opencode/cli-ai/logs/perf/trials/wedge-trial-dynswap/amd-perf.csv
+record-amd-perf: stopped after 9 samples -> /home/opencode/cli-ai/logs/perf/trials/wedge-trial-dynswap/amd-perf.csv

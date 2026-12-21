@@ -115,6 +115,9 @@ Per `learnings/GFX1103.md`: build trees/venvs/patched `.so` binaries/kernel sour
 - `platform/patches/` (source deltas/patches)
 - FramePack caches/checkpoints: `framepack-quant-cache/`, `framepack-gen-checkpoints/` (regeneratable but expensive)
 
+**Before recreating any of this, check `C:\gfx1103-cache\` on the Windows
+partition — the stack and model weights are cached there (see §10).**
+
 ## 6) GRUB fallback (known-good kernel + initramfs) — do this after reinstall
 
 This system became unbootable after initramfs corruption during kernel experiments. Keep a **manual, known-good fallback boot entry** that points at a pinned kernel/initramfs (and does not rely on the broken one). Do this only with root/sudo and a recovery path available.
@@ -182,6 +185,18 @@ for p in gttsize mes_log_enable sched_hw_submission vm_update_mode debug_evictio
   v=$(cat /sys/module/amdgpu/parameters/$p 2>/dev/null || echo "?"); echo "$p=$v";
 done
 
+# MEC firmware fix - a reinstall silently restores the BROKEN stock set,
+# which wedges the GPU at step 0 of every trial (cost us a whole battery
+# on 2026-12-20 before rediscovering it). Expect EXACTLY these hashes:
+for f in me mec mes_2 pfp; do
+  echo "$f $(zstd -dc /lib/firmware/amdgpu/gc_11_0_1_$f.bin.zst | sha256sum | cut -c1-8)"
+done
+# me 62c5e749  mec b0a4006b  mes_2 962f56c7  pfp 449c72ca
+# stock/broken: me 476db2ec  mec 505ae64e  mes_2 c0d012d7  pfp fb1ee527
+# fix source: linux-firmware commits 9ec083c3 (2026-10-09) for me/mec/pfp,
+#             94daa4fe (2026-10-16) for mes_2; then REBOOT.
+# backups: logs/perf/firmware-old/, /root/firmware-pre-fix-20261220-172448/
+
 # repo
 cd "/home/opencode/Documents/Default Project/cli-ai" && git status -sb
 
@@ -194,6 +209,10 @@ ls -l ~/.config/autostart/ai.opencode.desktop
 
 ## Notes / cautions
 
+- **GPU prerequisite #1:** after any reinstall, verify the MEC firmware fix
+  (§7 hash check) before running GPU workloads — the stock Ubuntu GC 11.0.1
+  firmware reproduces the original wedge (`MES failed to respond to
+  msg=REMOVE_QUEUE`) at startup of every trial.
 - This machine previously became unbootable after initramfs corruption during kernel experiments; keep GRUB default on a known-good kernel (`-31`) and avoid risky boot changes without a recovery path.
 - `platform/apply-gttsize.sh` and GRUB edits require root/sudo; this session did not have passwordless sudo.
 - The GFX1103 log contains many experiment-specific commands (some destructive/risky: GRUB changes, kernel builds/installs, module swaps). Read the relevant section before re-running.
@@ -248,6 +267,31 @@ Windows)` that reads them via `insmod ntfs`. Default stays pinned to `-31`;
 this entry is manual-only and not boot-tested. GRUB's NTFS access is read-only
 and fails if Windows is hibernated — disable Fast Startup if relying on it.
 
+**56 GiB GTT budget restored (2026-12-20, after reinstall):** the pinned
+`-31` default now carries `amdgpu.gttsize=57344 ttm.pages_limit=14680064` in
+`GRUB_CMDLINE_LINUX_DEFAULT` (backup `/root/grub.bak.20261220-103854`). The
+three manual `40_custom` fallback entries stay plain (`ro quiet splash
+vt.handoff=7`); only auto-generated entries inherit the new params. `update-grub`
+was run and verified: the 2026-12-20 10:42 boot shows both params in
+`/proc/cmdline`.
+
+**Fallback boot-tested 2026-12-20:** a one-shot
+`grub-reboot 'Ubuntu (gfx1103 fallback kernel/initramfs)'` booted successfully;
+`/proc/cmdline` showed `BOOT_IMAGE=/boot/vmlinuz-gfx1103-fallback` with plain
+`ro quiet splash vt.handoff=7`. `next_entry` was consumed, and the only boot
+errors were the pre-existing ACPI/Bluetooth warnings. Rebooted back to the
+pinned `-31` default with the 56 GiB params active. The temporary boot-time
+recorder unit was removed.
+
+**Windows NTFS fallback boot-tested 2026-12-20:** one-shot
+`grub-reboot 'Ubuntu (gfx1103 fallback from Windows)'` booted successfully;
+`/proc/cmdline` showed `BOOT_IMAGE=/gfx1103-fallback/vmlinuz` with the same
+plain cmdline. `next_entry` was consumed; only the pre-existing
+ACPI/Bluetooth warnings appeared. Rebooted back to the pinned `-31` default
+with the 56 GiB params active. NTFS was not hibernated
+(`ntfs-3g.probe --readwrite` clean) and the on-volume hashes matched the
+`/boot` fallback copies before the test.
+
 ## 9) Why the fallback failed twice (post-mortem, recorded 2026-12-20)
 
 Two different fallback mechanisms failed before this reinstall; neither was
@@ -288,3 +332,37 @@ Rules derived from this:
 - Re-test after every `update-grub`, kernel update, or GRUB cmdline edit:
   `update-grub` regenerates entries and drops hand-patched tweaks.
 - Store recovery copies somewhere the reinstall will not erase.
+
+## 10) Windows-partition cache — LOOK HERE FIRST after a reinstall
+
+The Windows NTFS volume (`/dev/nvme0n1p4`, UUID `004E24FD4E24ED5A`,
+mounted at `C:\` or via `mount -t ntfs-3g`) is **not touched by a Linux
+reinstall**, so it is the designated home for recovery artifacts. Two
+folders:
+
+| path on `C:\` | contents | restore use |
+|---|---|---|
+| `C:\gfx1103-fallback\` | known-good `7.0.0-31-generic` `vmlinuz` + `initrd.img` (SHA256-identical to `/boot` fallbacks; boot-tested via GRUB 2026-12-20) | copy into `/boot/`, `update-grub` |
+| `C:\gfx1103-cache\` | `build-gfx1103.zip` (installed gfx1103 stack: `install/`, `torch-venv`, `flydsl-cache`, `build/` trees, `logs/` — **`src/` git clones excluded**) and `hf_downloads\` (model weights as a plain folder tree) | unzip next to the repo as `build-gfx1103/`, set `HF_HOME=<repo>/hf_downloads` — avoids the multi-hour rebuild and the ~40 GB weight re-download |
+
+Restore sketch (from the repo root, after a reinstall):
+```bash
+sudo mkdir -p /mnt/win && sudo mount -t ntfs-3g /dev/nvme0n1p4 /mnt/win
+unzip /mnt/win/gfx1103-cache/build-gfx1103.zip -d .      # recreates ./build-gfx1103/...
+rsync -a /mnt/win/gfx1103-cache/hf_downloads/ ./hf_downloads/
+sudo umount /mnt/win
+```
+Then `JOBS=6 ./cli-ai-podman.sh --build-stack deps` for the container side,
+and `platform/benchmark/verify_torch.py` before trusting anything.
+
+**Status: CONFIRMED 2026-12-20 17:17 PST** — verified with
+`du`/`zip -T` (277,271 files, test OK):
+- `C:\gfx1103-cache\build-gfx1103.zip` — 11 GB (38.4 GB uncompressed);
+  contents: `install/ torch-venv/ build/ logs/ flydsl-cache/ llvm-cache/
+  flydsl-venv/`. Excluded: `src/` (git clones) and `build-flydsl/` (LLVM
+  scratch, regenerable from `llvm-cache`).
+- `C:\gfx1103-cache\hf_downloads\` — 64 GB, plain folder copy of
+  `FramePackI2V_HY` + `HunyuanVideo` + `flux_redux_bfl`.
+
+Verify any time with:
+`sudo mount -t ntfs-3g -o uid=opencode,gid=opencode /dev/nvme0n1p4 /mnt/win && ls -lh /mnt/win/gfx1103-cache/`.

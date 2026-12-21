@@ -25,6 +25,13 @@ LOG=$OUT/wedge-test.log
 RESETS_BEFORE=$(journalctl -b -k --no-pager 2>/dev/null | grep -cE "GPU reset\(" || true)
 echo "=== wedge trial $LABEL preservation=$PRESERVATION extra_env=[$EXTRA_ENV] resets_before=$RESETS_BEFORE start $(date -Is) out=$OUT"
 
+# 0) GPU exclusivity pre-flight: an orphaned framepack-cli from a previous
+# trial would silently contend with this one (seen 2026-12-20).
+if podman exec cli-ai bash -c "pgrep -f 'framepack-cli[.]py'" >/dev/null 2>&1; then
+  echo "ABORT: another framepack-cli is already running - refusing to start"
+  exit 1
+fi
+
 # 1) Tight devcoredump watcher.
 (
   END=$(( $(date +%s) + 1800 ))
@@ -69,9 +76,24 @@ for i in $(seq 1 700); do
   if ! kill -0 $PID 2>/dev/null; then break; fi
   sleep 2
 done
-kill -TERM $PID 2>/dev/null; sleep 5; kill -9 $PID 2>/dev/null
-sleep 15
-kill $WPID $RPID 2>/dev/null
+# Kill the trial for real: process GROUP (setsid makes pgid == $PID, so the
+# wrapper + podman exec die together) and the in-container python itself, then
+# WAIT until it is gone. Killing only the wrapper orphans `podman exec`, whose
+# python keeps the GPU busy and contaminates the next trial (both seen
+# 2026-12-20: orphan ran to 25/25 and OOM-killed the host).
+kill -TERM -- "-$PID" 2>/dev/null || kill -TERM $PID 2>/dev/null || true
+podman exec cli-ai bash -c "pkill -TERM -f 'framepack-cli[.]py .*wedge-trial-$LABEL'" 2>/dev/null || true
+sleep 5
+kill -9 -- "-$PID" 2>/dev/null || kill -9 $PID 2>/dev/null || true
+podman exec cli-ai bash -c "pkill -9 -f 'framepack-cli[.]py .*wedge-trial-$LABEL'" 2>/dev/null || true
+for i in $(seq 1 15); do
+  podman exec cli-ai bash -c "pgrep -f 'framepack-cli[.]py .*wedge-trial-$LABEL'" >/dev/null 2>&1 && sleep 2 || break
+done
+if podman exec cli-ai bash -c "pgrep -f 'framepack-cli[.]py .*wedge-trial-$LABEL'" >/dev/null 2>&1; then
+  echo "WARNING: trial process would not die - aborting before next trial"
+fi
+sleep 10
+kill $WPID $RPID 2>/dev/null || true
 
 # 4) Collect kernel-side evidence.
 journalctl -b -k --no-pager 2>/dev/null | tail -n 80 > "$OUT/journal-tail80.log" || true

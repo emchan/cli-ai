@@ -1,0 +1,412 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)
+FramePack attention: chunked SDPA for long sequences (ROCm)
+FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)
+FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
+Free VRAM 55.99605941772461 GB
+High-VRAM Mode: False
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 49.27it/s]
+You are using a model of type clip_text_model to instantiate a model of type clip. This is not supported for all configurations of models and can yield errors.
+You are using a model of type siglip_vision_model to instantiate a model of type siglip. This is not supported for all configurations of models and can yield errors.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2325.43it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 13.01it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 15.90it/s]
+transformer.high_quality_fp32_output_for_inference = False
+Output: /work/logs/perf/trials/wedge-trial-auto/wedge-test.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-66331152f169d25a.ckpt.pt
+[memstats] t=04:51:51 allocated=0 peak=0 reserved=0 cum_alloc_bytes=0 cum_freed_bytes=0 segments=0 blocks=-1
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+[memstats] t=04:52:01 allocated=1598147584 peak=1603898368 reserved=1621098496 cum_alloc_bytes=22744288768 cum_freed_bytes=21146141184 segments=0 blocks=-1
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 150994944, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 94371840, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 2949120, provided ptr: 0 size: 0
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+Generation checkpoint could not be loaded ('history_latents'); starting over.
+latent_padding_size = 27, is_last_section = False
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 20.0 GB
+[memstats] t=04:52:11 allocated=7458274816 peak=7458274816 reserved=7493124096 cum_alloc_bytes=67258360832 cum_freed_bytes=59800086016 segments=0 blocks=-1
+[memstats] t=04:52:21 allocated=18918021632 peak=18918021632 reserved=18943574016 cum_alloc_bytes=90250384384 cum_freed_bytes=71332362752 segments=0 blocks=-1
+  0%|          | 0/25 [00:00<?, ?it/s][memstats] t=04:52:31 allocated=25931218944 peak=26061175296 reserved=26182942720 cum_alloc_bytes=104706787840 cum_freed_bytes=78775568896 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 28904 MiB -> chunking
+[chunked attn] tiled attention, accumulating on cuda
+[chunked attn] full attention needs ~29538 MiB, free 28484 MiB -> chunking
+[memstats] t=04:52:44 allocated=27329735680 peak=27332838400 reserved=27923578880 cum_alloc_bytes=276445825024 cum_freed_bytes=249116089344 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 28484 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 28484 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[memstats] t=04:52:57 allocated=27329735680 peak=27332838400 reserved=27944550400 cum_alloc_bytes=531797917696 cum_freed_bytes=504468182016 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[memstats] t=04:53:10 allocated=27329735680 peak=27332838400 reserved=27483176960 cum_alloc_bytes=787150010368 cum_freed_bytes=759820274688 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[memstats] t=04:53:23 allocated=27329735680 peak=27332838400 reserved=27588034560 cum_alloc_bytes=1042502103040 cum_freed_bytes=1015172367360 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[memstats] t=04:53:36 allocated=26906389504 peak=27332838400 reserved=27567063040 cum_alloc_bytes=1297430849536 cum_freed_bytes=1270524460032 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[memstats] t=04:53:46 allocated=26887490560 peak=27332838400 reserved=27546091520 cum_alloc_bytes=1538729868288 cum_freed_bytes=1511842377728 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[memstats] t=04:53:58 allocated=27329735680 peak=27332838400 reserved=27965521920 cum_alloc_bytes=1723441016832 cum_freed_bytes=1696111281152 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 28264 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:54:08 allocated=27485885440 peak=27996353536 reserved=28196208640 cum_alloc_bytes=1924925898752 cum_freed_bytes=1897440013312 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:54:20 allocated=27586573312 peak=27996353536 reserved=28238151680 cum_alloc_bytes=2147553167360 cum_freed_bytes=2119966594048 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:54:30 allocated=27492078592 peak=27996353536 reserved=28154265600 cum_alloc_bytes=2355257568256 cum_freed_bytes=2327765489664 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:54:43 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=2571582505984 cum_freed_bytes=2545320253440 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:54:56 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=2825801463808 cum_freed_bytes=2799539211264 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:55:09 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=3080020421632 cum_freed_bytes=3053758169088 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:55:22 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=3334239379456 cum_freed_bytes=3307977126912 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:55:36 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=3588458337280 cum_freed_bytes=3562196084736 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:55:49 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=3842677295104 cum_freed_bytes=3816415042560 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:56:02 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=4096896252928 cum_freed_bytes=4070634000384 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:56:15 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=4351115210752 cum_freed_bytes=4324852958208 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:56:28 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=4605334168576 cum_freed_bytes=4579071916032 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:56:41 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=4859553126400 cum_freed_bytes=4833290873856 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+[memstats] t=04:56:55 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=5113772084224 cum_freed_bytes=5087509831680 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27884 MiB -> chunking
+Sampling 1/25 (4%)  4%|▍         | 1/25 [04:29<1:47:48, 269.50s/it][chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[memstats] t=04:57:08 allocated=26378434560 peak=27996353536 reserved=26495418368 cum_alloc_bytes=5372083673088 cum_freed_bytes=5345705238528 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[memstats] t=04:57:21 allocated=27445917696 peak=27996353536 reserved=28091351040 cum_alloc_bytes=5627068514304 cum_freed_bytes=5599622596608 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[memstats] t=04:57:35 allocated=27445917696 peak=27996353536 reserved=28049408000 cum_alloc_bytes=5882420606976 cum_freed_bytes=5854974689280 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[memstats] t=04:57:48 allocated=27445917696 peak=27996353536 reserved=28049408000 cum_alloc_bytes=6137772699648 cum_freed_bytes=6110326781952 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[memstats] t=04:58:02 allocated=27445917696 peak=27996353536 reserved=28049408000 cum_alloc_bytes=6393124792320 cum_freed_bytes=6365678874624 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[memstats] t=04:58:15 allocated=27445917696 peak=27996353536 reserved=28049408000 cum_alloc_bytes=6648476884992 cum_freed_bytes=6621030967296 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27876 MiB -> chunking
+[memstats] t=04:58:28 allocated=27445917696 peak=27996353536 reserved=28049408000 cum_alloc_bytes=6903828977664 cum_freed_bytes=6876383059968 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27836 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27836 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27736 MiB -> chunking
+[memstats] t=04:58:38 allocated=27614552064 peak=28112535552 reserved=28447866880 cum_alloc_bytes=7116937837568 cum_freed_bytes=7089323285504 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27736 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27736 MiB -> chunking
+[memstats] t=04:58:50 allocated=26378434560 peak=28112535552 reserved=26474446848 cum_alloc_bytes=7327894492160 cum_freed_bytes=7301516057600 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27736 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27736 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=04:59:04 allocated=26378434560 peak=28112535552 reserved=26495418368 cum_alloc_bytes=7582113449984 cum_freed_bytes=7555735015424 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=04:59:16 allocated=27702755328 peak=28112535552 reserved=28762439680 cum_alloc_bytes=7836001332224 cum_freed_bytes=7808298576896 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=04:59:26 allocated=27602067456 peak=28112535552 reserved=28363980800 cum_alloc_bytes=8043267543040 cum_freed_bytes=8015665475584 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=04:59:39 allocated=26378434560 peak=28112535552 reserved=26495418368 cum_alloc_bytes=8260030670848 cum_freed_bytes=8233652236288 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=04:59:52 allocated=27702755328 peak=28112535552 reserved=28762439680 cum_alloc_bytes=8513918553088 cum_freed_bytes=8486215797760 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:00:02 allocated=27602018304 peak=28112535552 reserved=28363980800 cum_alloc_bytes=8711849816064 cum_freed_bytes=8684247797760 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:00:14 allocated=26378434560 peak=28112535552 reserved=26495418368 cum_alloc_bytes=8937947891712 cum_freed_bytes=8911569457152 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:00:27 allocated=27702755328 peak=28112535552 reserved=28762439680 cum_alloc_bytes=9191835773952 cum_freed_bytes=9164133018624 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:00:37 allocated=27652202496 peak=28112535552 reserved=28363980800 cum_alloc_bytes=9392363687936 cum_freed_bytes=9364711485440 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:00:49 allocated=26378434560 peak=28112535552 reserved=26495418368 cum_alloc_bytes=9615865112576 cum_freed_bytes=9589486678016 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:01:02 allocated=27702755328 peak=28112535552 reserved=28762439680 cum_alloc_bytes=9869752994816 cum_freed_bytes=9842050239488 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:01:12 allocated=27602116608 peak=28112535552 reserved=28363980800 cum_alloc_bytes=10071663554560 cum_freed_bytes=10044061437952 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:01:24 allocated=26378434560 peak=28112535552 reserved=26495418368 cum_alloc_bytes=10293782333440 cum_freed_bytes=10267403898880 segments=0 blocks=-1
+Sampling 2/25 (8%)  8%|▊         | 2/25 [08:54<1:42:23, 267.09s/it][chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:01:38 allocated=27459706368 peak=28112535552 reserved=27713863680 cum_alloc_bytes=10552142302720 cum_freed_bytes=10524682596352 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:01:51 allocated=27459706368 peak=28112535552 reserved=28070379520 cum_alloc_bytes=10807494395392 cum_freed_bytes=10780034689024 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:02:04 allocated=27459706368 peak=28112535552 reserved=28112322560 cum_alloc_bytes=11062846488064 cum_freed_bytes=11035386781696 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:02:17 allocated=27459706368 peak=28112535552 reserved=28070379520 cum_alloc_bytes=11318198580736 cum_freed_bytes=11290738874368 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:02:30 allocated=27459706368 peak=28112535552 reserved=27734835200 cum_alloc_bytes=11573550673408 cum_freed_bytes=11546090967040 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:02:44 allocated=27459706368 peak=28112535552 reserved=28070379520 cum_alloc_bytes=11828902766080 cum_freed_bytes=11801443059712 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:02:54 allocated=27665991168 peak=28126324224 reserved=28489809920 cum_alloc_bytes=12060572312064 cum_freed_bytes=12032906320896 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:03:06 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=12253723703808 cum_freed_bytes=12227331480576 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[memstats] t=05:03:19 allocated=26392223232 peak=28126324224 reserved=26516389888 cum_alloc_bytes=12507942661632 cum_freed_bytes=12481550438400 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27616 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:03:32 allocated=27716544000 peak=28126324224 reserved=28468838400 cum_alloc_bytes=12761830543872 cum_freed_bytes=12734113999872 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:03:42 allocated=27716421120 peak=28126324224 reserved=28447866880 cum_alloc_bytes=12957154244096 cum_freed_bytes=12929437822976 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:03:54 allocated=27716544000 peak=28126324224 reserved=28699525120 cum_alloc_bytes=13185528806912 cum_freed_bytes=13157812262912 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:04:04 allocated=27665991168 peak=28126324224 reserved=28468838400 cum_alloc_bytes=13378792153600 cum_freed_bytes=13351126162432 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:04:16 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=13609558145536 cum_freed_bytes=13583165922304 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:04:29 allocated=27716544000 peak=28126324224 reserved=28468838400 cum_alloc_bytes=13863446027776 cum_freed_bytes=13835729483776 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:04:39 allocated=27615757824 peak=28126324224 reserved=28468838400 cum_alloc_bytes=14058770072064 cum_freed_bytes=14031154314240 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:04:52 allocated=26392223232 peak=28126324224 reserved=26516389888 cum_alloc_bytes=14287475366400 cum_freed_bytes=14261083143168 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:05:04 allocated=27716544000 peak=28126324224 reserved=28468838400 cum_alloc_bytes=14541363248640 cum_freed_bytes=14513646704640 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:05:14 allocated=27716322816 peak=28126324224 reserved=28447866880 cum_alloc_bytes=14738801615360 cum_freed_bytes=14711085292544 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:05:26 allocated=27716544000 peak=28126324224 reserved=28699525120 cum_alloc_bytes=14965061511680 cum_freed_bytes=14937344967680 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:05:36 allocated=27616003584 peak=28126324224 reserved=28468838400 cum_alloc_bytes=15171096858112 cum_freed_bytes=15143480854528 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:05:49 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=15389090850304 cum_freed_bytes=15362698627072 segments=0 blocks=-1
+Sampling 3/25 (12%) 12%|█▏        | 3/25 [13:19<1:37:29, 265.87s/it]Sampling 4/25 (16%) 16%|█▌        | 4/25 [13:19<56:21, 161.03s/it]  [chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:06:02 allocated=27466599936 peak=28126324224 reserved=28070379520 cum_alloc_bytes=15650744249856 cum_freed_bytes=15623277649920 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:06:16 allocated=27466599936 peak=28126324224 reserved=27734835200 cum_alloc_bytes=15906096342528 cum_freed_bytes=15878629742592 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:06:29 allocated=27466599936 peak=28126324224 reserved=28070379520 cum_alloc_bytes=16161448435200 cum_freed_bytes=16133981835264 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:06:42 allocated=27466599936 peak=28126324224 reserved=27839692800 cum_alloc_bytes=16416800527872 cum_freed_bytes=16389333927936 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:06:55 allocated=27466599936 peak=28126324224 reserved=27860664320 cum_alloc_bytes=16672152620544 cum_freed_bytes=16644686020608 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:07:08 allocated=27466599936 peak=28126324224 reserved=27734835200 cum_alloc_bytes=16927504713216 cum_freed_bytes=16900038113280 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:07:18 allocated=27622700544 peak=28133217792 reserved=28468838400 cum_alloc_bytes=17155592454656 cum_freed_bytes=17127969754112 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:07:31 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=17352325650944 cum_freed_bytes=17325926534144 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:07:44 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=17606544608768 cum_freed_bytes=17580145491968 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:07:57 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=17860763566592 cum_freed_bytes=17834364449792 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:08:10 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=18114982524416 cum_freed_bytes=18088583407616 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:08:23 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=18369201482240 cum_freed_bytes=18342802365440 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:08:37 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=18623420440064 cum_freed_bytes=18597021323264 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:08:50 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=18877639397888 cum_freed_bytes=18851240281088 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:09:03 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=19131858355712 cum_freed_bytes=19105459238912 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:09:16 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=19386077313536 cum_freed_bytes=19359678196736 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:09:29 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=19640296271360 cum_freed_bytes=19613897154560 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:09:43 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=19894515229184 cum_freed_bytes=19868116112384 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:09:56 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=20148734187008 cum_freed_bytes=20122335070208 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+[memstats] t=05:10:09 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=20402953144832 cum_freed_bytes=20376554028032 segments=0 blocks=-1
+[chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking
+Sampling 5/25 (20%) 20%|██        | 5/25 [17:43<1:06:04, 198.22s/it]Sampling 6/25 (24%) 24%|██▍       | 6/25 [17:44<41:27, 130.92s/it]  Sampling 7/25 (28%) 28%|██▊       | 7/25 [17:44<26:27, 88.22s/it] [chunked attn] full attention needs ~29538 MiB, free 27576 MiB -> chunking

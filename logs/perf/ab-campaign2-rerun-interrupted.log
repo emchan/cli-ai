@@ -1,0 +1,34 @@
+=== 2026-12-20T17:40:49-08:00 START dynswap pres=20 extra=[FRAMEPACK_DYNAMIC_SWAP_CACHE=1] gtt_inherited=0GiB
+=== wedge trial dynswap preservation=20 extra_env=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_DYNAMIC_SWAP_CACHE=1] resets_before=0 start 2026-12-20T17:40:49-08:00 out=/home/opencode/cli-ai/logs/perf/trials/wedge-trial-dynswap
+resets_delta=0 (before=0 after=0)
+last memstats before stop/end:
+[memstats] t=01:45:04 allocated=38743493120 peak=39058901504 reserved=40001077248 cum_alloc_bytes=467322641920 cum_freed_bytes=428579148800 segments=0 blocks=-1
+[memstats] t=01:45:14 allocated=39309861376 peak=39625269760 reserved=40651194368 cum_alloc_bytes=484249286144 cum_freed_bytes=444939424768 segments=0 blocks=-1
+[memstats] t=01:45:24 allocated=39876229632 peak=40191638016 reserved=41133539328 cum_alloc_bytes=501175930368 cum_freed_bytes=461299700736 segments=0 blocks=-1
+done 2026-12-20T17:45:55-08:00 -> /home/opencode/cli-ai/logs/perf/trials/wedge-trial-dynswap
+total 160K
+-rw-rw-r-- 1 opencode opencode 9.1K Dec 20 17:45 amd-perf.csv
+-rw-rw-r-- 1 opencode opencode 120K Dec 20 17:45 dmesg.log
+-rw-rw-r-- 1 opencode opencode  12K Dec 20 17:45 journal-tail80.log
+-rw-rw-r-- 1 opencode opencode  276 Dec 20 17:45 recorder.out
+-rw-rw-r-- 1 opencode opencode    0 Dec 20 17:45 wedge-context.txt
+-rw-rw-r-- 1 opencode opencode  12K Dec 20 17:45 wedge-test.log
+=== 2026-12-20T17:45:55-08:00 END dynswap rc=0
+=== 2026-12-20T17:45:55-08:00 START release pres=20 extra=[FRAMEPACK_EMPTY_CACHE_MODE=release] gtt_inherited=0GiB
+=== wedge trial release preservation=20 extra_env=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_EMPTY_CACHE_MODE=release] resets_before=0 start 2026-12-20T17:45:55-08:00 out=/home/opencode/cli-ai/logs/perf/trials/wedge-trial-release
+resets_delta=0 (before=0 after=0)
+last memstats before stop/end:
+[memstats] t=02:03:51 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=2088868873728 cum_freed_bytes=2062469756928 segments=0 blocks=-1
+[memstats] t=02:04:04 allocated=26399116800 peak=28133217792 reserved=26495418368 cum_alloc_bytes=2113409287680 cum_freed_bytes=2087010170880 segments=0 blocks=-1
+Sampling 5/25 (20%) 20%|██        | 5/25 [17:15<1:04:36, 193.83s/it]Sampling 6/25 (24%) 24%|██▍       | 6/25 [17:16<40:32, 128.04s/it]  Sampling 7/25 (28%) 28%|██▊       | 7/25 [17:16<25:53, 86.29s/it] [memstats] t=02:04:14 allocated=26648612352 peak=28133217792 reserved=26770145280 cum_alloc_bytes=2141088224768 cum_freed_bytes=2114439612416 segments=0 blocks=-1
+done 2026-12-20T18:04:25-08:00 -> /home/opencode/cli-ai/logs/perf/trials/wedge-trial-release
+total 204K
+-rw-rw-r-- 1 opencode opencode  33K Dec 20 18:04 amd-perf.csv
+-rw-rw-r-- 1 opencode opencode 121K Dec 20 18:04 dmesg.log
+-rw-rw-r-- 1 opencode opencode  12K Dec 20 18:04 journal-tail80.log
+-rw-rw-r-- 1 opencode opencode  279 Dec 20 18:04 recorder.out
+-rw-rw-r-- 1 opencode opencode    0 Dec 20 18:04 wedge-context.txt
+-rw-rw-r-- 1 opencode opencode  22K Dec 20 18:04 wedge-test.log
+=== 2026-12-20T18:04:25-08:00 END release rc=0
+=== 2026-12-20T18:04:25-08:00 START auto pres=20 extra=[FRAMEPACK_ATTENTION_CHUNKED=auto] gtt_inherited=27GiB
+=== wedge trial auto preservation=20 extra_env=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_ATTENTION_CHUNKED=auto] resets_before=0 start 2026-12-20T18:04:25-08:00 out=/home/opencode/cli-ai/logs/perf/trials/wedge-trial-auto

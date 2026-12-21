@@ -1,0 +1,293 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+Applying FramePack chunked attention patch ...
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)
+FramePack attention: chunked SDPA for long sequences (ROCm)
+FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)
+FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
+Free VRAM 55.99605941772461 GB
+High-VRAM Mode: False
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 390.99it/s]
+You are using a model of type clip_text_model to instantiate a model of type clip. This is not supported for all configurations of models and can yield errors.
+You are using a model of type siglip_vision_model to instantiate a model of type siglip. This is not supported for all configurations of models and can yield errors.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 2203.66it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 90.18it/s]
+transformer.high_quality_fp32_output_for_inference = False
+Output: /work/logs/perf/trials/wedge-trial-auto/wedge-test.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-66331152f169d25a.ckpt.pt
+[memstats] t=01:21:47 allocated=0 peak=0 reserved=0 cum_alloc_bytes=0 cum_freed_bytes=0 segments=0 blocks=-1
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+/root/.cache/framepack-src/FramePack/diffusers_helper/memory.py:26: UserWarning: uncheckedSetDevice() ignoring error: CUDA error: unspecified launch failure
+Search for `hipErrorLaunchFailure' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
+Exception raised from SetDevice at /work/build-gfx1103/src/pytorch/c10/hip/HIPFunctions.cpp:334 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xb1 (0x748233824c61 in /work/build-gfx1103/src/pytorch/build/lib/libc10.so)
+frame #1: <unknown function> + 0xd95a (0x7482338b895a in /work/build-gfx1103/src/pytorch/build/lib/libc10_hip.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0x7c (0x7482339020cc in /work/build-gfx1103/src/pytorch/build/lib/libc10_hip.so)
+frame #3: <unknown function> + 0xcc1492 (0x7482346c1492 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #4: <unknown function> + 0x1bface0 (0x7482355face0 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #5: <unknown function> + 0x1e10615 (0x74823e010615 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #6: at::native::copy_(at::Tensor&, at::Tensor const&, bool) + 0x38 (0x74823e012e18 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #7: at::_ops::copy_::call(at::Tensor&, at::Tensor const&, bool) + 0x15c (0x74823f037a2c in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #8: at::native::_to_copy(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x179d (0x74823e43411d in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #9: <unknown function> + 0x337f270 (0x74823f57f270 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #10: at::_ops::_to_copy::redispatch(c10::DispatchKeySet, at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0xfc (0x74823ea63bac in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #11: <unknown function> + 0x3090e88 (0x74823f290e88 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #12: <unknown function> + 0x6cf8b78 (0x748242ef8b78 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #13: <unknown function> + 0xcfe028 (0x74824bcfe028 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #14: <unknown function> + 0xcfe710 (0x74824bcfe710 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #15: <unknown function> + 0xbb463f (0x74824bbb463f in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #16: <unknown function> + 0x4bcecf (0x74824b4bcecf in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #17: <unknown function> + 0x2d64d7 (0x61c696ab54d7 in /work/build-gfx1103/torch-venv/bin/python)
+frame #18: _PyEval_EvalFrameDefault + 0x4c29 (0x61c6969c72b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #19: <unknown function> + 0x213f25 (0x61c6969f2f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #20: <unknown function> + 0x2c15a3 (0x61c696aa05a3 in /work/build-gfx1103/torch-venv/bin/python)
+frame #21: <unknown function> + 0x32653c (0x61c696b0553c in /work/build-gfx1103/torch-venv/bin/python)
+frame #22: <unknown function> + 0x2d6430 (0x61c696ab5430 in /work/build-gfx1103/torch-venv/bin/python)
+frame #23: _PyEval_EvalFrameDefault + 0x4c29 (0x61c6969c72b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #24: <unknown function> + 0x213f25 (0x61c6969f2f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #25: <unknown function> + 0x2525db (0x61c696a315db in /work/build-gfx1103/torch-venv/bin/python)
+frame #26: <unknown function> + 0x2bd40e (0x61c696a9c40e in /work/build-gfx1103/torch-venv/bin/python)
+frame #27: PyObject_CallMethod + 0xd2 (0x61c696aaf672 in /work/build-gfx1103/torch-venv/bin/python)
+frame #28: <unknown function> + 0x100af49 (0x74824c00af49 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #29: <unknown function> + 0x897b90 (0x74824b897b90 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #30: <unknown function> + 0x1c0472a (0x74823de0472a in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #31: <unknown function> + 0x2982c1e (0x74823eb82c1e in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #32: at::_ops::_to_copy::redispatch(c10::DispatchKeySet, at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x1de (0x74823ea63c8e in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #33: <unknown function> + 0x55e5710 (0x7482417e5710 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #34: <unknown function> + 0x5613845 (0x748241813845 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #35: <unknown function> + 0x1c02f75 (0x74823de02f75 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #36: <unknown function> + 0x2982c1e (0x74823eb82c1e in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #37: at::_ops::_to_copy::call(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, std::optional<c10::MemoryFormat>) + 0x614 (0x74823eb16674 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #38: at::native::to(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, bool, std::optional<c10::MemoryFormat>) + 0xd8 (0x74823e41a258 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #39: <unknown function> + 0x3592611 (0x74823f792611 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #40: <unknown function> + 0x1c02f75 (0x74823de02f75 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #41: <unknown function> + 0x2b5b52d (0x74823ed5b52d in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #42: at::_ops::to_dtype_layout::call(at::Tensor const&, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, bool, bool, std::optional<c10::MemoryFormat>) + 0x3c5 (0x74823ecf2cb5 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #43: <unknown function> + 0x51837b (0x74824b51837b in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #44: <unknown function> + 0x585f82 (0x74824b585f82 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #45: <unknown function> + 0x20a808 (0x61c6969e9808 in /work/build-gfx1103/torch-venv/bin/python)
+frame #46: <unknown function> + 0x2d6430 (0x61c696ab5430 in /work/build-gfx1103/torch-venv/bin/python)
+frame #47: _PyEval_EvalFrameDefault + 0x4c29 (0x61c6969c72b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #48: <unknown function> + 0x213f25 (0x61c6969f2f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #49: PyObject_Vectorcall + 0x2e (0x61c6969b1f7e in /work/build-gfx1103/torch-venv/bin/python)
+frame #50: <unknown function> + 0x323e81 (0x61c696b02e81 in /work/build-gfx1103/torch-venv/bin/python)
+frame #51: <unknown function> + 0x27ffe9 (0x61c696a5efe9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #52: PyObject_GetAttr + 0x52 (0x61c6969b2032 in /work/build-gfx1103/torch-venv/bin/python)
+frame #53: _PyEval_EvalFrameDefault + 0x13ff (0x61c6969c3a8f in /work/build-gfx1103/torch-venv/bin/python)
+frame #54: <unknown function> + 0x213f25 (0x61c6969f2f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #55: <unknown function> + 0x2525db (0x61c696a315db in /work/build-gfx1103/torch-venv/bin/python)
+frame #56: _PyEval_EvalFrameDefault + 0x4c29 (0x61c6969c72b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #57: <unknown function> + 0x213f25 (0x61c6969f2f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #58: <unknown function> + 0x2525db (0x61c696a315db in /work/build-gfx1103/torch-venv/bin/python)
+frame #59: _PyEval_EvalFrameDefault + 0x4c29 (0x61c6969c72b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #60: <unknown function> + 0x1e12a5 (0x61c6969c02a5 in /work/build-gfx1103/torch-venv/bin/python)
+frame #61: <unknown function> + 0x2c151c (0x61c696aa051c in /work/build-gfx1103/torch-venv/bin/python)
+frame #62: <unknown function> + 0x32653c (0x61c696b0553c in /work/build-gfx1103/torch-venv/bin/python)
+ (Triggered internally at /work/build-gfx1103/src/pytorch/c10/hip/impl/HIPGuardImpl.h:70.)
+  return torch.nn.Parameter(p.to(**kwargs), requires_grad=p.requires_grad)
+Traceback (most recent call last):
+  File "/work/packages/framepack/framepack-cli.py", line 2494, in run_generation
+    llama_vec, clip_l_pooler = encode_prompt_conds(prompt, text_encoder, text_encoder_2, tokenizer, tokenizer_2)
+                               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/hunyuan.py", line 33, in encode_prompt_conds
+    llama_outputs = text_encoder(
+        input_ids=llama_input_ids,
+        attention_mask=llama_attention_mask,
+        output_hidden_states=True,
+    )
+  File "/work/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/models/llama/modeling_llama.py", line 395, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<5 lines>...
+        **kwargs,
+    )
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/utils/generic.py", line 1031, in wrapped_forward
+    output = orig_forward(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/models/llama/modeling_llama.py", line 294, in forward
+    hidden_states, _ = self.self_attn(
+                       ~~~~~~~~~~~~~~^
+        hidden_states=hidden_states,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/work/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/models/llama/modeling_llama.py", line 237, in forward
+    key_states = self.k_proj(hidden_states).view(hidden_shape).transpose(1, 2)
+                 ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/work/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+                           ^^^^^^^^^^^
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/memory.py", line 26, in hacked_get_attr
+    return torch.nn.Parameter(p.to(**kwargs), requires_grad=p.requires_grad)
+                              ~~~~^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+  File "/work/packages/runtime_log.py", line 701, in __torch_dispatch__
+    result = func(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `hipErrorLaunchFailure' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
+Traceback (most recent call last):
+  File "/work/packages/framepack/framepack-cli.py", line 3108, in <module>
+    main()
+    ~~~~^^
+  File "/work/packages/framepack/framepack-cli.py", line 3074, in main
+    run_generation(
+    ~~~~~~~~~~~~~~^
+        input_image=input_image,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+        checkpoint_path=checkpoint_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/work/packages/framepack/framepack-cli.py", line 2494, in run_generation
+    llama_vec, clip_l_pooler = encode_prompt_conds(prompt, text_encoder, text_encoder_2, tokenizer, tokenizer_2)
+                               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/hunyuan.py", line 33, in encode_prompt_conds
+    llama_outputs = text_encoder(
+        input_ids=llama_input_ids,
+        attention_mask=llama_attention_mask,
+        output_hidden_states=True,
+    )
+  File "/work/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/utils/generic.py", line 1072, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/models/llama/modeling_llama.py", line 395, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<5 lines>...
+        **kwargs,
+    )
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/modeling_layers.py", line 94, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/utils/generic.py", line 1031, in wrapped_forward
+    output = orig_forward(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/models/llama/modeling_llama.py", line 294, in forward
+    hidden_states, _ = self.self_attn(
+                       ~~~~~~~~~~~~~~^
+        hidden_states=hidden_states,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/work/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/utils/deprecation.py", line 172, in wrapped_func
+    return func(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/transformers/models/llama/modeling_llama.py", line 237, in forward
+    key_states = self.k_proj(hidden_states).view(hidden_shape).transpose(1, 2)
+                 ~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/work/packages/runtime_log.py", line 544, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+                           ^^^^^^^^^^^
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/memory.py", line 26, in hacked_get_attr
+    return torch.nn.Parameter(p.to(**kwargs), requires_grad=p.requires_grad)
+                              ~~~~^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+  File "/work/packages/runtime_log.py", line 701, in __torch_dispatch__
+    result = func(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `hipErrorLaunchFailure' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
