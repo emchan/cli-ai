@@ -7,14 +7,19 @@
 # learnings/GFX1103.md. The full build takes ~5-6 h and uses the GPU.
 #
 # Prerequisites: the source-built stack tree from
-# platform/build_gfx1103_stack.sh (src/aotriton-0.15b clone and the
-# cached FlyDSL wheel under build-gfx1103/flydsl-cache/), run inside
-# the ROCm container:
+# platform/build_gfx1103_stack.sh (src/aotriton clone - the stack script
+# checks out 0.15b there; the legacy src/aotriton-0.15b layout is still
+# accepted - and the cached FlyDSL wheel under build-gfx1103/flydsl-cache/),
+# run inside the ROCm container:
 #   ./cli-ai-podman.sh bash -lc 'bash platform/build_aotriton_tuning.sh'
 set -euo pipefail
 
 WORKDIR="${WORKDIR:-/work}"
-SRC="$WORKDIR/build-gfx1103/src/aotriton-0.15b"
+# The stack build clones to src/aotriton (ref 0.15b); older trees used
+# src/aotriton-0.15b. Accept either so the script works after a rebuild.
+SRC="$WORKDIR/build-gfx1103/src/aotriton"
+[[ -d "$SRC" ]] || SRC="$WORKDIR/build-gfx1103/src/aotriton-0.15b"
+[[ -d "$SRC" ]] || { echo "error: no aotriton source under build-gfx1103/src/ (run platform/build_gfx1103_stack.sh first)" >&2; exit 1; }
 BUILD="$WORKDIR/build-gfx1103/build/aotriton-tuning"
 PREFIX="$WORKDIR/build-gfx1103/install-tuning"
 export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
