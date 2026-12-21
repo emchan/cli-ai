@@ -10,15 +10,15 @@ FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
 Free VRAM 55.99605941772461 GB
 High-VRAM Mode: False
 `torch_dtype` is deprecated! Use `dtype` instead!
-Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 47.02it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 47.28it/s]
 You are using a model of type clip_text_model to instantiate a model of type clip. This is not supported for all configurations of models and can yield errors.
 You are using a model of type siglip_vision_model to instantiate a model of type siglip. This is not supported for all configurations of models and can yield errors.
-Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1409.06it/s]
-Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  33%|███▎      | 1/3 [00:00<00:00,  6.54it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 11.34it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 10.56it/s]
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1473.24it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 13.17it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 15.11it/s]
 transformer.high_quality_fp32_output_for_inference = False
 Output: /work/logs/perf/trials/wedge-trial-pres20/wedge-test.mp4
 Generation checkpoint: /work/framepack-gen-checkpoints/generation-da73bac2ae5cf4a0.ckpt.pt
-[memstats] t=05:01:53 allocated=0 peak=0 reserved=0 cum_alloc_bytes=0 cum_freed_bytes=0 segments=0 blocks=-1
+[memstats] t=06:19:19 allocated=0 peak=0 reserved=0 cum_alloc_bytes=0 cum_freed_bytes=0 segments=0 blocks=-1
 Unloaded LlamaModel as complete.
 Unloaded CLIPTextModel as complete.
 Unloaded SiglipVisionModel as complete.
@@ -26,7 +26,7 @@ Unloaded AutoencoderKLHunyuanVideo as complete.
 Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
 Text encoding ...
 Loaded CLIPTextModel to cuda:0 as complete.
-[memstats] t=05:02:03 allocated=1461060608 peak=1586646016 reserved=1593835520 cum_alloc_bytes=19657920512 cum_freed_bytes=18196859904 segments=0 blocks=-1
+[memstats] t=06:19:29 allocated=1580895232 peak=1586646016 reserved=1595932672 cum_alloc_bytes=20098985472 cum_freed_bytes=18518090240 segments=0 blocks=-1
 Generation checkpoint saved: stage=text_encoding.
 Image processing ...
 Generation checkpoint saved: stage=image_processing.
@@ -80,226 +80,92 @@ Start sampling ...
 Generation checkpoint could not be loaded ('history_latents'); starting over.
 latent_padding_size = 27, is_last_section = False
 Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 20.0 GB
-[memstats] t=05:02:13 allocated=3002686976 peak=3002686976 reserved=3026190336 cum_alloc_bytes=58310659072 cum_freed_bytes=55307972096 segments=0 blocks=-1
-[memstats] t=05:02:23 allocated=14179407360 peak=14179407360 reserved=14204010496 cum_alloc_bytes=80698788864 cum_freed_bytes=66519381504 segments=0 blocks=-1
-[memstats] t=05:02:33 allocated=16312721920 peak=16312721920 reserved=16343105536 cum_alloc_bytes=84946039808 cum_freed_bytes=68633317888 segments=0 blocks=-1
-[memstats] t=05:02:43 allocated=20673755648 peak=20673755648 reserved=20705181696 cum_alloc_bytes=93704817664 cum_freed_bytes=73031062016 segments=0 blocks=-1
-  0%|          | 0/25 [00:00<?, ?it/s][memstats] t=05:02:53 allocated=27320691712 peak=27332838400 reserved=27606908928 cum_alloc_bytes=119037782016 cum_freed_bytes=91717090304 segments=0 blocks=-1
-[memstats] t=05:03:05 allocated=26906389504 peak=27332838400 reserved=27546091520 cum_alloc_bytes=140019148800 cum_freed_bytes=113112759296 segments=0 blocks=-1
-[memstats] t=05:03:17 allocated=26906389504 peak=27332838400 reserved=27609006080 cum_alloc_bytes=165692697600 cum_freed_bytes=138786308096 segments=0 blocks=-1
-[memstats] t=05:03:31 allocated=27329735680 peak=27332838400 reserved=27965521920 cum_alloc_bytes=191789592576 cum_freed_bytes=164459856896 segments=0 blocks=-1
-[memstats] t=05:03:44 allocated=27329735680 peak=27332838400 reserved=27588034560 cum_alloc_bytes=217463141376 cum_freed_bytes=190133405696 segments=0 blocks=-1
-[memstats] t=05:03:58 allocated=27329735680 peak=27332838400 reserved=27609006080 cum_alloc_bytes=243136690176 cum_freed_bytes=215806954496 segments=0 blocks=-1
-[memstats] t=05:04:08 allocated=26262252544 peak=27332838400 reserved=26390560768 cum_alloc_bytes=260619640832 cum_freed_bytes=234357388288 segments=0 blocks=-1
-[memstats] t=05:04:18 allocated=27255497728 peak=27332838400 reserved=27334279168 cum_alloc_bytes=279059817472 cum_freed_bytes=251804319744 segments=0 blocks=-1
-[memstats] t=05:04:28 allocated=27996353536 peak=27996353536 reserved=28152168448 cum_alloc_bytes=299200625664 cum_freed_bytes=271204272128 segments=0 blocks=-1
-[memstats] t=05:04:38 allocated=27403604992 peak=27996353536 reserved=27523022848 cum_alloc_bytes=312779371520 cum_freed_bytes=285375766528 segments=0 blocks=-1
-[memstats] t=05:04:51 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=334996305920 cum_freed_bytes=308734053376 segments=0 blocks=-1
-[memstats] t=05:05:04 allocated=27586573312 peak=27996353536 reserved=28173139968 cum_alloc_bytes=359205644288 cum_freed_bytes=331619070976 segments=0 blocks=-1
-[memstats] t=05:05:17 allocated=26262252544 peak=27996353536 reserved=26348617728 cum_alloc_bytes=384077133824 cum_freed_bytes=357814881280 segments=0 blocks=-1
-[memstats] t=05:05:30 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=408617547776 cum_freed_bytes=382355295232 segments=0 blocks=-1
-[memstats] t=05:05:43 allocated=26262252544 peak=27996353536 reserved=26348617728 cum_alloc_bytes=433157961728 cum_freed_bytes=406895709184 segments=0 blocks=-1
-[memstats] t=05:05:55 allocated=27586573312 peak=27996353536 reserved=28424798208 cum_alloc_bytes=457367300096 cum_freed_bytes=429780726784 segments=0 blocks=-1
-[memstats] t=05:06:09 allocated=26262252544 peak=27996353536 reserved=26306674688 cum_alloc_bytes=482238789632 cum_freed_bytes=455976537088 segments=0 blocks=-1
-[memstats] t=05:06:22 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=506779203584 cum_freed_bytes=480516951040 segments=0 blocks=-1
-[memstats] t=05:06:34 allocated=27586573312 peak=27996353536 reserved=28173139968 cum_alloc_bytes=530988541952 cum_freed_bytes=503401968640 segments=0 blocks=-1
-[memstats] t=05:06:47 allocated=26262252544 peak=27996353536 reserved=26348617728 cum_alloc_bytes=555860031488 cum_freed_bytes=529597778944 segments=0 blocks=-1
-[memstats] t=05:07:00 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=580400445440 cum_freed_bytes=554138192896 segments=0 blocks=-1
-[memstats] t=05:07:13 allocated=26262252544 peak=27996353536 reserved=26348617728 cum_alloc_bytes=604940859392 cum_freed_bytes=578678606848 segments=0 blocks=-1
-Sampling 1/25 (4%)  4%|▍         | 1/25 [04:25<1:46:20, 265.84s/it][memstats] t=05:07:26 allocated=27445917696 peak=27996353536 reserved=28049408000 cum_alloc_bytes=633584364544 cum_freed_bytes=606138446848 segments=0 blocks=-1
-[memstats] t=05:07:39 allocated=27445917696 peak=27996353536 reserved=28070379520 cum_alloc_bytes=659257913344 cum_freed_bytes=631811995648 segments=0 blocks=-1
-[memstats] t=05:07:52 allocated=27022571520 peak=27996353536 reserved=27692892160 cum_alloc_bytes=684508115968 cum_freed_bytes=657485544448 segments=0 blocks=-1
-[memstats] t=05:08:05 allocated=27445917696 peak=27996353536 reserved=27818721280 cum_alloc_bytes=710605010944 cum_freed_bytes=683159093248 segments=0 blocks=-1
-[memstats] t=05:08:18 allocated=27445917696 peak=27996353536 reserved=28175237120 cum_alloc_bytes=736278559744 cum_freed_bytes=708832642048 segments=0 blocks=-1
-[memstats] t=05:08:31 allocated=27445917696 peak=27996353536 reserved=27713863680 cum_alloc_bytes=761952108544 cum_freed_bytes=734506190848 segments=0 blocks=-1
-[memstats] t=05:08:44 allocated=27702755328 peak=28112535552 reserved=28445769728 cum_alloc_bytes=787284121600 cum_freed_bytes=759581366272 segments=0 blocks=-1
-[memstats] t=05:08:57 allocated=27702755328 peak=28112535552 reserved=28340912128 cum_alloc_bytes=811824535552 cum_freed_bytes=784121780224 segments=0 blocks=-1
-[memstats] t=05:09:10 allocated=26378434560 peak=28112535552 reserved=26474446848 cum_alloc_bytes=836696025088 cum_freed_bytes=810317590528 segments=0 blocks=-1
-[memstats] t=05:09:22 allocated=27702755328 peak=28112535552 reserved=28340912128 cum_alloc_bytes=860905363456 cum_freed_bytes=833202608128 segments=0 blocks=-1
-[memstats] t=05:09:36 allocated=26378434560 peak=28112535552 reserved=26495418368 cum_alloc_bytes=885776852992 cum_freed_bytes=859398418432 segments=0 blocks=-1
-[memstats] t=05:09:49 allocated=26378434560 peak=28112535552 reserved=26474446848 cum_alloc_bytes=910317266944 cum_freed_bytes=883938832384 segments=0 blocks=-1
-[memstats] t=05:10:02 allocated=26378434560 peak=28112535552 reserved=26453475328 cum_alloc_bytes=934857680896 cum_freed_bytes=908479246336 segments=0 blocks=-1
-[memstats] t=05:10:14 allocated=26378434560 peak=28112535552 reserved=26453475328 cum_alloc_bytes=959398094848 cum_freed_bytes=933019660288 segments=0 blocks=-1
-[memstats] t=05:10:27 allocated=27702755328 peak=28112535552 reserved=28445769728 cum_alloc_bytes=983607433216 cum_freed_bytes=955904677888 segments=0 blocks=-1
-[memstats] t=05:10:40 allocated=27702755328 peak=28112535552 reserved=28340912128 cum_alloc_bytes=1008147847168 cum_freed_bytes=980445091840 segments=0 blocks=-1
-[memstats] t=05:10:53 allocated=27702755328 peak=28112535552 reserved=28550627328 cum_alloc_bytes=1032688261120 cum_freed_bytes=1004985505792 segments=0 blocks=-1
-[memstats] t=05:11:06 allocated=27702755328 peak=28112535552 reserved=28340912128 cum_alloc_bytes=1057228675072 cum_freed_bytes=1029525919744 segments=0 blocks=-1
-[memstats] t=05:11:19 allocated=26378434560 peak=28112535552 reserved=26474446848 cum_alloc_bytes=1082100164608 cum_freed_bytes=1055721730048 segments=0 blocks=-1
-[memstats] t=05:11:31 allocated=27702755328 peak=28112535552 reserved=28340912128 cum_alloc_bytes=1106309502976 cum_freed_bytes=1078606747648 segments=0 blocks=-1
-Sampling 2/25 (8%)  8%|▊         | 2/25 [08:44<1:40:15, 261.56s/it][memstats] t=05:11:45 allocated=27459706368 peak=28112535552 reserved=27755806720 cum_alloc_bytes=1135322003968 cum_freed_bytes=1107862297600 segments=0 blocks=-1
-[memstats] t=05:11:58 allocated=26392223232 peak=28112535552 reserved=26516389888 cum_alloc_bytes=1161362804224 cum_freed_bytes=1134970580992 segments=0 blocks=-1
-[memstats] t=05:12:11 allocated=27459706368 peak=28112535552 reserved=28112322560 cum_alloc_bytes=1186669101568 cum_freed_bytes=1159209395200 segments=0 blocks=-1
-[memstats] t=05:12:24 allocated=27459706368 peak=28112535552 reserved=28133294080 cum_alloc_bytes=1212342650368 cum_freed_bytes=1184882944000 segments=0 blocks=-1
-[memstats] t=05:12:36 allocated=27459706368 peak=28112535552 reserved=27839692800 cum_alloc_bytes=1238016199168 cum_freed_bytes=1210556492800 segments=0 blocks=-1
-[memstats] t=05:12:49 allocated=27459706368 peak=28112535552 reserved=27986493440 cum_alloc_bytes=1263689747968 cum_freed_bytes=1236230041600 segments=0 blocks=-1
-[memstats] t=05:13:03 allocated=26392223232 peak=28126324224 reserved=26516389888 cum_alloc_bytes=1289352836608 cum_freed_bytes=1262960613376 segments=0 blocks=-1
-[memstats] t=05:13:15 allocated=27716544000 peak=28126324224 reserved=28466741248 cum_alloc_bytes=1313562174976 cum_freed_bytes=1285845630976 segments=0 blocks=-1
-[memstats] t=05:13:28 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1338433664512 cum_freed_bytes=1312041441280 segments=0 blocks=-1
-[memstats] t=05:13:41 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1362974078464 cum_freed_bytes=1336581855232 segments=0 blocks=-1
-[memstats] t=05:13:54 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1387514492416 cum_freed_bytes=1361122269184 segments=0 blocks=-1
-[memstats] t=05:14:07 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1412054906368 cum_freed_bytes=1385662683136 segments=0 blocks=-1
-[memstats] t=05:14:20 allocated=26392223232 peak=28126324224 reserved=26453475328 cum_alloc_bytes=1436595320320 cum_freed_bytes=1410203097088 segments=0 blocks=-1
-[memstats] t=05:14:33 allocated=27716544000 peak=28126324224 reserved=28445769728 cum_alloc_bytes=1460804658688 cum_freed_bytes=1433088114688 segments=0 blocks=-1
-[memstats] t=05:14:46 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1485676148224 cum_freed_bytes=1459283924992 segments=0 blocks=-1
-[memstats] t=05:14:59 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1510216562176 cum_freed_bytes=1483824338944 segments=0 blocks=-1
-[memstats] t=05:15:12 allocated=26392223232 peak=28126324224 reserved=26453475328 cum_alloc_bytes=1534756976128 cum_freed_bytes=1508364752896 segments=0 blocks=-1
-[memstats] t=05:15:25 allocated=27716544000 peak=28126324224 reserved=28445769728 cum_alloc_bytes=1558966314496 cum_freed_bytes=1531249770496 segments=0 blocks=-1
-[memstats] t=05:15:38 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1583837804032 cum_freed_bytes=1557445580800 segments=0 blocks=-1
-[memstats] t=05:15:51 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1608378217984 cum_freed_bytes=1581985994752 segments=0 blocks=-1
-Sampling 3/25 (12%) 12%|█▏        | 3/25 [13:03<1:35:28, 260.40s/it]Sampling 4/25 (16%) 16%|█▌        | 4/25 [13:03<55:12, 157.73s/it]  [memstats] t=05:16:04 allocated=27466599936 peak=28126324224 reserved=28091351040 cum_alloc_bytes=1640353073664 cum_freed_bytes=1612886473728 segments=0 blocks=-1
-[memstats] t=05:16:17 allocated=27466599936 peak=28126324224 reserved=27839692800 cum_alloc_bytes=1666026622464 cum_freed_bytes=1638560022528 segments=0 blocks=-1
-[memstats] t=05:16:30 allocated=27466599936 peak=28126324224 reserved=27797749760 cum_alloc_bytes=1691700171264 cum_freed_bytes=1664233571328 segments=0 blocks=-1
-[memstats] t=05:16:43 allocated=27466599936 peak=28126324224 reserved=27797749760 cum_alloc_bytes=1717373720064 cum_freed_bytes=1689907120128 segments=0 blocks=-1
-[memstats] t=05:16:56 allocated=27466599936 peak=28126324224 reserved=27797749760 cum_alloc_bytes=1743047268864 cum_freed_bytes=1715580668928 segments=0 blocks=-1
-[memstats] t=05:17:09 allocated=27466599936 peak=28126324224 reserved=27818721280 cum_alloc_bytes=1768720817664 cum_freed_bytes=1741254217728 segments=0 blocks=-1
-[memstats] t=05:17:22 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=1794383906304 cum_freed_bytes=1767984789504 segments=0 blocks=-1
-[memstats] t=05:17:35 allocated=26399116800 peak=28133217792 reserved=26495418368 cum_alloc_bytes=1818924320256 cum_freed_bytes=1792525203456 segments=0 blocks=-1
-[memstats] t=05:17:48 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=1843464734208 cum_freed_bytes=1817065617408 segments=0 blocks=-1
-[memstats] t=05:18:01 allocated=26399116800 peak=28133217792 reserved=26537361408 cum_alloc_bytes=1868005148160 cum_freed_bytes=1841606031360 segments=0 blocks=-1
-[memstats] t=05:18:13 allocated=27723437568 peak=28133217792 reserved=28508684288 cum_alloc_bytes=1892214486528 cum_freed_bytes=1864491048960 segments=0 blocks=-1
-[memstats] t=05:18:27 allocated=26399116800 peak=28133217792 reserved=26495418368 cum_alloc_bytes=1917085976064 cum_freed_bytes=1890686859264 segments=0 blocks=-1
-[memstats] t=05:18:39 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=1941626390016 cum_freed_bytes=1915227273216 segments=0 blocks=-1
-[memstats] t=05:18:52 allocated=26399116800 peak=28133217792 reserved=26495418368 cum_alloc_bytes=1966166803968 cum_freed_bytes=1939767687168 segments=0 blocks=-1
-[memstats] t=05:19:05 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=1990707217920 cum_freed_bytes=1964308101120 segments=0 blocks=-1
-[memstats] t=05:19:18 allocated=26399116800 peak=28133217792 reserved=26537361408 cum_alloc_bytes=2015247631872 cum_freed_bytes=1988848515072 segments=0 blocks=-1
-[memstats] t=05:19:31 allocated=27723437568 peak=28133217792 reserved=28508684288 cum_alloc_bytes=2039456970240 cum_freed_bytes=2011733532672 segments=0 blocks=-1
-[memstats] t=05:19:44 allocated=26399116800 peak=28133217792 reserved=26495418368 cum_alloc_bytes=2064328459776 cum_freed_bytes=2037929342976 segments=0 blocks=-1
-[memstats] t=05:19:57 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=2088868873728 cum_freed_bytes=2062469756928 segments=0 blocks=-1
-[memstats] t=05:20:10 allocated=26399116800 peak=28133217792 reserved=26495418368 cum_alloc_bytes=2113409287680 cum_freed_bytes=2087010170880 segments=0 blocks=-1
-Sampling 5/25 (20%) 20%|██        | 5/25 [17:22<1:04:42, 194.15s/it]Sampling 6/25 (24%) 24%|██▍       | 6/25 [17:22<40:36, 128.25s/it]  Sampling 7/25 (28%) 28%|██▊       | 7/25 [17:23<25:55, 86.43s/it] [memstats] t=05:20:24 allocated=27466599936 peak=28133217792 reserved=27839692800 cum_alloc_bytes=2148660334080 cum_freed_bytes=2121193734144 segments=0 blocks=-1
-[memstats] t=05:20:37 allocated=27466599936 peak=28133217792 reserved=28028436480 cum_alloc_bytes=2174333882880 cum_freed_bytes=2146867282944 segments=0 blocks=-1
-[memstats] t=05:20:51 allocated=27466599936 peak=28133217792 reserved=28091351040 cum_alloc_bytes=2200007431680 cum_freed_bytes=2172540831744 segments=0 blocks=-1
-[memstats] t=05:21:02 allocated=27466599936 peak=28133217792 reserved=27839692800 cum_alloc_bytes=2217123130880 cum_freed_bytes=2189656530944 segments=0 blocks=-1
-[memstats] t=05:21:15 allocated=26860285440 peak=28133217792 reserved=26937917440 cum_alloc_bytes=2227241061888 cum_freed_bytes=2200380776448 segments=0 blocks=-1
-[memstats] t=05:21:26 allocated=27466599936 peak=28133217792 reserved=28028436480 cum_alloc_bytes=2234238830080 cum_freed_bytes=2206772230144 segments=0 blocks=-1
-[memstats] t=05:21:40 allocated=27043253760 peak=28133217792 reserved=27713863680 cum_alloc_bytes=2250931183104 cum_freed_bytes=2223887929344 segments=0 blocks=-1
-[memstats] t=05:21:53 allocated=27043253760 peak=28133217792 reserved=27650949120 cum_alloc_bytes=2268046882304 cum_freed_bytes=2241003628544 segments=0 blocks=-1
-[memstats] t=05:22:04 allocated=27466599936 peak=28133217792 reserved=27860664320 cum_alloc_bytes=2285585927680 cum_freed_bytes=2258119327744 segments=0 blocks=-1
-[memstats] t=05:22:14 allocated=27466599936 peak=28133217792 reserved=27818721280 cum_alloc_bytes=2294143777280 cum_freed_bytes=2266677177344 segments=0 blocks=-1
-[memstats] t=05:22:30 allocated=26399116800 peak=28133217792 reserved=26474446848 cum_alloc_bytes=2310871304704 cum_freed_bytes=2284472187904 segments=0 blocks=-1
-[memstats] t=05:22:43 allocated=27723437568 peak=28133217792 reserved=28550627328 cum_alloc_bytes=2326900505088 cum_freed_bytes=2299177067520 segments=0 blocks=-1
-[memstats] t=05:22:56 allocated=27723437568 peak=28133217792 reserved=28592570368 cum_alloc_bytes=2343260781056 cum_freed_bytes=2315537343488 segments=0 blocks=-1
-[memstats] t=05:23:09 allocated=26399116800 peak=28133217792 reserved=26453475328 cum_alloc_bytes=2359952132608 cum_freed_bytes=2333553015808 segments=0 blocks=-1
-[W1220 05:23:18.183158616 HIPCachingAllocator.cpp:529] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8761344, total: 60129542144).
-[W1220 05:23:18.214818884 HIPCachingAllocator.cpp:529] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 8761344, total: 60129542144).
- 28%|██▊       | 7/25 [20:30<52:43, 175.74s/it]
-Traceback (most recent call last):
-  File "/work/packages/framepack/framepack-cli.py", line 2758, in run_generation
-    generated_latents = sample_hunyuan(
-        transformer=transformer,
-    ...<25 lines>...
-        callback=callback,
-    )
-  File "/work/build-gfx1103/src/pytorch/torch/utils/_contextlib.py", line 124, in decorate_context
-    return func(*args, **kwargs)
-  File "/root/.cache/framepack-src/FramePack/diffusers_helper/pipelines/k_diffusion_hunyuan.py", line 116, in sample_hunyuan
-    results = sample_unipc(k_model, latents, sigmas, extra_args=sampler_kwargs, disable=False, callback=callback)
-  File "/root/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc_fm.py", line 141, in sample_unipc
-    return FlowMatchUniPC(model, extra_args=extra_args, variant=variant).sample(noise, sigmas=sigmas, callback=callback, disable_pbar=disable)
-           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc_fm.py", line 126, in sample
-    x, model_x = self.update_fn(x, model_prev_list, t_prev_list, vec_t, order)
-                 ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc_fm.py", line 99, in update_fn
-    model_t = self.model_fn(x_t, t)
-  File "/root/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/uni_pc_fm.py", line 23, in model_fn
-    return self.model(x, t, **self.extra_args)
-           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/.cache/framepack-src/FramePack/diffusers_helper/k_diffusion/wrapper.py", line 37, in k_model
-    pred_positive = transformer(hidden_states=hidden_states, timestep=timestep, return_dict=False, **extra_args['positive'])[0].float()
-                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work/packages/runtime_log.py", line 544, in __call__
-    return orig_call(self, *args, **kwargs)
-  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/root/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py", line 1082, in forward
-    hidden_states, encoder_hidden_states = self.gradient_checkpointing_method(
-                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
-        block,
-        ^^^^^^
-    ...<4 lines>...
-        rope_freqs
-        ^^^^^^^^^^
-    )
-    ^
-  File "/root/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py", line 932, in gradient_checkpointing_method
-    result = block(*args)
-  File "/work/packages/runtime_log.py", line 544, in __call__
-    return orig_call(self, *args, **kwargs)
-  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1889, in _call_impl
-    return inner()
-  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1837, in inner
-    result = forward_call(*args, **kwargs)
-  File "/root/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py", line 676, in forward
-    mlp_hidden_states = self.act_mlp(self.proj_mlp(norm_hidden_states))
-                                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "/work/packages/runtime_log.py", line 544, in __call__
-    return orig_call(self, *args, **kwargs)
-  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
-  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
-    return forward_call(*args, **kwargs)
-  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/linear.py", line 134, in forward
-    return F.linear(input, self.weight, self.bias)
-           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work/build-gfx1103/src/pytorch/torch/_compile.py", line 54, in inner
-    return disable_fn(*args, **kwargs)
-  File "/work/build-gfx1103/src/pytorch/torch/_dynamo/eval_frame.py", line 1548, in _fn
-    return fn(*args, **kwargs)
-  File "/work/packages/runtime_log.py", line 701, in __torch_dispatch__
-    result = func(*args, **kwargs)
-  File "/work/build-gfx1103/src/pytorch/torch/_ops.py", line 916, in __call__
-    return self._op(*args, **kwargs)
-           ~~~~~~~~^^^^^^^^^^^^^^^^^
-torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 422.00 MiB. GPU 0 has a total capacity of 56.00 GiB of which 228.36 MiB is free. Of the allocated memory 24.69 GiB is allocated by PyTorch, and 46.58 MiB is reserved by PyTorch but unallocated.
-Unloaded AutoencoderKLHunyuanVideo as complete.
-[memstats] t=05:23:19 allocated=26079530496 peak=28133217792 reserved=26558332928 cum_alloc_bytes=2368573879808 cum_freed_bytes=2342494349312 segments=0 blocks=-1
-[memstats] t=05:23:29 allocated=24183683584 peak=28133217792 reserved=26558332928 cum_alloc_bytes=2368573879808 cum_freed_bytes=2344390196224 segments=0 blocks=-1
-[memstats] t=05:23:40 allocated=22578927104 peak=28133217792 reserved=26558332928 cum_alloc_bytes=2368573879808 cum_freed_bytes=2345994952704 segments=0 blocks=-1
-[memstats] t=05:23:50 allocated=19709246976 peak=28133217792 reserved=26558332928 cum_alloc_bytes=2368573879808 cum_freed_bytes=2348864632832 segments=0 blocks=-1
-[memstats] t=05:24:00 allocated=16537458176 peak=28133217792 reserved=26558332928 cum_alloc_bytes=2368573879808 cum_freed_bytes=2352036421632 segments=0 blocks=-1
-[memstats] t=05:24:10 allocated=14158654976 peak=28133217792 reserved=26558332928 cum_alloc_bytes=2368573879808 cum_freed_bytes=2354415224832 segments=0 blocks=-1
-[memstats] t=05:24:20 allocated=10703742464 peak=28133217792 reserved=26558332928 cum_alloc_bytes=2368573879808 cum_freed_bytes=2357870137344 segments=0 blocks=-1
-[memstats] t=05:24:30 allocated=4322671104 peak=28133217792 reserved=26558332928 cum_alloc_bytes=2368573879808 cum_freed_bytes=2364251208704 segments=0 blocks=-1
-Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
-Out of memory during generation; cleaning up and resuming from checkpoint.
-[memstats] t=05:24:50 allocated=836344832 peak=28133217792 reserved=952107008 cum_alloc_bytes=2368573879808 cum_freed_bytes=2367737534976 segments=0 blocks=-1
-[memstats] t=05:24:50 allocated=245227520 peak=28133217792 reserved=952107008 cum_alloc_bytes=2368573879808 cum_freed_bytes=2368328652288 segments=0 blocks=-1
-Traceback (most recent call last):
-  File "/work/packages/framepack/framepack-cli.py", line 2375, in run_generation
-    unload_complete_models(text_encoder, text_encoder_2, image_encoder, vae, transformer)
-    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/.cache/framepack-src/FramePack/diffusers_helper/memory.py", line 118, in unload_complete_models
-    m.to(device=cpu)
-    ^^^^
-AttributeError: 'NoneType' object has no attribute 'to'
-Unloaded AutoencoderKLHunyuanVideo as complete.
-Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
-Traceback (most recent call last):
-  File "/work/packages/framepack/framepack-cli.py", line 3108, in <module>
-    main()
-    ~~~~^^
-  File "/work/packages/framepack/framepack-cli.py", line 3074, in main
-    run_generation(
-    ~~~~~~~~~~~~~~^
-        input_image=input_image,
-        ^^^^^^^^^^^^^^^^^^^^^^^^
-    ...<13 lines>...
-        checkpoint_path=checkpoint_path,
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    )
-    ^
-  File "/work/packages/framepack/framepack-cli.py", line 2375, in run_generation
-    unload_complete_models(text_encoder, text_encoder_2, image_encoder, vae, transformer)
-    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/root/.cache/framepack-src/FramePack/diffusers_helper/memory.py", line 118, in unload_complete_models
-    m.to(device=cpu)
-    ^^^^
-AttributeError: 'NoneType' object has no attribute 'to'
+[memstats] t=06:19:39 allocated=5343780352 peak=5343780352 reserved=5375000576 cum_alloc_bytes=63029931008 cum_freed_bytes=57686150656 segments=0 blocks=-1
+[memstats] t=06:19:49 allocated=13952858624 peak=13952858624 reserved=13973323776 cum_alloc_bytes=80302369792 cum_freed_bytes=66349511168 segments=0 blocks=-1
+[memstats] t=06:19:59 allocated=20031877632 peak=20031877632 reserved=20055064576 cum_alloc_bytes=92458957824 cum_freed_bytes=72427080192 segments=0 blocks=-1
+[memstats] t=06:20:09 allocated=22825956864 peak=22825956864 reserved=22846373888 cum_alloc_bytes=98065327104 cum_freed_bytes=75239370240 segments=0 blocks=-1
+  0%|          | 0/25 [00:00<?, ?it/s][memstats] t=06:20:22 allocated=26909492224 peak=27323794432 reserved=27546091520 cum_alloc_bytes=114345600000 cum_freed_bytes=87436107776 segments=0 blocks=-1
+[memstats] t=06:20:32 allocated=26617584640 peak=27332838400 reserved=26684162048 cum_alloc_bytes=133157556224 cum_freed_bytes=106539971584 segments=0 blocks=-1
+[memstats] t=06:20:45 allocated=27329735680 peak=27332838400 reserved=27629977600 cum_alloc_bytes=157558194176 cum_freed_bytes=130228458496 segments=0 blocks=-1
+[memstats] t=06:20:58 allocated=27329735680 peak=27332838400 reserved=27923578880 cum_alloc_bytes=183231742976 cum_freed_bytes=155902007296 segments=0 blocks=-1
+[memstats] t=06:21:11 allocated=26906389504 peak=27332838400 reserved=27588034560 cum_alloc_bytes=208481945600 cum_freed_bytes=181575556096 segments=0 blocks=-1
+[memstats] t=06:21:24 allocated=27329735680 peak=27332838400 reserved=27881635840 cum_alloc_bytes=234578840576 cum_freed_bytes=207249104896 segments=0 blocks=-1
+[memstats] t=06:21:37 allocated=27329735680 peak=27332838400 reserved=27567063040 cum_alloc_bytes=260252389376 cum_freed_bytes=232922653696 segments=0 blocks=-1
+[memstats] t=06:21:50 allocated=26262252544 peak=27996353536 reserved=26348617728 cum_alloc_bytes=285915478016 cum_freed_bytes=259653225472 segments=0 blocks=-1
+[memstats] t=06:22:03 allocated=27586573312 peak=27996353536 reserved=28194111488 cum_alloc_bytes=310124816384 cum_freed_bytes=282538243072 segments=0 blocks=-1
+[memstats] t=06:22:16 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=334996305920 cum_freed_bytes=308734053376 segments=0 blocks=-1
+[memstats] t=06:22:29 allocated=27586573312 peak=27996353536 reserved=28173139968 cum_alloc_bytes=359205644288 cum_freed_bytes=331619070976 segments=0 blocks=-1
+[memstats] t=06:22:39 allocated=27784680448 peak=27996353536 reserved=28068282368 cum_alloc_bytes=380578659328 cum_freed_bytes=352793978880 segments=0 blocks=-1
+[memstats] t=06:22:51 allocated=27586573312 peak=27996353536 reserved=28424798208 cum_alloc_bytes=400106334208 cum_freed_bytes=372519760896 segments=0 blocks=-1
+[memstats] t=06:23:05 allocated=26262252544 peak=27996353536 reserved=26306674688 cum_alloc_bytes=424977823744 cum_freed_bytes=398715571200 segments=0 blocks=-1
+[memstats] t=06:23:18 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=449518237696 cum_freed_bytes=423255985152 segments=0 blocks=-1
+[memstats] t=06:23:30 allocated=27586573312 peak=27996353536 reserved=28173139968 cum_alloc_bytes=473727576064 cum_freed_bytes=446141002752 segments=0 blocks=-1
+[memstats] t=06:23:44 allocated=26262252544 peak=27996353536 reserved=26348617728 cum_alloc_bytes=498599065600 cum_freed_bytes=472336813056 segments=0 blocks=-1
+[memstats] t=06:23:57 allocated=26262252544 peak=27996353536 reserved=26327646208 cum_alloc_bytes=523139479552 cum_freed_bytes=496877227008 segments=0 blocks=-1
+[memstats] t=06:24:11 allocated=26262252544 peak=27996353536 reserved=26348617728 cum_alloc_bytes=547679893504 cum_freed_bytes=521417640960 segments=0 blocks=-1
+[memstats] t=06:24:23 allocated=27586573312 peak=27996353536 reserved=28424798208 cum_alloc_bytes=571889231872 cum_freed_bytes=544302658560 segments=0 blocks=-1
+[memstats] t=06:24:37 allocated=26262252544 peak=27996353536 reserved=26306674688 cum_alloc_bytes=596760721408 cum_freed_bytes=570498468864 segments=0 blocks=-1
+Sampling 1/25 (4%)  4%|▍         | 1/25 [04:24<1:45:41, 264.21s/it][memstats] t=06:24:50 allocated=27445917696 peak=27996353536 reserved=27839692800 cum_alloc_bytes=625026514944 cum_freed_bytes=597580597248 segments=0 blocks=-1
+[memstats] t=06:25:00 allocated=27225200640 peak=27996353536 reserved=27441233920 cum_alloc_bytes=645987703808 cum_freed_bytes=618762503168 segments=0 blocks=-1
+[memstats] t=06:25:13 allocated=27445917696 peak=27996353536 reserved=27860664320 cum_alloc_bytes=667815762944 cum_freed_bytes=640369845248 segments=0 blocks=-1
+[memstats] t=06:25:25 allocated=27445917696 peak=27996353536 reserved=27818721280 cum_alloc_bytes=693489311744 cum_freed_bytes=666043394048 segments=0 blocks=-1
+[memstats] t=06:25:38 allocated=27445917696 peak=27996353536 reserved=27734835200 cum_alloc_bytes=719162860544 cum_freed_bytes=691716942848 segments=0 blocks=-1
+[memstats] t=06:25:51 allocated=27445917696 peak=27996353536 reserved=28070379520 cum_alloc_bytes=744836409344 cum_freed_bytes=717390491648 segments=0 blocks=-1
+[memstats] t=06:26:04 allocated=27445917696 peak=27996353536 reserved=28049408000 cum_alloc_bytes=770509958144 cum_freed_bytes=743064040448 segments=0 blocks=-1
+[memstats] t=06:26:17 allocated=27702755328 peak=28112535552 reserved=28445769728 cum_alloc_bytes=795464259584 cum_freed_bytes=767761504256 segments=0 blocks=-1
+[memstats] t=06:26:30 allocated=27702755328 peak=28112535552 reserved=28445769728 cum_alloc_bytes=820004673536 cum_freed_bytes=792301918208 segments=0 blocks=-1
+[memstats] t=06:26:43 allocated=27702755328 peak=28112535552 reserved=28340912128 cum_alloc_bytes=844545087488 cum_freed_bytes=816842332160 segments=0 blocks=-1
+[memstats] t=06:26:53 allocated=28112535552 peak=28112535552 reserved=28424798208 cum_alloc_bytes=866341448704 cum_freed_bytes=838228913152 segments=0 blocks=-1
+[memstats] t=06:27:06 allocated=26378434560 peak=28112535552 reserved=26495418368 cum_alloc_bytes=885776852992 cum_freed_bytes=859398418432 segments=0 blocks=-1
+[memstats] t=06:27:19 allocated=26378434560 peak=28112535552 reserved=26474446848 cum_alloc_bytes=910317266944 cum_freed_bytes=883938832384 segments=0 blocks=-1
+[memstats] t=06:27:32 allocated=26378434560 peak=28112535552 reserved=26453475328 cum_alloc_bytes=934857680896 cum_freed_bytes=908479246336 segments=0 blocks=-1
+[memstats] t=06:27:45 allocated=26378434560 peak=28112535552 reserved=26453475328 cum_alloc_bytes=959398094848 cum_freed_bytes=933019660288 segments=0 blocks=-1
+[memstats] t=06:27:58 allocated=27702755328 peak=28112535552 reserved=28445769728 cum_alloc_bytes=983607433216 cum_freed_bytes=955904677888 segments=0 blocks=-1
+[memstats] t=06:28:11 allocated=27702755328 peak=28112535552 reserved=28340912128 cum_alloc_bytes=1008147847168 cum_freed_bytes=980445091840 segments=0 blocks=-1
+[memstats] t=06:28:24 allocated=27702755328 peak=28112535552 reserved=28550627328 cum_alloc_bytes=1032688261120 cum_freed_bytes=1004985505792 segments=0 blocks=-1
+[memstats] t=06:28:37 allocated=27702755328 peak=28112535552 reserved=28340912128 cum_alloc_bytes=1057228675072 cum_freed_bytes=1029525919744 segments=0 blocks=-1
+[memstats] t=06:28:47 allocated=27519787008 peak=28112535552 reserved=27711766528 cum_alloc_bytes=1076243506176 cum_freed_bytes=1048723719168 segments=0 blocks=-1
+[memstats] t=06:28:59 allocated=26378434560 peak=28112535552 reserved=26453475328 cum_alloc_bytes=1098460440576 cum_freed_bytes=1072082006016 segments=0 blocks=-1
+Sampling 2/25 (8%)  8%|▊         | 2/25 [08:46<1:40:48, 262.96s/it][memstats] t=06:29:12 allocated=27036360192 peak=28112535552 reserved=27692892160 cum_alloc_bytes=1126340808192 cum_freed_bytes=1099304448000 segments=0 blocks=-1
+[memstats] t=06:29:25 allocated=27459706368 peak=28112535552 reserved=28112322560 cum_alloc_bytes=1152437703168 cum_freed_bytes=1124977996800 segments=0 blocks=-1
+[memstats] t=06:29:38 allocated=27459706368 peak=28112535552 reserved=27944550400 cum_alloc_bytes=1178111251968 cum_freed_bytes=1150651545600 segments=0 blocks=-1
+[memstats] t=06:29:51 allocated=27459706368 peak=28112535552 reserved=28028436480 cum_alloc_bytes=1203784800768 cum_freed_bytes=1176325094400 segments=0 blocks=-1
+[memstats] t=06:30:04 allocated=27459706368 peak=28112535552 reserved=27860664320 cum_alloc_bytes=1229458349568 cum_freed_bytes=1201998643200 segments=0 blocks=-1
+[memstats] t=06:30:17 allocated=27459706368 peak=28112535552 reserved=27839692800 cum_alloc_bytes=1255131898368 cum_freed_bytes=1227672192000 segments=0 blocks=-1
+[memstats] t=06:30:29 allocated=27036360192 peak=28112535552 reserved=27692892160 cum_alloc_bytes=1280382100992 cum_freed_bytes=1253345740800 segments=0 blocks=-1
+[memstats] t=06:30:42 allocated=27716544000 peak=28126324224 reserved=28592570368 cum_alloc_bytes=1305382036992 cum_freed_bytes=1277665492992 segments=0 blocks=-1
+[memstats] t=06:30:56 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1330253526528 cum_freed_bytes=1303861303296 segments=0 blocks=-1
+[memstats] t=06:31:09 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1354793940480 cum_freed_bytes=1328401717248 segments=0 blocks=-1
+[memstats] t=06:31:23 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1379334354432 cum_freed_bytes=1352942131200 segments=0 blocks=-1
+[memstats] t=06:31:36 allocated=26392223232 peak=28126324224 reserved=26453475328 cum_alloc_bytes=1403874768384 cum_freed_bytes=1377482545152 segments=0 blocks=-1
+[memstats] t=06:31:48 allocated=27716544000 peak=28126324224 reserved=28445769728 cum_alloc_bytes=1428084106752 cum_freed_bytes=1400367562752 segments=0 blocks=-1
+[memstats] t=06:32:02 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1452955596288 cum_freed_bytes=1426563373056 segments=0 blocks=-1
+[memstats] t=06:32:15 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1477496010240 cum_freed_bytes=1451103787008 segments=0 blocks=-1
+[memstats] t=06:32:25 allocated=27385468416 peak=28126324224 reserved=27585937408 cum_alloc_bytes=1495180763648 cum_freed_bytes=1467795295232 segments=0 blocks=-1
+[memstats] t=06:32:38 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1518396700160 cum_freed_bytes=1492004476928 segments=0 blocks=-1
+[memstats] t=06:32:51 allocated=26392223232 peak=28126324224 reserved=26495418368 cum_alloc_bytes=1542937114112 cum_freed_bytes=1516544890880 segments=0 blocks=-1
+[memstats] t=06:33:04 allocated=26392223232 peak=28126324224 reserved=26453475328 cum_alloc_bytes=1567477528064 cum_freed_bytes=1541085304832 segments=0 blocks=-1
+[memstats] t=06:33:17 allocated=27716544000 peak=28126324224 reserved=28445769728 cum_alloc_bytes=1591686866432 cum_freed_bytes=1563970322432 segments=0 blocks=-1
+Sampling 3/25 (12%) 12%|█▏        | 3/25 [13:08<1:36:18, 262.64s/it]Sampling 4/25 (16%) 16%|█▌        | 4/25 [13:09<55:41, 159.14s/it]  [memstats] t=06:33:27 allocated=26757551616 peak=28126324224 reserved=26856128512 cum_alloc_bytes=1615952435712 cum_freed_bytes=1589194884096 segments=0 blocks=-1
+[memstats] t=06:33:39 allocated=27466599936 peak=28126324224 reserved=28091351040 cum_alloc_bytes=1640353073664 cum_freed_bytes=1612886473728 segments=0 blocks=-1
+[memstats] t=06:33:52 allocated=27466599936 peak=28126324224 reserved=27839692800 cum_alloc_bytes=1666026622464 cum_freed_bytes=1638560022528 segments=0 blocks=-1
+[memstats] t=06:34:05 allocated=27466599936 peak=28126324224 reserved=27797749760 cum_alloc_bytes=1691700171264 cum_freed_bytes=1664233571328 segments=0 blocks=-1
+[memstats] t=06:34:18 allocated=27466599936 peak=28126324224 reserved=27797749760 cum_alloc_bytes=1717373720064 cum_freed_bytes=1689907120128 segments=0 blocks=-1
+[memstats] t=06:34:31 allocated=27466599936 peak=28126324224 reserved=27797749760 cum_alloc_bytes=1743047268864 cum_freed_bytes=1715580668928 segments=0 blocks=-1
+[memstats] t=06:34:44 allocated=27466599936 peak=28126324224 reserved=27818721280 cum_alloc_bytes=1768720817664 cum_freed_bytes=1741254217728 segments=0 blocks=-1
+[memstats] t=06:34:57 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=1794383906304 cum_freed_bytes=1767984789504 segments=0 blocks=-1
+[memstats] t=06:35:08 allocated=27392361984 peak=28133217792 reserved=27481079808 cum_alloc_bytes=1812068659712 cum_freed_bytes=1784676297728 segments=0 blocks=-1
+[memstats] t=06:35:20 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=1835284596224 cum_freed_bytes=1808885479424 segments=0 blocks=-1
+[memstats] t=06:35:34 allocated=26399116800 peak=28133217792 reserved=26537361408 cum_alloc_bytes=1859825010176 cum_freed_bytes=1833425893376 segments=0 blocks=-1
+[memstats] t=06:35:44 allocated=26950927872 peak=28133217792 reserved=27187478528 cum_alloc_bytes=1877068329472 cum_freed_bytes=1850117401600 segments=0 blocks=-1
+[memstats] t=06:35:57 allocated=26399116800 peak=28133217792 reserved=26495418368 cum_alloc_bytes=1900725700096 cum_freed_bytes=1874326583296 segments=0 blocks=-1
+[memstats] t=06:36:10 allocated=27723437568 peak=28133217792 reserved=28487712768 cum_alloc_bytes=1924935038464 cum_freed_bytes=1897211600896 segments=0 blocks=-1
+[memstats] t=06:36:23 allocated=27723437568 peak=28133217792 reserved=28466741248 cum_alloc_bytes=1949475452416 cum_freed_bytes=1921752014848 segments=0 blocks=-1
+[memstats] t=06:36:33 allocated=27540469248 peak=28133217792 reserved=27690795008 cum_alloc_bytes=1968490283520 cum_freed_bytes=1940949814272 segments=0 blocks=-1
+[memstats] t=06:36:45 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=1990707217920 cum_freed_bytes=1964308101120 segments=0 blocks=-1
+[memstats] t=06:36:59 allocated=26399116800 peak=28133217792 reserved=26537361408 cum_alloc_bytes=2015247631872 cum_freed_bytes=1988848515072 segments=0 blocks=-1
+[memstats] t=06:37:11 allocated=27723437568 peak=28133217792 reserved=28508684288 cum_alloc_bytes=2039456970240 cum_freed_bytes=2011733532672 segments=0 blocks=-1
+[memstats] t=06:37:25 allocated=26399116800 peak=28133217792 reserved=26495418368 cum_alloc_bytes=2064328459776 cum_freed_bytes=2037929342976 segments=0 blocks=-1
+[memstats] t=06:37:38 allocated=26399116800 peak=28133217792 reserved=26516389888 cum_alloc_bytes=2088868873728 cum_freed_bytes=2062469756928 segments=0 blocks=-1
+[memstats] t=06:37:52 allocated=26399116800 peak=28133217792 reserved=26495418368 cum_alloc_bytes=2113409287680 cum_freed_bytes=2087010170880 segments=0 blocks=-1
+Sampling 5/25 (20%) 20%|██        | 5/25 [17:34<1:05:49, 197.46s/it]Sampling 6/25 (24%) 24%|██▍       | 6/25 [17:34<41:18, 130.47s/it]  Sampling 7/25 (28%) 28%|██▊       | 7/25 [17:35<26:22, 87.92s/it] 

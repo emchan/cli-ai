@@ -1,0 +1,80 @@
+Dec 20 22:18:40 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+Dec 20 22:18:40 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+Dec 20 22:18:40 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+Dec 20 22:18:40 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+Dec 20 22:18:40 beelink kernel: amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+Dec 20 22:18:40 beelink kernel: amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+Dec 20 22:18:40 beelink kernel: amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+Dec 20 22:18:40 beelink kernel: amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+Dec 20 22:18:40 beelink kernel: amdgpu 0000:64:00.0: Runtime PM not available
+Dec 20 22:18:40 beelink kernel: amdgpu 0000:64:00.0: [drm] Registered 4 planes with drm panic
+Dec 20 22:18:40 beelink kernel: [drm] Initialized amdgpu 3.64.0 for 0000:64:00.0 on minor 1
+Dec 20 22:18:40 beelink kernel: fbcon: amdgpudrmfb (fb0) is primary device
+Dec 20 22:18:40 beelink kernel: fbcon: Deferring console take-over
+Dec 20 22:18:40 beelink kernel: amdgpu 0000:64:00.0: [drm] fb0: amdgpudrmfb frame buffer device
+Dec 20 22:18:40 beelink kernel: [drm] pre_validate_dsc:1667 MST_DSC dsc precompute is not needed
+Dec 20 22:18:41 beelink kernel: Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+Dec 20 22:18:41 beelink kernel: Bluetooth: BNEP filters: protocol multicast
+Dec 20 22:18:41 beelink kernel: Bluetooth: BNEP socket layer initialized
+Dec 20 22:18:41 beelink kernel: Bluetooth: MGMT ver 1.23
+Dec 20 22:18:41 beelink kernel: NET: Registered PF_ALG protocol family
+Dec 20 22:18:41 beelink kernel: nvme nvme0: using unchecked data buffer
+Dec 20 22:18:41 beelink kernel: block nvme0n1: No UUID available providing old NGUID
+Dec 20 22:18:41 beelink kernel: NET: Registered PF_QIPCRTR protocol family
+Dec 20 22:18:41 beelink kernel: evm: overlay not supported
+Dec 20 22:18:41 beelink kernel: loop8: detected capacity change from 0 to 8
+Dec 20 22:18:41 beelink kernel: kauditd_printk_skb: 140 callbacks suppressed
+Dec 20 22:18:41 beelink kernel: audit: type=1400 audit(1797833921.344:151): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="/usr/lib/snapd/snap-confine" pid=1360 comm="apparmor_parser"
+Dec 20 22:18:41 beelink kernel: audit: type=1400 audit(1797833921.881:152): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=1443 comm="cupsd" capability=12  capname="net_admin"
+Dec 20 22:18:43 beelink systemd-journald[416]: /var/log/journal/0b483950266c43358c8df5e0288a66c1/user-1000.journal: Journal file uses a different sequence number ID, rotating.
+Dec 20 22:18:43 beelink kernel: Bluetooth: RFCOMM TTY layer initialized
+Dec 20 22:18:43 beelink kernel: Bluetooth: RFCOMM socket layer initialized
+Dec 20 22:18:43 beelink kernel: Bluetooth: RFCOMM ver 1.11
+Dec 20 22:18:46 beelink kernel: EXT4-fs (sda2): mounting ext3 file system using the ext4 subsystem
+Dec 20 22:18:47 beelink kernel: EXT4-fs (sda2): mounted filesystem 3e2727f5-88aa-bc49-bb81-e1456b016b8c r/w with ordered data mode. Quota mode: none.
+Dec 20 22:18:47 beelink kernel: FAT-fs (sda1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+Dec 20 22:18:48 beelink kernel: atlantic 0000:01:00.0 eno1: atlantic: link change old 0 new 1000
+Dec 20 22:18:50 beelink kernel: TCP: eno1: Driver has suspect GRO implementation, TCP performance may be compromised.
+Dec 20 22:18:58 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/compat1566053422/lower1' does not support file handles, falling back to xino=off.
+Dec 20 22:18:58 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/metacopy-check4076609045/l1' does not support file handles, falling back to xino=off.
+Dec 20 22:18:58 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/opaque-bug-check782369319/l2' does not support file handles, falling back to xino=off.
+Dec 20 22:19:05 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/volatile-check1687237880/lower' does not support file handles, falling back to xino=off.
+Dec 20 22:19:05 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/l/HXAOGJ5TZWRDUJR7ZZVY6DDGU6' does not support file handles, falling back to xino=off.
+Dec 20 22:19:42 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 20 22:19:43 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 20 22:19:43 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 20 22:19:43 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 20 22:19:45 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+Dec 20 22:19:47 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+Dec 20 22:19:49 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+Dec 20 22:19:54 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 131 times, consider switching to WQ_UNBOUND
+Dec 20 22:20:15 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 20 22:20:15 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 20 22:20:15 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 259 times, consider switching to WQ_UNBOUND
+Dec 20 22:20:16 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 20 22:20:17 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 20 22:38:16 beelink kernel: hrtimer: interrupt took 6011 ns
+Dec 20 22:38:44 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 20 22:39:00 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 20 22:39:04 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 20 22:45:31 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 20 22:45:31 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 20 22:45:31 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 20 22:45:31 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 20 22:45:31 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 timeout, signaled seq=13066, emitted seq=13067
+Dec 20 22:45:31 beelink kernel: amdgpu 0000:64:00.0:  Process test-backend-op pid 1058794 thread test-backend-op pid 1058794
+Dec 20 22:45:31 beelink kernel: amdgpu 0000:64:00.0: Starting comp_1.1.0 ring reset
+Dec 20 22:45:31 beelink kernel: amdgpu 0000:64:00.0: reset compute queue (1:1:0)
+Dec 20 22:45:31 beelink kernel: amdgpu 0000:64:00.0: Ring comp_1.1.0 reset succeeded
+Dec 20 22:45:31 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 20 22:52:19 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 20 22:52:19 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 20 22:52:19 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 20 22:52:19 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card1/device/devcoredump/data
+Dec 20 22:52:19 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 timeout, signaled seq=13819, emitted seq=13820
+Dec 20 22:52:19 beelink kernel: amdgpu 0000:64:00.0:  Process test-backend-op pid 1194176 thread test-backend-op pid 1194176
+Dec 20 22:52:19 beelink kernel: amdgpu 0000:64:00.0: Starting comp_1.1.0 ring reset
+Dec 20 22:52:19 beelink kernel: amdgpu 0000:64:00.0: reset compute queue (1:1:0)
+Dec 20 22:52:19 beelink kernel: amdgpu 0000:64:00.0: Ring comp_1.1.0 reset succeeded
+Dec 20 22:52:19 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 20 22:56:39 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND

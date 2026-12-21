@@ -393,7 +393,16 @@ def _compile_and_run_cpp(src, exe_name, extra_ld, timeout=600):
         return "SKIP", "hipcc not found"
     tmp = tempfile.mkdtemp(prefix="amd_gpu_tester_")
     exe = os.path.join(tmp, exe_name)
-    cmd = [hipcc, "-O2", "-std=c++17", src, "-o", exe]
+    # Compiler search paths: our install/include for headers (rocblas.h etc.)
+    # and every extra_ld dir as -L. extra_ld used to be applied ONLY to the
+    # run-time LD_LIBRARY_PATH, so -lrocblas failed wherever no unversioned
+    # system .so existed (container without rocblas-dev, 2026-12-20).
+    cmd = [hipcc, "-O2", "-std=c++17"]
+    inc = os.path.join(repo_root(), "build-gfx1103", "install", "include")
+    if os.path.isdir(inc):
+        cmd.append(f"-I{inc}")
+    cmd += [f"-L{p}" for p in extra_ld if p]
+    cmd += [src, "-o", exe]
     if "correctness" in exe_name:
         cmd.append("-lrocblas")
     rc, out = run(cmd, timeout=300)

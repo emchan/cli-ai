@@ -1,2 +1,2 @@
-record-amd-perf: interval=5s duration=0s pid=4997 card=/sys/class/drm/card1/device out=/home/opencode/Documents/Default Project/cli-ai/logs/perf/trials/wedge-trial-pres20/amd-perf.csv
-record-amd-perf: stopped after 221 samples -> /home/opencode/Documents/Default Project/cli-ai/logs/perf/trials/wedge-trial-pres20/amd-perf.csv
+record-amd-perf: interval=5s duration=0s pid=3583 card=/sys/class/drm/card1/device out=/home/opencode/cli-ai/logs/perf/trials/wedge-trial-pres20/amd-perf.csv
+record-amd-perf: stopped after 224 samples -> /home/opencode/cli-ai/logs/perf/trials/wedge-trial-pres20/amd-perf.csv
