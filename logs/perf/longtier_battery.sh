@@ -42,12 +42,16 @@ run() {  # label stop args extra pres
   echo "=== $(date -Is) END $label rc=$?"
 }
 
-# ① 2-section VAE-resident (formula: seconds*30/(9*4) -> seconds 2.0 == 2 sections)
-run vae-resident complete "--seconds 2.0" "FRAMEPACK_VAE_RESIDENT=1" 20
-
 # ③ structural window A/B (step-6)
 run window13 "Sampling 6/25" "--latent-window-size 13" "" 20
 run window7  "Sampling 6/25" "--latent-window-size 7"  "" 20
+
+# ① 2-section VAE-resident LAST of the short tier: "complete" mode really runs
+#   2 sections x 25-step sampling loops (~1h40-2h; each section ends after its
+#   own loop - see the demo's "Generation checkpoint saved: N/4 sections"),
+#   while the window legs stop at Sampling 6/25 (~20 min each). Ordering the
+#   window A/B first yields results ~40 min in instead of ~2 h.
+run vae-resident complete "--seconds 2.0" "FRAMEPACK_VAE_RESIDENT=1" 20
 
 # ② TeaCache 0.20 full run (marathon)
 if [ "$MODE" = "all" ]; then
