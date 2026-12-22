@@ -3,7 +3,7 @@
     [
       "system/gpu-info",
       "PASS",
-      "gttsize_cmdline=default; mem_info_gtt_total=31465189376; mem_info_vis_vram_total=4294967296; GPU[0]\t\t: Card Series: \t\tAMD Radeon 780M Graphics; GPU[0]\t\t: GFX Version: \t\tgfx1103; GPU[0]\t\t: VRAM Total Memory (B): 4294967296; rocminfo agents~0 gfx_targets=['gfx1103']; kernel=7.0.0-31-generic"
+      "gttsize_cmdline=57344MiB; mem_info_gtt_total=60129542144; mem_info_vis_vram_total=4294967296; GPU[0]\t\t: Card Series: \t\tAMD Radeon 780M Graphics; GPU[0]\t\t: GFX Version: \t\tgfx1103; GPU[0]\t\t: VRAM Total Memory (B): 4294967296; rocminfo agents~0 gfx_targets=['gfx1103']; kernel=7.0.0-31-generic"
     ],
     [
       "journal-resets",
@@ -13,7 +13,7 @@
     [
       "gpu-state",
       "SKIP",
-      "in-container snapshot (host sysfs visible; journal/debugfs limited) debugfs: [Errno 2] No such file or directory: '/sys/kernel/debug/dri' | sudo ls /sys/kernel/debug/dri/<pci>/ ; sudo cat /sys/kernel/debug/dri/<pci>/amdgpu_fw_info; card1/mem_info_gtt_total=31465189376; card1/mem_info_gtt_used=47874048; card1/mem_info_vis_vram_total=4294967296; card1/mem_info_vis_vram_used=252461056; card1/power_state=D0; card1/gpu_busy_percent=8; card1/pp_dpm_sclk=0: 800Mhz *\n1: 1100Mhz \n2: 2700Mhz; card1/pp_dpm_mclk=0: 1000Mhz \n1: 2800Mhz *\n2: 2800Mhz *; card1/pp_dpm_fclk=0: 500Mhz \n1: 1400Mhz *\n2: 1960Mhz; card1/pp_cur_state=0; kfd={'0': {'simd_count': '0', 'gfx_target_version': '0', 'max_waves_per_simd': '0', 'lds_size_in_kb': '0', 'gds_size_in_kb': '0', 'num_gws': '0', 'vendor_id': '0', 'device_id': '0', 'wave_front_size': '0'}, '1': {'simd_count': '24', 'gfx_target_version': '110003', 'max_waves_per"
+      "in-container snapshot (host sysfs visible; journal/debugfs limited) debugfs: [Errno 2] No such file or directory: '/sys/kernel/debug/dri' | sudo ls /sys/kernel/debug/dri/<pci>/ ; sudo cat /sys/kernel/debug/dri/<pci>/amdgpu_fw_info; card1/mem_info_gtt_total=60129542144; card1/mem_info_gtt_used=42229760; card1/mem_info_vis_vram_total=4294967296; card1/mem_info_vis_vram_used=216141824; card1/power_state=D0; card1/gpu_busy_percent=9; card1/pp_dpm_sclk=0: 800Mhz *\n1: 1100Mhz \n2: 2700Mhz; card1/pp_dpm_mclk=0: 1000Mhz \n1: 2800Mhz *\n2: 2800Mhz *; card1/pp_dpm_fclk=0: 500Mhz \n1: 1400Mhz *\n2: 1960Mhz; card1/pp_cur_state=0; kfd={'0': {'simd_count': '0', 'gfx_target_version': '0', 'max_waves_per_simd': '0', 'lds_size_in_kb': '0', 'gds_size_in_kb': '0', 'num_gws': '0', 'vendor_id': '0', 'device_id': '0', 'wave_front_size': '0'}, '1': {'simd_count': '24', 'gfx_target_version': '110003', 'max_waves_per"
     ],
     [
       "vulkan-enumeration",
@@ -27,8 +27,8 @@
     ],
     [
       "hip-native",
-      "SKIP",
-      "compile failed (headers?):       |          ^~~~~~~~~~~~~~~~~~~ | 1 error generated when compiling for gfx1103. | failed to execute:/opt/rocm/lib/llvm/bin/clang++  --offload-arch=gfx1103 --driver-mode=g++ --hip-link  -O2 -std=c++17 -x hip /work/platform/hip_correctness_test.cpp -o \"/tmp/amd_gpu_tester_s1xc524x/hip_correctness"
+      "PASS",
+      "3 checks passed"
     ],
     [
       "hip-mmap-gtt",
@@ -51,7 +51,7 @@
       "in-process 50 steps OK; child SIGKILL after 30s; resets_during_kill=None; post-kill health=OK; gpu_resets_total=unknown(in-container); devcoredump_before=False devcoredump_after=False"
     ]
   ],
-  "pass": 5,
+  "pass": 6,
   "fail": 0,
-  "skip": 5
+  "skip": 4
 }

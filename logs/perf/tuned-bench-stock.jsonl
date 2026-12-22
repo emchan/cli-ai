@@ -1,0 +1,4 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+{"S": 4096, "H": 24, "D": 128, "flash_ms": 33.6, "efficient_ms": 27.9, "flash_vs_eff_maxerr": 0.0, "flash_vs_ref_maxerr": 0.000977}
+{"S": 8192, "H": 24, "D": 128, "flash_ms": 109.4, "efficient_ms": 110.9, "flash_vs_eff_maxerr": 0.0, "flash_vs_ref_maxerr": 0.000488}
+{"S": 17226, "H": 24, "D": 128, "flash_ms": 514.0, "efficient_ms": 497.7, "flash_vs_eff_maxerr": 0.0}

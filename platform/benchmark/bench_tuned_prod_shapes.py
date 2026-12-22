@@ -36,6 +36,11 @@ import time
 
 os.environ.setdefault("FRAMEPACK_CLI_SKIP_VENV", "1")
 os.environ.setdefault("HSA_OVERRIDE_GFX_VERSION", "11.0.3")
+# Without this torch runtime-disables the flash/efficient AOTriton backends
+# ("Memory Efficient attention has been runtime disabled" /
+#  "Flash attention kernel not used") and every shape fails with
+#  "No available kernel" (2026-12-21 first bench attempt, both legs).
+os.environ.setdefault("TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL", "1")
 import torch  # noqa: E402
 import torch.nn.functional as F  # noqa: E402
 from torch.nn.attention import SDPBackend, sdpa_kernel  # noqa: E402
