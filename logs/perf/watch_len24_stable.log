@@ -1,0 +1,13 @@
+=== len24 finished @ 02:15:16 ===
+resets_delta=0 (before=0 after=0)
+mp4: 2.0M
+done 2026-12-22T02:15:02-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-len24
+section ckpts: 6
+=== stable-audio warm run (era cold ref: real 13m15s, gen 8 steps ~2.4s) ===
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+STABLE_WARM_RC=0
+  0%|          | 0/8 [00:00<?, ?it/s]/work/packages/stable-audio-3/stable_audio_3/models/transformer.py:699: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /work/build-gfx1103/src/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:438.)
+ 12%|█▎        | 1/8 [00:02<00:15,  2.16s/it] 75%|███████▌  | 6/8 [00:02<00:00,  3.47it/s]100%|██████████| 8/8 [00:02<00:00,  3.22it/s]
+Saved: /work/stable-podman-gpu.wav
+real	12m53.684s
+=== CHAIN2 EXIT 2026-12-22T02:28:10-08:00 ===

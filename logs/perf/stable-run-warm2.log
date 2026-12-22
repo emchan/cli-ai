@@ -1,0 +1,21 @@
+09:44:33 [cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+09:44:38 No module named 'flash_attn'
+09:44:38 flash_attn not installed, disabling Flash Attention
+09:44:38 No module named 'flash_attn'
+09:44:38 flash_attn varlen/bert_padding not available, disabling varlen attention
+09:44:38 W1222 17:44:38.553000 652385 torch/utils/flop_counter.py:113] triton not found; flop counting will not work for triton kernels
+09:44:38 Stable Audio attention: auto (FlashAttention unavailable)
+09:44:38 Loading model 'small-music'…
+09:44:40 /work/build-gfx1103/src/pytorch/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+09:44:40   WeightNorm.apply(module, name, dim)
+09:44:44 Generating…
+09:44:44 /work/stable-audio-depsgpu/transformers/integrations/sdpa_attention.py:96: UserWarning: Mem Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /work/build-gfx1103/src/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:498.)
+09:44:44   attn_output = torch.nn.functional.scaled_dot_product_attention(
+09:44:44   0%|          | 0/8 [00:00<?, ?it/s]/work/packages/stable-audio-3/stable_audio_3/models/transformer.py:699: UserWarning: Flash Efficient attention on Current AMD GPU is still experimental. Enable it with TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1. (Triggered internally at /work/build-gfx1103/src/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:438.)
+09:44:44   out = F.scaled_dot_product_attention(q, k, v, is_causal=causal if causal is not None else False)
+09:44:45  12%|█▎        | 1/8 [00:00<00:00,  8.20it/s] 75%|███████▌  | 6/8 [00:00<00:00, 25.93it/s]100%|██████████| 8/8 [00:00<00:00, 17.52it/s]
+09:44:45 Saved: /work/stable-podman-gpu.wav
+09:44:47 
+09:44:47 real	0m14.641s
+09:44:47 user	0m0.699s
+09:44:47 sys	0m0.547s
