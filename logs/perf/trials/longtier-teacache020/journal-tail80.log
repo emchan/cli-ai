@@ -1,0 +1,80 @@
+Dec 21 04:23:33 beelink kernel: Bluetooth: RFCOMM ver 1.11
+Dec 21 04:23:34 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/volatile-check2634357404/lower' does not support file handles, falling back to xino=off.
+Dec 21 04:23:34 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/l/HXAOGJ5TZWRDUJR7ZZVY6DDGU6' does not support file handles, falling back to xino=off.
+Dec 21 04:23:37 beelink kernel: EXT4-fs (sda2): mounting ext3 file system using the ext4 subsystem
+Dec 21 04:23:37 beelink kernel: EXT4-fs (sda2): mounted filesystem 3e2727f5-88aa-bc49-bb81-e1456b016b8c r/w with ordered data mode. Quota mode: none.
+Dec 21 04:23:38 beelink kernel: FAT-fs (sda1): Volume was not properly unmounted. Some data may be corrupt. Please run fsck.
+Dec 21 04:23:39 beelink kernel: atlantic 0000:01:00.0 eno1: atlantic: link change old 0 new 1000
+Dec 21 04:23:41 beelink kernel: TCP: eno1: Driver has suspect GRO implementation, TCP performance may be compromised.
+Dec 21 04:27:36 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/l/HXAOGJ5TZWRDUJR7ZZVY6DDGU6' does not support file handles, falling back to xino=off.
+Dec 21 04:45:54 beelink kernel: cgroup: fork rejected by pids controller in /user.slice/user-1000.slice/user@1000.service/user.slice/libpod-c964a6999e5f29ed75873eb8bc7f5cabfbd73825f3915eb7ae0ef9040b5ce27c.scope/container
+Dec 21 04:48:16 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/l/HXAOGJ5TZWRDUJR7ZZVY6DDGU6' does not support file handles, falling back to xino=off.
+Dec 21 04:48:16 beelink kernel: workqueue: inode_switch_wbs_work_fn hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 21 05:06:50 beelink kernel: cgroup: fork rejected by pids controller in /user.slice/user-1000.slice/user@1000.service/user.slice/libpod-c964a6999e5f29ed75873eb8bc7f5cabfbd73825f3915eb7ae0ef9040b5ce27c.scope/container
+Dec 21 05:07:43 beelink kernel: workqueue: inode_switch_wbs_work_fn hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 21 05:07:44 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/l/HXAOGJ5TZWRDUJR7ZZVY6DDGU6' does not support file handles, falling back to xino=off.
+Dec 21 06:00:00 beelink kernel: audit: type=1400 audit(1797861600.917:153): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=211673 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 21 06:59:21 beelink kernel: audit: type=1400 audit(1797865161.445:154): apparmor="STATUS" operation="profile_replace" profile="unconfined" name="/usr/lib/cups/backend/cups-pdf" pid=319905 comm="apparmor_parser"
+Dec 21 06:59:21 beelink kernel: audit: type=1400 audit(1797865161.446:155): apparmor="STATUS" operation="profile_replace" profile="unconfined" name="/usr/sbin/cupsd" pid=319905 comm="apparmor_parser"
+Dec 21 06:59:21 beelink kernel: audit: type=1400 audit(1797865161.459:156): apparmor="STATUS" operation="profile_replace" profile="unconfined" name="/usr/sbin/cupsd//third_party" pid=319905 comm="apparmor_parser"
+Dec 21 06:59:22 beelink kernel: audit: type=1400 audit(1797865162.343:157): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=320133 comm="cupsd" capability=12  capname="net_admin"
+Dec 21 06:59:36 beelink kernel: audit: type=1400 audit(1797865176.810:158): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="libreoffice-oosplash" pid=322301 comm="apparmor_parser"
+Dec 21 06:59:36 beelink kernel: audit: type=1400 audit(1797865176.823:159): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="libreoffice-senddoc" pid=322304 comm="apparmor_parser"
+Dec 21 06:59:38 beelink kernel: audit: type=1400 audit(1797865178.518:160): apparmor="STATUS" operation="profile_replace" profile="unconfined" name="libreoffice-soffice" pid=322307 comm="apparmor_parser"
+Dec 21 06:59:38 beelink kernel: audit: type=1400 audit(1797865178.531:161): apparmor="STATUS" operation="profile_replace" profile="unconfined" name="libreoffice-soffice//gpg" pid=322307 comm="apparmor_parser"
+Dec 21 06:59:38 beelink kernel: audit: type=1400 audit(1797865178.546:162): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="libreoffice-xpdfimport" pid=322340 comm="apparmor_parser"
+Dec 21 07:00:33 beelink kernel: SGI XFS with ACLs, security attributes, realtime, quota, no debug enabled
+Dec 21 07:00:33 beelink kernel: JFS: nTxBlock = 8192, nTxLock = 65536
+Dec 21 07:00:33 beelink kernel: QNX4 filesystem 0.2.3 registered.
+Dec 21 07:00:57 beelink systemd[1]: systemd 255.4-1ubuntu8.18 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+Dec 21 07:00:57 beelink systemd[1]: Detected architecture x86-64.
+Dec 21 07:00:57 beelink systemd-journald[416]: Received SIGTERM from PID 1 (systemd).
+Dec 21 07:00:57 beelink systemd[1]: Stopping systemd-journald.service - Journal Service...
+Dec 21 07:00:57 beelink systemd[1]: systemd-journald.service: Deactivated successfully.
+Dec 21 07:00:57 beelink systemd[1]: Stopped systemd-journald.service - Journal Service.
+Dec 21 07:00:57 beelink systemd[1]: systemd-journald.service: Consumed 6.651s CPU time, 44.4M memory peak, 0B memory swap peak.
+Dec 21 07:00:57 beelink systemd[1]: Starting systemd-journald.service - Journal Service...
+Dec 21 07:00:57 beelink systemd-journald[333949]: Collecting audit messages is disabled.
+Dec 21 07:00:57 beelink systemd[1]: Started systemd-journald.service - Journal Service.
+Dec 21 07:04:27 beelink kernel: audit: type=1400 audit(1797865467.656:163): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="rsyslogd" pid=351739 comm="apparmor_parser"
+Dec 21 07:04:28 beelink kernel: audit: type=1400 audit(1797865468.168:164): apparmor="STATUS" operation="profile_replace" info="same as current profile, skipping" profile="unconfined" name="rsyslogd" pid=351863 comm="apparmor_parser"
+Dec 21 07:07:34 beelink kernel: hrtimer: interrupt took 6652 ns
+Dec 21 07:20:00 beelink kernel: workqueue: inode_switch_wbs_work_fn hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 21 09:00:00 beelink kernel: audit: type=1400 audit(1797872400.269:165): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=526967 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 21 12:00:00 beelink kernel: audit: type=1400 audit(1797883200.525:166): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=736189 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 21 13:21:21 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 21 13:21:21 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 21 13:21:22 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 21 13:21:22 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 21 13:21:23 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 21 13:21:23 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 21 13:21:23 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+Dec 21 13:21:24 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 21 13:21:24 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+Dec 21 13:21:27 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+Dec 21 13:21:28 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 21 13:21:38 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 131 times, consider switching to WQ_UNBOUND
+Dec 21 13:21:43 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+Dec 21 13:22:09 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+Dec 21 13:22:17 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 259 times, consider switching to WQ_UNBOUND
+Dec 21 13:23:03 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+Dec 21 13:23:11 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 515 times, consider switching to WQ_UNBOUND
+Dec 21 13:23:27 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 21 13:53:07 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 21 13:53:31 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 21 14:06:51 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 21 14:07:58 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 21 15:00:00 beelink kernel: audit: type=1400 audit(1797894000.640:167): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=873995 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 21 15:10:10 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 1027 times, consider switching to WQ_UNBOUND
+Dec 21 18:00:00 beelink kernel: audit: type=1400 audit(1797904800.485:168): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=993193 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 21 18:32:25 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 21 18:34:10 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 21 18:34:51 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 21 18:35:01 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 21 18:38:25 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 21 18:38:29 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 21 18:41:45 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 21 18:48:18 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 21 19:01:22 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+Dec 21 21:00:15 beelink kernel: audit: type=1400 audit(1797915615.529:169): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1117592 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 21 22:09:37 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND

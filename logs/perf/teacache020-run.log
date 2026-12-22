@@ -1,0 +1,9 @@
+=== longtier teacache020 start 2026-12-21T19:08:10-08:00 pres=20 stop=[complete] args=[--teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_TEACACHE_THRESH=0.20] resets_before=0 gtt_before=42184704 out=/home/opencode/cli-ai/logs/perf/trials/longtier-teacache020
+=== process exited rc=0 (complete mode)
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=06:09:10 allocated=27152199680 peak=31014563840 reserved=27267170304 cum_alloc_bytes=29122272131584 cum_freed_bytes=29095119931904 segments=0 blocks=-1
+[memstats] t=06:09:20 allocated=27748423680 peak=31014563840 reserved=28106031104 cum_alloc_bytes=29266368033280 cum_freed_bytes=29238619609600 segments=0 blocks=-1
+[memstats] t=06:09:30 allocated=26014236672 peak=31014563840 reserved=26075987968 cum_alloc_bytes=29385255473152 cum_freed_bytes=29359241236480 segments=0 blocks=-1
+mp4: 3.8M
+done 2026-12-21T22:09:52-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-teacache020
