@@ -2836,6 +2836,18 @@ def run_generation(
                 return
 
             _alloc_order("sample_hunyuan_begin")
+            # FRAMEPACK_TORCH_COMPILE=1: wrap the transformer forward with
+            # torch.compile for the sampling loop only (micro-bench at
+            # production shapes: 5% faster with the AOTriton experimental
+            # flag; fullgraph capture works on a bare block). Restored right
+            # after so offload/teacache logic sees the original module.
+            _fwd_orig = None
+            if os.environ.get("FRAMEPACK_TORCH_COMPILE") == "1":
+                _fwd_orig = transformer.forward
+                transformer.forward = torch.compile(
+                    _fwd_orig, backend="inductor",
+                    fullgraph=os.environ.get("FRAMEPACK_COMPILE_FULLGRAPH") == "1")
+                print("FramePack: transformer.forward compiled (inductor)", flush=True)
             generated_latents = sample_hunyuan(
                 transformer=transformer,
                 sampler="unipc",
@@ -2865,6 +2877,9 @@ def run_generation(
                 clean_latent_4x_indices=clean_latent_4x_indices,
                 callback=callback,
             )
+            if _fwd_orig is not None:
+                transformer.forward = _fwd_orig
+                print("FramePack: transformer.forward restored", flush=True)
             print()
 
             if is_last_section:
