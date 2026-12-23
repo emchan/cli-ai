@@ -1,0 +1,9 @@
+=== longtier detwarn start 2026-12-23T06:02:43-08:00 pres=20 stop=[Sampling 1/8] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[FRAMEPACK_DETERMINISM_WARN=1 CLI_AI_RUNTIME_LOG=0 TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1] resets_before=0 gtt_before=40075264 out=/home/opencode/cli-ai/logs/perf/trials/longtier-detwarn
+=== reached [Sampling 1/8]
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=14:05:20 allocated=26050579456 peak=27784680448 reserved=26138902528 cum_alloc_bytes=567360727552 cum_freed_bytes=541310148096 segments=0 blocks=-1
+[memstats] t=14:05:30 allocated=27374900224 peak=27784680448 reserved=28068282368 cum_alloc_bytes=609585719808 cum_freed_bytes=582210819584 segments=0 blocks=-1
+[memstats] t=14:05:40 allocated=27043824640 peak=27784680448 reserved=27229421568 cum_alloc_bytes=645286127104 cum_freed_bytes=618242302464 segments=0 blocks=-1
+mp4: none
+done 2026-12-23T06:05:59-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-detwarn

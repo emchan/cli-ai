@@ -626,6 +626,8 @@ os.environ.setdefault("HUGGINGFACE_HUB_CACHE", os.path.join(HF_DOWNLOADS, "hub")
 
 import numpy as np
 import torch
+if os.environ.get("FRAMEPACK_DETERMINISM_WARN") == "1":
+    torch.use_deterministic_algorithms(True, warn_only=True)
 if TPU_AVAILABLE:
     INFERENCE_DTYPE = torch.bfloat16
 else:
