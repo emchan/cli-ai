@@ -1,0 +1,2 @@
+=== longtier s8-384-notranspose start 2026-12-23T01:52:05-08:00 pres=20 stop=[Sampling 3/8] args=[--seconds 2.4 --steps 8 --no-teacache] extra=[FRAMEPACK_LINEAR_TRANSPOSE=0 CLI_AI_RUNTIME_LOG=0 TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1] resets_before=0 gtt_before=42184704 out=/home/opencode/cli-ai/logs/perf/trials/longtier-s8-384-notranspose
+=== process died

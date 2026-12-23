@@ -1,0 +1,1 @@
+record-amd-perf: interval=5s duration=0s pid=1420617 card=/sys/class/drm/card1/device out=/home/opencode/cli-ai/logs/perf/trials/longtier-s8-384-notranspose/amd-perf.csv
