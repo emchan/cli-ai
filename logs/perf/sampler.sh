@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+GPU_CARD="${GPU_CARD:-$(for d in /sys/class/drm/card[0-9]*/device; do [ "$(basename "$(readlink -f "$d/driver")")" = amdgpu ] && basename "$(dirname "$d")" && break; done)}"
 # GPU/host metric sampler for demo timing runs (gfx1103).
 # Usage: sampler.sh <outfile.csv> [interval_s] [max_samples]
 # Columns: epoch,elapsed_s,gpu_busy_pct,sclk_mhz,mclk_mhz,vram_used_mib,
@@ -7,7 +8,7 @@ set -u
 OUT="${1:?usage: sampler.sh outfile.csv [interval_s] [max_samples]}"
 IV="${2:-2}"
 MAX="${3:-0}"   # 0 = until killed
-D=/sys/class/drm/card1/device
+D=/sys/class/drm/${GPU_CARD}/device
 
 cur() { # current dpm level frequency in MHz (line ending with *)
   local f="$1" v

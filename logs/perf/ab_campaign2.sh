@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+GPU_CARD="${GPU_CARD:-$(for d in /sys/class/drm/card[0-9]*/device; do [ "$(basename "$(readlink -f "$d/driver")")" = amdgpu ] && basename "$(dirname "$d")" && break; done)}"
 # Optimization retest battery, phase 2 (original 2026-12-19, reconstructed
 # 2026-12-20 from logs/perf/ab-campaign2.log after the ext4/git corruption
 # event that destroyed the original script).
@@ -31,7 +32,7 @@ GTT_LIMIT_GIB=40
 
 gtt_gib() {
   local p b
-  for p in /sys/class/drm/card1/device/mem_info_gtt_used \
+  for p in /sys/class/drm/${GPU_CARD}/device/mem_info_gtt_used \
            /sys/class/drm/card0/device/mem_info_gtt_used; do
     if [ -r "$p" ]; then
       b="$(cat "$p")"

@@ -68,6 +68,17 @@ import time
 RESULTS = []  # (section, status, detail)
 
 
+def _amdgpu_drm_device():
+    import glob
+    for d in sorted(glob.glob("/sys/class/drm/card[0-9]*/device")):
+        try:
+            if os.path.basename(os.path.realpath(os.path.join(d, "driver"))) == "amdgpu":
+                return d
+        except OSError:
+            pass
+    return "/sys/class/drm/card0/device"
+
+
 def report(section, status, detail=""):
     RESULTS.append((section, status, detail))
     suffix = f" — {detail}" if detail else ""
@@ -266,8 +277,9 @@ def section_system():
         lines.append(f"gttsize_cmdline={m.group(1) + 'MiB' if m else 'default'}")
     except OSError:
         pass
-    for p in ("/sys/class/drm/card1/device/mem_info_gtt_total",
-              "/sys/class/drm/card1/device/mem_info_vis_vram_total"):
+    _gpu_dev = _amdgpu_drm_device()
+    for p in (os.path.join(_gpu_dev, "mem_info_gtt_total"),
+              os.path.join(_gpu_dev, "mem_info_vis_vram_total")):
         try:
             with open(p) as f:
                 lines.append(f"{os.path.basename(p)}={f.read().strip()}")

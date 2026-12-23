@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+GPU_CARD="${GPU_CARD:-$(for d in /sys/class/drm/card[0-9]*/device; do [ "$(basename "$(readlink -f "$d/driver")")" = amdgpu ] && basename "$(dirname "$d")" && break; done)}"
 # Raise AMDGPU GTT aperture (back-pocket lever for the gfx1103 VA lottery).
 # Requires root + reboot. Current: default (~RAM/2 = 23.4 GiB on this host).
 # Usage: sudo bash platform/apply-gttsize.sh [SIZE_MIB]   (default 32768)
@@ -15,5 +16,5 @@ grep -E '^GRUB_CMDLINE_LINUX=' "$GRUB_FILE"
 update-grub
 echo "Now reboot, then verify:"
 echo "  cat /proc/cmdline"
-echo "  cat /sys/class/drm/card1/device/mem_info_gtt_total   # expect ~${SIZE} MiB in bytes"
+echo "  cat /sys/class/drm/${GPU_CARD}/device/mem_info_gtt_total   # expect ~${SIZE} MiB in bytes"
 echo "  sudo cat /sys/module/amdgpu/parameters/gttsize"

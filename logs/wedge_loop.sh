@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+GPU_CARD="${GPU_CARD:-$(for d in /sys/class/drm/card[0-9]*/device; do [ "$(basename "$(readlink -f "$d/driver")")" = amdgpu ] && basename "$(dirname "$d")" && break; done)}"
 # Multi-round wedge-repro loop (HOST side).
 # Runs platform/benchmark/tester/amd_gpu_tester.py generation-pattern rounds inside the cli-ai
 # container and checks the HOST kernel journal for wedge signatures after each
@@ -23,7 +24,7 @@ for i in $(seq 1 "$ROUNDS"); do
     -e LD_LIBRARY_PATH=/work/build-gfx1103/install/lib:/work/build-gfx1103/install/lib64 \
     cli-ai bash /work/logs/wedge_round.sh "$i" 2>&1 | tail -12
   echo "round $i host_journal_wedge_count=$(wedge_count)"
-  devcd=$(ls /sys/class/drm/card1/device/devcoredump/data 2>/dev/null || true)
+  devcd=$(ls /sys/class/drm/${GPU_CARD}/device/devcoredump/data 2>/dev/null || true)
   echo "round $i devcoredump=${devcd:-none}"
   journalctl -b -k --no-pager 2>/dev/null | grep -E "$SIG" | tail -3
 done

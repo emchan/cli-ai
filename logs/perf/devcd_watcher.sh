@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Tight devcoredump watcher: copy /sys/class/drm/card1/device/devcoredump/data
+GPU_CARD="${GPU_CARD:-$(for d in /sys/class/drm/card[0-9]*/device; do [ "$(basename "$(readlink -f "$d/driver")")" = amdgpu ] && basename "$(dirname "$d")" && break; done)}"
+# Tight devcoredump watcher: copy /sys/class/drm/${GPU_CARD}/device/devcoredump/data
 # the moment it appears (dumps are consumed/disappear quickly).
 # Usage: devcd_watcher.sh <outfile.bin> <timeout_s>
 set -u
 OUT="${1:?outfile}"; T="${2:-600}"
-SRC=/sys/class/drm/card1/device/devcoredump/data
+SRC=/sys/class/drm/${GPU_CARD}/device/devcoredump/data
 end=$(( $(date +%s) + T ))
 while [ "$(date +%s)" -lt "$end" ]; do
   if [ -r "$SRC" ]; then

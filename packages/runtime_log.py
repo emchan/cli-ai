@@ -77,6 +77,17 @@ _STATE = {
 # File handling / naming
 # ---------------------------------------------------------------------------
 
+def _amdgpu_drm_device():
+    import glob
+    for d in sorted(glob.glob("/sys/class/drm/card[0-9]*/device")):
+        try:
+            if os.path.basename(os.path.realpath(os.path.join(d, "driver"))) == "amdgpu":
+                return d
+        except OSError:
+            pass
+    return "/sys/class/drm/card0/device"
+
+
 def _now():
     return datetime.datetime.now().isoformat(timespec="milliseconds")
 
@@ -124,8 +135,8 @@ def _hw_name():
         pass
     if not name:
         try:
-            if os.path.exists("/sys/class/drm/card1/device/product_name"):
-                with open("/sys/class/drm/card1/device/product_name") as fh:
+            if os.path.exists(os.path.join(_amdgpu_drm_device(), "product_name")):
+                with open(os.path.join(_amdgpu_drm_device(), "product_name")) as fh:
                     name = fh.read().strip()
         except Exception:
             pass

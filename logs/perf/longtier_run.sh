@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+GPU_CARD="${GPU_CARD:-$(for d in /sys/class/drm/card[0-9]*/device; do [ "$(basename "$(readlink -f "$d/driver")")" = amdgpu ] && basename "$(dirname "$d")" && break; done)}"
 # Generic long-tier runner (2026-12-21): same pattern as
 # logs/crashdumps/trial_wedge_capture.sh but with VARIABLE CLI args and a
 # configurable stop condition, because the long-tier items need things the
@@ -34,7 +35,7 @@ if podman exec cli-ai bash -c "pgrep -f 'framepack-cli[.]py'" >/dev/null 2>&1; t
 fi
 
 RESETS_BEFORE=$(journalctl -b -k --no-pager 2>/dev/null | grep -cE "GPU reset\(" || true)
-GTT_BEFORE=$(cat /sys/class/drm/card1/device/mem_info_gtt_used 2>/dev/null || echo 0)
+GTT_BEFORE=$(cat /sys/class/drm/${GPU_CARD}/device/mem_info_gtt_used 2>/dev/null || echo 0)
 echo "=== longtier $LABEL start $(date -Is) pres=$PRESERVATION stop=[$STOP_AT] args=[$ARGS] extra=[$EXTRA_ENV] resets_before=$RESETS_BEFORE gtt_before=$GTT_BEFORE out=$OUT"
 
 # 1) devcoredump watcher.

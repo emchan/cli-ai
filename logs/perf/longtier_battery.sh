@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+GPU_CARD="${GPU_CARD:-$(for d in /sys/class/drm/card[0-9]*/device; do [ "$(basename "$(readlink -f "$d/driver")")" = amdgpu ] && basename "$(dirname "$d")" && break; done)}"
 # Long-tier battery (2026-12-21) - the recorded follow-ups from the campaign ②
 # long tier (learnings/GFX1103.md: queued after quick tier):
 #   ① FRAMEPACK_VAE_RESIDENT=1 2-section run  (gate implemented, never run)
@@ -23,7 +24,7 @@ GTT_LIMIT_GIB=40
 
 gtt_gib() {
   local p b
-  for p in /sys/class/drm/card1/device/mem_info_gtt_used; do
+  for p in /sys/class/drm/${GPU_CARD}/device/mem_info_gtt_used; do
     [ -r "$p" ] && { b="$(cat "$p")"; echo $(( b / 1024 / 1024 / 1024 )); return 0; }
   done
   echo 0

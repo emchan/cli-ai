@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+GPU_CARD="${GPU_CARD:-$(for d in /sys/class/drm/card[0-9]*/device; do [ "$(basename "$(readlink -f "$d/driver")")" = amdgpu ] && basename "$(dirname "$d")" && break; done)}"
 set -euo pipefail
 
 # Run inside the Podman container by default (opt out with CLI_AI_NO_CONTAINER=1).
@@ -56,8 +57,8 @@ detect_gpu_name() {
     name="$(rocminfo 2>/dev/null | awk -F: '/Marketing Name/{gsub(/^[ \t]+|[ \t]+$/, "", $2); if ($2 != "" && $2 !~ /CPU|RyzenAI|NPU/i) {print $2; exit}}' | tr -d '\r' || true)"
   fi
 
-  if [[ -z "$name" ]] && [[ -r /sys/class/drm/card1/device/product_name ]]; then
-    name="$(tr -d '\r\n' < /sys/class/drm/card1/device/product_name || true)"
+  if [[ -z "$name" ]] && [[ -r /sys/class/drm/${GPU_CARD}/device/product_name ]]; then
+    name="$(tr -d '\r\n' < /sys/class/drm/${GPU_CARD}/device/product_name || true)"
   fi
 
   if [[ -z "$name" ]] && command -v lspci >/dev/null 2>&1; then
