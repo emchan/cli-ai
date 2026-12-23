@@ -1,0 +1,25 @@
+device=AMD Radeon 780M Graphics hip_runtime_version=71726434
+copy pageable      19 MB      1.09 ms    18.27 GB/s
+copy pinned        19 MB      0.78 ms    25.56 GB/s
+copy d2d           19 MB      0.59 ms    33.61 GB/s
+vmm cycle          19 MB      0.65 ms
+vmm unmap+map      19 MB      0.00 ms
+
+copy pageable      75 MB      4.29 ms    18.32 GB/s
+copy pinned        75 MB      3.02 ms    26.01 GB/s
+copy d2d           75 MB      2.29 ms    34.39 GB/s
+vmm cycle          75 MB      2.97 ms
+vmm unmap+map      75 MB      0.00 ms
+
+copy pageable     512 MB     29.27 ms    18.34 GB/s
+copy pinned       512 MB     14.69 ms    36.55 GB/s
+copy d2d          512 MB     15.84 ms    33.89 GB/s
+vmm cycle         512 MB     20.95 ms
+vmm unmap+map     512 MB      0.01 ms
+
+copy pageable    2048 MB    116.20 ms    18.48 GB/s
+copy pinned      2048 MB     57.57 ms    37.30 GB/s
+copy d2d         2048 MB     64.93 ms    33.08 GB/s
+vmm cycle        2048 MB     83.59 ms
+vmm unmap+map    2048 MB      0.00 ms
+
