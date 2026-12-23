@@ -1,1 +1,1 @@
-/work/build-gfx1103/build/rocBLAS/clients/staging/rocblas_gentest.py --template /work/build-gfx1103/build/rocBLAS/clients/staging/rocblas_template.yaml -o /tmp/rocblas-UixKNl logs/perf/rocblas_prod_gemms.yaml
+/work/build-gfx1103/build/rocBLAS/clients/staging/rocblas_gentest.py --template /work/build-gfx1103/build/rocBLAS/clients/staging/rocblas_template.yaml -o /tmp/rocblas-joXDba logs/perf/rocblas_prod_gemms.yaml
