@@ -1,0 +1,340 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)
+FramePack attention: chunked SDPA for long sequences (ROCm)
+FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)
+FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
+Free VRAM 55.99605941772461 GB
+High-VRAM Mode: False
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 45.54it/s]
+You are using a model of type clip_text_model to instantiate a model of type clip. This is not supported for all configurations of models and can yield errors.
+You are using a model of type siglip_vision_model to instantiate a model of type siglip. This is not supported for all configurations of models and can yield errors.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1208.38it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 11.66it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 13.43it/s]
+transformer.high_quality_fp32_output_for_inference = False
+Output: /work/logs/perf/trials/longtier-s8-384-modtime/wedge-test.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-a0c735228b1e9e89.ckpt.pt
+[memstats] t=11:22:09 allocated=0 peak=0 reserved=0 cum_alloc_bytes=0 cum_freed_bytes=0 segments=0 blocks=-1
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+[memstats] t=11:22:19 allocated=1473528320 peak=1603898368 reserved=1621098496 cum_alloc_bytes=21994655744 cum_freed_bytes=20521127424 segments=0 blocks=-1
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 150994944, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 94371840, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 2949120, provided ptr: 0 size: 0
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+Generation checkpoint could not be loaded ('history_latents'); starting over.
+latent_padding_size = 9, is_last_section = False
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 20.0 GB
+[memstats] t=11:22:29 allocated=7458274816 peak=7458274816 reserved=7493124096 cum_alloc_bytes=66688812032 cum_freed_bytes=59230537216 segments=0 blocks=-1
+[memstats] t=11:22:40 allocated=20013003264 peak=20013003264 reserved=20034093056 cum_alloc_bytes=91870534656 cum_freed_bytes=71857531392 segments=0 blocks=-1
+  0%|          | 0/8 [00:00<?, ?it/s][memstats] t=11:22:50 allocated=26395365376 peak=27121165312 reserved=27294433280 cum_alloc_bytes=119970656256 cum_freed_bytes=93575290880 segments=0 blocks=-1
+[memstats] t=11:23:02 allocated=26050579456 peak=27121165312 reserved=26138902528 cum_alloc_bytes=139816664064 cum_freed_bytes=113766084608 segments=0 blocks=-1
+[memstats] t=11:23:15 allocated=27118062592 peak=27121165312 reserved=27483176960 cum_alloc_bytes=165122961408 cum_freed_bytes=138004898816 segments=0 blocks=-1
+[memstats] t=11:23:27 allocated=27118062592 peak=27121165312 reserved=27462205440 cum_alloc_bytes=182238660608 cum_freed_bytes=155120598016 segments=0 blocks=-1
+[memstats] t=11:23:38 allocated=27118062592 peak=27121165312 reserved=27525120000 cum_alloc_bytes=199354359808 cum_freed_bytes=172236297216 segments=0 blocks=-1
+[memstats] t=11:23:49 allocated=27118062592 peak=27121165312 reserved=27525120000 cum_alloc_bytes=216470059008 cum_freed_bytes=189351996416 segments=0 blocks=-1
+[memstats] t=11:24:01 allocated=27118062592 peak=27121165312 reserved=27483176960 cum_alloc_bytes=242143607808 cum_freed_bytes=215025545216 segments=0 blocks=-1
+[memstats] t=11:24:14 allocated=27118062592 peak=27121165312 reserved=27525120000 cum_alloc_bytes=267817156608 cum_freed_bytes=240699094016 segments=0 blocks=-1
+[memstats] t=11:24:27 allocated=26050579456 peak=27784680448 reserved=26138902528 cum_alloc_bytes=293102533632 cum_freed_bytes=267051954176 segments=0 blocks=-1
+[memstats] t=11:24:40 allocated=26050579456 peak=27784680448 reserved=26117931008 cum_alloc_bytes=317642947584 cum_freed_bytes=291592368128 segments=0 blocks=-1
+[memstats] t=11:24:53 allocated=26050579456 peak=27784680448 reserved=26138902528 cum_alloc_bytes=342183361536 cum_freed_bytes=316132782080 segments=0 blocks=-1
+[memstats] t=11:25:05 allocated=26050579456 peak=27784680448 reserved=26096959488 cum_alloc_bytes=366723775488 cum_freed_bytes=340673196032 segments=0 blocks=-1
+[memstats] t=11:25:18 allocated=26050579456 peak=27784680448 reserved=26117931008 cum_alloc_bytes=391264189440 cum_freed_bytes=365213609984 segments=0 blocks=-1
+[memstats] t=11:25:28 allocated=27264541696 peak=27784680448 reserved=27627880448 cum_alloc_bytes=410168662016 cum_freed_bytes=382904120320 segments=0 blocks=-1
+[memstats] t=11:25:41 allocated=26050579456 peak=27784680448 reserved=26117931008 cum_alloc_bytes=432164879360 cum_freed_bytes=406114299904 segments=0 blocks=-1
+[memstats] t=11:25:51 allocated=27081573376 peak=27784680448 reserved=27313307648 cum_alloc_bytes=450552420352 cum_freed_bytes=423470846976 segments=0 blocks=-1
+[memstats] t=11:26:04 allocated=26050579456 peak=27784680448 reserved=26117931008 cum_alloc_bytes=473065569280 cum_freed_bytes=447014989824 segments=0 blocks=-1
+[memstats] t=11:26:15 allocated=27081573376 peak=27784680448 reserved=27313307648 cum_alloc_bytes=491453110272 cum_freed_bytes=464371536896 segments=0 blocks=-1
+[memstats] t=11:26:27 allocated=26050579456 peak=27784680448 reserved=26117931008 cum_alloc_bytes=513966259200 cum_freed_bytes=487915679744 segments=0 blocks=-1
+[memstats] t=11:26:37 allocated=27043824640 peak=27784680448 reserved=27187478528 cum_alloc_bytes=531651012608 cum_freed_bytes=504607187968 segments=0 blocks=-1
+[memstats] t=11:26:47 allocated=27485258752 peak=27784680448 reserved=27795652608 cum_alloc_bytes=549451724800 cum_freed_bytes=521966466048 segments=0 blocks=-1
+[memstats] t=11:27:00 allocated=26050579456 peak=27784680448 reserved=26096959488 cum_alloc_bytes=571227225088 cum_freed_bytes=545176645632 segments=0 blocks=-1
+[memstats] t=11:27:13 allocated=26050579456 peak=27784680448 reserved=26117931008 cum_alloc_bytes=595767639040 cum_freed_bytes=569717059584 segments=0 blocks=-1
+Sampling 1/8 (12%) 12%|█▎        | 1/8 [04:33<31:51, 273.04s/it][memstats] t=11:27:26 allocated=27128408064 peak=27784680448 reserved=27713863680 cum_alloc_bytes=623186546176 cum_freed_bytes=596058138112 segments=0 blocks=-1
+[memstats] t=11:27:39 allocated=27128408064 peak=27784680448 reserved=27441233920 cum_alloc_bytes=648860094976 cum_freed_bytes=621731686912 segments=0 blocks=-1
+[memstats] t=11:27:51 allocated=26705061888 peak=27784680448 reserved=27399290880 cum_alloc_bytes=674110297600 cum_freed_bytes=647405235712 segments=0 blocks=-1
+[memstats] t=11:28:05 allocated=26060924928 peak=27784680448 reserved=26159874048 cum_alloc_bytes=700574444032 cum_freed_bytes=674513519104 segments=0 blocks=-1
+[memstats] t=11:28:17 allocated=27128408064 peak=27784680448 reserved=27441233920 cum_alloc_bytes=725880741376 cum_freed_bytes=698752333312 segments=0 blocks=-1
+[memstats] t=11:28:30 allocated=27128408064 peak=27784680448 reserved=27462205440 cum_alloc_bytes=751554290176 cum_freed_bytes=724425882112 segments=0 blocks=-1
+[memstats] t=11:28:43 allocated=26060924928 peak=27784680448 reserved=26159874048 cum_alloc_bytes=777595090432 cum_freed_bytes=751534165504 segments=0 blocks=-1
+[memstats] t=11:28:55 allocated=27385245696 peak=27795025920 reserved=28068282368 cum_alloc_bytes=801804428800 cum_freed_bytes=774419183104 segments=0 blocks=-1
+[memstats] t=11:29:06 allocated=27054170112 peak=27795025920 reserved=27208450048 cum_alloc_bytes=819820257792 cum_freed_bytes=792766087680 segments=0 blocks=-1
+[memstats] t=11:29:19 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=843036194304 cum_freed_bytes=816975269376 segments=0 blocks=-1
+[memstats] t=11:29:32 allocated=26060924928 peak=27795025920 reserved=26117931008 cum_alloc_bytes=867576608256 cum_freed_bytes=841515683328 segments=0 blocks=-1
+[memstats] t=11:29:45 allocated=27385245696 peak=27795025920 reserved=28298969088 cum_alloc_bytes=891785946624 cum_freed_bytes=864400700928 segments=0 blocks=-1
+[memstats] t=11:29:55 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=908477298176 cum_freed_bytes=882416373248 segments=0 blocks=-1
+[memstats] t=11:30:08 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=933017712128 cum_freed_bytes=906956787200 segments=0 blocks=-1
+[memstats] t=11:30:21 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=957558126080 cum_freed_bytes=931497201152 segments=0 blocks=-1
+[memstats] t=11:30:31 allocated=27054170112 peak=27795025920 reserved=27208450048 cum_alloc_bytes=975242879488 cum_freed_bytes=948188709376 segments=0 blocks=-1
+[memstats] t=11:30:44 allocated=26060924928 peak=27795025920 reserved=26117931008 cum_alloc_bytes=998458816000 cum_freed_bytes=972397891072 segments=0 blocks=-1
+[memstats] t=11:30:57 allocated=26060924928 peak=27795025920 reserved=26117931008 cum_alloc_bytes=1022999229952 cum_freed_bytes=996938305024 segments=0 blocks=-1
+[memstats] t=11:31:10 allocated=26060924928 peak=27795025920 reserved=26117931008 cum_alloc_bytes=1047539643904 cum_freed_bytes=1021478718976 segments=0 blocks=-1
+[memstats] t=11:31:21 allocated=27202277376 peak=27795025920 reserved=27313307648 cum_alloc_bytes=1066223399424 cum_freed_bytes=1039021122048 segments=0 blocks=-1
+[memstats] t=11:31:33 allocated=27385245696 peak=27795025920 reserved=28298969088 cum_alloc_bytes=1088109258240 cum_freed_bytes=1060724012544 segments=0 blocks=-1
+Sampling 2/8 (25%)
+=== module GPU timing (CUDA events), sampling step 2; blocks total 264.01 s ===
+double00               calls=   1 total_ms=    4285.6 share_of_blocks=  1.6%
+double00.attn          calls=   1 total_ms=    3647.0 share_of_blocks=  1.4%
+double00.ff            calls=   1 total_ms=     565.2 share_of_blocks=  0.2%
+double00.norm1         calls=   1 total_ms=      16.7 share_of_blocks=  0.0%
+double01               calls=   1 total_ms=    4244.3 share_of_blocks=  1.6%
+double01.attn          calls=   1 total_ms=    3608.5 share_of_blocks=  1.4%
+double01.ff            calls=   1 total_ms=     560.9 share_of_blocks=  0.2%
+double01.norm1         calls=   1 total_ms=      19.4 share_of_blocks=  0.0%
+double02               calls=   1 total_ms=    4268.2 share_of_blocks=  1.6%
+double02.attn          calls=   1 total_ms=    3627.7 share_of_blocks=  1.4%
+double02.ff            calls=   1 total_ms=     555.7 share_of_blocks=  0.2%
+double02.norm1         calls=   1 total_ms=      17.5 share_of_blocks=  0.0%
+double03               calls=   1 total_ms=    4247.3 share_of_blocks=  1.6%
+double03.attn          calls=   1 total_ms=    3604.4 share_of_blocks=  1.4%
+double03.ff            calls=   1 total_ms=     562.2 share_of_blocks=  0.2%
+double03.norm1         calls=   1 total_ms=      17.3 share_of_blocks=  0.0%
+double04               calls=   1 total_ms=    4235.8 share_of_blocks=  1.6%
+double04.attn          calls=   1 total_ms=    3599.8 share_of_blocks=  1.4%
+double04.ff            calls=   1 total_ms=     560.9 share_of_blocks=  0.2%
+double04.norm1         calls=   1 total_ms=      19.0 share_of_blocks=  0.0%
+double05               calls=   1 total_ms=    4217.8 share_of_blocks=  1.6%
+double05.attn          calls=   1 total_ms=    3586.9 share_of_blocks=  1.4%
+double05.ff            calls=   1 total_ms=     556.1 share_of_blocks=  0.2%
+double05.norm1         calls=   1 total_ms=      18.9 share_of_blocks=  0.0%
+double06               calls=   1 total_ms=    4254.1 share_of_blocks=  1.6%
+double06.attn          calls=   1 total_ms=    3598.2 share_of_blocks=  1.4%
+double06.ff            calls=   1 total_ms=     582.3 share_of_blocks=  0.2%
+double06.norm1         calls=   1 total_ms=      18.2 share_of_blocks=  0.0%
+double07               calls=   1 total_ms=    4243.5 share_of_blocks=  1.6%
+double07.attn          calls=   1 total_ms=    3603.9 share_of_blocks=  1.4%
+double07.ff            calls=   1 total_ms=     567.4 share_of_blocks=  0.2%
+double07.norm1         calls=   1 total_ms=      17.3 share_of_blocks=  0.0%
+double08               calls=   1 total_ms=    4232.9 share_of_blocks=  1.6%
+double08.attn          calls=   1 total_ms=    3606.9 share_of_blocks=  1.4%
+double08.ff            calls=   1 total_ms=     553.3 share_of_blocks=  0.2%
+double08.norm1         calls=   1 total_ms=      18.2 share_of_blocks=  0.0%
+double09               calls=   1 total_ms=    4208.7 share_of_blocks=  1.6%
+double09.attn          calls=   1 total_ms=    3575.1 share_of_blocks=  1.4%
+double09.ff            calls=   1 total_ms=     559.2 share_of_blocks=  0.2%
+double09.norm1         calls=   1 total_ms=      17.8 share_of_blocks=  0.0%
+double10               calls=   1 total_ms=    4239.0 share_of_blocks=  1.6%
+double10.attn          calls=   1 total_ms=    3608.8 share_of_blocks=  1.4%
+double10.ff            calls=   1 total_ms=     558.2 share_of_blocks=  0.2%
+double10.norm1         calls=   1 total_ms=      17.3 share_of_blocks=  0.0%
+double11               calls=   1 total_ms=    4249.1 share_of_blocks=  1.6%
+double11.attn          calls=   1 total_ms=    3605.1 share_of_blocks=  1.4%
+double11.ff            calls=   1 total_ms=     569.8 share_of_blocks=  0.2%
+double11.norm1         calls=   1 total_ms=      18.6 share_of_blocks=  0.0%
+double12               calls=   1 total_ms=    4192.5 share_of_blocks=  1.6%
+double12.attn          calls=   1 total_ms=    3558.4 share_of_blocks=  1.3%
+double12.ff            calls=   1 total_ms=     560.9 share_of_blocks=  0.2%
+double12.norm1         calls=   1 total_ms=      18.2 share_of_blocks=  0.0%
+double13               calls=   1 total_ms=    4229.7 share_of_blocks=  1.6%
+double13.attn          calls=   1 total_ms=    3594.9 share_of_blocks=  1.4%
+double13.ff            calls=   1 total_ms=     564.2 share_of_blocks=  0.2%
+double13.norm1         calls=   1 total_ms=      16.3 share_of_blocks=  0.0%
+double14               calls=   1 total_ms=    4246.3 share_of_blocks=  1.6%
+double14.attn          calls=   1 total_ms=    3612.1 share_of_blocks=  1.4%
+double14.ff            calls=   1 total_ms=     561.0 share_of_blocks=  0.2%
+double14.norm1         calls=   1 total_ms=      18.1 share_of_blocks=  0.0%
+double15               calls=   1 total_ms=    4241.0 share_of_blocks=  1.6%
+double15.attn          calls=   1 total_ms=    3601.1 share_of_blocks=  1.4%
+double15.ff            calls=   1 total_ms=     568.4 share_of_blocks=  0.2%
+double15.norm1         calls=   1 total_ms=      17.1 share_of_blocks=  0.0%
+double16               calls=   1 total_ms=    4243.0 share_of_blocks=  1.6%
+double16.attn          calls=   1 total_ms=    3606.5 share_of_blocks=  1.4%
+double16.ff            calls=   1 total_ms=     562.7 share_of_blocks=  0.2%
+double16.norm1         calls=   1 total_ms=      18.4 share_of_blocks=  0.0%
+double17               calls=   1 total_ms=    4256.6 share_of_blocks=  1.6%
+double17.attn          calls=   1 total_ms=    3612.9 share_of_blocks=  1.4%
+double17.ff            calls=   1 total_ms=     570.0 share_of_blocks=  0.2%
+double17.norm1         calls=   1 total_ms=      18.1 share_of_blocks=  0.0%
+double18               calls=   1 total_ms=    4214.0 share_of_blocks=  1.6%
+double18.attn          calls=   1 total_ms=    3577.6 share_of_blocks=  1.4%
+double18.ff            calls=   1 total_ms=     564.6 share_of_blocks=  0.2%
+double18.norm1         calls=   1 total_ms=      17.8 share_of_blocks=  0.0%
+double19               calls=   1 total_ms=    4233.1 share_of_blocks=  1.6%
+double19.attn          calls=   1 total_ms=    3595.2 share_of_blocks=  1.4%
+double19.ff            calls=   1 total_ms=     563.7 share_of_blocks=  0.2%
+double19.norm1         calls=   1 total_ms=      18.0 share_of_blocks=  0.0%
+single00               calls=   1 total_ms=    4224.7 share_of_blocks=  1.6%
+single00.attn          calls=   1 total_ms=    3484.9 share_of_blocks=  1.3%
+single00.norm          calls=   1 total_ms=      20.7 share_of_blocks=  0.0%
+single01               calls=   1 total_ms=    4440.2 share_of_blocks=  1.7%
+single01.attn          calls=   1 total_ms=    3693.0 share_of_blocks=  1.4%
+single01.norm          calls=   1 total_ms=      21.1 share_of_blocks=  0.0%
+single02               calls=   1 total_ms=    4292.9 share_of_blocks=  1.6%
+single02.attn          calls=   1 total_ms=    3487.8 share_of_blocks=  1.3%
+single02.norm          calls=   1 total_ms=      40.7 share_of_blocks=  0.0%
+single03               calls=   1 total_ms=    4643.0 share_of_blocks=  1.8%
+single03.attn          calls=   1 total_ms=    3628.8 share_of_blocks=  1.4%
+single03.norm          calls=   1 total_ms=      19.7 share_of_blocks=  0.0%
+single04               calls=   1 total_ms=    4907.9 share_of_blocks=  1.9%
+single04.attn          calls=   1 total_ms=    3631.8 share_of_blocks=  1.4%
+single04.norm          calls=   1 total_ms=      21.9 share_of_blocks=  0.0%
+single05               calls=   1 total_ms=    4497.3 share_of_blocks=  1.7%
+single05.attn          calls=   1 total_ms=    3704.4 share_of_blocks=  1.4%
+single05.norm          calls=   1 total_ms=      22.0 share_of_blocks=  0.0%
+single06               calls=   1 total_ms=    4935.7 share_of_blocks=  1.9%
+single06.attn          calls=   1 total_ms=    3658.2 share_of_blocks=  1.4%
+single06.norm          calls=   1 total_ms=      21.1 share_of_blocks=  0.0%
+single07               calls=   1 total_ms=    4286.0 share_of_blocks=  1.6%
+single07.attn          calls=   1 total_ms=    3468.6 share_of_blocks=  1.3%
+single07.norm          calls=   1 total_ms=      21.9 share_of_blocks=  0.0%
+single08               calls=   1 total_ms=    4288.9 share_of_blocks=  1.6%
+single08.attn          calls=   1 total_ms=    3507.1 share_of_blocks=  1.3%
+single08.norm          calls=   1 total_ms=      26.2 share_of_blocks=  0.0%
+single09               calls=   1 total_ms=    4346.3 share_of_blocks=  1.6%
+single09.attn          calls=   1 total_ms=    3518.0 share_of_blocks=  1.3%
+single09.norm          calls=   1 total_ms=      21.4 share_of_blocks=  0.0%
+single10               calls=   1 total_ms=    4224.7 share_of_blocks=  1.6%
+single10.attn          calls=   1 total_ms=    3473.4 share_of_blocks=  1.3%
+single10.norm          calls=   1 total_ms=      20.7 share_of_blocks=  0.0%
+single11               calls=   1 total_ms=    4503.8 share_of_blocks=  1.7%
+single11.attn          calls=   1 total_ms=    3480.6 share_of_blocks=  1.3%
+single11.norm          calls=   1 total_ms=      22.1 share_of_blocks=  0.0%
+single12               calls=   1 total_ms=    4277.1 share_of_blocks=  1.6%
+single12.attn          calls=   1 total_ms=    3499.3 share_of_blocks=  1.3%
+single12.norm          calls=   1 total_ms=      21.3 share_of_blocks=  0.0%
+single13               calls=   1 total_ms=    4348.9 share_of_blocks=  1.6%
+single13.attn          calls=   1 total_ms=    3579.0 share_of_blocks=  1.4%
+single13.norm          calls=   1 total_ms=      21.3 share_of_blocks=  0.0%
+single14               calls=   1 total_ms=    4984.4 share_of_blocks=  1.9%
+single14.attn          calls=   1 total_ms=    4057.0 share_of_blocks=  1.5%
+single14.norm          calls=   1 total_ms=      21.4 share_of_blocks=  0.0%
+single15               calls=   1 total_ms=    4851.7 share_of_blocks=  1.8%
+single15.attn          calls=   1 total_ms=    3457.7 share_of_blocks=  1.3%
+single15.norm          calls=   1 total_ms=      21.4 share_of_blocks=  0.0%
+single16               calls=   1 total_ms=    4473.3 share_of_blocks=  1.7%
+single16.attn          calls=   1 total_ms=    3591.3 share_of_blocks=  1.4%
+single16.norm          calls=   1 total_ms=      72.4 share_of_blocks=  0.0%
+single17               calls=   1 total_ms=    4316.6 share_of_blocks=  1.6%
+single17.attn          calls=   1 total_ms=    3491.0 share_of_blocks=  1.3%
+single17.norm          calls=   1 total_ms=      30.7 share_of_blocks=  0.0%
+single18               calls=   1 total_ms=    4343.3 share_of_blocks=  1.6%
+single18.attn          calls=   1 total_ms=    3467.3 share_of_blocks=  1.3%
+single18.norm          calls=   1 total_ms=      22.0 share_of_blocks=  0.0%
+single19               calls=   1 total_ms=    4601.0 share_of_blocks=  1.7%
+single19.attn          calls=   1 total_ms=    3616.9 share_of_blocks=  1.4%
+single19.norm          calls=   1 total_ms=      21.4 share_of_blocks=  0.0%
+single20               calls=   1 total_ms=    4274.7 share_of_blocks=  1.6%
+single20.attn          calls=   1 total_ms=    3520.6 share_of_blocks=  1.3%
+single20.norm          calls=   1 total_ms=      21.3 share_of_blocks=  0.0%
+single21               calls=   1 total_ms=    4226.9 share_of_blocks=  1.6%
+single21.attn          calls=   1 total_ms=    3457.9 share_of_blocks=  1.3%
+single21.norm          calls=   1 total_ms=      22.1 share_of_blocks=  0.0%
+single22               calls=   1 total_ms=    4573.2 share_of_blocks=  1.7%
+single22.attn          calls=   1 total_ms=    3507.1 share_of_blocks=  1.3%
+single22.norm          calls=   1 total_ms=      21.6 share_of_blocks=  0.0%
+single23               calls=   1 total_ms=    4973.7 share_of_blocks=  1.9%
+single23.attn          calls=   1 total_ms=    3980.9 share_of_blocks=  1.5%
+single23.norm          calls=   1 total_ms=      35.3 share_of_blocks=  0.0%
+single24               calls=   1 total_ms=    4636.9 share_of_blocks=  1.8%
+single24.attn          calls=   1 total_ms=    3524.6 share_of_blocks=  1.3%
+single24.norm          calls=   1 total_ms=      21.0 share_of_blocks=  0.0%
+single25               calls=   1 total_ms=    4498.5 share_of_blocks=  1.7%
+single25.attn          calls=   1 total_ms=    3552.6 share_of_blocks=  1.3%
+single25.norm          calls=   1 total_ms=      21.6 share_of_blocks=  0.0%
+single26               calls=   1 total_ms=    4603.2 share_of_blocks=  1.7%
+single26.attn          calls=   1 total_ms=    3760.7 share_of_blocks=  1.4%
+single26.norm          calls=   1 total_ms=      22.0 share_of_blocks=  0.0%
+single27               calls=   1 total_ms=    4342.2 share_of_blocks=  1.6%
+single27.attn          calls=   1 total_ms=    3468.3 share_of_blocks=  1.3%
+single27.norm          calls=   1 total_ms=      22.1 share_of_blocks=  0.0%
+single28               calls=   1 total_ms=    4238.7 share_of_blocks=  1.6%
+single28.attn          calls=   1 total_ms=    3486.0 share_of_blocks=  1.3%
+single28.norm          calls=   1 total_ms=      21.6 share_of_blocks=  0.0%
+single29               calls=   1 total_ms=    4296.3 share_of_blocks=  1.6%
+single29.attn          calls=   1 total_ms=    3523.2 share_of_blocks=  1.3%
+single29.norm          calls=   1 total_ms=      21.7 share_of_blocks=  0.0%
+single30               calls=   1 total_ms=    4232.6 share_of_blocks=  1.6%
+single30.attn          calls=   1 total_ms=    3436.9 share_of_blocks=  1.3%
+single30.norm          calls=   1 total_ms=      22.5 share_of_blocks=  0.0%
+single31               calls=   1 total_ms=    4456.8 share_of_blocks=  1.7%
+single31.attn          calls=   1 total_ms=    3524.0 share_of_blocks=  1.3%
+single31.norm          calls=   1 total_ms=      21.7 share_of_blocks=  0.0%
+single32               calls=   1 total_ms=    4458.3 share_of_blocks=  1.7%
+single32.attn          calls=   1 total_ms=    3646.0 share_of_blocks=  1.4%
+single32.norm          calls=   1 total_ms=      21.8 share_of_blocks=  0.0%
+single33               calls=   1 total_ms=    4753.3 share_of_blocks=  1.8%
+single33.attn          calls=   1 total_ms=    3583.4 share_of_blocks=  1.4%
+single33.norm          calls=   1 total_ms=      21.8 share_of_blocks=  0.0%
+single34               calls=   1 total_ms=    4646.8 share_of_blocks=  1.8%
+single34.attn          calls=   1 total_ms=    3566.0 share_of_blocks=  1.4%
+single34.norm          calls=   1 total_ms=      21.9 share_of_blocks=  0.0%
+single35               calls=   1 total_ms=    4383.9 share_of_blocks=  1.7%
+single35.attn          calls=   1 total_ms=    3471.8 share_of_blocks=  1.3%
+single35.norm          calls=   1 total_ms=      22.1 share_of_blocks=  0.0%
+single36               calls=   1 total_ms=    4853.1 share_of_blocks=  1.8%
+single36.attn          calls=   1 total_ms=    3488.7 share_of_blocks=  1.3%
+single36.norm          calls=   1 total_ms=      21.7 share_of_blocks=  0.0%
+single37               calls=   1 total_ms=    4325.1 share_of_blocks=  1.6%
+single37.attn          calls=   1 total_ms=    3485.9 share_of_blocks=  1.3%
+single37.norm          calls=   1 total_ms=      22.1 share_of_blocks=  0.0%
+single38               calls=   1 total_ms=    4431.0 share_of_blocks=  1.7%
+single38.attn          calls=   1 total_ms=    3503.5 share_of_blocks=  1.3%
+single38.norm          calls=   1 total_ms=      21.5 share_of_blocks=  0.0%
+single39               calls=   1 total_ms=    4232.9 share_of_blocks=  1.6%
+single39.attn          calls=   1 total_ms=    3449.1 share_of_blocks=  1.3%
+single39.norm          calls=   1 total_ms=      21.1 share_of_blocks=  0.0%
+ 25%|██▌       | 2/8 [08:57<26:48, 268.06s/it][memstats] t=11:31:44 allocated=27136255488 peak=27795025920 reserved=27317501952 cum_alloc_bytes=1111230435840 cum_freed_bytes=1084094180352 segments=0 blocks=-1
+[memstats] t=11:31:58 allocated=26718850560 peak=27795025920 reserved=27399290880 cum_alloc_bytes=1132211802624 cum_freed_bytes=1105492952064 segments=0 blocks=-1
+[memstats] t=11:32:08 allocated=26324209152 peak=27795025920 reserved=26392657920 cum_alloc_bytes=1150736588288 cum_freed_bytes=1124412379136 segments=0 blocks=-1
+[memstats] t=11:32:21 allocated=27142196736 peak=27795025920 reserved=27504148480 cum_alloc_bytes=1175424396800 cum_freed_bytes=1148282200064 segments=0 blocks=-1
+[memstats] t=11:32:34 allocated=27142196736 peak=27795025920 reserved=27525120000 cum_alloc_bytes=1201097945600 cum_freed_bytes=1173955748864 segments=0 blocks=-1
+[memstats] t=11:32:45 allocated=26815643136 peak=27795025920 reserved=26895974400 cum_alloc_bytes=1220197072384 cum_freed_bytes=1193381429248 segments=0 blocks=-1
+[memstats] t=11:32:58 allocated=27142196736 peak=27795025920 reserved=27462205440 cum_alloc_bytes=1243887193600 cum_freed_bytes=1216744996864 segments=0 blocks=-1
+[memstats] t=11:33:54 allocated=27142196736 peak=27795025920 reserved=27839692800 cum_alloc_bytes=1261002892800 cum_freed_bytes=1233860696064 segments=0 blocks=-1
+[memstats] t=11:34:07 allocated=26074713600 peak=27808814592 reserved=26222788608 cum_alloc_bytes=1286665981440 cum_freed_bytes=1260591267840 segments=0 blocks=-1
+[memstats] t=11:34:20 allocated=26074713600 peak=27808814592 reserved=26180845568 cum_alloc_bytes=1311206395392 cum_freed_bytes=1285131681792 segments=0 blocks=-1

@@ -1,0 +1,317 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)
+FramePack attention: chunked SDPA for long sequences (ROCm)
+FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)
+FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
+Free VRAM 55.99605941772461 GB
+High-VRAM Mode: False
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 46.96it/s]
+You are using a model of type clip_text_model to instantiate a model of type clip. This is not supported for all configurations of models and can yield errors.
+You are using a model of type siglip_vision_model to instantiate a model of type siglip. This is not supported for all configurations of models and can yield errors.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1171.59it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 12.13it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 13.97it/s]
+transformer.high_quality_fp32_output_for_inference = False
+Output: /work/logs/perf/trials/longtier-s8-384-sdpadbg2/wedge-test.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-5ac593e0a9c9c0d1.ckpt.pt
+[memstats] t=11:34:45 allocated=0 peak=0 reserved=0 cum_alloc_bytes=0 cum_freed_bytes=0 segments=0 blocks=-1
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+[sdpa-debug #1] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=True nan=0 maxabs=0.2429
+[sdpa-debug #2] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=0.3467
+[sdpa-debug #3] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=0.7437
+[sdpa-debug #4] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=0.8096
+[sdpa-debug #5] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=0.6167
+[sdpa-debug #6] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.062
+[sdpa-debug #7] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=0.8418
+[sdpa-debug #8] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.742
+[sdpa-debug #9] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=0.8281
+[sdpa-debug #10] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.062
+[sdpa-debug #11] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.002
+[sdpa-debug #12] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.011
+[sdpa-debug #13] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.201
+[sdpa-debug #14] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.212
+[sdpa-debug #15] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.209
+[sdpa-debug #16] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.112
+[sdpa-debug #17] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.023
+[sdpa-debug #18] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.273
+[sdpa-debug #19] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.567
+[sdpa-debug #20] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.189
+[sdpa-debug #21] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.561
+[sdpa-debug #22] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=2.031
+[sdpa-debug #23] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.829
+[sdpa-debug #24] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=2.127
+[sdpa-debug #25] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=2.084
+[sdpa-debug #26] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=2.436
+[sdpa-debug #27] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.46
+[sdpa-debug #28] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=3.041
+[sdpa-debug #29] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=3.525
+[memstats] t=11:34:55 allocated=1579457536 peak=1595272192 reserved=1619001344 cum_alloc_bytes=21535608832 cum_freed_bytes=19956151296 segments=0 blocks=-1
+[sdpa-debug #30] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=3.045
+[sdpa-debug #31] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.726
+[sdpa-debug #32] route=math-forced q=(1, 32, 351, 128) k=(1, 32, 351, 128) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=4.219
+[sdpa-debug #33] route=math-forced q=(1, 12, 77, 64) k=(1, 12, 77, 64) dtype=torch.float16 mask=True causal=False first=True nan=0 maxabs=2.648
+[sdpa-debug #34] route=math-forced q=(1, 12, 77, 64) k=(1, 12, 77, 64) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.777
+[sdpa-debug #35] route=math-forced q=(1, 12, 77, 64) k=(1, 12, 77, 64) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.703
+[sdpa-debug #36] route=math-forced q=(1, 12, 77, 64) k=(1, 12, 77, 64) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.726
+[sdpa-debug #37] route=math-forced q=(1, 12, 77, 64) k=(1, 12, 77, 64) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.862
+[sdpa-debug #38] route=math-forced q=(1, 12, 77, 64) k=(1, 12, 77, 64) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=2.148
+[sdpa-debug #39] route=math-forced q=(1, 12, 77, 64) k=(1, 12, 77, 64) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=2.385
+[sdpa-debug #40] route=math-forced q=(1, 12, 77, 64) k=(1, 12, 77, 64) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=2.184
+[sdpa-debug #41] route=math-forced q=(1, 12, 77, 64) k=(1, 12, 77, 64) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=3.617
+[sdpa-debug #42] route=math-forced q=(1, 12, 77, 64) k=(1, 12, 77, 64) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=2.068
+[sdpa-debug #43] route=math-forced q=(1, 12, 77, 64) k=(1, 12, 77, 64) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=3.146
+[sdpa-debug #44] route=math-forced q=(1, 12, 77, 64) k=(1, 12, 77, 64) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=2.443
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 150994944, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+[sdpa-debug #45] route=math-forced q=(1, 1, 1024, 512) k=(1, 1, 1024, 512) dtype=torch.float16 mask=True causal=False first=True nan=0 maxabs=1.307
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+[sdpa-debug #46] route=math-forced q=(1, 1, 1024, 512) k=(1, 1, 1024, 512) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.384
+[sdpa-debug #47] route=math-forced q=(1, 1, 1024, 512) k=(1, 1, 1024, 512) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.39
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+[sdpa-debug #48] route=math-forced q=(1, 1, 512, 512) k=(1, 1, 512, 512) dtype=torch.float16 mask=True causal=False first=True nan=0 maxabs=1.371
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+[sdpa-debug #49] route=math-forced q=(1, 1, 1024, 512) k=(1, 1, 1024, 512) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.336
+[sdpa-debug #50] route=math-forced q=(1, 1, 1024, 512) k=(1, 1, 1024, 512) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.333
+[sdpa-debug #51] route=math-forced q=(1, 1, 1024, 512) k=(1, 1, 1024, 512) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.315
+[sdpa-debug #52] route=math-forced q=(1, 1, 512, 512) k=(1, 1, 512, 512) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.279
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 94371840, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+[sdpa-debug #53] route=math-forced q=(1, 1, 640, 512) k=(1, 1, 640, 512) dtype=torch.float16 mask=True causal=False first=True nan=0 maxabs=1.33
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+[sdpa-debug #54] route=math-forced q=(1, 1, 640, 512) k=(1, 1, 640, 512) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.33
+[sdpa-debug #55] route=math-forced q=(1, 1, 640, 512) k=(1, 1, 640, 512) dtype=torch.float16 mask=True causal=False first=False nan=0 maxabs=1.346
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 2949120, provided ptr: 0 size: 0
+[sdpa-debug #56] route=math-forced q=(1, 1, 320, 512) k=(1, 1, 320, 512) dtype=torch.float16 mask=True causal=False first=True nan=0 maxabs=1.371
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+[sdpa-debug #57] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=True nan=0 maxabs=2.174
+[sdpa-debug #58] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=2.365
+[sdpa-debug #59] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=3.014
+[sdpa-debug #60] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=2.994
+[sdpa-debug #61] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=2.529
+[sdpa-debug #62] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=2.623
+[sdpa-debug #63] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=3.225
+[sdpa-debug #64] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=3.561
+[sdpa-debug #65] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=3.32
+[sdpa-debug #66] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=3.039
+[sdpa-debug #67] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=5.145
+[sdpa-debug #68] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=4.07
+[sdpa-debug #69] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=2.525
+[sdpa-debug #70] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=6.219
+[sdpa-debug #71] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=6.551
+[sdpa-debug #72] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=3.555
+[sdpa-debug #73] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=2.182
+[sdpa-debug #74] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=3.23
+[sdpa-debug #75] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=2.947
+[sdpa-debug #76] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=3.795
+[sdpa-debug #77] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=3.73
+[sdpa-debug #78] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=7.219
+[sdpa-debug #79] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=3.711
+[sdpa-debug #80] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=5.789
+[sdpa-debug #81] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=5.695
+[sdpa-debug #82] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=4.742
+[sdpa-debug #83] route=math-forced q=(1, 16, 729, 72) k=(1, 16, 729, 72) dtype=torch.float16 mask=False causal=False first=False nan=0 maxabs=4.238
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+Generation checkpoint could not be loaded ('history_latents'); starting over.
+latent_padding_size = 9, is_last_section = False
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 20.0 GB
+[memstats] t=11:35:05 allocated=6627585536 peak=6627585536 reserved=6654263296 cum_alloc_bytes=66289421824 cum_freed_bytes=59661836288 segments=0 blocks=-1
+[memstats] t=11:35:15 allocated=10932114944 peak=10932114944 reserved=10953424896 cum_alloc_bytes=74897319424 cum_freed_bytes=63965204480 segments=0 blocks=-1
+[memstats] t=11:35:25 allocated=14519220736 peak=14519220736 reserved=14539554816 cum_alloc_bytes=82070566400 cum_freed_bytes=67551345664 segments=0 blocks=-1
+[memstats] t=11:35:35 allocated=23392325120 peak=23392325120 reserved=23412604928 cum_alloc_bytes=99795781120 cum_freed_bytes=76403456000 segments=0 blocks=-1
+  0%|          | 0/8 [00:00<?, ?it/s][sdpa-debug #84] route=math-forced q=(1, 24, 512, 128) k=(1, 24, 512, 128) dtype=torch.bfloat16 mask=True causal=False first=True nan=0 maxabs=6.125
+[sdpa-debug #85] route=math-forced q=(1, 24, 512, 128) k=(1, 24, 512, 128) dtype=torch.bfloat16 mask=True causal=False first=False nan=0 maxabs=5.062
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #86] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=True nan=0 maxabs=12.44
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:35:46 allocated=27222984192 peak=27226091008 reserved=27546091520 cum_alloc_bytes=123754719744 cum_freed_bytes=96531735552 segments=0 blocks=-1
+[sdpa-debug #87] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=22.62
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #88] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=22.75
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #89] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=22.25
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:35:59 allocated=27222984192 peak=27226091008 reserved=27546091520 cum_alloc_bytes=152904585216 cum_freed_bytes=125681601024 segments=0 blocks=-1
+[sdpa-debug #90] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=12.56
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #91] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=17.62
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #92] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=18.88
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:36:12 allocated=27222984192 peak=27226091008 reserved=27336376320 cum_alloc_bytes=182054450688 cum_freed_bytes=154831466496 segments=0 blocks=-1
+[sdpa-debug #93] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=25
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #94] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=20.62
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #95] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=21.62
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:36:24 allocated=27222984192 peak=27226091008 reserved=27546091520 cum_alloc_bytes=211204316160 cum_freed_bytes=183981331968 segments=0 blocks=-1
+[sdpa-debug #96] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=23.25
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #97] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=26.75
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #98] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=29.38
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:36:37 allocated=27222984192 peak=27226091008 reserved=27441233920 cum_alloc_bytes=240354181632 cum_freed_bytes=213131197440 segments=0 blocks=-1
+[sdpa-debug #99] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=27.12
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #100] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=34
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #101] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=32.25
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:36:50 allocated=27222984192 peak=27226091008 reserved=27546091520 cum_alloc_bytes=269504047104 cum_freed_bytes=242281062912 segments=0 blocks=-1
+[sdpa-debug #102] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=42.75
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #103] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=116
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #104] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=39.5
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:37:03 allocated=27222984192 peak=27226091008 reserved=27441233920 cum_alloc_bytes=298653912576 cum_freed_bytes=271430928384 segments=0 blocks=-1
+[sdpa-debug #105] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=63.5
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #106] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=7.469
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #107] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=7.469
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:37:16 allocated=27871514112 peak=27871518208 reserved=28089253888 cum_alloc_bytes=327815021568 cum_freed_bytes=299943507456 segments=0 blocks=-1
+[sdpa-debug #108] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=6.75
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #109] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=7.906
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #110] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=7.812
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:37:26 allocated=27374900736 peak=27871518208 reserved=28068282368 cum_alloc_bytes=355831756288 cum_freed_bytes=328456855552 segments=0 blocks=-1
+[sdpa-debug #111] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=8.812
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #112] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=5.375
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:37:36 allocated=27374900736 peak=27871518208 reserved=28110225408 cum_alloc_bytes=374509576704 cum_freed_bytes=347134675968 segments=0 blocks=-1
+[sdpa-debug #113] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=5.5
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #114] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=6.5
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #115] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=8.125
+[memstats] t=11:37:46 allocated=26050579456 peak=27871518208 reserved=26117931008 cum_alloc_bytes=394622061056 cum_freed_bytes=368571481600 segments=0 blocks=-1
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #116] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=9.375
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #117] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=7.281
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:37:56 allocated=27374900736 peak=27871518208 reserved=28110225408 cum_alloc_bytes=421204127744 cum_freed_bytes=393829227008 segments=0 blocks=-1
+[sdpa-debug #118] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=5.906
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #119] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=8.25
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:38:07 allocated=27871514112 peak=27871518208 reserved=28026339328 cum_alloc_bytes=439881944064 cum_freed_bytes=412010429952 segments=0 blocks=-1
+[sdpa-debug #120] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=10.25
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #121] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=13.06
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #122] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=11.19
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:38:17 allocated=27374900736 peak=27871518208 reserved=28110225408 cum_alloc_bytes=467898678784 cum_freed_bytes=440523778048 segments=0 blocks=-1
+[sdpa-debug #123] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=10.38
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #124] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=14.56
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:38:28 allocated=27871514112 peak=27871518208 reserved=28026339328 cum_alloc_bytes=486576495104 cum_freed_bytes=458704980992 segments=0 blocks=-1
+[sdpa-debug #125] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=8.438
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #126] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=11.5
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #127] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=11.5
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:38:38 allocated=27374900736 peak=27871518208 reserved=28110225408 cum_alloc_bytes=514593229824 cum_freed_bytes=487218329088 segments=0 blocks=-1
+[sdpa-debug #128] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=16.88
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #129] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=17
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:38:50 allocated=27871514112 peak=27871518208 reserved=28026339328 cum_alloc_bytes=533271046144 cum_freed_bytes=505399532032 segments=0 blocks=-1
+[sdpa-debug #130] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=13.81
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #131] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=19.12
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #132] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=21.38
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:39:00 allocated=27374900736 peak=27871518208 reserved=28110225408 cum_alloc_bytes=561287780864 cum_freed_bytes=533912880128 segments=0 blocks=-1
+[sdpa-debug #133] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=7.156
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #134] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=24.75
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:39:11 allocated=27871514112 peak=27871518208 reserved=28026339328 cum_alloc_bytes=579965597184 cum_freed_bytes=552094083072 segments=0 blocks=-1
+[sdpa-debug #135] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=14.06
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #136] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=22.38
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #137] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=8.5
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:39:21 allocated=27374900736 peak=27871518208 reserved=28110225408 cum_alloc_bytes=607982331904 cum_freed_bytes=580607431168 segments=0 blocks=-1
+[sdpa-debug #138] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=18.75
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #139] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=13.06
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:39:32 allocated=27871514112 peak=27871518208 reserved=28026339328 cum_alloc_bytes=626660148224 cum_freed_bytes=598788634112 segments=0 blocks=-1
+[sdpa-debug #140] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=7.406
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #141] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=13.19
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #142] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=28.88
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:39:42 allocated=27374900736 peak=27871518208 reserved=28110225408 cum_alloc_bytes=654676882944 cum_freed_bytes=627301982208 segments=0 blocks=-1
+[sdpa-debug #143] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=26.62
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[sdpa-debug #144] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=17.12
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False
+[memstats] t=11:39:54 allocated=27871514112 peak=27871518208 reserved=28026339328 cum_alloc_bytes=673354699264 cum_freed_bytes=645483185152 segments=0 blocks=-1
+[sdpa-debug #145] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False first=False nan=0 maxabs=20.25
+Sampling 1/8 (12%) 12%|█▎        | 1/8 [04:16<29:56, 256.71s/it][sdpa-debug #146] route=math-forced q=(1, 24, 512, 128) k=(1, 24, 512, 128) dtype=torch.bfloat16 mask=True causal=False first=False nan=0 maxabs=6.125
+[sdpa-debug #147] route=math-forced q=(1, 24, 512, 128) k=(1, 24, 512, 128) dtype=torch.bfloat16 mask=True causal=False first=False nan=0 maxabs=4.969
+[sdpa-debug-pre] route=flash-longseq q=(1, 24, 17962, 128) k=(1, 24, 17962, 128) dtype=torch.bfloat16 mask=False causal=False

@@ -1152,8 +1152,12 @@ def configure_attention_backend(requested):
                         # math: measured ~6-8x faster at S4096/H24/D128
                         # (flash 25.8ms vs manual-1024 203ms). Masked/causal
                         # and D>256 shapes still take the safe routes above.
+                        # Pipeline q/k/v arrive as transposed (non-contiguous)
+                        # views; the fused kernel is ~5x slower on those strides
+                        # (S17962 H24 D128: 3065 ms strided vs 581 ms contiguous,
+                        # bit-identical output), so make them contiguous first.
                         _sdpa_dbg_pre("flash-longseq", query, key, value, args, kwargs)
-                        return _sdpa_dbg("flash-longseq", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
+                        return _sdpa_dbg("flash-longseq", query, key, value, args, kwargs, _orig_sdpa(query.contiguous(), key.contiguous(), value.contiguous(), *args, **kwargs))
                     scale = kwargs.get("scale", 1.0 / (query.shape[-1] ** 0.5))
                     outs = []
                     for _s in range(0, query.shape[-2], 512):
@@ -2752,6 +2756,50 @@ def run_generation(
             if os.environ.get("FRAMEPACK_PROFILE") == "1":
                 from torch.profiler import profile, ProfilerActivity
                 _step_prof = profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA])
+            _mod_timing_on = os.environ.get("FRAMEPACK_MODULE_TIMING") == "1"
+            _mod_events = {}
+            _mod_handles = []
+
+            def _install_module_timing(model):
+                def hook(name):
+                    def pre(m, inp):
+                        ev = torch.cuda.Event(enable_timing=True)
+                        ev.record()
+                        m._mt_start = ev
+
+                    def post(m, inp, out):
+                        ev = torch.cuda.Event(enable_timing=True)
+                        ev.record()
+                        _mod_events.setdefault(name, []).append((m._mt_start, ev))
+                    _mod_handles.append(_mod_obj[name].register_forward_pre_hook(pre))
+                    _mod_handles.append(_mod_obj[name].register_forward_hook(post))
+                _mod_obj = {}
+                for i, blk in enumerate(model.transformer_blocks):
+                    _mod_obj[f"double{i:02d}"] = blk
+                    _mod_obj[f"double{i:02d}.attn"] = blk.attn
+                    _mod_obj[f"double{i:02d}.ff"] = blk.ff
+                    _mod_obj[f"double{i:02d}.norm1"] = blk.norm1
+                for i, blk in enumerate(model.single_transformer_blocks):
+                    _mod_obj[f"single{i:02d}"] = blk
+                    _mod_obj[f"single{i:02d}.attn"] = blk.attn
+                    _mod_obj[f"single{i:02d}.norm"] = blk.norm
+                for name in _mod_obj:
+                    hook(name)
+
+            def _report_module_timing():
+                torch.cuda.synchronize()
+                totals = {}
+                for name, pairs in _mod_events.items():
+                    totals[name] = (sum(s.elapsed_time(e) for s, e in pairs), len(pairs))
+                blocks = sum(v[0] for k, v in totals.items() if "." not in k)
+                print(f"\n=== module GPU timing (CUDA events), sampling step 2; blocks total {blocks/1000:.2f} s ===", flush=True)
+                for name in sorted(totals):
+                    ms, n = totals[name]
+                    print(f"{name:22s} calls={n:4d} total_ms={ms:10.1f} share_of_blocks={100*ms/max(blocks,1e-9):5.1f}%", flush=True)
+                for h in _mod_handles:
+                    h.remove()
+                _mod_handles.clear()
+                _mod_events.clear()
 
             def callback(d):
                 nonlocal _step_prof
@@ -2766,6 +2814,10 @@ def run_generation(
                     print(_step_prof.key_averages().table(sort_by="cuda_time_total", row_limit=25, max_name_column_width=70), flush=True)
                     _step_prof.export_chrome_trace(os.path.join(os.path.dirname(os.path.abspath(output_path)), "step2-trace.json"))
                     _step_prof = None
+                if _mod_timing_on and current_step == 1:
+                    _install_module_timing(transformer)
+                if _mod_timing_on and current_step == 2:
+                    _report_module_timing()
                 return
 
             _alloc_order("sample_hunyuan_begin")

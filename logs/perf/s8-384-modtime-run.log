@@ -1,0 +1,9 @@
+=== longtier s8-384-modtime start 2026-12-23T03:22:00-08:00 pres=20 stop=[Sampling 3/8] args=[--seconds 2.4 --steps 8 --no-teacache] extra=[FRAMEPACK_MODULE_TIMING=1 CLI_AI_RUNTIME_LOG=0 TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1] resets_before=0 gtt_before=44281856 out=/home/opencode/cli-ai/logs/perf/trials/longtier-s8-384-modtime
+=== process died
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=11:33:54 allocated=27142196736 peak=27795025920 reserved=27839692800 cum_alloc_bytes=1261002892800 cum_freed_bytes=1233860696064 segments=0 blocks=-1
+[memstats] t=11:34:07 allocated=26074713600 peak=27808814592 reserved=26222788608 cum_alloc_bytes=1286665981440 cum_freed_bytes=1260591267840 segments=0 blocks=-1
+[memstats] t=11:34:20 allocated=26074713600 peak=27808814592 reserved=26180845568 cum_alloc_bytes=1311206395392 cum_freed_bytes=1285131681792 segments=0 blocks=-1
+mp4: none
+done 2026-12-23T03:34:41-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-s8-384-modtime

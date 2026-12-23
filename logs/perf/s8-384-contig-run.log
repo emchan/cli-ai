@@ -1,0 +1,9 @@
+=== longtier s8-384-contig start 2026-12-23T03:44:47-08:00 pres=20 stop=[Sampling 3/8] args=[--seconds 2.4 --steps 8 --no-teacache] extra=[CLI_AI_RUNTIME_LOG=0 TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1] resets_before=0 gtt_before=42270720 out=/home/opencode/cli-ai/logs/perf/trials/longtier-s8-384-contig
+=== reached [Sampling 3/8]
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=11:50:46 allocated=27399034368 peak=27808814592 reserved=28257026048 cum_alloc_bytes=1537285688832 cum_freed_bytes=1509886654464 segments=0 blocks=-1
+[memstats] t=11:50:56 allocated=27067958784 peak=27808814592 reserved=27145535488 cum_alloc_bytes=1581497309696 cum_freed_bytes=1554429350912 segments=0 blocks=-1
+[memstats] t=11:51:06 allocated=27216066048 peak=27808814592 reserved=27376222208 cum_alloc_bytes=1625052379648 cum_freed_bytes=1597836313600 segments=0 blocks=-1
+mp4: none
+done 2026-12-23T03:51:32-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-s8-384-contig
