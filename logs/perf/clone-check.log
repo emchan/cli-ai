@@ -1,0 +1,423 @@
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)
+FramePack attention: chunked SDPA for long sequences (ROCm)
+FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)
+FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
+Free VRAM 55.99605941772461 GB
+High-VRAM Mode: False
+Low-memory host (54.3 GB available); using compact dummy models.
+transformer.high_quality_fp32_output_for_inference = False
+Output: /tmp/opencode/test-clone.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-48b9b32d01b1418b.ckpt.pt
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 150994944, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 94371840, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 2949120, provided ptr: 0 size: 0
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+Generation checkpoint could not be loaded ('history_latents'); starting over.
+latent_padding_size = 27, is_last_section = False
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 12.0 GB
+  0%|          | 0/25 [00:00<?, ?it/s]Sampling 1/25 (4%)  4%|▍         | 1/25 [00:00<00:16,  1.42it/s]Sampling 2/25 (8%)Sampling 3/25 (12%) 12%|█▏        | 3/25 [00:01<00:07,  2.77it/s]Sampling 4/25 (16%)Sampling 5/25 (20%) 20%|██        | 5/25 [00:01<00:05,  3.40it/s]Sampling 6/25 (24%)Sampling 7/25 (28%) 28%|██▊       | 7/25 [00:02<00:04,  3.74it/s]Sampling 8/25 (32%)Sampling 9/25 (36%) 36%|███▌      | 9/25 [00:02<00:04,  3.93it/s]Sampling 10/25 (40%)Sampling 11/25 (44%) 44%|████▍     | 11/25 [00:03<00:03,  4.05it/s]Sampling 12/25 (48%)Sampling 13/25 (52%) 52%|█████▏    | 13/25 [00:03<00:02,  4.12it/s]Sampling 14/25 (56%)Sampling 15/25 (60%) 60%|██████    | 15/25 [00:03<00:02,  4.19it/s]Sampling 16/25 (64%)Sampling 17/25 (68%) 68%|██████▊   | 17/25 [00:04<00:01,  4.23it/s]Sampling 18/25 (72%)Sampling 19/25 (76%) 76%|███████▌  | 19/25 [00:04<00:01,  4.25it/s]Sampling 20/25 (80%)Sampling 21/25 (84%)Sampling 22/25 (88%) 88%|████████▊ | 22/25 [00:05<00:00,  4.83it/s]Sampling 23/25 (92%)Sampling 24/25 (96%)Sampling 25/25 (100%)100%|██████████| 25/25 [00:05<00:00,  5.23it/s]100%|██████████| 25/25 [00:05<00:00,  4.25it/s]
+
+Offloading DynamicSwap_HunyuanVideoTransformer3DModelPacked from cuda:0 to preserve memory: 8 GB
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 150994944, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 150994944, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 301989888, provided ptr: 0 size: 0
+/work/packages/framepack/framepack-cli.py:1297: UserWarning: uncheckedSetDevice() ignoring error: CUDA error: unspecified launch failure
+Search for `hipErrorLaunchFailure' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
+Exception raised from SetDevice at /work/build-gfx1103/src/pytorch/c10/hip/HIPFunctions.cpp:334 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xb1 (0x79caec579c61 in /work/build-gfx1103/src/pytorch/build/lib/libc10.so)
+frame #1: <unknown function> + 0xd95a (0x79cb2175395a in /work/build-gfx1103/src/pytorch/build/lib/libc10_hip.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0x7c (0x79cb2179d0cc in /work/build-gfx1103/src/pytorch/build/lib/libc10_hip.so)
+frame #3: <unknown function> + 0x29df2 (0x79cb2176fdf2 in /work/build-gfx1103/src/pytorch/build/lib/libc10_hip.so)
+frame #4: <unknown function> + 0xb1e8a0 (0x79cb0931e8a0 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #5: at::detail::empty_cuda(c10::ArrayRef<long>, std::optional<c10::ScalarType>, std::optional<c10::Layout>, std::optional<c10::Device>, std::optional<bool>, std::optional<c10::MemoryFormat>) + 0x82 (0x79cb094ef952 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #6: at::detail::empty_cuda(c10::ArrayRef<long>, c10::TensorOptions const&) + 0xfb (0x79cb094efaab in /work/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #7: at::native::miopen_convolution(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<long>, c10::ArrayRef<long>, c10::ArrayRef<long>, long, bool, bool) + 0x234 (0x79cb0bd31d64 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #8: <unknown function> + 0x111154e (0x79cb0991154e in /work/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #9: <unknown function> + 0x11345de (0x79cb099345de in /work/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #10: at::_ops::miopen_convolution::call(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::SymInt, bool, bool) + 0x24c (0x79cb13d3112c in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #11: at::native::_convolution(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<long>, c10::ArrayRef<long>, c10::ArrayRef<long>, bool, c10::ArrayRef<long>, long, bool, bool, bool, bool) + 0xca0 (0x79cb12dca400 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #12: <unknown function> + 0x33b7f21 (0x79cb143b7f21 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #13: at::_ops::_convolution::call(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, bool, c10::ArrayRef<c10::SymInt>, c10::SymInt, bool, bool, bool, bool) + 0x2c2 (0x79cb13963722 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #14: at::native::convolution(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<long>, c10::ArrayRef<long>, c10::ArrayRef<long>, bool, c10::ArrayRef<long>, long) + 0x1f6 (0x79cb12dc48e6 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #15: <unknown function> + 0x347f25a (0x79cb1447f25a in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #16: <unknown function> + 0x6cf8b78 (0x79cb17cf8b78 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #17: <unknown function> + 0xcfe028 (0x79cb20afe028 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #18: <unknown function> + 0xcfe710 (0x79cb20afe710 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #19: <unknown function> + 0xbb463f (0x79cb209b463f in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #20: <unknown function> + 0x4bcecf (0x79cb202bcecf in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #21: _PyEval_EvalFrameDefault + 0x4c29 (0x5a5dca0bd2b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #22: <unknown function> + 0x1e12a5 (0x5a5dca0b62a5 in /work/build-gfx1103/torch-venv/bin/python)
+frame #23: <unknown function> + 0x2c151c (0x5a5dca19651c in /work/build-gfx1103/torch-venv/bin/python)
+frame #24: <unknown function> + 0x3265c0 (0x5a5dca1fb5c0 in /work/build-gfx1103/torch-venv/bin/python)
+frame #25: <unknown function> + 0x2d6430 (0x5a5dca1ab430 in /work/build-gfx1103/torch-venv/bin/python)
+frame #26: _PyEval_EvalFrameDefault + 0x4c29 (0x5a5dca0bd2b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #27: <unknown function> + 0x213f25 (0x5a5dca0e8f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #28: <unknown function> + 0x2525db (0x5a5dca1275db in /work/build-gfx1103/torch-venv/bin/python)
+frame #29: <unknown function> + 0x2bd40e (0x5a5dca19240e in /work/build-gfx1103/torch-venv/bin/python)
+frame #30: PyObject_CallMethod + 0xd2 (0x5a5dca1a5672 in /work/build-gfx1103/torch-venv/bin/python)
+frame #31: <unknown function> + 0x100af49 (0x79cb20e0af49 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #32: <unknown function> + 0x897b90 (0x79cb20697b90 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #33: <unknown function> + 0x1c0472a (0x79cb12c0472a in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #34: <unknown function> + 0x29d7607 (0x79cb139d7607 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #35: at::_ops::convolution::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, bool, c10::ArrayRef<c10::SymInt>, c10::SymInt) + 0x47e (0x79cb1393e62e in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #36: <unknown function> + 0x583fe47 (0x79cb1683fe47 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #37: <unknown function> + 0x5862ca1 (0x79cb16862ca1 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #38: <unknown function> + 0x1c02f75 (0x79cb12c02f75 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #39: <unknown function> + 0x29d7607 (0x79cb139d7607 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #40: at::_ops::convolution::call(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, bool, c10::ArrayRef<c10::SymInt>, c10::SymInt) + 0x63d (0x79cb1396084d in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #41: at::native::conv2d_symint(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::SymInt) + 0x1dd (0x79cb12dcf64d in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #42: <unknown function> + 0x35b34f4 (0x79cb145b34f4 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #43: <unknown function> + 0x1c02f75 (0x79cb12c02f75 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #44: <unknown function> + 0x29d68cc (0x79cb139d68cc in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #45: at::_ops::conv2d::call(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::SymInt) + 0x586 (0x79cb1402e386 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #46: <unknown function> + 0x6576cb (0x79cb204576cb in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #47: <unknown function> + 0x20a808 (0x5a5dca0df808 in /work/build-gfx1103/torch-venv/bin/python)
+frame #48: _PyObject_MakeTpCall + 0x36c (0x5a5dca0a5aec in /work/build-gfx1103/torch-venv/bin/python)
+frame #49: _PyEval_EvalFrameDefault + 0x6b69 (0x5a5dca0bf1f9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #50: <unknown function> + 0x213f25 (0x5a5dca0e8f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #51: <unknown function> + 0x2525db (0x5a5dca1275db in /work/build-gfx1103/torch-venv/bin/python)
+frame #52: _PyEval_EvalFrameDefault + 0x4c29 (0x5a5dca0bd2b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #53: <unknown function> + 0x213f25 (0x5a5dca0e8f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #54: <unknown function> + 0x2525db (0x5a5dca1275db in /work/build-gfx1103/torch-venv/bin/python)
+frame #55: _PyEval_EvalFrameDefault + 0x4c29 (0x5a5dca0bd2b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #56: <unknown function> + 0x1e12a5 (0x5a5dca0b62a5 in /work/build-gfx1103/torch-venv/bin/python)
+frame #57: <unknown function> + 0x2c151c (0x5a5dca19651c in /work/build-gfx1103/torch-venv/bin/python)
+frame #58: <unknown function> + 0x32653c (0x5a5dca1fb53c in /work/build-gfx1103/torch-venv/bin/python)
+frame #59: _PyObject_MakeTpCall + 0x36c (0x5a5dca0a5aec in /work/build-gfx1103/torch-venv/bin/python)
+frame #60: _PyEval_EvalFrameDefault + 0x101c (0x5a5dca0b96ac in /work/build-gfx1103/torch-venv/bin/python)
+frame #61: <unknown function> + 0x213f25 (0x5a5dca0e8f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #62: <unknown function> + 0x2525db (0x5a5dca1275db in /work/build-gfx1103/torch-venv/bin/python)
+ (Triggered internally at /work/build-gfx1103/src/pytorch/c10/hip/impl/HIPGuardImpl.h:70.)
+  o2 = _F3.conv2d(xs, weight[:, :, k], bias=None, stride=st[1:], padding=0)
+/work/packages/framepack/framepack-cli.py:1297: UserWarning: uncheckedSetDevice() ignoring error: CUDA error: unspecified launch failure
+Search for `hipErrorLaunchFailure' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
+Exception raised from SetDevice at /work/build-gfx1103/src/pytorch/c10/hip/HIPFunctions.cpp:334 (most recent call first):
+frame #0: c10::Error::Error(c10::SourceLocation, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) + 0xb1 (0x79caec579c61 in /work/build-gfx1103/src/pytorch/build/lib/libc10.so)
+frame #1: <unknown function> + 0xd95a (0x79cb2175395a in /work/build-gfx1103/src/pytorch/build/lib/libc10_hip.so)
+frame #2: c10::cuda::SetDevice(signed char, bool) + 0x7c (0x79cb2179d0cc in /work/build-gfx1103/src/pytorch/build/lib/libc10_hip.so)
+frame #3: <unknown function> + 0x29df2 (0x79cb2176fdf2 in /work/build-gfx1103/src/pytorch/build/lib/libc10_hip.so)
+frame #4: <unknown function> + 0xb5caad (0x79cb0935caad in /work/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #5: <unknown function> + 0x11345de (0x79cb099345de in /work/build-gfx1103/src/pytorch/build/lib/libtorch_hip.so)
+frame #6: at::_ops::miopen_convolution::call(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::SymInt, bool, bool) + 0x24c (0x79cb13d3112c in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #7: at::native::_convolution(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<long>, c10::ArrayRef<long>, c10::ArrayRef<long>, bool, c10::ArrayRef<long>, long, bool, bool, bool, bool) + 0xca0 (0x79cb12dca400 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #8: <unknown function> + 0x33b7f21 (0x79cb143b7f21 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #9: at::_ops::_convolution::call(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, bool, c10::ArrayRef<c10::SymInt>, c10::SymInt, bool, bool, bool, bool) + 0x2c2 (0x79cb13963722 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #10: at::native::convolution(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<long>, c10::ArrayRef<long>, c10::ArrayRef<long>, bool, c10::ArrayRef<long>, long) + 0x1f6 (0x79cb12dc48e6 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #11: <unknown function> + 0x347f25a (0x79cb1447f25a in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #12: <unknown function> + 0x6cf8b78 (0x79cb17cf8b78 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #13: <unknown function> + 0xcfe028 (0x79cb20afe028 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #14: <unknown function> + 0xcfe710 (0x79cb20afe710 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #15: <unknown function> + 0xbb463f (0x79cb209b463f in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #16: <unknown function> + 0x4bcecf (0x79cb202bcecf in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #17: _PyEval_EvalFrameDefault + 0x4c29 (0x5a5dca0bd2b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #18: <unknown function> + 0x1e12a5 (0x5a5dca0b62a5 in /work/build-gfx1103/torch-venv/bin/python)
+frame #19: <unknown function> + 0x2c151c (0x5a5dca19651c in /work/build-gfx1103/torch-venv/bin/python)
+frame #20: <unknown function> + 0x3265c0 (0x5a5dca1fb5c0 in /work/build-gfx1103/torch-venv/bin/python)
+frame #21: <unknown function> + 0x2d6430 (0x5a5dca1ab430 in /work/build-gfx1103/torch-venv/bin/python)
+frame #22: _PyEval_EvalFrameDefault + 0x4c29 (0x5a5dca0bd2b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #23: <unknown function> + 0x213f25 (0x5a5dca0e8f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #24: <unknown function> + 0x2525db (0x5a5dca1275db in /work/build-gfx1103/torch-venv/bin/python)
+frame #25: <unknown function> + 0x2bd40e (0x5a5dca19240e in /work/build-gfx1103/torch-venv/bin/python)
+frame #26: PyObject_CallMethod + 0xd2 (0x5a5dca1a5672 in /work/build-gfx1103/torch-venv/bin/python)
+frame #27: <unknown function> + 0x100af49 (0x79cb20e0af49 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #28: <unknown function> + 0x897b90 (0x79cb20697b90 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #29: <unknown function> + 0x1c0472a (0x79cb12c0472a in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #30: <unknown function> + 0x29d7607 (0x79cb139d7607 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #31: at::_ops::convolution::redispatch(c10::DispatchKeySet, at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, bool, c10::ArrayRef<c10::SymInt>, c10::SymInt) + 0x47e (0x79cb1393e62e in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #32: <unknown function> + 0x583fe47 (0x79cb1683fe47 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #33: <unknown function> + 0x5862ca1 (0x79cb16862ca1 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #34: <unknown function> + 0x1c02f75 (0x79cb12c02f75 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #35: <unknown function> + 0x29d7607 (0x79cb139d7607 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #36: at::_ops::convolution::call(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, bool, c10::ArrayRef<c10::SymInt>, c10::SymInt) + 0x63d (0x79cb1396084d in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #37: at::native::conv2d_symint(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::SymInt) + 0x1dd (0x79cb12dcf64d in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #38: <unknown function> + 0x35b34f4 (0x79cb145b34f4 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #39: <unknown function> + 0x1c02f75 (0x79cb12c02f75 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #40: <unknown function> + 0x29d68cc (0x79cb139d68cc in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #41: at::_ops::conv2d::call(at::Tensor const&, at::Tensor const&, std::optional<at::Tensor> const&, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::ArrayRef<c10::SymInt>, c10::SymInt) + 0x586 (0x79cb1402e386 in /work/build-gfx1103/src/pytorch/build/lib/libtorch_cpu.so)
+frame #42: <unknown function> + 0x6576cb (0x79cb204576cb in /work/build-gfx1103/src/pytorch/build/lib/libtorch_python.so)
+frame #43: <unknown function> + 0x20a808 (0x5a5dca0df808 in /work/build-gfx1103/torch-venv/bin/python)
+frame #44: _PyObject_MakeTpCall + 0x36c (0x5a5dca0a5aec in /work/build-gfx1103/torch-venv/bin/python)
+frame #45: _PyEval_EvalFrameDefault + 0x6b69 (0x5a5dca0bf1f9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #46: <unknown function> + 0x213f25 (0x5a5dca0e8f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #47: <unknown function> + 0x2525db (0x5a5dca1275db in /work/build-gfx1103/torch-venv/bin/python)
+frame #48: _PyEval_EvalFrameDefault + 0x4c29 (0x5a5dca0bd2b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #49: <unknown function> + 0x213f25 (0x5a5dca0e8f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #50: <unknown function> + 0x2525db (0x5a5dca1275db in /work/build-gfx1103/torch-venv/bin/python)
+frame #51: _PyEval_EvalFrameDefault + 0x4c29 (0x5a5dca0bd2b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #52: <unknown function> + 0x1e12a5 (0x5a5dca0b62a5 in /work/build-gfx1103/torch-venv/bin/python)
+frame #53: <unknown function> + 0x2c151c (0x5a5dca19651c in /work/build-gfx1103/torch-venv/bin/python)
+frame #54: <unknown function> + 0x32653c (0x5a5dca1fb53c in /work/build-gfx1103/torch-venv/bin/python)
+frame #55: _PyObject_MakeTpCall + 0x36c (0x5a5dca0a5aec in /work/build-gfx1103/torch-venv/bin/python)
+frame #56: _PyEval_EvalFrameDefault + 0x101c (0x5a5dca0b96ac in /work/build-gfx1103/torch-venv/bin/python)
+frame #57: <unknown function> + 0x213f25 (0x5a5dca0e8f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #58: <unknown function> + 0x2525db (0x5a5dca1275db in /work/build-gfx1103/torch-venv/bin/python)
+frame #59: _PyEval_EvalFrameDefault + 0x4c29 (0x5a5dca0bd2b9 in /work/build-gfx1103/torch-venv/bin/python)
+frame #60: <unknown function> + 0x213f25 (0x5a5dca0e8f25 in /work/build-gfx1103/torch-venv/bin/python)
+frame #61: <unknown function> + 0x2525db (0x5a5dca1275db in /work/build-gfx1103/torch-venv/bin/python)
+frame #62: _PyEval_EvalFrameDefault + 0x4c29 (0x5a5dca0bd2b9 in /work/build-gfx1103/torch-venv/bin/python)
+ (Triggered internally at /work/build-gfx1103/src/pytorch/c10/hip/impl/HIPGuardImpl.h:70.)
+  o2 = _F3.conv2d(xs, weight[:, :, k], bias=None, stride=st[1:], padding=0)
+Traceback (most recent call last):
+  File "/work/packages/framepack/framepack-cli.py", line 2908, in run_generation
+    history_pixels = vae_decode(real_history_latents.contiguous(), vae).cpu()
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/hunyuan.py", line 98, in vae_decode
+    image = vae.decode(latents.to(device=vae.device, dtype=vae.dtype)).sample
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/utils/accelerate_utils.py", line 46, in wrapper
+    return method(self, *args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 868, in decode
+    decoded = self._decode(z).sample
+              ~~~~~~~~~~~~^^^
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 836, in _decode
+    return self._temporal_tiled_decode(z, return_dict=return_dict)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 1052, in _temporal_tiled_decode
+    decoded = self.tiled_decode(tile, return_dict=True).sample
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 984, in tiled_decode
+    decoded = self.decoder(tile)
+  File "/work/packages/runtime_log.py", line 555, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 618, in forward
+    hidden_states = up_block(hidden_states)
+  File "/work/packages/runtime_log.py", line 555, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 408, in forward
+    hidden_states = upsampler(hidden_states)
+  File "/work/packages/runtime_log.py", line 555, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 120, in forward
+    hidden_states = self.conv(hidden_states)
+  File "/work/packages/runtime_log.py", line 555, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 79, in forward
+    return self.conv(hidden_states)
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/work/packages/runtime_log.py", line 555, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/conv.py", line 735, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/conv.py", line 730, in _conv_forward
+    return F.conv3d(
+           ~~~~~~~~^
+        input, weight, bias, self.stride, self.padding, self.dilation, self.groups
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/work/packages/framepack/framepack-cli.py", line 1297, in _conv3d_decomp
+    o2 = _F3.conv2d(xs, weight[:, :, k], bias=None, stride=st[1:], padding=0)
+  File "/work/build-gfx1103/src/pytorch/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+  File "/work/packages/runtime_log.py", line 712, in __torch_dispatch__
+    result = func(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `hipErrorLaunchFailure' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
+Traceback (most recent call last):
+  File "/work/packages/framepack/framepack-cli.py", line 3189, in <module>
+    main()
+    ~~~~^^
+  File "/work/packages/framepack/framepack-cli.py", line 3155, in main
+    run_generation(
+    ~~~~~~~~~~~~~~^
+        input_image=input_image,
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+        checkpoint_path=checkpoint_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/work/packages/framepack/framepack-cli.py", line 2908, in run_generation
+    history_pixels = vae_decode(real_history_latents.contiguous(), vae).cpu()
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/root/.cache/framepack-src/FramePack/diffusers_helper/hunyuan.py", line 98, in vae_decode
+    image = vae.decode(latents.to(device=vae.device, dtype=vae.dtype)).sample
+            ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/utils/accelerate_utils.py", line 46, in wrapper
+    return method(self, *args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 868, in decode
+    decoded = self._decode(z).sample
+              ~~~~~~~~~~~~^^^
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 836, in _decode
+    return self._temporal_tiled_decode(z, return_dict=return_dict)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 1052, in _temporal_tiled_decode
+    decoded = self.tiled_decode(tile, return_dict=True).sample
+              ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 984, in tiled_decode
+    decoded = self.decoder(tile)
+  File "/work/packages/runtime_log.py", line 555, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 618, in forward
+    hidden_states = up_block(hidden_states)
+  File "/work/packages/runtime_log.py", line 555, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 408, in forward
+    hidden_states = upsampler(hidden_states)
+  File "/work/packages/runtime_log.py", line 555, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 120, in forward
+    hidden_states = self.conv(hidden_states)
+  File "/work/packages/runtime_log.py", line 555, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/autoencoders/autoencoder_kl_hunyuan_video.py", line 79, in forward
+    return self.conv(hidden_states)
+           ~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/work/packages/runtime_log.py", line 555, in __call__
+    return orig_call(self, *args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/conv.py", line 735, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/build-gfx1103/src/pytorch/torch/nn/modules/conv.py", line 730, in _conv_forward
+    return F.conv3d(
+           ~~~~~~~~^
+        input, weight, bias, self.stride, self.padding, self.dilation, self.groups
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/work/packages/framepack/framepack-cli.py", line 1297, in _conv3d_decomp
+    o2 = _F3.conv2d(xs, weight[:, :, k], bias=None, stride=st[1:], padding=0)
+  File "/work/build-gfx1103/src/pytorch/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/_dynamo/eval_frame.py", line 1548, in _fn
+    return fn(*args, **kwargs)
+  File "/work/packages/runtime_log.py", line 712, in __torch_dispatch__
+    result = func(*args, **kwargs)
+  File "/work/build-gfx1103/src/pytorch/torch/_ops.py", line 916, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unspecified launch failure
+Search for `hipErrorLaunchFailure' in https://rocm.docs.amd.com/projects/HIP/en/latest/index.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing AMD_SERIALIZE_KERNEL=3
+Device-side assertion tracking was not enabled by user.
