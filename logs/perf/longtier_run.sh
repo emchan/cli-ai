@@ -20,6 +20,7 @@ LABEL="${1:?usage: longtier_run.sh <label>}"
 PRESERVATION="${PRESERVATION:-20}"
 STOP_AT="${STOP_AT:-Sampling 6/25}"
 ARGS="${ARGS:-}"
+IMAGE="${IMAGE:-/work/beach.png}"
 EXTRA_ENV="${EXTRA_ENV:-}"
 REPO="$PWD"
 OUT="$REPO/logs/perf/trials/longtier-$LABEL"
@@ -64,7 +65,7 @@ setsid ./cli-ai-podman.sh env \
   ROCM_PATH=/opt/rocm \
   LD_LIBRARY_PATH=/work/build-gfx1103/install/lib:/work/build-gfx1103/src/pytorch/build/lib:/opt/rocm/lib \
   /work/build-gfx1103/torch-venv/bin/python -u /work/packages/framepack/framepack-cli.py \
-  /work/beach.png "big waves crashing before a storm" \
+  $IMAGE "big waves crashing before a storm" \
   --gpu-memory-preservation "$PRESERVATION" --quantization int4 --seed 31337 \
   $ARGS \
   --output "$COUT/wedge-test.mp4" > "$LOG" 2>&1 &

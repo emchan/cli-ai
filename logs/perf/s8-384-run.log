@@ -1,0 +1,1 @@
+=== longtier s8-384 start 2026-12-23T00:49:39-08:00 pres=20 stop=[complete] args=[--seconds 2.4 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1] resets_before=0 gtt_before=42184704 out=/home/opencode/cli-ai/logs/perf/trials/longtier-s8-384
