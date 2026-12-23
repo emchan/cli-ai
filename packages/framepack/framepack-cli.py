@@ -2748,10 +2748,24 @@ def run_generation(
             else:
                 transformer.initialize_teacache(enable_teacache=False)
 
+            _step_prof = None
+            if os.environ.get("FRAMEPACK_PROFILE") == "1":
+                from torch.profiler import profile, ProfilerActivity
+                _step_prof = profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA])
+
             def callback(d):
+                nonlocal _step_prof
                 current_step = d["i"] + 1
                 percentage = int(100.0 * current_step / steps)
                 print(f"\rSampling {current_step}/{steps} ({percentage}%)", end="", flush=True)
+                if _step_prof is not None and current_step == 1:
+                    _step_prof.start()
+                if _step_prof is not None and current_step == 2:
+                    _step_prof.stop()
+                    print("\n=== profile: sampling step 2 ===", flush=True)
+                    print(_step_prof.key_averages().table(sort_by="cuda_time_total", row_limit=25, max_name_column_width=70), flush=True)
+                    _step_prof.export_chrome_trace(os.path.join(os.path.dirname(os.path.abspath(output_path)), "step2-trace.json"))
+                    _step_prof = None
                 return
 
             _alloc_order("sample_hunyuan_begin")

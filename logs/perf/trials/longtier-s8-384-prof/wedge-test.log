@@ -1,0 +1,132 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)
+FramePack attention: chunked SDPA for long sequences (ROCm)
+FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)
+FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
+Free VRAM 55.99605941772461 GB
+High-VRAM Mode: False
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 46.25it/s]
+You are using a model of type clip_text_model to instantiate a model of type clip. This is not supported for all configurations of models and can yield errors.
+You are using a model of type siglip_vision_model to instantiate a model of type siglip. This is not supported for all configurations of models and can yield errors.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1227.48it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 11.62it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 13.40it/s]
+transformer.high_quality_fp32_output_for_inference = False
+Output: /work/logs/perf/trials/longtier-s8-384-prof/wedge-test.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-e9b39ee67facb986.ckpt.pt
+[memstats] t=10:17:58 allocated=0 peak=0 reserved=0 cum_alloc_bytes=0 cum_freed_bytes=0 segments=0 blocks=-1
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+[memstats] t=10:18:08 allocated=1507073024 peak=1603898368 reserved=1621098496 cum_alloc_bytes=21971639808 cum_freed_bytes=20464566784 segments=0 blocks=-1
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 150994944, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 94371840, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 2949120, provided ptr: 0 size: 0
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+Generation checkpoint could not be loaded ('history_latents'); starting over.
+latent_padding_size = 9, is_last_section = False
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 20.0 GB
+[memstats] t=10:18:18 allocated=7458274816 peak=7458274816 reserved=7493124096 cum_alloc_bytes=66688812032 cum_freed_bytes=59230537216 segments=0 blocks=-1
+[memstats] t=10:18:28 allocated=17162274304 peak=17162274304 reserved=17181966336 cum_alloc_bytes=86075393024 cum_freed_bytes=68913118720 segments=0 blocks=-1
+[memstats] t=10:18:38 allocated=25129191936 peak=25129191936 reserved=25153241088 cum_alloc_bytes=102082821120 cum_freed_bytes=76953629184 segments=0 blocks=-1
+  0%|          | 0/8 [00:00<?, ?it/s][memstats] t=10:18:49 allocated=27118062592 peak=27121165312 reserved=27399290880 cum_alloc_bytes=122333713408 cum_freed_bytes=95215650816 segments=0 blocks=-1
+[memstats] t=10:19:00 allocated=27109018624 peak=27121165312 reserved=27397193728 cum_alloc_bytes=136483355648 cum_freed_bytes=109374337024 segments=0 blocks=-1
+[memstats] t=10:19:10 allocated=26897345536 peak=27121165312 reserved=27082620928 cum_alloc_bytes=151852751872 cum_freed_bytes=124955406336 segments=0 blocks=-1
+[memstats] t=10:19:22 allocated=27118062592 peak=27121165312 reserved=27399290880 cum_alloc_bytes=173680811008 cum_freed_bytes=146562748416 segments=0 blocks=-1
+[memstats] t=10:19:34 allocated=27118062592 peak=27121165312 reserved=27525120000 cum_alloc_bytes=199354359808 cum_freed_bytes=172236297216 segments=0 blocks=-1
+[memstats] t=10:19:47 allocated=27118062592 peak=27121165312 reserved=27734835200 cum_alloc_bytes=225027908608 cum_freed_bytes=197909846016 segments=0 blocks=-1
+[memstats] t=10:20:00 allocated=27118062592 peak=27121165312 reserved=27525120000 cum_alloc_bytes=250701457408 cum_freed_bytes=223583394816 segments=0 blocks=-1
+[memstats] t=10:20:12 allocated=27118062592 peak=27121165312 reserved=27483176960 cum_alloc_bytes=276375006208 cum_freed_bytes=249256943616 segments=0 blocks=-1
+[memstats] t=10:20:25 allocated=27374900224 peak=27784680448 reserved=28194111488 cum_alloc_bytes=300951596032 cum_freed_bytes=273576695808 segments=0 blocks=-1
+[memstats] t=10:20:38 allocated=26050579456 peak=27784680448 reserved=26096959488 cum_alloc_bytes=325823085568 cum_freed_bytes=299772506112 segments=0 blocks=-1
+[memstats] t=10:20:51 allocated=26050579456 peak=27784680448 reserved=26117931008 cum_alloc_bytes=350363499520 cum_freed_bytes=324312920064 segments=0 blocks=-1
+[memstats] t=10:21:03 allocated=26050579456 peak=27784680448 reserved=26138902528 cum_alloc_bytes=374903913472 cum_freed_bytes=348853334016 segments=0 blocks=-1
+[memstats] t=10:21:16 allocated=26050579456 peak=27784680448 reserved=26117931008 cum_alloc_bytes=399444327424 cum_freed_bytes=373393747968 segments=0 blocks=-1
+[memstats] t=10:21:30 allocated=26050579456 peak=27784680448 reserved=26138902528 cum_alloc_bytes=423984741376 cum_freed_bytes=397934161920 segments=0 blocks=-1
+[memstats] t=10:21:43 allocated=26050579456 peak=27784680448 reserved=26096959488 cum_alloc_bytes=448525155328 cum_freed_bytes=422474575872 segments=0 blocks=-1
+[memstats] t=10:21:57 allocated=26050579456 peak=27784680448 reserved=26117931008 cum_alloc_bytes=473065569280 cum_freed_bytes=447014989824 segments=0 blocks=-1
+[memstats] t=10:22:10 allocated=26050579456 peak=27784680448 reserved=26138902528 cum_alloc_bytes=497605983232 cum_freed_bytes=471555403776 segments=0 blocks=-1
+[memstats] t=10:22:23 allocated=26050579456 peak=27784680448 reserved=26117931008 cum_alloc_bytes=522146397184 cum_freed_bytes=496095817728 segments=0 blocks=-1
+[memstats] t=10:22:36 allocated=26050579456 peak=27784680448 reserved=26138902528 cum_alloc_bytes=546686811136 cum_freed_bytes=520636231680 segments=0 blocks=-1
+[memstats] t=10:22:49 allocated=26050579456 peak=27784680448 reserved=26096959488 cum_alloc_bytes=571227225088 cum_freed_bytes=545176645632 segments=0 blocks=-1
+[memstats] t=10:23:02 allocated=26050579456 peak=27784680448 reserved=26117931008 cum_alloc_bytes=595767639040 cum_freed_bytes=569717059584 segments=0 blocks=-1
+Sampling 1/8 (12%)[memstats] t=10:23:12 allocated=25809458176 peak=27784680448 reserved=26222788608 cum_alloc_bytes=604296470528 cum_freed_bytes=578487012352 segments=0 blocks=-1
+USDT:2026-12-23 10:23:12 653629:653629 SyncActivityProfilerHandler.cpp:39] profiler_start
+ 12%|█▎        | 1/8 [04:32<31:44, 272.03s/it][memstats] t=10:23:25 allocated=27128408064 peak=27784680448 reserved=27462205440 cum_alloc_bytes=631744395776 cum_freed_bytes=604615987712 segments=0 blocks=-1
+[memstats] t=10:23:38 allocated=27128408064 peak=27784680448 reserved=27713863680 cum_alloc_bytes=657417944576 cum_freed_bytes=630289536512 segments=0 blocks=-1
+[memstats] t=10:23:51 allocated=27128408064 peak=27784680448 reserved=27755806720 cum_alloc_bytes=683091493376 cum_freed_bytes=655963085312 segments=0 blocks=-1
+[memstats] t=10:24:03 allocated=27128408064 peak=27784680448 reserved=27504148480 cum_alloc_bytes=708765042176 cum_freed_bytes=681636634112 segments=0 blocks=-1
+[memstats] t=10:24:16 allocated=27128408064 peak=27784680448 reserved=27525120000 cum_alloc_bytes=734438590976 cum_freed_bytes=707310182912 segments=0 blocks=-1
+[memstats] t=10:24:29 allocated=27128408064 peak=27784680448 reserved=27713863680 cum_alloc_bytes=760112139776 cum_freed_bytes=732983731712 segments=0 blocks=-1
+[memstats] t=10:24:41 allocated=27385245696 peak=27795025920 reserved=28215083008 cum_alloc_bytes=785444152832 cum_freed_bytes=758058907136 segments=0 blocks=-1
+[memstats] t=10:24:55 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=810315642368 cum_freed_bytes=784254717440 segments=0 blocks=-1
+[memstats] t=10:25:05 allocated=27054170112 peak=27795025920 reserved=27208450048 cum_alloc_bytes=828000395776 cum_freed_bytes=800946225664 segments=0 blocks=-1
+[memstats] t=10:25:17 allocated=27385245696 peak=27795025920 reserved=28215083008 cum_alloc_bytes=850885256704 cum_freed_bytes=823500011008 segments=0 blocks=-1
+[memstats] t=10:25:27 allocated=27091918848 peak=27795025920 reserved=27229421568 cum_alloc_bytes=869603873280 cum_freed_bytes=842511954432 segments=0 blocks=-1
+[memstats] t=10:25:39 allocated=27385245696 peak=27795025920 reserved=28298969088 cum_alloc_bytes=891785946624 cum_freed_bytes=864400700928 segments=0 blocks=-1
+[memstats] t=10:25:49 allocated=27202277376 peak=27795025920 reserved=27439136768 cum_alloc_bytes=910800777728 cum_freed_bytes=883598500352 segments=0 blocks=-1
+[memstats] t=10:26:01 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=933017712128 cum_freed_bytes=906956787200 segments=0 blocks=-1
+[memstats] t=10:26:14 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=957558126080 cum_freed_bytes=931497201152 segments=0 blocks=-1
+[memstats] t=10:26:26 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=982098540032 cum_freed_bytes=956037615104 segments=0 blocks=-1
+[memstats] t=10:26:39 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=1006638953984 cum_freed_bytes=980578029056 segments=0 blocks=-1
+[memstats] t=10:26:52 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=1031179367936 cum_freed_bytes=1005118443008 segments=0 blocks=-1
+[memstats] t=10:27:04 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=1055719781888 cum_freed_bytes=1029658856960 segments=0 blocks=-1
+[memstats] t=10:27:17 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=1080260195840 cum_freed_bytes=1054199270912 segments=0 blocks=-1
+[memstats] t=10:27:30 allocated=26060924928 peak=27795025920 reserved=26138902528 cum_alloc_bytes=1104800609792 cum_freed_bytes=1078739684864 segments=0 blocks=-1
+Sampling 2/8 (25%)USDT:2026-12-23 10:27:30 653629:653629 SyncActivityProfilerHandler.cpp:46] profiler_stop
+
+=== profile: sampling step 2 ===
