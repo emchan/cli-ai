@@ -1,0 +1,410 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)
+FramePack attention: chunked SDPA for long sequences (ROCm)
+FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)
+FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
+Free VRAM 55.99605941772461 GB
+High-VRAM Mode: False
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 44.68it/s]
+You are using a model of type clip_text_model to instantiate a model of type clip. This is not supported for all configurations of models and can yield errors.
+You are using a model of type siglip_vision_model to instantiate a model of type siglip. This is not supported for all configurations of models and can yield errors.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1168.00it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 11.60it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 13.32it/s]
+transformer.high_quality_fp32_output_for_inference = False
+Output: /work/logs/perf/trials/longtier-s8-384-gemm/wedge-test.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-75c14ea2f36b10fe.ckpt.pt
+[memstats] t=13:52:52 allocated=0 peak=0 reserved=0 cum_alloc_bytes=0 cum_freed_bytes=0 segments=0 blocks=-1
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+[memstats] t=13:53:02 allocated=1588083712 peak=1603898368 reserved=1621098496 cum_alloc_bytes=22117847040 cum_freed_bytes=20529763328 segments=0 blocks=-1
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 150994944, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 94371840, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 2949120, provided ptr: 0 size: 0
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+Generation checkpoint could not be loaded ('history_latents'); starting over.
+latent_padding_size = 9, is_last_section = False
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 20.0 GB
+[memstats] t=13:53:12 allocated=7533796864 peak=7533796864 reserved=7556038656 cum_alloc_bytes=66839831552 cum_freed_bytes=59306034688 segments=0 blocks=-1
+[memstats] t=13:53:22 allocated=14896801280 peak=14896801280 reserved=14917042176 cum_alloc_bytes=81544987648 cum_freed_bytes=66648186368 segments=0 blocks=-1
+[memstats] t=13:53:32 allocated=16501509632 peak=16501509632 reserved=16531849216 cum_alloc_bytes=84772897792 cum_freed_bytes=68271388160 segments=0 blocks=-1
+[memstats] t=13:53:42 allocated=23694390784 peak=23694390784 reserved=23727177728 cum_alloc_bytes=99213562880 cum_freed_bytes=75519172096 segments=0 blocks=-1
+  0%|          | 0/8 [00:00<?, ?it/s][memstats] t=13:53:52 allocated=26791508992 peak=27121165312 reserved=26977763328 cum_alloc_bytes=116090366976 cum_freed_bytes=89298857984 segments=0 blocks=-1
+[memstats] t=13:54:02 allocated=27109018624 peak=27121165312 reserved=27250393088 cum_alloc_bytes=145042550784 cum_freed_bytes=117933532160 segments=0 blocks=-1
+[memstats] t=13:54:13 allocated=26050579456 peak=27121165312 reserved=26159874048 cum_alloc_bytes=194474517504 cum_freed_bytes=168423938048 segments=0 blocks=-1
+[memstats] t=13:54:23 allocated=27118062592 peak=27121165312 reserved=27734835200 cum_alloc_bytes=247440817152 cum_freed_bytes=220322754560 segments=0 blocks=-1
+[memstats] t=13:54:33 allocated=27374900224 peak=27784680448 reserved=28215083008 cum_alloc_bytes=300055120896 cum_freed_bytes=272680220672 segments=0 blocks=-1
+[memstats] t=13:54:43 allocated=27573007360 peak=27784680448 reserved=27858567168 cum_alloc_bytes=347623927808 cum_freed_bytes=320050920448 segments=0 blocks=-1
+[memstats] t=13:54:54 allocated=27043824640 peak=27784680448 reserved=27208450048 cum_alloc_bytes=395334023168 cum_freed_bytes=368290198528 segments=0 blocks=-1
+[memstats] t=13:55:04 allocated=26050579456 peak=27784680448 reserved=26117931008 cum_alloc_bytes=445076827136 cum_freed_bytes=419026247680 segments=0 blocks=-1
+[memstats] t=13:55:14 allocated=27374900224 peak=27784680448 reserved=28194111488 cum_alloc_bytes=495813032960 cum_freed_bytes=468438132736 segments=0 blocks=-1
+[memstats] t=13:55:25 allocated=27374900224 peak=27784680448 reserved=28194111488 cum_alloc_bytes=546880314368 cum_freed_bytes=519505414144 segments=0 blocks=-1
+[memstats] t=13:55:36 allocated=27374900224 peak=27784680448 reserved=28194111488 cum_alloc_bytes=597947595776 cum_freed_bytes=570572695552 segments=0 blocks=-1
+Sampling 1/8 (12%) 12%|█▎        | 1/8 [01:55<13:31, 115.88s/it][memstats] t=13:55:46 allocated=27119364096 peak=27784680448 reserved=27273461760 cum_alloc_bytes=647982068224 cum_freed_bytes=620862704128 segments=0 blocks=-1
+[memstats] t=13:55:56 allocated=26060924928 peak=27784680448 reserved=26159874048 cum_alloc_bytes=697414034944 cum_freed_bytes=671353110016 segments=0 blocks=-1
+[memstats] t=13:56:06 allocated=27128408064 peak=27784680448 reserved=27755806720 cum_alloc_bytes=750380334592 cum_freed_bytes=723251926528 segments=0 blocks=-1
+[memstats] t=13:56:17 allocated=27128408064 peak=27784680448 reserved=27441233920 cum_alloc_bytes=803713885696 cum_freed_bytes=776585477632 segments=0 blocks=-1
+[memstats] t=13:56:28 allocated=26060924928 peak=27795025920 reserved=26117931008 cum_alloc_bytes=855148418560 cum_freed_bytes=829087493632 segments=0 blocks=-1
+[memstats] t=13:56:38 allocated=27385245696 peak=27795025920 reserved=28215083008 cum_alloc_bytes=905884624384 cum_freed_bytes=878499378688 segments=0 blocks=-1
+[memstats] t=13:56:48 allocated=27795025920 peak=27795025920 reserved=28068282368 cum_alloc_bytes=953876777472 cum_freed_bytes=926081751552 segments=0 blocks=-1
+[memstats] t=13:56:58 allocated=26612736000 peak=27795025920 reserved=26684162048 cum_alloc_bytes=1000722092544 cum_freed_bytes=974109356544 segments=0 blocks=-1
+[memstats] t=13:57:08 allocated=27385245696 peak=27795025920 reserved=28194111488 cum_alloc_bytes=1050575255040 cum_freed_bytes=1023190009344 segments=0 blocks=-1
+[memstats] t=13:57:18 allocated=27795025920 peak=27795025920 reserved=27963424768 cum_alloc_bytes=1098567408128 cum_freed_bytes=1070772382208 segments=0 blocks=-1
+Sampling 2/8 (25%)
+=== module GPU timing (CUDA events), sampling step 2; blocks total 106.75 s ===
+double.add_qkv         calls=   1 total_ms=      10.5 share_of_blocks=  0.0%
+double.qkv             calls=   1 total_ms=      69.1 share_of_blocks=  0.1%
+double.qkv_k           calls=   1 total_ms=      68.4 share_of_blocks=  0.1%
+double.qkv_v           calls=   1 total_ms=      68.6 share_of_blocks=  0.1%
+double.to_add_out      calls=   1 total_ms=      10.2 share_of_blocks=  0.0%
+double.to_out          calls=   1 total_ms=      65.2 share_of_blocks=  0.1%
+double00               calls=   1 total_ms=    1783.5 share_of_blocks=  1.7%
+double00.attn          calls=   1 total_ms=    1131.9 share_of_blocks=  1.1%
+double00.ff            calls=   1 total_ms=     580.7 share_of_blocks=  0.5%
+double00.norm1         calls=   1 total_ms=      13.0 share_of_blocks=  0.0%
+double01               calls=   1 total_ms=    1784.2 share_of_blocks=  1.7%
+double01.attn          calls=   1 total_ms=    1148.8 share_of_blocks=  1.1%
+double01.ff            calls=   1 total_ms=     561.1 share_of_blocks=  0.5%
+double01.norm1         calls=   1 total_ms=      19.3 share_of_blocks=  0.0%
+double02               calls=   1 total_ms=    1756.6 share_of_blocks=  1.6%
+double02.attn          calls=   1 total_ms=    1124.0 share_of_blocks=  1.1%
+double02.ff            calls=   1 total_ms=     558.3 share_of_blocks=  0.5%
+double02.norm1         calls=   1 total_ms=      17.2 share_of_blocks=  0.0%
+double03               calls=   1 total_ms=    1761.2 share_of_blocks=  1.6%
+double03.attn          calls=   1 total_ms=    1131.2 share_of_blocks=  1.1%
+double03.ff            calls=   1 total_ms=     557.8 share_of_blocks=  0.5%
+double03.norm1         calls=   1 total_ms=      17.4 share_of_blocks=  0.0%
+double04               calls=   1 total_ms=    1784.2 share_of_blocks=  1.7%
+double04.attn          calls=   1 total_ms=    1156.1 share_of_blocks=  1.1%
+double04.ff            calls=   1 total_ms=     557.1 share_of_blocks=  0.5%
+double04.norm1         calls=   1 total_ms=      17.8 share_of_blocks=  0.0%
+double05               calls=   1 total_ms=    1753.3 share_of_blocks=  1.6%
+double05.attn          calls=   1 total_ms=    1118.0 share_of_blocks=  1.0%
+double05.ff            calls=   1 total_ms=     563.0 share_of_blocks=  0.5%
+double05.norm1         calls=   1 total_ms=      17.5 share_of_blocks=  0.0%
+double06               calls=   1 total_ms=    1781.1 share_of_blocks=  1.7%
+double06.attn          calls=   1 total_ms=    1139.1 share_of_blocks=  1.1%
+double06.ff            calls=   1 total_ms=     569.6 share_of_blocks=  0.5%
+double06.norm1         calls=   1 total_ms=      17.2 share_of_blocks=  0.0%
+double07               calls=   1 total_ms=    1755.7 share_of_blocks=  1.6%
+double07.attn          calls=   1 total_ms=    1128.9 share_of_blocks=  1.1%
+double07.ff            calls=   1 total_ms=     553.5 share_of_blocks=  0.5%
+double07.norm1         calls=   1 total_ms=      17.3 share_of_blocks=  0.0%
+double08               calls=   1 total_ms=    1799.9 share_of_blocks=  1.7%
+double08.attn          calls=   1 total_ms=    1158.5 share_of_blocks=  1.1%
+double08.ff            calls=   1 total_ms=     568.2 share_of_blocks=  0.5%
+double08.norm1         calls=   1 total_ms=      17.9 share_of_blocks=  0.0%
+double09               calls=   1 total_ms=    1791.4 share_of_blocks=  1.7%
+double09.attn          calls=   1 total_ms=    1157.5 share_of_blocks=  1.1%
+double09.ff            calls=   1 total_ms=     559.6 share_of_blocks=  0.5%
+double09.norm1         calls=   1 total_ms=      17.3 share_of_blocks=  0.0%
+double10               calls=   1 total_ms=    1777.7 share_of_blocks=  1.7%
+double10.attn          calls=   1 total_ms=    1145.2 share_of_blocks=  1.1%
+double10.ff            calls=   1 total_ms=     558.1 share_of_blocks=  0.5%
+double10.norm1         calls=   1 total_ms=      18.5 share_of_blocks=  0.0%
+double11               calls=   1 total_ms=    1776.1 share_of_blocks=  1.7%
+double11.attn          calls=   1 total_ms=    1129.2 share_of_blocks=  1.1%
+double11.ff            calls=   1 total_ms=     575.2 share_of_blocks=  0.5%
+double11.norm1         calls=   1 total_ms=      17.3 share_of_blocks=  0.0%
+double12               calls=   1 total_ms=    1792.8 share_of_blocks=  1.7%
+double12.attn          calls=   1 total_ms=    1154.7 share_of_blocks=  1.1%
+double12.ff            calls=   1 total_ms=     564.7 share_of_blocks=  0.5%
+double12.norm1         calls=   1 total_ms=      17.6 share_of_blocks=  0.0%
+double13               calls=   1 total_ms=    1779.6 share_of_blocks=  1.7%
+double13.attn          calls=   1 total_ms=    1145.0 share_of_blocks=  1.1%
+double13.ff            calls=   1 total_ms=     561.8 share_of_blocks=  0.5%
+double13.norm1         calls=   1 total_ms=      17.6 share_of_blocks=  0.0%
+double14               calls=   1 total_ms=    1758.0 share_of_blocks=  1.6%
+double14.attn          calls=   1 total_ms=    1127.1 share_of_blocks=  1.1%
+double14.ff            calls=   1 total_ms=     556.8 share_of_blocks=  0.5%
+double14.norm1         calls=   1 total_ms=      18.7 share_of_blocks=  0.0%
+double15               calls=   1 total_ms=    1787.5 share_of_blocks=  1.7%
+double15.attn          calls=   1 total_ms=    1148.8 share_of_blocks=  1.1%
+double15.ff            calls=   1 total_ms=     565.0 share_of_blocks=  0.5%
+double15.norm1         calls=   1 total_ms=      18.3 share_of_blocks=  0.0%
+double16               calls=   1 total_ms=    1787.6 share_of_blocks=  1.7%
+double16.attn          calls=   1 total_ms=    1149.7 share_of_blocks=  1.1%
+double16.ff            calls=   1 total_ms=     563.9 share_of_blocks=  0.5%
+double16.norm1         calls=   1 total_ms=      17.9 share_of_blocks=  0.0%
+double17               calls=   1 total_ms=    1758.8 share_of_blocks=  1.6%
+double17.attn          calls=   1 total_ms=    1124.1 share_of_blocks=  1.1%
+double17.ff            calls=   1 total_ms=     562.0 share_of_blocks=  0.5%
+double17.norm1         calls=   1 total_ms=      18.5 share_of_blocks=  0.0%
+double18               calls=   1 total_ms=    1767.2 share_of_blocks=  1.7%
+double18.attn          calls=   1 total_ms=    1128.5 share_of_blocks=  1.1%
+double18.ff            calls=   1 total_ms=     563.5 share_of_blocks=  0.5%
+double18.norm1         calls=   1 total_ms=      18.2 share_of_blocks=  0.0%
+double19               calls=   1 total_ms=    1791.5 share_of_blocks=  1.7%
+double19.attn          calls=   1 total_ms=    1148.5 share_of_blocks=  1.1%
+double19.ff            calls=   1 total_ms=     568.2 share_of_blocks=  0.5%
+double19.norm1         calls=   1 total_ms=      19.1 share_of_blocks=  0.0%
+single.qkv             calls=   1 total_ms=      69.6 share_of_blocks=  0.1%
+single.qkv_k           calls=   1 total_ms=      68.8 share_of_blocks=  0.1%
+single.qkv_v           calls=   1 total_ms=      73.0 share_of_blocks=  0.1%
+single00               calls=   1 total_ms=    1755.2 share_of_blocks=  1.6%
+single00.attn          calls=   1 total_ms=    1014.2 share_of_blocks=  1.0%
+single00.norm          calls=   1 total_ms=      22.0 share_of_blocks=  0.0%
+single00.proj_mlp      calls=   1 total_ms=     334.6 share_of_blocks=  0.3%
+single00.proj_out      calls=   1 total_ms=     331.0 share_of_blocks=  0.3%
+single01               calls=   1 total_ms=    1794.9 share_of_blocks=  1.7%
+single01.attn          calls=   1 total_ms=    1017.9 share_of_blocks=  1.0%
+single01.norm          calls=   1 total_ms=      22.4 share_of_blocks=  0.0%
+single01.proj_mlp      calls=   1 total_ms=     333.7 share_of_blocks=  0.3%
+single01.proj_out      calls=   1 total_ms=     364.1 share_of_blocks=  0.3%
+single02               calls=   1 total_ms=    1787.9 share_of_blocks=  1.7%
+single02.attn          calls=   1 total_ms=    1006.4 share_of_blocks=  0.9%
+single02.norm          calls=   1 total_ms=      22.4 share_of_blocks=  0.0%
+single02.proj_mlp      calls=   1 total_ms=     333.0 share_of_blocks=  0.3%
+single02.proj_out      calls=   1 total_ms=     368.5 share_of_blocks=  0.3%
+single03               calls=   1 total_ms=    1775.1 share_of_blocks=  1.7%
+single03.attn          calls=   1 total_ms=    1007.6 share_of_blocks=  0.9%
+single03.norm          calls=   1 total_ms=      21.8 share_of_blocks=  0.0%
+single03.proj_mlp      calls=   1 total_ms=     333.0 share_of_blocks=  0.3%
+single03.proj_out      calls=   1 total_ms=     356.2 share_of_blocks=  0.3%
+single04               calls=   1 total_ms=    1798.2 share_of_blocks=  1.7%
+single04.attn          calls=   1 total_ms=    1028.4 share_of_blocks=  1.0%
+single04.norm          calls=   1 total_ms=      22.8 share_of_blocks=  0.0%
+single04.proj_mlp      calls=   1 total_ms=     332.5 share_of_blocks=  0.3%
+single04.proj_out      calls=   1 total_ms=     357.9 share_of_blocks=  0.3%
+single05               calls=   1 total_ms=    1800.6 share_of_blocks=  1.7%
+single05.attn          calls=   1 total_ms=    1017.5 share_of_blocks=  1.0%
+single05.norm          calls=   1 total_ms=      22.7 share_of_blocks=  0.0%
+single05.proj_mlp      calls=   1 total_ms=     335.5 share_of_blocks=  0.3%
+single05.proj_out      calls=   1 total_ms=     368.4 share_of_blocks=  0.3%
+single06               calls=   1 total_ms=    1770.2 share_of_blocks=  1.7%
+single06.attn          calls=   1 total_ms=    1014.6 share_of_blocks=  1.0%
+single06.norm          calls=   1 total_ms=      21.9 share_of_blocks=  0.0%
+single06.proj_mlp      calls=   1 total_ms=     334.6 share_of_blocks=  0.3%
+single06.proj_out      calls=   1 total_ms=     341.4 share_of_blocks=  0.3%
+single07               calls=   1 total_ms=    1781.8 share_of_blocks=  1.7%
+single07.attn          calls=   1 total_ms=    1031.5 share_of_blocks=  1.0%
+single07.norm          calls=   1 total_ms=      21.4 share_of_blocks=  0.0%
+single07.proj_mlp      calls=   1 total_ms=     330.5 share_of_blocks=  0.3%
+single07.proj_out      calls=   1 total_ms=     341.1 share_of_blocks=  0.3%
+single08               calls=   1 total_ms=    1788.3 share_of_blocks=  1.7%
+single08.attn          calls=   1 total_ms=    1031.6 share_of_blocks=  1.0%
+single08.norm          calls=   1 total_ms=      21.9 share_of_blocks=  0.0%
+single08.proj_mlp      calls=   1 total_ms=     330.4 share_of_blocks=  0.3%
+single08.proj_out      calls=   1 total_ms=     347.4 share_of_blocks=  0.3%
+single09               calls=   1 total_ms=    1773.0 share_of_blocks=  1.7%
+single09.attn          calls=   1 total_ms=    1002.7 share_of_blocks=  0.9%
+single09.norm          calls=   1 total_ms=      22.6 share_of_blocks=  0.0%
+single09.proj_mlp      calls=   1 total_ms=     332.1 share_of_blocks=  0.3%
+single09.proj_out      calls=   1 total_ms=     357.2 share_of_blocks=  0.3%
+single10               calls=   1 total_ms=    1781.4 share_of_blocks=  1.7%
+single10.attn          calls=   1 total_ms=    1029.1 share_of_blocks=  1.0%
+single10.norm          calls=   1 total_ms=      20.9 share_of_blocks=  0.0%
+single10.proj_mlp      calls=   1 total_ms=     337.1 share_of_blocks=  0.3%
+single10.proj_out      calls=   1 total_ms=     337.0 share_of_blocks=  0.3%
+single11               calls=   1 total_ms=    1774.5 share_of_blocks=  1.7%
+single11.attn          calls=   1 total_ms=    1005.2 share_of_blocks=  0.9%
+single11.norm          calls=   1 total_ms=      22.7 share_of_blocks=  0.0%
+single11.proj_mlp      calls=   1 total_ms=     328.8 share_of_blocks=  0.3%
+single11.proj_out      calls=   1 total_ms=     360.9 share_of_blocks=  0.3%
+single12               calls=   1 total_ms=    1812.8 share_of_blocks=  1.7%
+single12.attn          calls=   1 total_ms=    1038.8 share_of_blocks=  1.0%
+single12.norm          calls=   1 total_ms=      22.6 share_of_blocks=  0.0%
+single12.proj_mlp      calls=   1 total_ms=     332.4 share_of_blocks=  0.3%
+single12.proj_out      calls=   1 total_ms=     362.3 share_of_blocks=  0.3%
+single13               calls=   1 total_ms=    1773.6 share_of_blocks=  1.7%
+single13.attn          calls=   1 total_ms=    1030.4 share_of_blocks=  1.0%
+single13.norm          calls=   1 total_ms=      21.1 share_of_blocks=  0.0%
+single13.proj_mlp      calls=   1 total_ms=     335.3 share_of_blocks=  0.3%
+single13.proj_out      calls=   1 total_ms=     328.9 share_of_blocks=  0.3%
+single14               calls=   1 total_ms=    1778.5 share_of_blocks=  1.7%
+single14.attn          calls=   1 total_ms=    1012.4 share_of_blocks=  0.9%
+single14.norm          calls=   1 total_ms=      21.5 share_of_blocks=  0.0%
+single14.proj_mlp      calls=   1 total_ms=     327.2 share_of_blocks=  0.3%
+single14.proj_out      calls=   1 total_ms=     360.0 share_of_blocks=  0.3%
+single15               calls=   1 total_ms=    1786.4 share_of_blocks=  1.7%
+single15.attn          calls=   1 total_ms=    1023.8 share_of_blocks=  1.0%
+single15.norm          calls=   1 total_ms=      22.9 share_of_blocks=  0.0%
+single15.proj_mlp      calls=   1 total_ms=     331.3 share_of_blocks=  0.3%
+single15.proj_out      calls=   1 total_ms=     350.5 share_of_blocks=  0.3%
+single16               calls=   1 total_ms=    1764.3 share_of_blocks=  1.7%
+single16.attn          calls=   1 total_ms=    1016.7 share_of_blocks=  1.0%
+single16.norm          calls=   1 total_ms=      22.5 share_of_blocks=  0.0%
+single16.proj_mlp      calls=   1 total_ms=     334.2 share_of_blocks=  0.3%
+single16.proj_out      calls=   1 total_ms=     334.2 share_of_blocks=  0.3%
+single17               calls=   1 total_ms=    1771.4 share_of_blocks=  1.7%
+single17.attn          calls=   1 total_ms=    1013.4 share_of_blocks=  0.9%
+single17.norm          calls=   1 total_ms=      20.9 share_of_blocks=  0.0%
+single17.proj_mlp      calls=   1 total_ms=     336.8 share_of_blocks=  0.3%
+single17.proj_out      calls=   1 total_ms=     342.7 share_of_blocks=  0.3%
+single18               calls=   1 total_ms=    1769.8 share_of_blocks=  1.7%
+single18.attn          calls=   1 total_ms=    1028.2 share_of_blocks=  1.0%
+single18.norm          calls=   1 total_ms=      22.3 share_of_blocks=  0.0%
+single18.proj_mlp      calls=   1 total_ms=     326.7 share_of_blocks=  0.3%
+single18.proj_out      calls=   1 total_ms=     335.3 share_of_blocks=  0.3%
+single19               calls=   1 total_ms=    1797.7 share_of_blocks=  1.7%
+single19.attn          calls=   1 total_ms=    1036.4 share_of_blocks=  1.0%
+single19.norm          calls=   1 total_ms=      23.1 share_of_blocks=  0.0%
+single19.proj_mlp      calls=   1 total_ms=     339.8 share_of_blocks=  0.3%
+single19.proj_out      calls=   1 total_ms=     342.0 share_of_blocks=  0.3%
+single20               calls=   1 total_ms=    1773.3 share_of_blocks=  1.7%
+single20.attn          calls=   1 total_ms=    1016.4 share_of_blocks=  1.0%
+single20.norm          calls=   1 total_ms=      21.6 share_of_blocks=  0.0%
+single20.proj_mlp      calls=   1 total_ms=     335.6 share_of_blocks=  0.3%
+single20.proj_out      calls=   1 total_ms=     342.7 share_of_blocks=  0.3%
+single21               calls=   1 total_ms=    1795.8 share_of_blocks=  1.7%
+single21.attn          calls=   1 total_ms=    1032.9 share_of_blocks=  1.0%
+single21.norm          calls=   1 total_ms=      21.3 share_of_blocks=  0.0%
+single21.proj_mlp      calls=   1 total_ms=     331.4 share_of_blocks=  0.3%
+single21.proj_out      calls=   1 total_ms=     353.4 share_of_blocks=  0.3%
+single22               calls=   1 total_ms=    1772.5 share_of_blocks=  1.7%
+single22.attn          calls=   1 total_ms=    1004.5 share_of_blocks=  0.9%
+single22.norm          calls=   1 total_ms=      22.6 share_of_blocks=  0.0%
+single22.proj_mlp      calls=   1 total_ms=     333.2 share_of_blocks=  0.3%
+single22.proj_out      calls=   1 total_ms=     355.4 share_of_blocks=  0.3%
+single23               calls=   1 total_ms=    1767.9 share_of_blocks=  1.7%
+single23.attn          calls=   1 total_ms=    1022.6 share_of_blocks=  1.0%
+single23.norm          calls=   1 total_ms=      22.5 share_of_blocks=  0.0%
+single23.proj_mlp      calls=   1 total_ms=     331.2 share_of_blocks=  0.3%
+single23.proj_out      calls=   1 total_ms=     334.1 share_of_blocks=  0.3%
+single24               calls=   1 total_ms=    1756.4 share_of_blocks=  1.6%
+single24.attn          calls=   1 total_ms=    1008.9 share_of_blocks=  0.9%
+single24.norm          calls=   1 total_ms=      21.6 share_of_blocks=  0.0%
+single24.proj_mlp      calls=   1 total_ms=     334.6 share_of_blocks=  0.3%
+single24.proj_out      calls=   1 total_ms=     333.8 share_of_blocks=  0.3%
+single25               calls=   1 total_ms=    1758.7 share_of_blocks=  1.6%
+single25.attn          calls=   1 total_ms=    1021.0 share_of_blocks=  1.0%
+single25.norm          calls=   1 total_ms=      22.9 share_of_blocks=  0.0%
+single25.proj_mlp      calls=   1 total_ms=     329.1 share_of_blocks=  0.3%
+single25.proj_out      calls=   1 total_ms=     329.4 share_of_blocks=  0.3%
+single26               calls=   1 total_ms=    1786.2 share_of_blocks=  1.7%
+single26.attn          calls=   1 total_ms=    1025.7 share_of_blocks=  1.0%
+single26.norm          calls=   1 total_ms=      22.0 share_of_blocks=  0.0%
+single26.proj_mlp      calls=   1 total_ms=     334.5 share_of_blocks=  0.3%
+single26.proj_out      calls=   1 total_ms=     347.7 share_of_blocks=  0.3%
+single27               calls=   1 total_ms=    1797.0 share_of_blocks=  1.7%
+single27.attn          calls=   1 total_ms=    1023.8 share_of_blocks=  1.0%
+single27.norm          calls=   1 total_ms=      22.2 share_of_blocks=  0.0%
+single27.proj_mlp      calls=   1 total_ms=     339.3 share_of_blocks=  0.3%
+single27.proj_out      calls=   1 total_ms=     354.2 share_of_blocks=  0.3%
+single28               calls=   1 total_ms=    1792.8 share_of_blocks=  1.7%
+single28.attn          calls=   1 total_ms=    1022.1 share_of_blocks=  1.0%
+single28.norm          calls=   1 total_ms=      21.9 share_of_blocks=  0.0%
+single28.proj_mlp      calls=   1 total_ms=     331.1 share_of_blocks=  0.3%
+single28.proj_out      calls=   1 total_ms=     360.7 share_of_blocks=  0.3%
+single29               calls=   1 total_ms=    1800.5 share_of_blocks=  1.7%
+single29.attn          calls=   1 total_ms=    1034.8 share_of_blocks=  1.0%
+single29.norm          calls=   1 total_ms=      22.6 share_of_blocks=  0.0%
+single29.proj_mlp      calls=   1 total_ms=     326.3 share_of_blocks=  0.3%
+single29.proj_out      calls=   1 total_ms=     359.4 share_of_blocks=  0.3%
+single30               calls=   1 total_ms=    1785.3 share_of_blocks=  1.7%
+single30.attn          calls=   1 total_ms=    1029.2 share_of_blocks=  1.0%
+single30.norm          calls=   1 total_ms=      22.8 share_of_blocks=  0.0%
+single30.proj_mlp      calls=   1 total_ms=     330.0 share_of_blocks=  0.3%
+single30.proj_out      calls=   1 total_ms=     346.2 share_of_blocks=  0.3%
+single31               calls=   1 total_ms=    1775.6 share_of_blocks=  1.7%
+single31.attn          calls=   1 total_ms=    1006.5 share_of_blocks=  0.9%
+single31.norm          calls=   1 total_ms=      20.9 share_of_blocks=  0.0%
+single31.proj_mlp      calls=   1 total_ms=     336.2 share_of_blocks=  0.3%
+single31.proj_out      calls=   1 total_ms=     353.4 share_of_blocks=  0.3%
+single32               calls=   1 total_ms=    1777.6 share_of_blocks=  1.7%
+single32.attn          calls=   1 total_ms=    1025.6 share_of_blocks=  1.0%
+single32.norm          calls=   1 total_ms=      22.6 share_of_blocks=  0.0%
+single32.proj_mlp      calls=   1 total_ms=     327.3 share_of_blocks=  0.3%
+single32.proj_out      calls=   1 total_ms=     344.8 share_of_blocks=  0.3%
+single33               calls=   1 total_ms=    1786.5 share_of_blocks=  1.7%
+single33.attn          calls=   1 total_ms=    1028.4 share_of_blocks=  1.0%
+single33.norm          calls=   1 total_ms=      22.8 share_of_blocks=  0.0%
+single33.proj_mlp      calls=   1 total_ms=     338.7 share_of_blocks=  0.3%
+single33.proj_out      calls=   1 total_ms=     339.4 share_of_blocks=  0.3%
+single34               calls=   1 total_ms=    1797.6 share_of_blocks=  1.7%
+single34.attn          calls=   1 total_ms=    1030.5 share_of_blocks=  1.0%
+single34.norm          calls=   1 total_ms=      21.2 share_of_blocks=  0.0%
+single34.proj_mlp      calls=   1 total_ms=     337.1 share_of_blocks=  0.3%
+single34.proj_out      calls=   1 total_ms=     351.4 share_of_blocks=  0.3%
+single35               calls=   1 total_ms=    1742.3 share_of_blocks=  1.6%
+single35.attn          calls=   1 total_ms=    1011.2 share_of_blocks=  0.9%
+single35.norm          calls=   1 total_ms=      21.4 share_of_blocks=  0.0%
+single35.proj_mlp      calls=   1 total_ms=     330.7 share_of_blocks=  0.3%
+single35.proj_out      calls=   1 total_ms=     321.4 share_of_blocks=  0.3%
+single36               calls=   1 total_ms=    1761.1 share_of_blocks=  1.6%
+single36.attn          calls=   1 total_ms=    1007.9 share_of_blocks=  0.9%
+single36.norm          calls=   1 total_ms=      22.4 share_of_blocks=  0.0%
+single36.proj_mlp      calls=   1 total_ms=     329.4 share_of_blocks=  0.3%
+single36.proj_out      calls=   1 total_ms=     343.8 share_of_blocks=  0.3%
+single37               calls=   1 total_ms=    1794.0 share_of_blocks=  1.7%
+single37.attn          calls=   1 total_ms=    1024.2 share_of_blocks=  1.0%
+single37.norm          calls=   1 total_ms=      22.4 share_of_blocks=  0.0%
+single37.proj_mlp      calls=   1 total_ms=     331.7 share_of_blocks=  0.3%
+single37.proj_out      calls=   1 total_ms=     358.9 share_of_blocks=  0.3%
+single38               calls=   1 total_ms=    1776.6 share_of_blocks=  1.7%
+single38.attn          calls=   1 total_ms=    1028.4 share_of_blocks=  1.0%
+single38.norm          calls=   1 total_ms=      21.6 share_of_blocks=  0.0%
+single38.proj_mlp      calls=   1 total_ms=     334.7 share_of_blocks=  0.3%
+single38.proj_out      calls=   1 total_ms=     334.7 share_of_blocks=  0.3%
+single39               calls=   1 total_ms=    1793.1 share_of_blocks=  1.7%
+single39.attn          calls=   1 total_ms=    1024.7 share_of_blocks=  1.0%
+single39.norm          calls=   1 total_ms=      22.2 share_of_blocks=  0.0%
+single39.proj_mlp      calls=   1 total_ms=     331.2 share_of_blocks=  0.3%
+single39.proj_out      calls=   1 total_ms=     358.3 share_of_blocks=  0.3%
+ 25%|██▌       | 2/8 [03:42<11:04, 110.70s/it][memstats] t=13:57:28 allocated=25914592768 peak=27795025920 reserved=26222788608 cum_alloc_bytes=1145016262144 cum_freed_bytes=1119101669376 segments=0 blocks=-1
+[memstats] t=13:57:39 allocated=27142196736 peak=27795025920 reserved=27525120000 cum_alloc_bytes=1200024221184 cum_freed_bytes=1172882024448 segments=0 blocks=-1
+[memstats] t=13:57:50 allocated=27142196736 peak=27795025920 reserved=27525120000 cum_alloc_bytes=1253357772288 cum_freed_bytes=1226215575552 segments=0 blocks=-1
+[memstats] t=13:58:00 allocated=27142196736 peak=27795025920 reserved=27650949120 cum_alloc_bytes=1306691323392 cum_freed_bytes=1279549126656 segments=0 blocks=-1
+[memstats] t=13:58:11 allocated=27399034368 peak=27808814592 reserved=28257026048 cum_alloc_bytes=1358550203904 cum_freed_bytes=1331151169536 segments=0 blocks=-1
+[memstats] t=13:58:21 allocated=27290400256 peak=27808814592 reserved=27732738048 cum_alloc_bytes=1404203985408 cum_freed_bytes=1376913585152 segments=0 blocks=-1
+[memstats] t=13:58:31 allocated=26074713600 peak=27808814592 reserved=26159874048 cum_alloc_bytes=1452504628736 cum_freed_bytes=1426429915136 segments=0 blocks=-1
+[memstats] t=13:58:41 allocated=27399034368 peak=27808814592 reserved=28110225408 cum_alloc_bytes=1503240834560 cum_freed_bytes=1475841800192 segments=0 blocks=-1
+[memstats] t=13:58:52 allocated=27399034368 peak=27808814592 reserved=28257026048 cum_alloc_bytes=1554308115968 cum_freed_bytes=1526909081600 segments=0 blocks=-1
+[memstats] t=13:59:03 allocated=27399034368 peak=27808814592 reserved=28236054528 cum_alloc_bytes=1605375397376 cum_freed_bytes=1577976363008 segments=0 blocks=-1
+[memstats] t=13:59:13 allocated=27399034368 peak=27808814592 reserved=28110225408 cum_alloc_bytes=1656442678784 cum_freed_bytes=1629043644416 segments=0 blocks=-1
+Sampling 3/8 (37%) 38%|███▊      | 3/8 [05:30<09:05, 109.04s/it]

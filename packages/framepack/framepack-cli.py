@@ -2761,7 +2761,7 @@ def run_generation(
             _mod_handles = []
 
             def _install_module_timing(model):
-                def hook(name):
+                def hook(name, mod):
                     def pre(m, inp):
                         ev = torch.cuda.Event(enable_timing=True)
                         ev.record()
@@ -2771,20 +2771,33 @@ def run_generation(
                         ev = torch.cuda.Event(enable_timing=True)
                         ev.record()
                         _mod_events.setdefault(name, []).append((m._mt_start, ev))
-                    _mod_handles.append(_mod_obj[name].register_forward_pre_hook(pre))
-                    _mod_handles.append(_mod_obj[name].register_forward_hook(post))
+                    _mod_handles.append(mod.register_forward_pre_hook(pre))
+                    _mod_handles.append(mod.register_forward_hook(post))
                 _mod_obj = {}
                 for i, blk in enumerate(model.transformer_blocks):
-                    _mod_obj[f"double{i:02d}"] = blk
-                    _mod_obj[f"double{i:02d}.attn"] = blk.attn
-                    _mod_obj[f"double{i:02d}.ff"] = blk.ff
-                    _mod_obj[f"double{i:02d}.norm1"] = blk.norm1
+                    p = f"double{i:02d}"
+                    _mod_obj[p] = blk
+                    _mod_obj[f"{p}.attn"] = blk.attn
+                    _mod_obj[f"{p}.ff"] = blk.ff
+                    _mod_obj[f"{p}.norm1"] = blk.norm1
+                    _mod_obj["double.qkv"] = blk.attn.to_q
+                    _mod_obj["double.qkv_k"] = blk.attn.to_k
+                    _mod_obj["double.qkv_v"] = blk.attn.to_v
+                    _mod_obj["double.add_qkv"] = blk.attn.add_q_proj
+                    _mod_obj["double.to_out"] = blk.attn.to_out[0]
+                    _mod_obj["double.to_add_out"] = blk.attn.to_add_out
                 for i, blk in enumerate(model.single_transformer_blocks):
-                    _mod_obj[f"single{i:02d}"] = blk
-                    _mod_obj[f"single{i:02d}.attn"] = blk.attn
-                    _mod_obj[f"single{i:02d}.norm"] = blk.norm
-                for name in _mod_obj:
-                    hook(name)
+                    p = f"single{i:02d}"
+                    _mod_obj[p] = blk
+                    _mod_obj[f"{p}.attn"] = blk.attn
+                    _mod_obj[f"{p}.norm"] = blk.norm
+                    _mod_obj[f"{p}.proj_mlp"] = blk.proj_mlp
+                    _mod_obj[f"{p}.proj_out"] = blk.proj_out
+                    _mod_obj["single.qkv"] = blk.attn.to_q
+                    _mod_obj["single.qkv_k"] = blk.attn.to_k
+                    _mod_obj["single.qkv_v"] = blk.attn.to_v
+                for name, mod in _mod_obj.items():
+                    hook(name, mod)
 
             def _report_module_timing():
                 torch.cuda.synchronize()
