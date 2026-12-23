@@ -1,0 +1,2 @@
+GFlops, SizeI, SizeJ, SizeK, LDD, LDC, LDA, LDB, WinnerFreq, TotalFlops, WinnerPower, WinnerTemperature, Cij_Aki_Bkj_BBS_H_MT16x16x16_MI16x16x16x1_SN_K1, Cij_Aki_Bkj_BBS_H_MT16x16x32_MI16x16x16x1_SN_K1
+0, 3072, 17962, 15360, 3072, 3072, 15360, 15360, 0, 1695106990080, 0, 0, 700.58, 830.299
