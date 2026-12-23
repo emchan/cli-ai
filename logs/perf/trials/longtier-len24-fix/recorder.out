@@ -1,0 +1,2 @@
+record-amd-perf: interval=5s duration=0s pid=1593473 card=/sys/class/drm/card1/device out=/home/opencode/cli-ai/logs/perf/trials/longtier-len24-fix/amd-perf.csv
+record-amd-perf: stopped after 661 samples -> /home/opencode/cli-ai/logs/perf/trials/longtier-len24-fix/amd-perf.csv

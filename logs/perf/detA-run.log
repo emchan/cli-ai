@@ -1,0 +1,9 @@
+=== longtier detA start 2026-12-23T05:11:31-08:00 pres=20 stop=[complete] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1] resets_before=0 gtt_before=42172416 out=/home/opencode/cli-ai/logs/perf/trials/longtier-detA
+=== process exited rc=0 (complete mode)
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=13:28:19 allocated=27529946112 peak=30683976704 reserved=27812429824 cum_alloc_bytes=5320954614784 cum_freed_bytes=5293424668672 segments=0 blocks=-1
+[memstats] t=13:28:30 allocated=26415350784 peak=30683976704 reserved=26449281024 cum_alloc_bytes=5466789748736 cum_freed_bytes=5440374397952 segments=0 blocks=-1
+[memstats] t=13:28:40 allocated=25942483968 peak=30683976704 reserved=26581401600 cum_alloc_bytes=5596942768640 cum_freed_bytes=5571000284672 segments=0 blocks=-1
+mp4: 403K
+done 2026-12-23T05:29:01-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-detA

@@ -1,0 +1,80 @@
+Dec 23 03:33:45 beelink kernel: [   1954]  1000  1954   177792        2        0        2         0   204800      865           200 xdg-desktop-por
+Dec 23 03:33:45 beelink kernel: [   1983]  1000  1983   152576        2        0        2         0   155648      193           200 xdg-document-po
+Dec 23 03:33:45 beelink kernel: [   1985]  1000  1985    78543        2        0        2         0   122880      214           200 gvfsd
+Dec 23 03:33:45 beelink kernel: [   1987]  1000  1987    59015        2        0        2         0    90112      210             0 at-spi2-registr
+Dec 23 03:33:45 beelink kernel: [   2000]  1000  2000    77329        2        0        2         0   106496      129           200 xdg-permission-
+Dec 23 03:33:45 beelink kernel: [   2020]  1000  2020      678        1        0        1         0    57344       29           200 fusermount3
+Dec 23 03:33:45 beelink kernel: [   2023]  1000  2023   114929        2        0        2         0   131072      200           200 gvfsd-fuse
+Dec 23 03:33:45 beelink kernel: [   2024]  1000  2024  3183969       17        7       10         0  8024064   689360             0 opencode-cli
+Dec 23 03:33:45 beelink kernel: [   2028]  1000  2028   133897        2        0        2         0   135168      273           200 gvfsd-trash
+Dec 23 03:33:45 beelink kernel: [   2060]  1000  2060   115736        2        0        2         0   131072      474           200 gvfs-udisks2-vo
+Dec 23 03:33:45 beelink kernel: [   2073]  1000  2073    77482        2        0        2         0   102400      195           200 gvfs-mtp-volume
+Dec 23 03:33:45 beelink kernel: [   2088]  1000  2088    77445        2        0        2         0   102400      142           200 gvfs-goa-volume
+Dec 23 03:33:45 beelink kernel: [   2105]  1000  2105    97347        2        0        2         0   131072      266           200 gvfs-afc-volume
+Dec 23 03:33:45 beelink kernel: [   2112]  1000  2112    77724        2        0        2         0   106496      226           200 gvfs-gphoto2-vo
+Dec 23 03:33:45 beelink kernel: [   2114]  1000  2114    69142        2        0        2         0   270336     1394           200 xdg-desktop-por
+Dec 23 03:33:45 beelink kernel: [   2116]     0  2116    79356        2        0        2         0   118784      589             0 upowerd
+Dec 23 03:33:45 beelink kernel: [   2152]  1000  2152    12271        2        0        2         0    94208      188           200 obexd
+Dec 23 03:33:45 beelink kernel: [   2155]  1000  2155    89006       15        3       12         0   192512     4191             0 blueman-tray
+Dec 23 03:33:45 beelink kernel: [   2190]  1000  2190      702        1        0        1         0    45056       26           200 sh
+Dec 23 03:33:45 beelink kernel: [   2191]  1000  2191    65799        2        0        2         0   233472     1183           200 xdg-desktop-por
+Dec 23 03:33:45 beelink kernel: [   2327]  1000  2327    86809        2        0        2         0   262144     1463             0 lxqt-powermanag
+Dec 23 03:33:45 beelink kernel: [   2329]  1000  2329    69059        2        0        2         0   245760     1433             0 qlipper
+Dec 23 03:33:45 beelink kernel: [   2331]  1000  2331    69574        2        0        2         0   249856     1685             0 nm-tray
+Dec 23 03:33:45 beelink kernel: [   2418]   106  2418     3189        2        0        2         0    65536      121             0 kerneloops
+Dec 23 03:33:45 beelink kernel: [   2440]   106  2440     3189        2        0        2         0    65536      120             0 kerneloops
+Dec 23 03:33:45 beelink kernel: [   2882]  1000  2882   984435        2        0        2         0   573440     5620             0 opencode-pty
+Dec 23 03:33:45 beelink kernel: [   6721]  1000  6721    79093        2        0        2         0   122880      214           200 gnome-keyring-d
+Dec 23 03:33:45 beelink kernel: [   6722]  1000  6722    79126        2        0        2         0   118784      261           200 gnome-keyring-d
+Dec 23 03:33:45 beelink kernel: [  11920]  1000 11920      284        1        0        1         0    36864       12             0 catatonit
+Dec 23 03:33:45 beelink kernel: [  24175]     0 24175   145213        2        0        2         0   311296     2131             0 fwupd
+Dec 23 03:33:45 beelink kernel: [  88167]  1000 88167     4429        2        0        2         0    81920     2712             0 slirp4netns
+Dec 23 03:33:45 beelink kernel: [  88170]  1000 88170     3698        0        0        0         0    65536       82             0 conmon
+Dec 23 03:33:45 beelink kernel: [  88172]  1000 88172      284        1        0        1         0    40960       12             0 podman-init
+Dec 23 03:33:45 beelink kernel: [  88177]  1000 88177      676        1        0        1         0    45056       25             0 sleep
+Dec 23 03:33:45 beelink kernel: [ 321019]   989 321019    77658        2        0        2         0   102400      790             0 polkitd
+Dec 23 03:33:45 beelink kernel: [ 321041]     0 321041    98027        2        0        2         0   126976      520             0 ModemManager
+Dec 23 03:33:45 beelink kernel: [ 324839]   108 324839     2181        2        0        2         0    65536      113             0 avahi-daemon
+Dec 23 03:33:45 beelink kernel: [ 324842]   108 324842     2112        0        0        0         0    57344       89             0 avahi-daemon
+Dec 23 03:33:45 beelink kernel: [ 333949]     0 333949    30841        3        1        2         0   274432      339          -250 systemd-journal
+Dec 23 03:33:45 beelink kernel: [ 334048]   996 334048    22766        2        0        2         0    90112      247             0 systemd-timesyn
+Dec 23 03:33:45 beelink kernel: [ 334148]     0 334148     7650        2        0        2         0    86016      865         -1000 systemd-udevd
+Dec 23 03:33:45 beelink kernel: [ 334257]   991 334257     5392        2        0        2         0    94208      570             0 systemd-resolve
+Dec 23 03:33:45 beelink kernel: [ 344434]     0 344434    84188        2        0        2         0   167936      843             0 NetworkManager
+Dec 23 03:33:45 beelink kernel: [ 348717]     0 348717     3391        2        0        2         0    69632      178             0 bluetoothd
+Dec 23 03:33:45 beelink kernel: [ 351865]   102 351865    55630        5        3        2         0    81920      464             0 rsyslogd
+Dec 23 03:33:45 beelink kernel: [ 625154]  1000 625154     2818        2        0        2         0    65536      409             0 bash
+Dec 23 03:33:45 beelink kernel: [ 625523]  1000 625523     2818        2        0        2         0    61440      411             0 bash
+Dec 23 03:33:45 beelink kernel: [ 625889]  1000 625889   249003        2        0        2         0   598016     5201             0 qterminal
+Dec 23 03:33:45 beelink kernel: [ 625892]  1000 625892     2814        2        0        2         0    61440      404             0 bash
+Dec 23 03:33:45 beelink kernel: [ 627205]     0 627205     3008        2        0        2         0    69632      285         -1000 sshd
+Dec 23 03:33:45 beelink kernel: [1156264]     0 1156264   340042       16        7        9         0   311296     9339             0 tailscaled
+Dec 23 03:33:45 beelink kernel: [1332824]     0 1332824     9600        2        0        2         0   110592      578             0 cupsd
+Dec 23 03:33:45 beelink kernel: [1332835]   115 1332835    67131        2        0        2         0   159744      767             0 cups-browsed
+Dec 23 03:33:45 beelink kernel: [1355093]  1000 1355093     2649        2        0        2         0    65536      231             0 bash
+Dec 23 03:33:45 beelink kernel: [1513555]  1000 1513555     2487        0        0        0         0    57344       70             0 bash
+Dec 23 03:33:45 beelink kernel: [1513601]  1000 1513601     2554        2        0        2         0    61440      128             0 bash
+Dec 23 03:33:45 beelink kernel: [1513644]  1000 1513644     2515        0        0        0         0    53248       80             0 bash
+Dec 23 03:33:45 beelink kernel: [1513645]  1000 1513645     2521        2        0        2         0    53248       93             0 bash
+Dec 23 03:33:45 beelink kernel: [1513647]  1000 1513647     2649        2        0        2         0    65536      229             0 bash
+Dec 23 03:33:45 beelink kernel: [1514224]  1000 1514224   631709       30        5       25         0   356352     2296             0 podman
+Dec 23 03:33:45 beelink kernel: [1514225]  1000 1514225     2076        1        0        1         0    61440       29             0 tee
+Dec 23 03:33:45 beelink kernel: [1514242]  1000 1514242     3698        0        0        0         0    65536       83             0 conmon
+Dec 23 03:33:45 beelink kernel: [1514245]  1000 1514245 37266336       32        4       26         2  7962624   650250             0 python
+Dec 23 03:33:45 beelink kernel: [1514682]  1000 1514682     2487        2        0        2         0    61440       65             0 bash
+Dec 23 03:33:45 beelink kernel: [1514684]  1000 1514684     2074        1        0        1         0    61440       27             0 sleep
+Dec 23 03:33:45 beelink kernel: [1514758]  1000 1514758     5101        2        0        2         0    86016     2034             0 python
+Dec 23 03:33:45 beelink kernel: [1535199]  1000 1535199   613148       13        3       10         0   344064     2542             0 podman
+Dec 23 03:33:45 beelink kernel: [1535223]  1000 1535223     3698        0        0        0         0    65536       84             0 conmon
+Dec 23 03:33:45 beelink kernel: [1535226]  1000 1535226     1083        2        0        2         0    45056       68             0 bash
+Dec 23 03:33:45 beelink kernel: [1535229]  1000 1535229      678        1        0        1         0    49152       23             0 timeout
+Dec 23 03:33:45 beelink kernel: [1535230]  1000 1535230      884        1        0        1         0    53248       36             0 grep
+Dec 23 03:33:45 beelink kernel: [1535231]  1000 1535231      684        1        0        1         0    40960       26             0 tail
+Dec 23 03:33:45 beelink kernel: [1535232]  1000 1535232  9334241        2        0        2         0  2134016    91038             0 python
+Dec 23 03:33:45 beelink kernel: [1536165]  1000 1536165     2074        1        0        1         0    65536       28             0 sleep
+Dec 23 03:33:45 beelink kernel: [1536169]  1000 1536169     2074        1        0        1         0    57344       28             0 sleep
+Dec 23 03:33:45 beelink kernel: [1536170]  1000 1536170     2074        1        0        1         0    61440       27             0 sleep
+Dec 23 03:33:45 beelink kernel: oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),cpuset=user.slice,mems_allowed=0,global_oom,task_memcg=/user.slice/user-1000.slice/user@1000.service/session.slice/pipewire.service,task=pipewire,pid=1492,uid=1000
+Dec 23 03:33:45 beelink kernel: Out of memory: Killed process 1492 (pipewire) total-vm:116076kB, anon-rss:0kB, file-rss:8kB, shmem-rss:0kB, UID:1000 pgtables:112kB oom_score_adj:200
+Dec 23 03:33:49 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+Dec 23 03:52:48 beelink kernel: perf: interrupt took too long (2506 > 2500), lowering kernel.perf_event_max_sample_rate to 79000

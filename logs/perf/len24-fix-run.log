@@ -1,0 +1,9 @@
+=== longtier len24-fix start 2026-12-23T04:12:02-08:00 pres=20 stop=[complete] args=[--seconds 2.4] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1] resets_before=0 gtt_before=42172416 out=/home/opencode/cli-ai/logs/perf/trials/longtier-len24-fix
+=== process exited rc=0 (complete mode)
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=13:07:47 allocated=30031806464 peak=31014563840 reserved=30433869824 cum_alloc_bytes=16805515828736 cum_freed_bytes=16775484022272 segments=0 blocks=-1
+[memstats] t=13:08:00 allocated=26745937920 peak=31014563840 reserved=26805796864 cum_alloc_bytes=16985209541120 cum_freed_bytes=16958463603200 segments=0 blocks=-1
+[memstats] t=13:08:10 allocated=26018066432 peak=31014563840 reserved=26075987968 cum_alloc_bytes=17115528006656 cum_freed_bytes=17089509940224 segments=0 blocks=-1
+mp4: 2.0M
+done 2026-12-23T05:08:35-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-len24-fix
