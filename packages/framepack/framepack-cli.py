@@ -2843,11 +2843,47 @@ def run_generation(
             # after so offload/teacache logic sees the original module.
             _fwd_orig = None
             if os.environ.get("FRAMEPACK_TORCH_COMPILE") == "1":
+                import torch._dynamo.config as _dycfg
+                import torch._dynamo.utils as _dyutil
                 _fwd_orig = transformer.forward
-                transformer.forward = torch.compile(
+                _compiled = torch.compile(
                     _fwd_orig, backend="inductor",
                     fullgraph=os.environ.get("FRAMEPACK_COMPILE_FULLGRAPH") == "1")
-                print("FramePack: transformer.forward compiled (inductor)", flush=True)
+                import inspect as _insp
+                _of = getattr(_fwd_orig, "__func__", _fwd_orig)
+                _ofile = getattr(getattr(_of, "__code__", None), "co_filename", "?")
+                print("FramePack: compile obj=" + type(_compiled).__name__
+                      + f" is_orig={_compiled is _fwd_orig}"
+                      + f" orig_file={_ofile}"
+                      + f" suppress_errors={_dycfg.suppress_errors}", flush=True)
+                _fwd_calls = {"n": 0}
+
+                def _fwd_traced(*_a, **_k):
+                    _fwd_calls["n"] += 1
+                    _out = _compiled(*_a, **_k)
+                    if _fwd_calls["n"] == 1:
+                        from torch._dynamo import eval_frame as _ef
+                        try:
+                            from torch._C._dynamo.eval_frame import \
+                                get_eval_frame_callback as _gefcb
+                            _cb = _gefcb()
+                        except Exception as _e:
+                            _cb = f"n/a ({_e})"
+                        print("FramePack: compiled forward CALLED; dynamo "
+                              f"disable={_dycfg.disable} stance={_ef._stance.stance} "
+                              f"nested={_ef._is_eager_on_nested_compile()} "
+                              f"callback={_cb!r} "
+                              f"counters={dict(_dyutil.counters)}", flush=True)
+                    return _out
+
+                transformer.forward = _fwd_traced
+                print("FramePack: transformer.forward compiled (inductor); "
+                      f"dynamo disable={_dycfg.disable}; wrapper="
+                      f"{type(transformer.forward).__name__}", flush=True)
+                import atexit as _ae
+                _ae.register(lambda: print(
+                    f"FramePack: compiled forward calls={_fwd_calls['n']} "
+                    f"counters={dict(_dyutil.counters)}", flush=True))
             generated_latents = sample_hunyuan(
                 transformer=transformer,
                 sampler="unipc",

@@ -705,6 +705,16 @@ def _make_dispatch_mode():
     from torch.utils._python_dispatch import TorchDispatchMode
 
     class RuntimeLogMode(TorchDispatchMode):
+        @classmethod
+        def ignore_compile_internals(cls) -> bool:
+            # Without this, dynamo skips EVERY frame while this mode is on the
+            # stack ("non-infra torch dispatch mode present") and torch.compile
+            # silently falls back to eager (0 counters, no inductor artifacts).
+            # With True, torch.compile turns the mode off while tracing and
+            # restores it for the compiled artifact's runtime, so logging of
+            # eager and compiled ops both still work.
+            return True
+
         def __torch_dispatch__(self, func, types, args=(), kwargs=None):
             kwargs = kwargs or {}
             rec = _enter_op(str(func), args, kwargs)
