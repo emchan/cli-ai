@@ -2378,7 +2378,12 @@ def run_generation(
     dynamic_swap = not high_vram
     try:
         if dynamic_swap:
-            unload_complete_models(text_encoder, text_encoder_2, image_encoder, vae, transformer)
+            # Filter None: some encoders are optional and an OOM here must not
+            # mask the original error with AttributeError (exposed by the
+            # FRAMEPACK_DYNAMIC_SWAP_CACHE=1 OOM, 2026-12-23).
+            unload_complete_models(
+                *[m for m in (text_encoder, text_encoder_2, image_encoder, vae, transformer) if m is not None]
+            )
 
         rnd = torch.Generator("cpu").manual_seed(seed)
         num_frames = latent_window_size * 4 - 3
@@ -3079,7 +3084,9 @@ def run_generation(
     finally:
         if dynamic_swap:
             try:
-                unload_complete_models(text_encoder, text_encoder_2, image_encoder, vae, transformer)
+                unload_complete_models(
+                    *[m for m in (text_encoder, text_encoder_2, image_encoder, vae, transformer) if m is not None]
+                )
             except Exception:
                 pass
 

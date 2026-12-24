@@ -1,0 +1,9 @@
+=== longtier dswap-cache2 start 2026-12-23T18:13:27-08:00 pres=20 stop=[Sampling 3/8] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_DYNAMIC_SWAP_CACHE=1] resets_before=0 gtt_before=40075264 out=/home/opencode/cli-ai/logs/perf/trials/longtier-dswap-cache2
+=== process died
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=02:24:35 allocated=24400613888 peak=41112701440 reserved=40567308288 cum_alloc_bytes=553057545728 cum_freed_bytes=528656931840 segments=0 blocks=-1
+[memstats] t=02:24:48 allocated=24268473856 peak=41112701440 reserved=31696355328 cum_alloc_bytes=553057545728 cum_freed_bytes=528789071872 segments=0 blocks=-1
+[memstats] t=02:24:48 allocated=23889742848 peak=41112701440 reserved=31696355328 cum_alloc_bytes=553057545728 cum_freed_bytes=529167802880 segments=0 blocks=-1
+mp4: none
+done 2026-12-23T18:25:20-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-dswap-cache2

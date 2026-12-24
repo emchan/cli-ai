@@ -1,0 +1,1 @@
+record-amd-perf: interval=5s duration=0s pid=243270 card=/sys/class/drm/card1/device out=/home/opencode/cli-ai/logs/perf/trials/longtier-dswap-cache/amd-perf.csv

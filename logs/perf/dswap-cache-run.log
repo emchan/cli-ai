@@ -1,0 +1,2 @@
+=== longtier dswap-cache start 2026-12-23T17:38:10-08:00 pres=20 stop=[Sampling 3/8] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_DYNAMIC_SWAP_CACHE=1] resets_before=0 gtt_before=42172416 out=/home/opencode/cli-ai/logs/perf/trials/longtier-dswap-cache
+=== process died
