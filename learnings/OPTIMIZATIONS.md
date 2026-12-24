@@ -1,0 +1,188 @@
+# FramePack on AMD Radeon 780M (gfx1103) — optimizations, timeline, bugs, and roofline
+
+Date range: 2026-12-21 → 2026-12-24 (ROCm 7.2, gfx1103 APU, 56 GiB unified host RAM).
+Scope: make the FramePack (HunyuanVideo packed) generation pipeline as fast as possible on this
+machine while keeping output equivalent to the pre-fix baseline; compare against RTX 3060.
+
+Primary artifacts/logs: `learnings/GFX1103.md` (full measurement log), `logs/perf/` (run logs,
+traces, A/B scripts), `packages/framepack/framepack-cli.py`, `platform/profile_demo.sh`.
+
+> Measurement honesty
+> - **Per-step controlled A/B**: `logs/perf/longtier_run.sh`, 384 px, 1 section, `--seconds 1.2
+>   --steps 8 --no-teacache` (unless noted), preservation 20, same ROCm env; step time read from
+>   tqdm. This is the apples-to-apples gate for step speed.
+> - **End-to-end full demo**: beach 1152x896 → 704×544 bucket, 5.0 s, 4 sections × 25 steps, int4,
+>   preservation 20, seed 31337, TeaCache default 0.15 (the real workload).
+> - **Output equivalence**: attention layout fix is per-call bit-identical (`torch.equal`, max diff
+>   0.0) but end-to-end equivalence is *not* proven because the pipeline is run-to-run
+>   nondeterministic on this stack (detA vs detB PSNR 27.22 dB, sha256 differs; same seed). Compile
+>   fusion is 1-ULP different (PSNR 23.98/22.45 dB vs the same nondeterministic baseline class).
+> - **Profiler numbers** include PyTorch-profiler overhead on step 2 of each section; directionally
+>   accurate, marginally slower than a non-profiled run.
+
+## 1. Baseline (original, = 1.0×)
+
+"Original" = pre-attention-fix, eager, no host transpose cache (the state before this optimization
+pass; production ROCm 7.2 stack already in place).
+
+| Baseline metric | Value |
+|---|---:|
+| Controlled per-step (384 px, no TeaCache) | **~265 s/it** (steps 1-3,5 observed; anomalous 527 s/it once with profiler active — treated as suspect) |
+| Full demo, 2 sections / 25 steps (704×544, TeaCache 0.15) | **113.5 min** wall (`len24`, pre-fix) |
+| Full demo, 4 sections / 25 steps (704×544, TeaCache 0.15) | **228.6 min** wall (`test6`, 4/4 sections, 4,187,727 B, 0 resets) = era reference ~233 min |
+| Per-section (4-section) | ~57 min / section (+54/58/58/58 min closes) |
+
+All speedups below are reported against this 1.0× baseline unless stated (the compile-hot row also
+notes delta vs the post-fix eager baseline it was A/B'd against).
+
+## 2. Overall speedup (adopted stack)
+
+Adopted (opt-in) stack: **contiguous q/k/v flash-longseq attention** + **`FRAMEPACK_COMPILE_HOT=1`**
+(leaf Inductor fusion: rope / RMSNorm / AdaLayerNormZero / AdaLayerNormZeroSingle) +
+**`FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB=8192`** (host-side pretransposed bf16 weight cache).
+
+| Metric | Original 1.0× | After attention fix | + compile-hot | + host transpose cache (final) | Net |
+|---|---:|---:|---:|---:|---:|
+| Controlled step (384 px) | ~265 s/it | **~110 s/it** (109.6–110.6) | **97.7 s/it** steady (106.8 eager post-fix baseline) | **95.0 s/it** steady (120 s step 1 incl. compile+cache fill) | **~2.79× per step** |
+| 2-section 25-step full (measured) | 113.5 min | **56.6 min** | (not end-to-end remeasured alone) | (extrapolated ~51 min) | **2.0×** (measured, attn fix) |
+| 4-section 5s full demo | 228.6 min | ~113 min (extrapolated) | ~104 min (extrapolated) | **99.6 min measured** (profiled, 5968 s, 37 frames, 4.26 MB mp4) | **2.30× end-to-end** |
+
+So: **~2.8× per sampling step, 2.3× end-to-end on the real 4-section demo** (profiled run includes
+per-section step-2 profiler overhead, so non-profiled is marginally better).
+
+## 3. Timeline (what we discovered, in order)
+
+| Date (2026) | Discovery / action | Outcome |
+|---|---|---|
+| 12-21 | Full demo baseline confirmed (test6). | 228.6 min / 4 sections, 0 resets, 0 OOM = **1.0× reference**. |
+| 12-21 | TeaCache 0.20 vs 0.15 (default) full run + PSNR. | **-20.5% wall** (181.7 vs 228.6 min) but PSNR mean 21.80 dB / worst 13.53 dB (drifts; 0.30 was worse). **Kept opt-in, default stays 0.15** (quality trade, not a "free" win). |
+| 12-21 | VAE-resident decode experiment (`FRAMEPACK_VAE_RESIDENT=1`). | Section-2 VAE decode hung (GPU 2%, cum_alloc frozen). **Not safe as-is** (rejected). |
+| 12-22 | Offload/preservation sweep, block prefetch, grouped GEMM, int4-fused GEMM, AOTriton tuned build. | pres 0/12/20/30 measured → pres20 adopted; tuned AOTriton ≈ stock; prefetch/grouped/int4-fused gave no real win. |
+| 12-23 | Profiling: per-step kernel attribution (step 2). | GEMM+attention dominate (81%); copies <1% of step; maps/hipMemMap off critical path (GPU 97% busy). Confirmed compute-bound inside sampling. |
+| 12-23 | **Attention layout fix** (`.contiguous()` q/k/v on `flash-longseq` SDPA route). | **2.4× per step** (265 → ~110 s/it), bit-identical per call (max diff 0.0). Full 2-section: **113.5 → 56.6 min (2.0×)**. Biggest win. |
+| 12-23 | Output-equivalence probe (detA/detB same code/seed) + determinism warn. | detA vs detB = 27.22 dB (nondeterministic). No single-op nondeterminism found (linear/SDPA/masked/conv repeat-identical). End-to-end bit-exact A/B impossible on this stack. |
+| 12-23 | GEMM microbench / layout experiments. | Per-call ~4-5 TFLOPS bf16; pre-transposed NN mm mixed (-25% / +21%); per-call transpose cancels gain. rocBLAS offline tuning infra built but gemm-tune unusable / no headroom. |
+| 12-23 | ROCm 10.2 pageable H2D regression root-caused. | 18.3 vs 36.5 GB/s (PR ROCm/rocm-systems#10962 forced staging on iGPUs). **Stay on ROCm 7.2**. |
+| 12-23 | contiguous() ceiling + QKV fusion recheck. | Ceiling <1% (~0.8 s/step d2d); QKV fusion neutral earlier (204 vs 198 ms). Closed. |
+| 12-23/24 | torch.compile deep-dive. | Microbench +5% (fullgraph, AOTRITON flag) but production **0% net**. Root cause of no-op: `runtime_log.py` TorchDispatchMode (`ignore_compile_internals()` False) skipped 17382 dynamo frames. Fixed (`1cc5238`). Then inductor sympy `ModularIndexing` crash + DynamicSwap guard/recompile churn; suppress_errors made it safe but net 0% (106.7 vs 106.83). Not adopted. |
+| 12-24 | **compile_hot leaf fusion** (`FRAMEPACK_COMPILE_HOT=1`). | Rope 12.4×, RMSNorm 8.7×, AdaLN 1.6× (micro); steady **97.5–97.7 s/it vs 106.8 (-8.5/8.7%)**. Adopted (opt-in). |
+| 12-24 | GPU-side transposed-weight cache. | **Rejected**: peak 33.1 GB, 135.5 s/it (+39%, memory pressure). |
+| 12-24 | **Host-side pretransposed weight cache** (`FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB=8192`). | **95.0 vs 97.5 s/it (-2.6%)**, peak unchanged (27.6 GB), +5.5 GiB host RAM. Adopted (opt-in). Combined 2.79×/step vs original. |
+| 12-24 | Block-forward compile extension. | 99–100 vs 97–98 s/it. **Rejected** (guard overhead > savings). |
+| 12-24 | VAE decode tiling. | Blocked by MIOpen conv2d cold-find/shape sensitivity (warm 0.08 s vs cold minutes; raw conv3d path reset GPU). **Not adopted**; decode is 8–10% of wall but A/B uninterpretable without warmed per-shape MIOpen DB. |
+| 12-24 | DynamicSwap GPU-copy cache + latent OOM cleanup. | **Rejected** (attempt 1 HSA copy hang; attempt 2 OOM peak 41.1 vs 27.8 GB). Latent-NoneType OOM handler crash fixed. |
+| 12-24 | Clock/power / release-mode allocator / VAE-resident sizing. | No headroom (sclk/mclk pinned, 65 W max, not power-capped) / wall neutral / VAE-resident 276 ms (0.01%). Closed. |
+| 12-24 | Full 5s profiled demo (optimized 780M) + RTX 3060 clean comparison. | 780M **99.6 min** (2.30× vs 228.6). RTX 3060 clean **29.8 min** (3.33× faster than 780M); 780M uses more energy (85.4 vs 63.6 Wh) so RTX ~1.34× better perf/W. |
+| 12-24 | Roofline analysis. | 780M is memory-bandwidth-roofed (~89.6 GB/s shared DDR5) vs RTX 360 GB/s GDDR6; explains 3.3–5.2× gap. Remaining software headroom ≈ ≤10% (mostly VAE decode). |
+
+## 4. Optimizations tried (detail, with measured effect)
+
+### 4.1 Adopted (kept)
+
+| Optimization | What changed | Measured effect | Evidence / notes |
+|---|---|---:|---|
+| **Attention layout fix (flash-longseq contiguous q/k/v)** | `.contiguous()` on q/k/v in the `flash-longseq` SDPA branch only (`framepack-cli.py`, around the SDPA dispatch). Pipeline fed transposed non-contiguous views (S=17962,H=24,D=128) into fused flash → 5× slower kernel. | **~265 → 110 s/it (2.4× per step)**; 2-section full **113.5 → 56.6 min (2.0×)** | Microbench S17962/H24/D128: strided 3064.7 ms vs contiguous 581.1 ms; output **`torch.equal` = True (max diff 0.0)**. 61 attn calls/step, all `route=flash-longseq`. Per-module before fix: blocks 264 s (single attn 142.4 s, double 72.0 s). Commit `fd9afa0`. |
+| **`FRAMEPACK_COMPILE_HOT=1` leaf Inductor fusion** | Compile (inductor) hot leaves: `apply_rotary_emb_transposed`, `RMSNorm.forward` (pure `(hidden_states,weight,eps)` compiled; DynamicSwap weight access outside graph), `AdaLayerNormZero.forward`, `AdaLayerNormZeroSingle.forward`. Default off. Needs `/work/triton-rocm` on sys.path+PYTHONPATH before torch import; clears `has_triton_package/get_triton_version` caches; `suppress_errors=True`, cache/recompile limit 64. | Micro: rope 42.3→3.40 ms (**12.4×**), RMSNorm 29.9→3.42 ms (**8.7×**), AdaLN 10.6→6.57 ms (**1.6×**). Production steady **97.7 vs 106.83 s/it (-8.5%)** (step1 117–123 s incl. ~10 s compile). | A/B 384 px stop@3: eager 107.0/106.84/106.83 vs hot 117.13/97.0/98.0. Full 8-step: 123,97,98,98,98,98,97,98. Profile: rope kernel 0.47 s (120 calls, was ~5 s), RMSNorm 0.45 s (160, was ~3.6 s), AdaLN fused 0.25 s; GEMM 50.4 s + attn 37.3 s dominate. Output 1-ULP class (PSNR 23.98/22.45 dB vs detA/detB; detA/detB 27.22 dB). Commits `93545c3`,`3ca0eba`. |
+| **Host pretransposed weight cache** (`FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB`, default 0; 8192 used) | Cache each square linear's dequantized transposed bf16 weight on CPU (293×18.9 MB ≈ 5.5 GiB host RAM); later calls H2D copy (pageable 0.76 ms) instead of GPU dequant+transpose (11.15 ms + 0.76 ms). Persists across sections. | **95.0 vs 97.5 s/it steady (-2.6%)**, peak GPU unchanged 27.6 GB, 0 resets. | 3-step A/B on top of compile-hot: 120\*/95/95 vs 117\*/97/98. Combined vs eager baseline 106.83 → **95.0 s/it (-11.1%)**; vs original 265 → **2.79×**. +5.5 GiB host RAM (budgeted). Commit `68a0521`. |
+
+### 4.2 Tried but not adopted (neutral / negative / blocked)
+
+| Optimization | Result | Measured effect | Why not kept |
+|---|---|---:|---|
+| **Whole-model / block-forward `torch.compile`** | **0% net / negative** | Microbench (clean block, fullgraph, `TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1`, `/work/triton-rocm`) 1816.7→1731.4 ms (**1.05×**). Production A/B: 106.83 eager vs 106.90 compile (+0.06%, noise). After root-cause fix steady 106.7 vs 106.83 = 0%. Block-forward compile: 99–100 vs 97–98 s/it (worse). | Production no-op: `runtime_log.py` TorchDispatchMode defaulted `ignore_compile_internals()` False → 17382 dynamo frames skipped (fixed in `1cc5238`). Then inductor sympy `ModularIndexing` `ValueError` in var→0 substitution + DynamicSwap guard/recompile churn (`___check_type_id`), graph breaks; `suppress_errors` kept it safe but gains cancelled by guard/resume overhead. Block-forward added overhead > savings. |
+| **GPU-side transposed-weight cache** | **Rejected (regression)** | 136.7/133.0/138.0 s/it, peak 33.1 GB (vs 27.6 GB) | Memory pressure (+5.3 GiB GPU) overwhelmed the ~2.0 s/step transpose saving. |
+| **QKV fusion** | Neutral | 204 vs 198 ms (separate). | No win. |
+| **contiguous() removal beyond the fix** | Closed, ceiling <1% | ~240 SDPA calls × 3 × ~106 MB ≈ 25 GB ≈ 0.8 s/step (<1% of 109 s). | Layout is load-bearing (strided 5.3× slower); would need fused QKV+transpose GEMM, and QKV fusion was neutral. |
+| **Tensile / rocBLAS custom GEMM tuning** | No headroom / not usable | rocBLAS 5.45 TFLOPS vs custom 2.48 TFLOPS (earlier); gemm-tune ran >25 min no CSV (benchmarked every installed solution, no new kernels). | Default within ~5%; no practical win. |
+| **TeaCache 0.20 (vs 0.15 default)** | Real speed, quality trade | **181.7 vs 228.6 min (-20.5%)**; PSNR mean 21.80 dB, worst 13.53 dB (frames 0/16/32 = 27.5/25.7/24.0 dB). 0.30 was worse (19.8/19.3/14.9). | Opt-in only; **default stays 0.15** (visible drift). Not an equivalent-output win. |
+| **VAE-resident (`FRAMEPACK_VAE_RESIDENT=1`)** | Unsafe / no gain | ~276 ms/boundary (0.01% of sampling leg), sized; 2-section A/B structurally blind (flag started False). | Section-2 VAE decode hung (GPU 2%, cum_alloc frozen, py-spy identical frames 10 s apart in `_conv3d_decomp`). Killed. Not safe. |
+| **VAE decode tiling (larger/smaller/untiled)** | Blocked | Decode ~280 s of 3354 s (8.3%) / 627 s of 5968 s (10.5%) of wall; 36 tile decodes = ~2.4–2.7× full-volume compute in principle. | MIOpen conv2d cold-find/shape-sensitive by orders of magnitude (warm 0.08 s vs cold >90–240 s; same shape flips with cache state). Raw conv3d path (no decomposition) caused 25 min timeout + **GPU ring timeout/reset**. A/B uninterpretable without warmed per-config MIOpen DB. Not adopted. |
+| **DynamicSwap GPU-copy cache** | **Rejected** | Attempt 1: HSA copy hang (GPU idle) after run. Attempt 2: peak **41.1 vs 27.8 GB** OOM (`libhsa-runtime64` alloc fail). | Cached `hacked_get_attr` retained probe copies → double residency. |
+| **DynamicSwap block prefetch / grouped GEMM / int4-fused GEMM** | No win | 0.7% noise / compute-neutral / dequant negligible. | Closed earlier. |
+| **Offload/preservation sweep** | Tuned, not a new win | pres 0/12/20/30 measured. | pres20 adopted as baseline setting. |
+| **Release-mode allocator** | Neutral | Wall 650.1 vs 643.9 s (neutral). | Robustness question only, not speed. |
+| **Clock/power tuning** | No headroom | sclk max DPM 2700 under load, MCLK maxed, not power-capped (1/77 samples ≥63 W), no writable cap. | Memory-bound; ≤1% possible. |
+| **ROCm 10.2** | Rejected for prod | Pageable H2D 18.3 vs 36.5 GB/s on 7.2. | PR #10962 forced staging on iGPUs. Stay on ROCm 7.2. |
+| **AOTriton tuning (gfx1103 build)** | Ties stock | S4096 flash 33.6→33.6 ms, S8192 109.4→109.4, S17226 514.0→503.1 (-2.1%); errs ≤9.8e-4. | Parity; no meaningful gain. (Note: bench needed `TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1` set before torch import.) |
+| **latent-window / roundup_power2_divisions** | Rejected earlier / quality-changing | roundup wedged at decode (bd959a2); latent window -26% @ step 6. | Wedge risk / quality trade. |
+
+## 5. Bugs found and fixed along the way
+
+| Bug | Symptom | Root cause | Fix |
+|---|---|---|---|
+| **Flash-longseq attention on strided q/k/v (major perf bug)** | ~265 s/it (attention 214 s of 264 s block time) despite "flash" route. | q/k/v arrived as transposed non-contiguous views; fused SDPA kernel ~5× slower on those strides (3065 vs 581 ms). | `.contiguous()` on q/k/v in flash-longseq branch only (bit-identical). `fd9afa0`. |
+| **torch.compile a silent no-op in production** | `FRAMEPACK_TORCH_COMPILE` engaged but counters empty, 0 artifacts, 0% speedup. | `packages/runtime_log.py` installed `TorchDispatchMode` whose default `ignore_compile_internals()` False made dynamo skip every frame (17382 skips, "non-infra torch dispatch mode present"). | Override `ignore_compile_internals() -> True` (logging-mode pattern; mode disabled during trace, restored at runtime so logging still works). `1cc5238`. |
+| **inductor sympy crash (compile path)** | `InductorError: ValueError: The argument '2*(ModularIndexing((0), 1, 22)) + 1' is not comparable` (var→0 substitution in inductor dependencies / `_sympy/functions.py`). | Inductor sympy bug on a shape/modular-indexing expression. | `torch._dynamo.config.suppress_errors=True` in the compile gate so a failing frame falls back to eager (kept runs alive; net still 0% for whole-model). |
+| **compile_hot Triton import / codegen failures** | `TritonMissing` and `NameError: name 'AttrsDescriptor' is not defined` in generated kernels. | (1) Inductor worker subprocesses need `PYTHONPATH` (not just sys.path). (2) `has_triton_package` is `@functools.lru_cache` (stale False). (3) `torch/_inductor/runtime/hints.py` chooses AttrsDescriptor strategy at import time — if triton not importable then, namedtuple fallback breaks later. | Set triton path in `sys.path`+`PYTHONPATH` at TOP of `framepack-cli.py` before `import torch` when compile_hot; clear triton caches. `93545c3`. |
+| **DynamicSwap retained-copy double residency (OOM)** | Peak 41.1 GB vs 27.8 GB, OOM (`libhsa-runtime64` alloc fail). | GPU-copy cache retained probe copies via `hacked_get_attr`. | Rejected the cache (not kept). |
+| **Latent OOM cleanup crash** | `NoneType` during OOM handling on the latent path. | OOM handler assumed latent tensor present. | None-guard in latent cleanup (`framepack-cli.py`). (commit noted in session `25c1e2a` line.) |
+| **End-of-run cleanup HSA copy hang (intermittent)** | Process spins at 100% CPU, GPU idle, after mp4 saved; `Module.to(cpu)` / `unload_complete_models` stuck in `libhsa-runtime64`. | HSA memcpy/sync busy-wait on cleanup (seen with and without compile-hot; also during dswap attempt). | Operational: kill after Saved; mp4 already written. No code fix landed (rare, post-result). |
+| **VAE decode raw-conv3d path** | 25 min hang then `ring gfx timeout` / `GPU reset(4)`. | MIOpen pathological conv3d without temporal-tap decomposition. | Benchmark/production must apply conv3d decomposition (as CLI does). Fresh boot needed after a wedged kill. |
+| **AOTriton bench measured nothing** | "No available kernel" for flash/efficient both legs. | torch runtime-disables flash/efficient unless `TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1` set before `import torch`. | Setdefault before import in `bench_tuned_prod_shapes.py`. |
+| **Chain/ops reliability (fixed in-repo)** | apt-layer loss on container recreate; 8192-pid cap hit by 8k zombies (clone EAGAIN); DNS dead after reboot; WORKDIR root discovery. | PID1 not reaping / container config / migrate gaps. | `--init`, `pids_limit=8192`, `--build-stack deps`, WORKDIR discovery, migrate/recreate notes. |
+| **gfx1103 GPU wedge (firmware/module, separate track)** | `MES failed to respond to msg=REMOVE_QUEUE` → GPU reset / `unspecified launch failure`. | Job dispatch not quiesced before/during GPU-reset prep (upstream `5b40c07` class) + bad MES firmware. | Hold good GC 11.0.1 firmware (ME 0x62c5e749 / MEC 0xb0a4006b / MES_2 0x962f56c7 / PFP 0x449c72ca), patched amdgpu module (`44AF80E1E63E03A32B5F8DC`), `amdgpu.cwsr_enable=0`. (Wedge onset under GTT/SVM churn remained a separate open issue per notes; the profiling runs here were on the good-fw + patched-module stack, 0 resets.) |
+
+## 6. Final profiled state (780M, optimized) — where time goes now
+
+Full 5s demo, 4 sections × 25 steps (99.6 min, 2.30× vs baseline), step-2 profiler (mean kernel
+busy 104.3 s; sec2 = 122 s unslipped full step, secs1/3/4 = 93–103 s; TeaCache skips ~half on avg):
+
+| Bucket | per full step (mean) | share |
+|---|---:|---:|
+| GEMM `addmm`+`mm` | ~50–63 s | ~52% |
+| Attention (`_efficient_attention_forward`, 60 calls) | ~36–51 s | ~40% |
+| copy_/cat/add/gelu/norm/rope fused etc. | ~8–11 s | ~8% |
+| **kernel busy** | **~104 s** | (GPU util 93.4% active) |
+
+Wall split: sampling 5322 s (89%) + VAE decode 627 s (10.5%) + load/encodes 19 s.
+
+## 7. Roofline / headroom (why it stops here)
+
+### Hardware ceilings
+
+| | AMD Radeon 780M (Phoenix, RDNA3, gfx1103) | RTX 3060 12GB (GA106) |
+|---|---:|---:|
+| Compute | 12 CUs, 768 shaders, up to ~2.7 GHz | 28 SMs, 3584 CUDA cores, ~1.78 GHz boost |
+| FP16/BF16 matrix peak (spec) | ~8.3 TFLOPS FP32 / ~16.6 TFLOPS FP16 (2:1) | 12.74 TFLOPS FP32 / ~51 TFLOPS dense FP16 tensor |
+| Memory | dual-channel DDR5-5600, **shared with CPU** | 12 GB GDDR6 192-bit, dedicated |
+| Peak bandwidth | **89.6 GB/s** theoretical (practical ~70–75, contended) | **360 GB/s** |
+| FP16 ridge (peak_FLOPS/peak_BW) | **~185 FLOP/byte** | ~142 FLOP/byte (tensor) |
+| Observed power (this run) | 51.5 W mean / 65.1 W max (mclk 2800, sclk 2700 max) | 127.9 W mean / 148.7 W max |
+
+### Roofline interpretation
+
+- This workload is **memory-bandwidth-bound** on the 780M: weight-streamed bf16 GEMMs (DynamicSwap)
+  and long-seq attention have effective arithmetic intensity far below the 185 FLOP/byte ridge (toward
+  ~2 FLOP/byte when weights stream), so sustained throughput tracks memory BW, not peak FLOPS.
+- Measured vs BW ratio: BW RTX/780M = 360/89.6 = **4.02×**; observed step-kernel **5.18×**, sampling
+  **3.53×**, wall **3.33×**, GEMM ~**5.6×**, attention **3.9–5.3×**. The gap is BW-predicted plus a
+  ~1.3× kernel-maturity/overhead penalty (AOTriton+rocBLAS on gfx1103 vs cuDNN-flash+cuBLAS on GA106;
+  copy_ 1.8–2.3 s/step on AMD vs 0.1 s on RTX).
+- 780M is already **93–97% utilized, mclk/sclk pinned, 65 W cap, no clock/power headroom**.
+
+### RTX 3060 comparison (clean, same recipe; CUDA 12.8, torch 2.11+cu128)
+
+| | AMD 780M | RTX 3060 clean | ratio |
+|---|---:|---:|---:|
+| Wall | 99.5 min | 29.8 min | 3.33× |
+| Sampling | 5322 s (52.8 s/it mean) | 1508 s (15.1 s/it mean) | 3.53× |
+| VAE decode | 627 s | 227 s | 2.76× |
+| Step-2 kernel | 104.3 s | 20.1 s | 5.18× |
+| Energy (active-mean × wall) | 85.4 Wh | 63.6 Wh | RTX 1.34× better perf/W |
+
+(Second RTX run `longtier-fullprof-rtx3060` 60.2 min was host-RAM-thrash contaminated, not a GPU
+regression — same ~20 s kernels, 87% active util, min MemAvailable 0.5 GB.)
+
+### Remaining headroom
+
+- **Small, realistic (≈ ≤10%)**: VAE decode (10.5% of wall) — only if MIOpen cold-find/shape issue is
+  solved (persistent per-shape user-db / pre-tuned find) then re-bench tiling. Marginal: raise host
+  transpose cache budget if RAM allows (diminishing; first 8 GB gave -2.6%); drop profiler overhead in
+  production runs (measurement). Non-sampling stages are ~10.5%+tiny.
+- **Not real / ruled out**: whole/block torch.compile, GPU transpose cache, DynamicSwap GPU-copy
+  cache, Tensile custom GEMM, QKV fusion, contiguous-beyond-fix, VAE-resident, clock/power,
+  ROCm 10.2 (H2D regression), AOTriton tune, bad firmware path. TeaCache/latent-window trade quality.
+- **Bottom line**: software tuning captured the big available wins (**2.8×/step, 2.3× end-to-end**).
+  The 780M now runs near its bandwidth roof at ~94% util; the remaining 3.3× gap to an RTX 3060 is a
+  **silicon/bandwidth limit** (89.6 vs 360 GB/s), not fixable in code. Perf/W is close (RTX ~1.34×
+  better) because low APU wattage is offset by proportionally longer runtime.
