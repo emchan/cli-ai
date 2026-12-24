@@ -52,7 +52,9 @@ PID=$!
 # wrapper PID if it cannot be resolved.
 REC_PID=0
 for _i in $(seq 1 10); do
-  _p="$(pgrep -f "framepack-cli[.]py .*wedge-test.mp4" | head -1 || true)"
+  # Match the actual in-container python process, not the bash/podman wrapper
+  # whose command line also contains the CLI args.
+  _p="$(pgrep -f '^/work/build-cuda/torch-venv/bin/python -u /work/packages/framepack/framepack-cli.py ' | head -1 || true)"
   if [ -n "${_p:-}" ]; then REC_PID="$_p"; break; fi
   sleep 1
 done

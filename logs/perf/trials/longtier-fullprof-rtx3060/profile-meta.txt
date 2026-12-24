@@ -1,0 +1,16 @@
+label=fullprof-rtx3060 start=2026-12-24T12:15:23-08:00 end=2026-12-24T13:16:09-08:00 rc=0
+hw=RTX3060
+git=205d8454fed36385b8a81b54d5776851b2a1ffd1
+kernel=7.0.0-31-generic
+gpu=NVIDIA GeForce RTX 3060
+driver=620.73.04
+nvidia_smi_version=NVIDIA-SMI version  : 620.73.04;NVML version        : 620.73;DRIVER version      : Deprecated, see "KMD version" instead;CUDA version        : Deprecated, see "CUDA UMD version" instead;KMD version         : 620.73.04;CUDA UMD version    : 13.5;
+podman_container=cli-ai (image docker.io/library/ubuntu:24.04)
+torch=2.11.0+cu128 cuda=12.8
+python=Python 3.12.3
+extra_env=TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_LOAD_ORDER=transformer_first FRAMEPACK_PROFILE=1 FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB=8192 FRAMEPACK_QUANT_CACHE_ONLY=1
+note=ROCm-only env vars in extra_env are no-ops on CUDA; attention uses upstream CUDA SDPA path
+preservation=20 args=--seconds 5.0 --steps 25 quantization=int4 seed=31337 teacache=default(0.15)
+mp4_saved=2026-12-24T13:15:44-08:00 (913373 B)
+runtime_log=logs/framepack-202612242015-cli-ai-RTX3060.log.gz
+output=logs/perf/trials/longtier-fullprof-rtx3060

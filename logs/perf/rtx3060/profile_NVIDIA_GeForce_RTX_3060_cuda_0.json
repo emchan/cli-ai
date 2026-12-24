@@ -1,0 +1,5818 @@
+
+  {
+    "schemaVersion": 1,
+    "deviceProperties": [
+    {
+      "id": 0, "name": "NVIDIA GeForce RTX 3060", "totalGlobalMem": 12510101504,
+      "computeMajor": 8, "computeMinor": 6,
+      "maxThreadsPerBlock": 1024, "maxThreadsPerMultiprocessor": 1536,
+      "regsPerBlock": 65536, "warpSize": 32,
+      "sharedMemPerBlock": 49152, "numSms": 28
+    , "regsPerMultiprocessor": 65536, "sharedMemPerBlockOptin": 101376, "sharedMemPerMultiprocessor": 102400
+    }
+    ],
+      "trace_id": "7D0DFF4065C34063AC95F3E4E2074578",
+      "record_shapes": 1,
+      "cuda_driver_version": 13050,
+      "cuda_runtime_version": 12080,
+      "cupti_version": 26,
+  "displayTimeUnit": "ms",
+  "baseTimeNanoseconds": 1790857026000000000,
+  "traceEvents": [
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::mm", "pid": 2952, "tid": 2952,
+    "ts": 7277399236806.003, "dur": 111881.101,
+    "args": {
+      "External id": 1,"Sequence number": 0, "Fwd thread id": 0, "Record function id": 0, "Concrete Inputs": ["", ""], "Input type": ["c10::BFloat16", "c10::BFloat16"], "Input Strides": [[1024, 1], [1024, 1]], "Input Dims": [[1024, 1024], [1024, 1024]], "Ev Idx": 0
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::mm", "pid": 2952, "tid": 2952,
+    "ts": 7277399348734.434, "dur": 58.063,
+    "args": {
+      "External id": 2,"Sequence number": 0, "Fwd thread id": 0, "Record function id": 0, "Concrete Inputs": ["", ""], "Input type": ["c10::BFloat16", "c10::BFloat16"], "Input Strides": [[1024, 1], [1024, 1]], "Input Dims": [[1024, 1024], [1024, 1024]], "Ev Idx": 1
+    }
+  },
+  {
+    "ph": "X", "cat": "cpu_op", "name": "aten::mm", "pid": 2952, "tid": 2952,
+    "ts": 7277399348798.864, "dur": 20.720,
+    "args": {
+      "External id": 3,"Sequence number": 0, "Fwd thread id": 0, "Record function id": 0, "Concrete Inputs": ["", ""], "Input type": ["c10::BFloat16", "c10::BFloat16"], "Input Strides": [[1024, 1], [1024, 1]], "Input Dims": [[1024, 1024], [1024, 1024]], "Ev Idx": 2
+    }
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Activity Buffer Request", "pid": -1, "tid": 0,
+    "ts": 7277399237012.872, "dur": 1320.861
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Runtime Triggered Module Loading", "pid": -1, "tid": 0,
+    "ts": 7277399238341.344, "dur": 6175.408
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Runtime Triggered Module Loading", "pid": -1, "tid": 0,
+    "ts": 7277399244522.339, "dur": 219.445
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399244744.883, "dur": 39.264
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399238334.949, "dur": 6495.667,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 10
+    }
+  },
+  {
+    "ph": "f", "id": 10, "pid": 2952, "tid": 2952, "ts": 7277399238334.949,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399244835.334, "dur": 24.817
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399244832.599, "dur": 28.719,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 11
+    }
+  },
+  {
+    "ph": "f", "id": 11, "pid": 2952, "tid": 2952, "ts": 7277399244832.599,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399244862.407, "dur": 16.480
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399244861.574, "dur": 18.250,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 12
+    }
+  },
+  {
+    "ph": "f", "id": 12, "pid": 2952, "tid": 2952, "ts": 7277399244861.574,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399244881.139, "dur": 15.977
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399244880.042, "dur": 17.823,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 13
+    }
+  },
+  {
+    "ph": "f", "id": 13, "pid": 2952, "tid": 2952, "ts": 7277399244880.042,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399244898.636, "dur": 16.850
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399244898.058, "dur": 18.225,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 14
+    }
+  },
+  {
+    "ph": "f", "id": 14, "pid": 2952, "tid": 2952, "ts": 7277399244898.058,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399244916.996, "dur": 17.186
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399244916.479, "dur": 18.441,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 15
+    }
+  },
+  {
+    "ph": "f", "id": 15, "pid": 2952, "tid": 2952, "ts": 7277399244916.479,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399244935.932, "dur": 17.782
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399244935.110, "dur": 20.207,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 16
+    }
+  },
+  {
+    "ph": "f", "id": 16, "pid": 2952, "tid": 2952, "ts": 7277399244935.110,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399244956.266, "dur": 16.469
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399244955.518, "dur": 17.940,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 17
+    }
+  },
+  {
+    "ph": "f", "id": 17, "pid": 2952, "tid": 2952, "ts": 7277399244955.518,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399244975.069, "dur": 17.491
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399244974.086, "dur": 19.316,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 18
+    }
+  },
+  {
+    "ph": "f", "id": 18, "pid": 2952, "tid": 2952, "ts": 7277399244974.086,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399244994.430, "dur": 14.566
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399244993.639, "dur": 16.002,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 19
+    }
+  },
+  {
+    "ph": "f", "id": 19, "pid": 2952, "tid": 2952, "ts": 7277399244993.639,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245010.530, "dur": 17.640
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245009.874, "dur": 18.996,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 20
+    }
+  },
+  {
+    "ph": "f", "id": 20, "pid": 2952, "tid": 2952, "ts": 7277399245009.874,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245030.004, "dur": 17.663
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245029.196, "dur": 19.375,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 21
+    }
+  },
+  {
+    "ph": "f", "id": 21, "pid": 2952, "tid": 2952, "ts": 7277399245029.196,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245050.133, "dur": 20.387
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245048.812, "dur": 22.764,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 22
+    }
+  },
+  {
+    "ph": "f", "id": 22, "pid": 2952, "tid": 2952, "ts": 7277399245048.812,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245072.615, "dur": 16.533
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245071.812, "dur": 18.087,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 23
+    }
+  },
+  {
+    "ph": "f", "id": 23, "pid": 2952, "tid": 2952, "ts": 7277399245071.812,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245091.769, "dur": 19.029
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245090.131, "dur": 21.393,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 24
+    }
+  },
+  {
+    "ph": "f", "id": 24, "pid": 2952, "tid": 2952, "ts": 7277399245090.131,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245112.408, "dur": 18.917
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245111.771, "dur": 20.285,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 25
+    }
+  },
+  {
+    "ph": "f", "id": 25, "pid": 2952, "tid": 2952, "ts": 7277399245111.771,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245133.160, "dur": 16.512
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245132.408, "dur": 17.953,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 26
+    }
+  },
+  {
+    "ph": "f", "id": 26, "pid": 2952, "tid": 2952, "ts": 7277399245132.408,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245151.351, "dur": 15.334
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245150.628, "dur": 16.752,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 27
+    }
+  },
+  {
+    "ph": "f", "id": 27, "pid": 2952, "tid": 2952, "ts": 7277399245150.628,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245168.395, "dur": 16.349
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245167.617, "dur": 17.843,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 28
+    }
+  },
+  {
+    "ph": "f", "id": 28, "pid": 2952, "tid": 2952, "ts": 7277399245167.617,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245186.277, "dur": 15.306
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245185.687, "dur": 16.615,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 29
+    }
+  },
+  {
+    "ph": "f", "id": 29, "pid": 2952, "tid": 2952, "ts": 7277399245185.687,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245203.255, "dur": 16.606
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245202.562, "dur": 18.571,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 30
+    }
+  },
+  {
+    "ph": "f", "id": 30, "pid": 2952, "tid": 2952, "ts": 7277399245202.562,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245222.075, "dur": 16.584
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245221.368, "dur": 18.379,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 31
+    }
+  },
+  {
+    "ph": "f", "id": 31, "pid": 2952, "tid": 2952, "ts": 7277399245221.368,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245240.817, "dur": 16.852
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245239.986, "dur": 18.391,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 32
+    }
+  },
+  {
+    "ph": "f", "id": 32, "pid": 2952, "tid": 2952, "ts": 7277399245239.986,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245259.280, "dur": 16.834
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245258.620, "dur": 18.176,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 33
+    }
+  },
+  {
+    "ph": "f", "id": 33, "pid": 2952, "tid": 2952, "ts": 7277399245258.620,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245278.192, "dur": 17.508
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245277.043, "dur": 19.402,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 34
+    }
+  },
+  {
+    "ph": "f", "id": 34, "pid": 2952, "tid": 2952, "ts": 7277399245277.043,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245297.229, "dur": 15.406
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245296.633, "dur": 16.699,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 35
+    }
+  },
+  {
+    "ph": "f", "id": 35, "pid": 2952, "tid": 2952, "ts": 7277399245296.633,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245314.464, "dur": 18.812
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245313.571, "dur": 20.461,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 36
+    }
+  },
+  {
+    "ph": "f", "id": 36, "pid": 2952, "tid": 2952, "ts": 7277399245313.571,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245334.778, "dur": 17.349
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245334.306, "dur": 18.557,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 37
+    }
+  },
+  {
+    "ph": "f", "id": 37, "pid": 2952, "tid": 2952, "ts": 7277399245334.306,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245353.572, "dur": 18.893
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245353.094, "dur": 20.050,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 38
+    }
+  },
+  {
+    "ph": "f", "id": 38, "pid": 2952, "tid": 2952, "ts": 7277399245353.094,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245373.794, "dur": 15.649
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245373.377, "dur": 16.759,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 39
+    }
+  },
+  {
+    "ph": "f", "id": 39, "pid": 2952, "tid": 2952, "ts": 7277399245373.377,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245391.183, "dur": 18.652
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245390.373, "dur": 20.321,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 40
+    }
+  },
+  {
+    "ph": "f", "id": 40, "pid": 2952, "tid": 2952, "ts": 7277399245390.373,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245411.550, "dur": 19.109
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245410.930, "dur": 20.440,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 41
+    }
+  },
+  {
+    "ph": "f", "id": 41, "pid": 2952, "tid": 2952, "ts": 7277399245410.930,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Runtime Triggered Module Loading", "pid": -1, "tid": 0,
+    "ts": 7277399245434.423, "dur": 6094.106
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Runtime Triggered Module Loading", "pid": -1, "tid": 0,
+    "ts": 7277399251536.833, "dur": 280.987
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399251822.435, "dur": 63.676
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399245432.832, "dur": 6460.075,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 42
+    }
+  },
+  {
+    "ph": "f", "id": 42, "pid": 2952, "tid": 2952, "ts": 7277399245432.832,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399251897.751, "dur": 19.535
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399251895.137, "dur": 23.001,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 43
+    }
+  },
+  {
+    "ph": "f", "id": 43, "pid": 2952, "tid": 2952, "ts": 7277399251895.137,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399251919.026, "dur": 19.492
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399251918.325, "dur": 21.114,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 44
+    }
+  },
+  {
+    "ph": "f", "id": 44, "pid": 2952, "tid": 2952, "ts": 7277399251918.325,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399251940.445, "dur": 20.072
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399251939.623, "dur": 21.739,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 45
+    }
+  },
+  {
+    "ph": "f", "id": 45, "pid": 2952, "tid": 2952, "ts": 7277399251939.623,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399251962.410, "dur": 21.494
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399251961.550, "dur": 27.142,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 46
+    }
+  },
+  {
+    "ph": "f", "id": 46, "pid": 2952, "tid": 2952, "ts": 7277399251961.550,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399251989.689, "dur": 37.256
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399251989.044, "dur": 38.647,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 47
+    }
+  },
+  {
+    "ph": "f", "id": 47, "pid": 2952, "tid": 2952, "ts": 7277399251989.044,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252028.568, "dur": 20.215
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252027.967, "dur": 21.631,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 48
+    }
+  },
+  {
+    "ph": "f", "id": 48, "pid": 2952, "tid": 2952, "ts": 7277399252027.967,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252050.472, "dur": 47.934
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252049.838, "dur": 49.198,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 49
+    }
+  },
+  {
+    "ph": "f", "id": 49, "pid": 2952, "tid": 2952, "ts": 7277399252049.838,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252100.268, "dur": 19.803
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252099.551, "dur": 21.145,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 50
+    }
+  },
+  {
+    "ph": "f", "id": 50, "pid": 2952, "tid": 2952, "ts": 7277399252099.551,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252121.525, "dur": 30.506
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252120.985, "dur": 31.737,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 51
+    }
+  },
+  {
+    "ph": "f", "id": 51, "pid": 2952, "tid": 2952, "ts": 7277399252120.985,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252153.773, "dur": 35.088
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252152.983, "dur": 36.947,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 52
+    }
+  },
+  {
+    "ph": "f", "id": 52, "pid": 2952, "tid": 2952, "ts": 7277399252152.983,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252191.060, "dur": 20.887
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252190.300, "dur": 22.271,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 53
+    }
+  },
+  {
+    "ph": "f", "id": 53, "pid": 2952, "tid": 2952, "ts": 7277399252190.300,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252213.637, "dur": 22.578
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252212.854, "dur": 24.113,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 54
+    }
+  },
+  {
+    "ph": "f", "id": 54, "pid": 2952, "tid": 2952, "ts": 7277399252212.854,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252238.015, "dur": 35.089
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252237.229, "dur": 36.703,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 55
+    }
+  },
+  {
+    "ph": "f", "id": 55, "pid": 2952, "tid": 2952, "ts": 7277399252237.229,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252274.856, "dur": 37.590
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252274.192, "dur": 39.023,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 56
+    }
+  },
+  {
+    "ph": "f", "id": 56, "pid": 2952, "tid": 2952, "ts": 7277399252274.192,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252314.164, "dur": 219.220
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252313.411, "dur": 247.388,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 57
+    }
+  },
+  {
+    "ph": "f", "id": 57, "pid": 2952, "tid": 2952, "ts": 7277399252313.411,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252562.751, "dur": 17.643
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252561.553, "dur": 19.588,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 58
+    }
+  },
+  {
+    "ph": "f", "id": 58, "pid": 2952, "tid": 2952, "ts": 7277399252561.553,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252582.055, "dur": 16.017
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252581.442, "dur": 17.838,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 59
+    }
+  },
+  {
+    "ph": "f", "id": 59, "pid": 2952, "tid": 2952, "ts": 7277399252581.442,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252600.550, "dur": 47.464
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252599.557, "dur": 49.160,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 60
+    }
+  },
+  {
+    "ph": "f", "id": 60, "pid": 2952, "tid": 2952, "ts": 7277399252599.557,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252649.638, "dur": 17.068
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252649.001, "dur": 18.582,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 61
+    }
+  },
+  {
+    "ph": "f", "id": 61, "pid": 2952, "tid": 2952, "ts": 7277399252649.001,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252668.742, "dur": 19.202
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252667.840, "dur": 20.968,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 62
+    }
+  },
+  {
+    "ph": "f", "id": 62, "pid": 2952, "tid": 2952, "ts": 7277399252667.840,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252689.770, "dur": 20.249
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252689.082, "dur": 21.736,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 63
+    }
+  },
+  {
+    "ph": "f", "id": 63, "pid": 2952, "tid": 2952, "ts": 7277399252689.082,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252712.262, "dur": 21.833
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252711.366, "dur": 23.412,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 64
+    }
+  },
+  {
+    "ph": "f", "id": 64, "pid": 2952, "tid": 2952, "ts": 7277399252711.366,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252735.840, "dur": 20.633
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252735.068, "dur": 22.471,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 65
+    }
+  },
+  {
+    "ph": "f", "id": 65, "pid": 2952, "tid": 2952, "ts": 7277399252735.068,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252759.077, "dur": 21.941
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252757.823, "dur": 23.849,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 66
+    }
+  },
+  {
+    "ph": "f", "id": 66, "pid": 2952, "tid": 2952, "ts": 7277399252757.823,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252782.485, "dur": 29.934
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252781.933, "dur": 31.191,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 67
+    }
+  },
+  {
+    "ph": "f", "id": 67, "pid": 2952, "tid": 2952, "ts": 7277399252781.933,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252814.053, "dur": 17.826
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252813.391, "dur": 19.505,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 68
+    }
+  },
+  {
+    "ph": "f", "id": 68, "pid": 2952, "tid": 2952, "ts": 7277399252813.391,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252834.353, "dur": 26.959
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252833.213, "dur": 28.922,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 69
+    }
+  },
+  {
+    "ph": "f", "id": 69, "pid": 2952, "tid": 2952, "ts": 7277399252833.213,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252863.094, "dur": 19.965
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252862.456, "dur": 24.598,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 70
+    }
+  },
+  {
+    "ph": "f", "id": 70, "pid": 2952, "tid": 2952, "ts": 7277399252862.456,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252887.909, "dur": 18.084
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252887.366, "dur": 35.194,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 71
+    }
+  },
+  {
+    "ph": "f", "id": 71, "pid": 2952, "tid": 2952, "ts": 7277399252887.366,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252923.417, "dur": 19.604
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252922.832, "dur": 20.866,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 72
+    }
+  },
+  {
+    "ph": "f", "id": 72, "pid": 2952, "tid": 2952, "ts": 7277399252922.832,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252944.501, "dur": 19.049
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252943.960, "dur": 20.224,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 73
+    }
+  },
+  {
+    "ph": "f", "id": 73, "pid": 2952, "tid": 2952, "ts": 7277399252943.960,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399252981.652, "dur": 18.928
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399252979.546, "dur": 21.859,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 74
+    }
+  },
+  {
+    "ph": "f", "id": 74, "pid": 2952, "tid": 2952, "ts": 7277399252979.546,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399253002.989, "dur": 17.930
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399253001.643, "dur": 19.896,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 75
+    }
+  },
+  {
+    "ph": "f", "id": 75, "pid": 2952, "tid": 2952, "ts": 7277399253001.643,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399253022.633, "dur": 17.695
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399253021.737, "dur": 19.346,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 76
+    }
+  },
+  {
+    "ph": "f", "id": 76, "pid": 2952, "tid": 2952, "ts": 7277399253021.737,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399253042.163, "dur": 23.551
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399253041.457, "dur": 25.173,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 77
+    }
+  },
+  {
+    "ph": "f", "id": 77, "pid": 2952, "tid": 2952, "ts": 7277399253041.457,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399253067.773, "dur": 18.383
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399253066.851, "dur": 19.992,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 78
+    }
+  },
+  {
+    "ph": "f", "id": 78, "pid": 2952, "tid": 2952, "ts": 7277399253066.851,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399253088.143, "dur": 18.107
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399253087.036, "dur": 19.855,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 79
+    }
+  },
+  {
+    "ph": "f", "id": 79, "pid": 2952, "tid": 2952, "ts": 7277399253087.036,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399253108.823, "dur": 16.022
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399253107.957, "dur": 17.612,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 80
+    }
+  },
+  {
+    "ph": "f", "id": 80, "pid": 2952, "tid": 2952, "ts": 7277399253107.957,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399253126.575, "dur": 16.223
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399253125.791, "dur": 17.677,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 81
+    }
+  },
+  {
+    "ph": "f", "id": 81, "pid": 2952, "tid": 2952, "ts": 7277399253125.791,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399253144.425, "dur": 16.061
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399253143.752, "dur": 17.529,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 82
+    }
+  },
+  {
+    "ph": "f", "id": 82, "pid": 2952, "tid": 2952, "ts": 7277399253143.752,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399253162.159, "dur": 17.091
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399253161.598, "dur": 18.438,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 83
+    }
+  },
+  {
+    "ph": "f", "id": 83, "pid": 2952, "tid": 2952, "ts": 7277399253161.598,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399253181.046, "dur": 16.847
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399253180.301, "dur": 18.373,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 84
+    }
+  },
+  {
+    "ph": "f", "id": 84, "pid": 2952, "tid": 2952, "ts": 7277399253180.301,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399253199.518, "dur": 17.723
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399253198.944, "dur": 19.341,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 85
+    }
+  },
+  {
+    "ph": "f", "id": 85, "pid": 2952, "tid": 2952, "ts": 7277399253198.944,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Runtime Triggered Module Loading", "pid": -1, "tid": 0,
+    "ts": 7277399253223.567, "dur": 7373.436
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Runtime Triggered Module Loading", "pid": -1, "tid": 0,
+    "ts": 7277399260603.166, "dur": 231.265
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399260843.441, "dur": 36.216
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399253221.647, "dur": 7662.879,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 86
+    }
+  },
+  {
+    "ph": "f", "id": 86, "pid": 2952, "tid": 2952, "ts": 7277399253221.647,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399260888.120, "dur": 15.191
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399260886.626, "dur": 17.529,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 87
+    }
+  },
+  {
+    "ph": "f", "id": 87, "pid": 2952, "tid": 2952, "ts": 7277399260886.626,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399260904.918, "dur": 15.268
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399260904.359, "dur": 16.719,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 88
+    }
+  },
+  {
+    "ph": "f", "id": 88, "pid": 2952, "tid": 2952, "ts": 7277399260904.359,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399260922.171, "dur": 16.118
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399260921.264, "dur": 17.634,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 89
+    }
+  },
+  {
+    "ph": "f", "id": 89, "pid": 2952, "tid": 2952, "ts": 7277399260921.264,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399260939.836, "dur": 17.212
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399260939.089, "dur": 18.644,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 90
+    }
+  },
+  {
+    "ph": "f", "id": 90, "pid": 2952, "tid": 2952, "ts": 7277399260939.089,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399260958.707, "dur": 16.315
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399260958.011, "dur": 17.627,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 91
+    }
+  },
+  {
+    "ph": "f", "id": 91, "pid": 2952, "tid": 2952, "ts": 7277399260958.011,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399260976.595, "dur": 16.545
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399260975.866, "dur": 18.133,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 92
+    }
+  },
+  {
+    "ph": "f", "id": 92, "pid": 2952, "tid": 2952, "ts": 7277399260975.866,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399260994.873, "dur": 16.564
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399260994.258, "dur": 18.200,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 93
+    }
+  },
+  {
+    "ph": "f", "id": 93, "pid": 2952, "tid": 2952, "ts": 7277399260994.258,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261013.351, "dur": 18.125
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261012.847, "dur": 19.209,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 94
+    }
+  },
+  {
+    "ph": "f", "id": 94, "pid": 2952, "tid": 2952, "ts": 7277399261012.847,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261033.157, "dur": 17.327
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261032.337, "dur": 18.850,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 95
+    }
+  },
+  {
+    "ph": "f", "id": 95, "pid": 2952, "tid": 2952, "ts": 7277399261032.337,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261051.992, "dur": 17.564
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261051.428, "dur": 18.841,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 96
+    }
+  },
+  {
+    "ph": "f", "id": 96, "pid": 2952, "tid": 2952, "ts": 7277399261051.428,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261071.164, "dur": 17.622
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261070.559, "dur": 18.889,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 97
+    }
+  },
+  {
+    "ph": "f", "id": 97, "pid": 2952, "tid": 2952, "ts": 7277399261070.559,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261090.238, "dur": 17.528
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261089.678, "dur": 18.693,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 98
+    }
+  },
+  {
+    "ph": "f", "id": 98, "pid": 2952, "tid": 2952, "ts": 7277399261089.678,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261109.207, "dur": 18.540
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261108.624, "dur": 19.737,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 99
+    }
+  },
+  {
+    "ph": "f", "id": 99, "pid": 2952, "tid": 2952, "ts": 7277399261108.624,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261129.099, "dur": 18.044
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261128.589, "dur": 19.380,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 100
+    }
+  },
+  {
+    "ph": "f", "id": 100, "pid": 2952, "tid": 2952, "ts": 7277399261128.589,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261148.789, "dur": 18.011
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261148.293, "dur": 19.301,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 101
+    }
+  },
+  {
+    "ph": "f", "id": 101, "pid": 2952, "tid": 2952, "ts": 7277399261148.293,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261168.858, "dur": 15.335
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261168.083, "dur": 16.813,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 102
+    }
+  },
+  {
+    "ph": "f", "id": 102, "pid": 2952, "tid": 2952, "ts": 7277399261168.083,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261185.848, "dur": 15.303
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261185.131, "dur": 16.663,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 103
+    }
+  },
+  {
+    "ph": "f", "id": 103, "pid": 2952, "tid": 2952, "ts": 7277399261185.131,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261202.827, "dur": 15.407
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261202.017, "dur": 16.840,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 104
+    }
+  },
+  {
+    "ph": "f", "id": 104, "pid": 2952, "tid": 2952, "ts": 7277399261202.017,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261219.942, "dur": 14.801
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261219.115, "dur": 16.261,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 105
+    }
+  },
+  {
+    "ph": "f", "id": 105, "pid": 2952, "tid": 2952, "ts": 7277399261219.115,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261236.824, "dur": 16.485
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261235.613, "dur": 24.150,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 106
+    }
+  },
+  {
+    "ph": "f", "id": 106, "pid": 2952, "tid": 2952, "ts": 7277399261235.613,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261261.194, "dur": 15.803
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261260.584, "dur": 17.068,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 107
+    }
+  },
+  {
+    "ph": "f", "id": 107, "pid": 2952, "tid": 2952, "ts": 7277399261260.584,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261278.906, "dur": 16.164
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261277.929, "dur": 17.765,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 108
+    }
+  },
+  {
+    "ph": "f", "id": 108, "pid": 2952, "tid": 2952, "ts": 7277399261277.929,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261296.422, "dur": 15.844
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261295.930, "dur": 16.941,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 109
+    }
+  },
+  {
+    "ph": "f", "id": 109, "pid": 2952, "tid": 2952, "ts": 7277399261295.930,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261313.786, "dur": 13.759
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261313.133, "dur": 14.970,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 110
+    }
+  },
+  {
+    "ph": "f", "id": 110, "pid": 2952, "tid": 2952, "ts": 7277399261313.133,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261329.026, "dur": 13.346
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261328.408, "dur": 14.544,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 111
+    }
+  },
+  {
+    "ph": "f", "id": 111, "pid": 2952, "tid": 2952, "ts": 7277399261328.408,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261343.648, "dur": 12.826
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261343.183, "dur": 13.889,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 112
+    }
+  },
+  {
+    "ph": "f", "id": 112, "pid": 2952, "tid": 2952, "ts": 7277399261343.183,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261357.873, "dur": 13.107
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261357.338, "dur": 14.203,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 113
+    }
+  },
+  {
+    "ph": "f", "id": 113, "pid": 2952, "tid": 2952, "ts": 7277399261357.338,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261372.352, "dur": 13.700
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261371.771, "dur": 14.868,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 114
+    }
+  },
+  {
+    "ph": "f", "id": 114, "pid": 2952, "tid": 2952, "ts": 7277399261371.771,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261387.439, "dur": 13.723
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261386.877, "dur": 14.858,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 115
+    }
+  },
+  {
+    "ph": "f", "id": 115, "pid": 2952, "tid": 2952, "ts": 7277399261386.877,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261402.565, "dur": 14.143
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261401.978, "dur": 15.323,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 116
+    }
+  },
+  {
+    "ph": "f", "id": 116, "pid": 2952, "tid": 2952, "ts": 7277399261401.978,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261418.141, "dur": 13.535
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261417.532, "dur": 14.762,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 117
+    }
+  },
+  {
+    "ph": "f", "id": 117, "pid": 2952, "tid": 2952, "ts": 7277399261417.532,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261433.084, "dur": 14.256
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261432.536, "dur": 15.445,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 118
+    }
+  },
+  {
+    "ph": "f", "id": 118, "pid": 2952, "tid": 2952, "ts": 7277399261432.536,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261448.888, "dur": 13.896
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261448.238, "dur": 15.118,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 119
+    }
+  },
+  {
+    "ph": "f", "id": 119, "pid": 2952, "tid": 2952, "ts": 7277399261448.238,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261464.176, "dur": 14.783
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261463.602, "dur": 15.957,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 120
+    }
+  },
+  {
+    "ph": "f", "id": 120, "pid": 2952, "tid": 2952, "ts": 7277399261463.602,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261480.350, "dur": 14.587
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261479.809, "dur": 15.778,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 121
+    }
+  },
+  {
+    "ph": "f", "id": 121, "pid": 2952, "tid": 2952, "ts": 7277399261479.809,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261496.416, "dur": 15.237
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261495.837, "dur": 16.446,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 122
+    }
+  },
+  {
+    "ph": "f", "id": 122, "pid": 2952, "tid": 2952, "ts": 7277399261495.837,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261513.140, "dur": 14.794
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261512.524, "dur": 16.114,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 123
+    }
+  },
+  {
+    "ph": "f", "id": 123, "pid": 2952, "tid": 2952, "ts": 7277399261512.524,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261529.345, "dur": 15.100
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261528.875, "dur": 16.140,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 124
+    }
+  },
+  {
+    "ph": "f", "id": 124, "pid": 2952, "tid": 2952, "ts": 7277399261528.875,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261545.832, "dur": 15.084
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261545.233, "dur": 16.267,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 125
+    }
+  },
+  {
+    "ph": "f", "id": 125, "pid": 2952, "tid": 2952, "ts": 7277399261545.233,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261562.535, "dur": 13.622
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261561.731, "dur": 15.049,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 126
+    }
+  },
+  {
+    "ph": "f", "id": 126, "pid": 2952, "tid": 2952, "ts": 7277399261561.731,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261577.589, "dur": 14.059
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261577.033, "dur": 15.194,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 127
+    }
+  },
+  {
+    "ph": "f", "id": 127, "pid": 2952, "tid": 2952, "ts": 7277399261577.033,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261593.051, "dur": 14.349
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261592.463, "dur": 15.532,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 128
+    }
+  },
+  {
+    "ph": "f", "id": 128, "pid": 2952, "tid": 2952, "ts": 7277399261592.463,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261608.773, "dur": 14.003
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261608.247, "dur": 15.224,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 129
+    }
+  },
+  {
+    "ph": "f", "id": 129, "pid": 2952, "tid": 2952, "ts": 7277399261608.247,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261624.369, "dur": 15.153
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261623.744, "dur": 16.436,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 130
+    }
+  },
+  {
+    "ph": "f", "id": 130, "pid": 2952, "tid": 2952, "ts": 7277399261623.744,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261641.320, "dur": 16.262
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261640.408, "dur": 17.778,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 131
+    }
+  },
+  {
+    "ph": "f", "id": 131, "pid": 2952, "tid": 2952, "ts": 7277399261640.408,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261658.811, "dur": 15.230
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261658.378, "dur": 16.260,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 132
+    }
+  },
+  {
+    "ph": "f", "id": 132, "pid": 2952, "tid": 2952, "ts": 7277399261658.378,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261675.493, "dur": 15.122
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261674.861, "dur": 16.345,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 133
+    }
+  },
+  {
+    "ph": "f", "id": 133, "pid": 2952, "tid": 2952, "ts": 7277399261674.861,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261692.356, "dur": 15.113
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261691.723, "dur": 16.356,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 134
+    }
+  },
+  {
+    "ph": "f", "id": 134, "pid": 2952, "tid": 2952, "ts": 7277399261691.723,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261708.815, "dur": 14.471
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261708.314, "dur": 15.636,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 135
+    }
+  },
+  {
+    "ph": "f", "id": 135, "pid": 2952, "tid": 2952, "ts": 7277399261708.314,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Runtime Triggered Module Loading", "pid": -1, "tid": 0,
+    "ts": 7277399261725.707, "dur": 6841.746
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Runtime Triggered Module Loading", "pid": -1, "tid": 0,
+    "ts": 7277399268573.514, "dur": 237.989
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399268814.297, "dur": 62.106
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399261724.325, "dur": 7156.798,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 136
+    }
+  },
+  {
+    "ph": "f", "id": 136, "pid": 2952, "tid": 2952, "ts": 7277399261724.325,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399268897.559, "dur": 15.739
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399268882.917, "dur": 31.338,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 137
+    }
+  },
+  {
+    "ph": "f", "id": 137, "pid": 2952, "tid": 2952, "ts": 7277399268882.917,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399268915.219, "dur": 17.735
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399268914.477, "dur": 19.152,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 138
+    }
+  },
+  {
+    "ph": "f", "id": 138, "pid": 2952, "tid": 2952, "ts": 7277399268914.477,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399268934.425, "dur": 15.317
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399268933.917, "dur": 16.432,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 139
+    }
+  },
+  {
+    "ph": "f", "id": 139, "pid": 2952, "tid": 2952, "ts": 7277399268933.917,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399268951.053, "dur": 15.963
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399268950.528, "dur": 17.242,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 140
+    }
+  },
+  {
+    "ph": "f", "id": 140, "pid": 2952, "tid": 2952, "ts": 7277399268950.528,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399268968.569, "dur": 16.037
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399268967.947, "dur": 17.275,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 141
+    }
+  },
+  {
+    "ph": "f", "id": 141, "pid": 2952, "tid": 2952, "ts": 7277399268967.947,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399268987.233, "dur": 15.841
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399268986.577, "dur": 17.061,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 142
+    }
+  },
+  {
+    "ph": "f", "id": 142, "pid": 2952, "tid": 2952, "ts": 7277399268986.577,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269004.423, "dur": 15.372
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269003.903, "dur": 16.607,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 143
+    }
+  },
+  {
+    "ph": "f", "id": 143, "pid": 2952, "tid": 2952, "ts": 7277399269003.903,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269021.360, "dur": 16.152
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269020.704, "dur": 17.598,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 144
+    }
+  },
+  {
+    "ph": "f", "id": 144, "pid": 2952, "tid": 2952, "ts": 7277399269020.704,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269039.146, "dur": 16.445
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269038.515, "dur": 18.337,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 145
+    }
+  },
+  {
+    "ph": "f", "id": 145, "pid": 2952, "tid": 2952, "ts": 7277399269038.515,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269057.737, "dur": 16.203
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269057.115, "dur": 17.846,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 146
+    }
+  },
+  {
+    "ph": "f", "id": 146, "pid": 2952, "tid": 2952, "ts": 7277399269057.115,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269075.912, "dur": 16.629
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269075.224, "dur": 17.977,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 147
+    }
+  },
+  {
+    "ph": "f", "id": 147, "pid": 2952, "tid": 2952, "ts": 7277399269075.224,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269094.133, "dur": 16.814
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269093.414, "dur": 18.233,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 148
+    }
+  },
+  {
+    "ph": "f", "id": 148, "pid": 2952, "tid": 2952, "ts": 7277399269093.414,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269112.575, "dur": 16.906
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269111.950, "dur": 18.140,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 149
+    }
+  },
+  {
+    "ph": "f", "id": 149, "pid": 2952, "tid": 2952, "ts": 7277399269111.950,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269131.009, "dur": 12.941
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269130.480, "dur": 14.120,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 150
+    }
+  },
+  {
+    "ph": "f", "id": 150, "pid": 2952, "tid": 2952, "ts": 7277399269130.480,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269145.667, "dur": 12.905
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269144.802, "dur": 14.522,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 151
+    }
+  },
+  {
+    "ph": "f", "id": 151, "pid": 2952, "tid": 2952, "ts": 7277399269144.802,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269160.391, "dur": 13.619
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269159.659, "dur": 15.058,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 152
+    }
+  },
+  {
+    "ph": "f", "id": 152, "pid": 2952, "tid": 2952, "ts": 7277399269159.659,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269175.502, "dur": 12.627
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269174.917, "dur": 13.979,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 153
+    }
+  },
+  {
+    "ph": "f", "id": 153, "pid": 2952, "tid": 2952, "ts": 7277399269174.917,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269190.002, "dur": 13.446
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269189.374, "dur": 14.824,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 154
+    }
+  },
+  {
+    "ph": "f", "id": 154, "pid": 2952, "tid": 2952, "ts": 7277399269189.374,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269204.958, "dur": 12.691
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269204.390, "dur": 14.046,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 155
+    }
+  },
+  {
+    "ph": "f", "id": 155, "pid": 2952, "tid": 2952, "ts": 7277399269204.390,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269219.850, "dur": 13.193
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269218.640, "dur": 26.091,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 156
+    }
+  },
+  {
+    "ph": "f", "id": 156, "pid": 2952, "tid": 2952, "ts": 7277399269218.640,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269245.793, "dur": 13.362
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269245.049, "dur": 14.740,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 157
+    }
+  },
+  {
+    "ph": "f", "id": 157, "pid": 2952, "tid": 2952, "ts": 7277399269245.049,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269260.673, "dur": 14.627
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269260.065, "dur": 15.841,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 158
+    }
+  },
+  {
+    "ph": "f", "id": 158, "pid": 2952, "tid": 2952, "ts": 7277399269260.065,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269276.719, "dur": 14.079
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269276.183, "dur": 15.244,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 159
+    }
+  },
+  {
+    "ph": "f", "id": 159, "pid": 2952, "tid": 2952, "ts": 7277399269276.183,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269292.212, "dur": 14.427
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269291.764, "dur": 15.471,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 160
+    }
+  },
+  {
+    "ph": "f", "id": 160, "pid": 2952, "tid": 2952, "ts": 7277399269291.764,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269308.036, "dur": 13.698
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269307.493, "dur": 14.837,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 161
+    }
+  },
+  {
+    "ph": "f", "id": 161, "pid": 2952, "tid": 2952, "ts": 7277399269307.493,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269323.257, "dur": 14.708
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269322.594, "dur": 16.040,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 162
+    }
+  },
+  {
+    "ph": "f", "id": 162, "pid": 2952, "tid": 2952, "ts": 7277399269322.594,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269339.294, "dur": 14.286
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269338.887, "dur": 15.312,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 163
+    }
+  },
+  {
+    "ph": "f", "id": 163, "pid": 2952, "tid": 2952, "ts": 7277399269338.887,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269355.070, "dur": 14.620
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269354.466, "dur": 15.877,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 164
+    }
+  },
+  {
+    "ph": "f", "id": 164, "pid": 2952, "tid": 2952, "ts": 7277399269354.466,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269371.355, "dur": 14.005
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269370.634, "dur": 15.349,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 165
+    }
+  },
+  {
+    "ph": "f", "id": 165, "pid": 2952, "tid": 2952, "ts": 7277399269370.634,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269386.852, "dur": 14.512
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269386.294, "dur": 15.698,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 166
+    }
+  },
+  {
+    "ph": "f", "id": 166, "pid": 2952, "tid": 2952, "ts": 7277399269386.294,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269402.824, "dur": 13.648
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269402.247, "dur": 14.920,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 167
+    }
+  },
+  {
+    "ph": "f", "id": 167, "pid": 2952, "tid": 2952, "ts": 7277399269402.247,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269417.972, "dur": 14.195
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269417.450, "dur": 15.345,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 168
+    }
+  },
+  {
+    "ph": "f", "id": 168, "pid": 2952, "tid": 2952, "ts": 7277399269417.450,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269433.471, "dur": 13.889
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269433.052, "dur": 14.933,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 169
+    }
+  },
+  {
+    "ph": "f", "id": 169, "pid": 2952, "tid": 2952, "ts": 7277399269433.052,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269448.874, "dur": 14.785
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269448.264, "dur": 16.035,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 170
+    }
+  },
+  {
+    "ph": "f", "id": 170, "pid": 2952, "tid": 2952, "ts": 7277399269448.264,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269465.114, "dur": 14.110
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269464.570, "dur": 15.342,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 171
+    }
+  },
+  {
+    "ph": "f", "id": 171, "pid": 2952, "tid": 2952, "ts": 7277399269464.570,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269480.764, "dur": 14.893
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269480.168, "dur": 16.117,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 172
+    }
+  },
+  {
+    "ph": "f", "id": 172, "pid": 2952, "tid": 2952, "ts": 7277399269480.168,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269497.269, "dur": 14.762
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269496.549, "dur": 16.273,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 173
+    }
+  },
+  {
+    "ph": "f", "id": 173, "pid": 2952, "tid": 2952, "ts": 7277399269496.549,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269513.756, "dur": 128.534
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269513.096, "dur": 130.756,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 174
+    }
+  },
+  {
+    "ph": "f", "id": 174, "pid": 2952, "tid": 2952, "ts": 7277399269513.096,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269645.126, "dur": 12.872
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269644.333, "dur": 14.385,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 175
+    }
+  },
+  {
+    "ph": "f", "id": 175, "pid": 2952, "tid": 2952, "ts": 7277399269644.333,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269659.634, "dur": 12.454
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269659.001, "dur": 13.665,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 176
+    }
+  },
+  {
+    "ph": "f", "id": 176, "pid": 2952, "tid": 2952, "ts": 7277399269659.001,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269673.516, "dur": 12.574
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269672.998, "dur": 13.713,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 177
+    }
+  },
+  {
+    "ph": "f", "id": 177, "pid": 2952, "tid": 2952, "ts": 7277399269672.998,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269688.034, "dur": 13.030
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269687.014, "dur": 14.645,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 178
+    }
+  },
+  {
+    "ph": "f", "id": 178, "pid": 2952, "tid": 2952, "ts": 7277399269687.014,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269702.404, "dur": 13.153
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269701.909, "dur": 14.274,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 179
+    }
+  },
+  {
+    "ph": "f", "id": 179, "pid": 2952, "tid": 2952, "ts": 7277399269701.909,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269717.248, "dur": 12.639
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269716.442, "dur": 14.117,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 180
+    }
+  },
+  {
+    "ph": "f", "id": 180, "pid": 2952, "tid": 2952, "ts": 7277399269716.442,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269731.343, "dur": 12.593
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269730.850, "dur": 13.714,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 181
+    }
+  },
+  {
+    "ph": "f", "id": 181, "pid": 2952, "tid": 2952, "ts": 7277399269730.850,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269745.314, "dur": 11.979
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269744.772, "dur": 13.145,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 182
+    }
+  },
+  {
+    "ph": "f", "id": 182, "pid": 2952, "tid": 2952, "ts": 7277399269744.772,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269758.619, "dur": 12.358
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269758.100, "dur": 13.649,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 183
+    }
+  },
+  {
+    "ph": "f", "id": 183, "pid": 2952, "tid": 2952, "ts": 7277399269758.100,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269772.595, "dur": 12.135
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269771.993, "dur": 13.339,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 184
+    }
+  },
+  {
+    "ph": "f", "id": 184, "pid": 2952, "tid": 2952, "ts": 7277399269771.993,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269786.209, "dur": 12.192
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269785.601, "dur": 13.468,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 185
+    }
+  },
+  {
+    "ph": "f", "id": 185, "pid": 2952, "tid": 2952, "ts": 7277399269785.601,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269800.137, "dur": 13.063
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269799.334, "dur": 14.453,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 186
+    }
+  },
+  {
+    "ph": "f", "id": 186, "pid": 2952, "tid": 2952, "ts": 7277399269799.334,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269814.797, "dur": 12.959
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269814.079, "dur": 14.284,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 187
+    }
+  },
+  {
+    "ph": "f", "id": 187, "pid": 2952, "tid": 2952, "ts": 7277399269814.079,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269830.420, "dur": 41.338
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269828.704, "dur": 43.926,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 188
+    }
+  },
+  {
+    "ph": "f", "id": 188, "pid": 2952, "tid": 2952, "ts": 7277399269828.704,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269873.725, "dur": 14.402
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269873.009, "dur": 15.871,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 189
+    }
+  },
+  {
+    "ph": "f", "id": 189, "pid": 2952, "tid": 2952, "ts": 7277399269873.009,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Runtime Triggered Module Loading", "pid": -1, "tid": 0,
+    "ts": 7277399269891.885, "dur": 6953.432
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Runtime Triggered Module Loading", "pid": -1, "tid": 0,
+    "ts": 7277399276871.160, "dur": 240.028
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277113.791, "dur": 36.328
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399269890.457, "dur": 7263.182,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 190
+    }
+  },
+  {
+    "ph": "f", "id": 190, "pid": 2952, "tid": 2952, "ts": 7277399269890.457,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277156.274, "dur": 15.726
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277155.046, "dur": 17.679,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 191
+    }
+  },
+  {
+    "ph": "f", "id": 191, "pid": 2952, "tid": 2952, "ts": 7277399277155.046,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277173.565, "dur": 15.268
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277172.978, "dur": 16.463,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 192
+    }
+  },
+  {
+    "ph": "f", "id": 192, "pid": 2952, "tid": 2952, "ts": 7277399277172.978,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277190.701, "dur": 14.041
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277189.727, "dur": 15.802,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 193
+    }
+  },
+  {
+    "ph": "f", "id": 193, "pid": 2952, "tid": 2952, "ts": 7277399277189.727,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277206.512, "dur": 15.372
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277205.782, "dur": 16.805,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 194
+    }
+  },
+  {
+    "ph": "f", "id": 194, "pid": 2952, "tid": 2952, "ts": 7277399277205.782,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277223.381, "dur": 14.718
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277222.825, "dur": 16.082,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 195
+    }
+  },
+  {
+    "ph": "f", "id": 195, "pid": 2952, "tid": 2952, "ts": 7277399277222.825,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277239.670, "dur": 15.116
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277239.173, "dur": 16.536,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 196
+    }
+  },
+  {
+    "ph": "f", "id": 196, "pid": 2952, "tid": 2952, "ts": 7277399277239.173,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277256.621, "dur": 15.083
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277255.964, "dur": 16.615,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 197
+    }
+  },
+  {
+    "ph": "f", "id": 197, "pid": 2952, "tid": 2952, "ts": 7277399277255.964,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277274.146, "dur": 16.718
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277273.467, "dur": 18.146,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 198
+    }
+  },
+  {
+    "ph": "f", "id": 198, "pid": 2952, "tid": 2952, "ts": 7277399277273.467,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277292.396, "dur": 16.290
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277291.805, "dur": 17.491,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 199
+    }
+  },
+  {
+    "ph": "f", "id": 199, "pid": 2952, "tid": 2952, "ts": 7277399277291.805,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277310.213, "dur": 16.547
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277309.526, "dur": 18.713,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 200
+    }
+  },
+  {
+    "ph": "f", "id": 200, "pid": 2952, "tid": 2952, "ts": 7277399277309.526,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277329.011, "dur": 16.650
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277328.490, "dur": 18.049,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 201
+    }
+  },
+  {
+    "ph": "f", "id": 201, "pid": 2952, "tid": 2952, "ts": 7277399277328.490,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277347.432, "dur": 17.001
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277346.794, "dur": 18.276,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 202
+    }
+  },
+  {
+    "ph": "f", "id": 202, "pid": 2952, "tid": 2952, "ts": 7277399277346.794,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277365.797, "dur": 17.854
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277365.313, "dur": 18.944,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 203
+    }
+  },
+  {
+    "ph": "f", "id": 203, "pid": 2952, "tid": 2952, "ts": 7277399277365.313,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277385.160, "dur": 17.563
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277384.499, "dur": 18.878,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 204
+    }
+  },
+  {
+    "ph": "f", "id": 204, "pid": 2952, "tid": 2952, "ts": 7277399277384.499,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277404.345, "dur": 17.282
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277403.612, "dur": 18.677,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 205
+    }
+  },
+  {
+    "ph": "f", "id": 205, "pid": 2952, "tid": 2952, "ts": 7277399277403.612,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277424.667, "dur": 15.886
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277423.906, "dur": 17.230,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 206
+    }
+  },
+  {
+    "ph": "f", "id": 206, "pid": 2952, "tid": 2952, "ts": 7277399277423.906,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277441.950, "dur": 14.694
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277441.430, "dur": 16.250,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 207
+    }
+  },
+  {
+    "ph": "f", "id": 207, "pid": 2952, "tid": 2952, "ts": 7277399277441.430,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277458.605, "dur": 14.907
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277457.852, "dur": 16.355,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 208
+    }
+  },
+  {
+    "ph": "f", "id": 208, "pid": 2952, "tid": 2952, "ts": 7277399277457.852,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277474.894, "dur": 14.907
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277474.433, "dur": 16.258,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 209
+    }
+  },
+  {
+    "ph": "f", "id": 209, "pid": 2952, "tid": 2952, "ts": 7277399277474.433,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277491.929, "dur": 16.342
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277490.918, "dur": 18.089,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 210
+    }
+  },
+  {
+    "ph": "f", "id": 210, "pid": 2952, "tid": 2952, "ts": 7277399277490.918,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277509.871, "dur": 15.494
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277509.242, "dur": 16.757,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 211
+    }
+  },
+  {
+    "ph": "f", "id": 211, "pid": 2952, "tid": 2952, "ts": 7277399277509.242,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277526.977, "dur": 15.717
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277526.263, "dur": 17.144,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 212
+    }
+  },
+  {
+    "ph": "f", "id": 212, "pid": 2952, "tid": 2952, "ts": 7277399277526.263,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277544.168, "dur": 16.070
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277543.660, "dur": 17.500,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 213
+    }
+  },
+  {
+    "ph": "f", "id": 213, "pid": 2952, "tid": 2952, "ts": 7277399277543.660,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277562.542, "dur": 12.586
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277561.824, "dur": 13.887,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 214
+    }
+  },
+  {
+    "ph": "f", "id": 214, "pid": 2952, "tid": 2952, "ts": 7277399277561.824,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277576.475, "dur": 12.766
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277575.935, "dur": 13.907,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 215
+    }
+  },
+  {
+    "ph": "f", "id": 215, "pid": 2952, "tid": 2952, "ts": 7277399277575.935,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277590.664, "dur": 12.780
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277590.077, "dur": 14.112,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 216
+    }
+  },
+  {
+    "ph": "f", "id": 216, "pid": 2952, "tid": 2952, "ts": 7277399277590.077,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277604.825, "dur": 12.550
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277604.427, "dur": 13.631,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 217
+    }
+  },
+  {
+    "ph": "f", "id": 217, "pid": 2952, "tid": 2952, "ts": 7277399277604.427,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277618.949, "dur": 12.986
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277618.311, "dur": 14.321,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 218
+    }
+  },
+  {
+    "ph": "f", "id": 218, "pid": 2952, "tid": 2952, "ts": 7277399277618.311,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277633.456, "dur": 12.526
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277632.861, "dur": 13.757,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 219
+    }
+  },
+  {
+    "ph": "f", "id": 219, "pid": 2952, "tid": 2952, "ts": 7277399277632.861,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277648.349, "dur": 14.125
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277646.838, "dur": 16.197,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 220
+    }
+  },
+  {
+    "ph": "f", "id": 220, "pid": 2952, "tid": 2952, "ts": 7277399277646.838,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277663.933, "dur": 12.729
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277663.259, "dur": 14.372,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 221
+    }
+  },
+  {
+    "ph": "f", "id": 221, "pid": 2952, "tid": 2952, "ts": 7277399277663.259,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277678.878, "dur": 13.691
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277677.878, "dur": 15.390,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 222
+    }
+  },
+  {
+    "ph": "f", "id": 222, "pid": 2952, "tid": 2952, "ts": 7277399277677.878,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277694.025, "dur": 14.148
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277693.524, "dur": 15.238,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 223
+    }
+  },
+  {
+    "ph": "f", "id": 223, "pid": 2952, "tid": 2952, "ts": 7277399277693.524,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277709.531, "dur": 13.693
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277708.995, "dur": 14.890,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 224
+    }
+  },
+  {
+    "ph": "f", "id": 224, "pid": 2952, "tid": 2952, "ts": 7277399277708.995,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277724.728, "dur": 14.138
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277724.135, "dur": 15.533,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 225
+    }
+  },
+  {
+    "ph": "f", "id": 225, "pid": 2952, "tid": 2952, "ts": 7277399277724.135,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277740.577, "dur": 14.792
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277739.911, "dur": 16.045,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 226
+    }
+  },
+  {
+    "ph": "f", "id": 226, "pid": 2952, "tid": 2952, "ts": 7277399277739.911,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277757.372, "dur": 14.089
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277756.154, "dur": 15.961,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 227
+    }
+  },
+  {
+    "ph": "f", "id": 227, "pid": 2952, "tid": 2952, "ts": 7277399277756.154,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277773.079, "dur": 14.367
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277772.443, "dur": 16.240,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 228
+    }
+  },
+  {
+    "ph": "f", "id": 228, "pid": 2952, "tid": 2952, "ts": 7277399277772.443,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277789.493, "dur": 14.680
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277788.951, "dur": 16.129,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 229
+    }
+  },
+  {
+    "ph": "f", "id": 229, "pid": 2952, "tid": 2952, "ts": 7277399277788.951,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277806.056, "dur": 13.777
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277805.330, "dur": 15.190,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 230
+    }
+  },
+  {
+    "ph": "f", "id": 230, "pid": 2952, "tid": 2952, "ts": 7277399277805.330,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277821.454, "dur": 12.877
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277820.809, "dur": 14.207,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 231
+    }
+  },
+  {
+    "ph": "f", "id": 231, "pid": 2952, "tid": 2952, "ts": 7277399277820.809,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277835.812, "dur": 20.970
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277835.253, "dur": 39.327,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 232
+    }
+  },
+  {
+    "ph": "f", "id": 232, "pid": 2952, "tid": 2952, "ts": 7277399277835.253,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277875.662, "dur": 14.199
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277875.023, "dur": 15.488,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 233
+    }
+  },
+  {
+    "ph": "f", "id": 233, "pid": 2952, "tid": 2952, "ts": 7277399277875.023,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277891.504, "dur": 13.970
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277890.756, "dur": 15.502,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 234
+    }
+  },
+  {
+    "ph": "f", "id": 234, "pid": 2952, "tid": 2952, "ts": 7277399277890.756,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277907.170, "dur": 13.861
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277906.498, "dur": 15.147,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 235
+    }
+  },
+  {
+    "ph": "f", "id": 235, "pid": 2952, "tid": 2952, "ts": 7277399277906.498,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277922.370, "dur": 14.722
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277921.884, "dur": 15.845,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 236
+    }
+  },
+  {
+    "ph": "f", "id": 236, "pid": 2952, "tid": 2952, "ts": 7277399277921.884,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277938.478, "dur": 14.135
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277937.986, "dur": 15.213,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 237
+    }
+  },
+  {
+    "ph": "f", "id": 237, "pid": 2952, "tid": 2952, "ts": 7277399277937.986,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Runtime Triggered Module Loading", "pid": -1, "tid": 0,
+    "ts": 7277399277954.758, "dur": 6480.020
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Runtime Triggered Module Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284439.746, "dur": 215.177
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284658.233, "dur": 33.845
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399277953.718, "dur": 6742.535,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 238
+    }
+  },
+  {
+    "ph": "f", "id": 238, "pid": 2952, "tid": 2952, "ts": 7277399277953.718,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284698.895, "dur": 14.593
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284697.465, "dur": 16.905,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 239
+    }
+  },
+  {
+    "ph": "f", "id": 239, "pid": 2952, "tid": 2952, "ts": 7277399284697.465,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284715.283, "dur": 13.955
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284714.619, "dur": 15.543,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 240
+    }
+  },
+  {
+    "ph": "f", "id": 240, "pid": 2952, "tid": 2952, "ts": 7277399284714.619,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284731.060, "dur": 13.687
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284730.410, "dur": 15.017,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 241
+    }
+  },
+  {
+    "ph": "f", "id": 241, "pid": 2952, "tid": 2952, "ts": 7277399284730.410,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284746.219, "dur": 14.492
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284745.681, "dur": 15.828,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 242
+    }
+  },
+  {
+    "ph": "f", "id": 242, "pid": 2952, "tid": 2952, "ts": 7277399284745.681,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284762.582, "dur": 14.161
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284761.778, "dur": 15.657,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 243
+    }
+  },
+  {
+    "ph": "f", "id": 243, "pid": 2952, "tid": 2952, "ts": 7277399284761.778,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284778.348, "dur": 14.360
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284777.686, "dur": 15.634,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 244
+    }
+  },
+  {
+    "ph": "f", "id": 244, "pid": 2952, "tid": 2952, "ts": 7277399284777.686,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284794.114, "dur": 13.979
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284793.549, "dur": 15.227,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 245
+    }
+  },
+  {
+    "ph": "f", "id": 245, "pid": 2952, "tid": 2952, "ts": 7277399284793.549,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284810.609, "dur": 14.344
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284809.442, "dur": 16.296,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 246
+    }
+  },
+  {
+    "ph": "f", "id": 246, "pid": 2952, "tid": 2952, "ts": 7277399284809.442,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284826.722, "dur": 19.848
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284825.971, "dur": 21.611,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 247
+    }
+  },
+  {
+    "ph": "f", "id": 247, "pid": 2952, "tid": 2952, "ts": 7277399284825.971,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284848.814, "dur": 14.957
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284847.922, "dur": 16.531,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 248
+    }
+  },
+  {
+    "ph": "f", "id": 248, "pid": 2952, "tid": 2952, "ts": 7277399284847.922,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284865.292, "dur": 15.618
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284864.692, "dur": 17.294,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 249
+    }
+  },
+  {
+    "ph": "f", "id": 249, "pid": 2952, "tid": 2952, "ts": 7277399284864.692,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284883.538, "dur": 15.564
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284882.172, "dur": 17.539,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 250
+    }
+  },
+  {
+    "ph": "f", "id": 250, "pid": 2952, "tid": 2952, "ts": 7277399284882.172,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284900.479, "dur": 14.784
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284899.972, "dur": 15.941,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 251
+    }
+  },
+  {
+    "ph": "f", "id": 251, "pid": 2952, "tid": 2952, "ts": 7277399284899.972,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284916.897, "dur": 15.863
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284916.089, "dur": 17.416,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 252
+    }
+  },
+  {
+    "ph": "f", "id": 252, "pid": 2952, "tid": 2952, "ts": 7277399284916.089,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284934.468, "dur": 15.419
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284933.703, "dur": 16.890,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 253
+    }
+  },
+  {
+    "ph": "f", "id": 253, "pid": 2952, "tid": 2952, "ts": 7277399284933.703,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284951.653, "dur": 12.216
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284950.893, "dur": 13.747,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 254
+    }
+  },
+  {
+    "ph": "f", "id": 254, "pid": 2952, "tid": 2952, "ts": 7277399284950.893,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284965.323, "dur": 11.370
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284964.825, "dur": 12.565,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 255
+    }
+  },
+  {
+    "ph": "f", "id": 255, "pid": 2952, "tid": 2952, "ts": 7277399284964.825,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284978.328, "dur": 11.739
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284977.561, "dur": 13.073,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 256
+    }
+  },
+  {
+    "ph": "f", "id": 256, "pid": 2952, "tid": 2952, "ts": 7277399284977.561,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399284992.184, "dur": 11.433
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399284990.876, "dur": 13.454,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 257
+    }
+  },
+  {
+    "ph": "f", "id": 257, "pid": 2952, "tid": 2952, "ts": 7277399284990.876,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285005.310, "dur": 12.230
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285004.512, "dur": 13.776,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 258
+    }
+  },
+  {
+    "ph": "f", "id": 258, "pid": 2952, "tid": 2952, "ts": 7277399285004.512,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285019.217, "dur": 12.384
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285018.523, "dur": 13.943,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 259
+    }
+  },
+  {
+    "ph": "f", "id": 259, "pid": 2952, "tid": 2952, "ts": 7277399285018.523,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285033.119, "dur": 12.336
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285032.703, "dur": 14.054,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 260
+    }
+  },
+  {
+    "ph": "f", "id": 260, "pid": 2952, "tid": 2952, "ts": 7277399285032.703,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285047.618, "dur": 12.569
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285046.996, "dur": 13.912,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 261
+    }
+  },
+  {
+    "ph": "f", "id": 261, "pid": 2952, "tid": 2952, "ts": 7277399285046.996,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285062.338, "dur": 13.682
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285061.621, "dur": 15.128,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 262
+    }
+  },
+  {
+    "ph": "f", "id": 262, "pid": 2952, "tid": 2952, "ts": 7277399285061.621,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285077.793, "dur": 13.295
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285077.157, "dur": 14.685,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 263
+    }
+  },
+  {
+    "ph": "f", "id": 263, "pid": 2952, "tid": 2952, "ts": 7277399285077.157,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285093.035, "dur": 12.828
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285092.019, "dur": 14.570,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 264
+    }
+  },
+  {
+    "ph": "f", "id": 264, "pid": 2952, "tid": 2952, "ts": 7277399285092.019,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285107.266, "dur": 12.511
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285106.774, "dur": 13.768,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 265
+    }
+  },
+  {
+    "ph": "f", "id": 265, "pid": 2952, "tid": 2952, "ts": 7277399285106.774,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285121.200, "dur": 13.417
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285120.710, "dur": 14.546,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 266
+    }
+  },
+  {
+    "ph": "f", "id": 266, "pid": 2952, "tid": 2952, "ts": 7277399285120.710,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285135.882, "dur": 13.704
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285135.434, "dur": 14.957,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 267
+    }
+  },
+  {
+    "ph": "f", "id": 267, "pid": 2952, "tid": 2952, "ts": 7277399285135.434,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285151.362, "dur": 13.477
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285150.641, "dur": 14.908,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 268
+    }
+  },
+  {
+    "ph": "f", "id": 268, "pid": 2952, "tid": 2952, "ts": 7277399285150.641,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285166.472, "dur": 13.055
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285165.785, "dur": 14.429,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 269
+    }
+  },
+  {
+    "ph": "f", "id": 269, "pid": 2952, "tid": 2952, "ts": 7277399285165.785,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285181.027, "dur": 13.508
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285180.406, "dur": 14.782,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 270
+    }
+  },
+  {
+    "ph": "f", "id": 270, "pid": 2952, "tid": 2952, "ts": 7277399285180.406,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285196.069, "dur": 12.576
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285195.362, "dur": 14.043,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 271
+    }
+  },
+  {
+    "ph": "f", "id": 271, "pid": 2952, "tid": 2952, "ts": 7277399285195.362,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285210.210, "dur": 12.930
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285209.701, "dur": 14.141,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 272
+    }
+  },
+  {
+    "ph": "f", "id": 272, "pid": 2952, "tid": 2952, "ts": 7277399285209.701,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285225.197, "dur": 12.737
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285224.077, "dur": 14.474,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 273
+    }
+  },
+  {
+    "ph": "f", "id": 273, "pid": 2952, "tid": 2952, "ts": 7277399285224.077,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285239.347, "dur": 13.548
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285238.782, "dur": 14.862,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 274
+    }
+  },
+  {
+    "ph": "f", "id": 274, "pid": 2952, "tid": 2952, "ts": 7277399285238.782,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285254.951, "dur": 12.994
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285253.934, "dur": 14.694,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 275
+    }
+  },
+  {
+    "ph": "f", "id": 275, "pid": 2952, "tid": 2952, "ts": 7277399285253.934,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285269.241, "dur": 13.459
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285268.843, "dur": 14.460,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 276
+    }
+  },
+  {
+    "ph": "f", "id": 276, "pid": 2952, "tid": 2952, "ts": 7277399285268.843,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285284.296, "dur": 13.345
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285283.539, "dur": 14.882,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 277
+    }
+  },
+  {
+    "ph": "f", "id": 277, "pid": 2952, "tid": 2952, "ts": 7277399285283.539,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285299.413, "dur": 11.642
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285298.695, "dur": 12.946,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 278
+    }
+  },
+  {
+    "ph": "f", "id": 278, "pid": 2952, "tid": 2952, "ts": 7277399285298.695,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285312.482, "dur": 11.536
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285311.879, "dur": 12.865,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 279
+    }
+  },
+  {
+    "ph": "f", "id": 279, "pid": 2952, "tid": 2952, "ts": 7277399285311.879,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285325.627, "dur": 11.500
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285324.993, "dur": 12.864,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 280
+    }
+  },
+  {
+    "ph": "f", "id": 280, "pid": 2952, "tid": 2952, "ts": 7277399285324.993,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285338.824, "dur": 11.796
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285338.122, "dur": 13.245,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 281
+    }
+  },
+  {
+    "ph": "f", "id": 281, "pid": 2952, "tid": 2952, "ts": 7277399285338.122,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285352.291, "dur": 11.881
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285351.623, "dur": 13.333,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 282
+    }
+  },
+  {
+    "ph": "f", "id": 282, "pid": 2952, "tid": 2952, "ts": 7277399285351.623,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285366.357, "dur": 11.651
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285365.753, "dur": 12.897,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 283
+    }
+  },
+  {
+    "ph": "f", "id": 283, "pid": 2952, "tid": 2952, "ts": 7277399285365.753,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285379.338, "dur": 11.984
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285378.909, "dur": 13.052,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 284
+    }
+  },
+  {
+    "ph": "f", "id": 284, "pid": 2952, "tid": 2952, "ts": 7277399285378.909,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285392.676, "dur": 11.907
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285392.216, "dur": 13.049,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 285
+    }
+  },
+  {
+    "ph": "f", "id": 285, "pid": 2952, "tid": 2952, "ts": 7277399285392.216,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285406.246, "dur": 12.039
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285405.554, "dur": 13.454,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 286
+    }
+  },
+  {
+    "ph": "f", "id": 286, "pid": 2952, "tid": 2952, "ts": 7277399285405.554,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285420.265, "dur": 11.208
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285419.259, "dur": 12.999,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 287
+    }
+  },
+  {
+    "ph": "f", "id": 287, "pid": 2952, "tid": 2952, "ts": 7277399285419.259,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285432.980, "dur": 11.263
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285432.506, "dur": 12.469,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 288
+    }
+  },
+  {
+    "ph": "f", "id": 288, "pid": 2952, "tid": 2952, "ts": 7277399285432.506,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285445.830, "dur": 11.220
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285445.231, "dur": 12.553,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 289
+    }
+  },
+  {
+    "ph": "f", "id": 289, "pid": 2952, "tid": 2952, "ts": 7277399285445.231,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285459.484, "dur": 11.952
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285458.072, "dur": 14.036,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 290
+    }
+  },
+  {
+    "ph": "f", "id": 290, "pid": 2952, "tid": 2952, "ts": 7277399285458.072,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285472.869, "dur": 11.650
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285472.373, "dur": 12.785,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 291
+    }
+  },
+  {
+    "ph": "f", "id": 291, "pid": 2952, "tid": 2952, "ts": 7277399285472.373,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285486.128, "dur": 11.732
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285485.420, "dur": 13.099,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 292
+    }
+  },
+  {
+    "ph": "f", "id": 292, "pid": 2952, "tid": 2952, "ts": 7277399285485.420,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285499.242, "dur": 11.339
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285498.780, "dur": 12.434,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 293
+    }
+  },
+  {
+    "ph": "f", "id": 293, "pid": 2952, "tid": 2952, "ts": 7277399285498.780,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285527.896, "dur": 15.691
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285526.316, "dur": 18.740,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 294
+    }
+  },
+  {
+    "ph": "f", "id": 294, "pid": 2952, "tid": 2952, "ts": 7277399285526.316,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285546.164, "dur": 14.542
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285545.423, "dur": 16.108,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 295
+    }
+  },
+  {
+    "ph": "f", "id": 295, "pid": 2952, "tid": 2952, "ts": 7277399285545.423,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285562.444, "dur": 14.571
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285561.777, "dur": 15.896,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 296
+    }
+  },
+  {
+    "ph": "f", "id": 296, "pid": 2952, "tid": 2952, "ts": 7277399285561.777,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285578.547, "dur": 14.025
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285577.923, "dur": 15.270,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 297
+    }
+  },
+  {
+    "ph": "f", "id": 297, "pid": 2952, "tid": 2952, "ts": 7277399285577.923,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285594.177, "dur": 14.868
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285593.442, "dur": 16.286,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 298
+    }
+  },
+  {
+    "ph": "f", "id": 298, "pid": 2952, "tid": 2952, "ts": 7277399285593.442,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285610.722, "dur": 15.292
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285610.007, "dur": 16.670,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 299
+    }
+  },
+  {
+    "ph": "f", "id": 299, "pid": 2952, "tid": 2952, "ts": 7277399285610.007,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285627.892, "dur": 15.144
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285626.933, "dur": 16.797,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 300
+    }
+  },
+  {
+    "ph": "f", "id": 300, "pid": 2952, "tid": 2952, "ts": 7277399285626.933,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285644.614, "dur": 14.862
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285643.998, "dur": 16.181,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 301
+    }
+  },
+  {
+    "ph": "f", "id": 301, "pid": 2952, "tid": 2952, "ts": 7277399285643.998,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285662.430, "dur": 137.447
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285660.554, "dur": 141.200,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 302
+    }
+  },
+  {
+    "ph": "f", "id": 302, "pid": 2952, "tid": 2952, "ts": 7277399285660.554,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285803.674, "dur": 15.284
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285802.660, "dur": 17.153,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 303
+    }
+  },
+  {
+    "ph": "f", "id": 303, "pid": 2952, "tid": 2952, "ts": 7277399285802.660,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285820.818, "dur": 15.009
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285820.082, "dur": 22.196,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 304
+    }
+  },
+  {
+    "ph": "f", "id": 304, "pid": 2952, "tid": 2952, "ts": 7277399285820.082,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285843.352, "dur": 14.581
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285842.624, "dur": 16.041,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 305
+    }
+  },
+  {
+    "ph": "f", "id": 305, "pid": 2952, "tid": 2952, "ts": 7277399285842.624,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285859.463, "dur": 15.222
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285858.937, "dur": 16.570,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 306
+    }
+  },
+  {
+    "ph": "f", "id": 306, "pid": 2952, "tid": 2952, "ts": 7277399285858.937,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285876.905, "dur": 16.588
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285875.792, "dur": 18.354,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 307
+    }
+  },
+  {
+    "ph": "f", "id": 307, "pid": 2952, "tid": 2952, "ts": 7277399285875.792,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285895.214, "dur": 16.240
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285894.399, "dur": 17.813,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 308
+    }
+  },
+  {
+    "ph": "f", "id": 308, "pid": 2952, "tid": 2952, "ts": 7277399285894.399,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285913.003, "dur": 15.137
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285912.459, "dur": 16.324,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 309
+    }
+  },
+  {
+    "ph": "f", "id": 309, "pid": 2952, "tid": 2952, "ts": 7277399285912.459,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285929.855, "dur": 12.857
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285929.105, "dur": 14.250,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 310
+    }
+  },
+  {
+    "ph": "f", "id": 310, "pid": 2952, "tid": 2952, "ts": 7277399285929.105,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285944.132, "dur": 12.488
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285943.543, "dur": 13.842,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 311
+    }
+  },
+  {
+    "ph": "f", "id": 311, "pid": 2952, "tid": 2952, "ts": 7277399285943.543,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285958.600, "dur": 12.356
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285957.580, "dur": 14.022,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 312
+    }
+  },
+  {
+    "ph": "f", "id": 312, "pid": 2952, "tid": 2952, "ts": 7277399285957.580,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285972.447, "dur": 12.211
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285971.859, "dur": 13.494,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 313
+    }
+  },
+  {
+    "ph": "f", "id": 313, "pid": 2952, "tid": 2952, "ts": 7277399285971.859,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399285987.226, "dur": 14.200
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399285985.679, "dur": 16.498,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 314
+    }
+  },
+  {
+    "ph": "f", "id": 314, "pid": 2952, "tid": 2952, "ts": 7277399285985.679,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286003.379, "dur": 13.066
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286002.421, "dur": 14.720,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 315
+    }
+  },
+  {
+    "ph": "f", "id": 315, "pid": 2952, "tid": 2952, "ts": 7277399286002.421,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286018.080, "dur": 13.010
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286017.381, "dur": 14.339,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 316
+    }
+  },
+  {
+    "ph": "f", "id": 316, "pid": 2952, "tid": 2952, "ts": 7277399286017.381,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286032.925, "dur": 13.345
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286031.979, "dur": 15.029,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 317
+    }
+  },
+  {
+    "ph": "f", "id": 317, "pid": 2952, "tid": 2952, "ts": 7277399286031.979,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286048.113, "dur": 12.870
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286047.278, "dur": 14.468,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 318
+    }
+  },
+  {
+    "ph": "f", "id": 318, "pid": 2952, "tid": 2952, "ts": 7277399286047.278,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286062.504, "dur": 12.601
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286061.938, "dur": 13.927,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 319
+    }
+  },
+  {
+    "ph": "f", "id": 319, "pid": 2952, "tid": 2952, "ts": 7277399286061.938,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286076.962, "dur": 12.540
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286076.115, "dur": 14.033,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 320
+    }
+  },
+  {
+    "ph": "f", "id": 320, "pid": 2952, "tid": 2952, "ts": 7277399286076.115,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286091.294, "dur": 12.029
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286090.652, "dur": 13.280,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 321
+    }
+  },
+  {
+    "ph": "f", "id": 321, "pid": 2952, "tid": 2952, "ts": 7277399286090.652,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286104.996, "dur": 12.942
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286104.174, "dur": 14.518,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 322
+    }
+  },
+  {
+    "ph": "f", "id": 322, "pid": 2952, "tid": 2952, "ts": 7277399286104.174,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286119.716, "dur": 16.095
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286118.939, "dur": 17.594,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 323
+    }
+  },
+  {
+    "ph": "f", "id": 323, "pid": 2952, "tid": 2952, "ts": 7277399286118.939,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286137.881, "dur": 13.613
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286136.787, "dur": 15.408,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 324
+    }
+  },
+  {
+    "ph": "f", "id": 324, "pid": 2952, "tid": 2952, "ts": 7277399286136.787,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286153.628, "dur": 12.779
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286152.512, "dur": 14.576,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 325
+    }
+  },
+  {
+    "ph": "f", "id": 325, "pid": 2952, "tid": 2952, "ts": 7277399286152.512,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286169.870, "dur": 14.975
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286168.146, "dur": 17.613,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 326
+    }
+  },
+  {
+    "ph": "f", "id": 326, "pid": 2952, "tid": 2952, "ts": 7277399286168.146,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286186.695, "dur": 13.927
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286186.006, "dur": 15.325,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 327
+    }
+  },
+  {
+    "ph": "f", "id": 327, "pid": 2952, "tid": 2952, "ts": 7277399286186.006,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286202.161, "dur": 13.922
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286201.606, "dur": 15.171,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 328
+    }
+  },
+  {
+    "ph": "f", "id": 328, "pid": 2952, "tid": 2952, "ts": 7277399286201.606,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286218.047, "dur": 14.327
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286217.035, "dur": 15.983,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 329
+    }
+  },
+  {
+    "ph": "f", "id": 329, "pid": 2952, "tid": 2952, "ts": 7277399286217.035,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286234.014, "dur": 14.815
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286233.266, "dur": 16.551,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 330
+    }
+  },
+  {
+    "ph": "f", "id": 330, "pid": 2952, "tid": 2952, "ts": 7277399286233.266,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286250.751, "dur": 14.811
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286250.081, "dur": 16.355,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 331
+    }
+  },
+  {
+    "ph": "f", "id": 331, "pid": 2952, "tid": 2952, "ts": 7277399286250.081,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286267.271, "dur": 15.261
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286266.697, "dur": 16.444,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 332
+    }
+  },
+  {
+    "ph": "f", "id": 332, "pid": 2952, "tid": 2952, "ts": 7277399286266.697,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286284.032, "dur": 20.650
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286283.395, "dur": 22.089,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 333
+    }
+  },
+  {
+    "ph": "f", "id": 333, "pid": 2952, "tid": 2952, "ts": 7277399286283.395,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286306.787, "dur": 14.255
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286305.873, "dur": 15.797,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 334
+    }
+  },
+  {
+    "ph": "f", "id": 334, "pid": 2952, "tid": 2952, "ts": 7277399286305.873,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286322.652, "dur": 14.101
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286321.942, "dur": 15.507,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 335
+    }
+  },
+  {
+    "ph": "f", "id": 335, "pid": 2952, "tid": 2952, "ts": 7277399286321.942,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286338.389, "dur": 14.619
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286337.766, "dur": 15.979,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 336
+    }
+  },
+  {
+    "ph": "f", "id": 336, "pid": 2952, "tid": 2952, "ts": 7277399286337.766,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286354.581, "dur": 14.418
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286353.986, "dur": 15.642,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 337
+    }
+  },
+  {
+    "ph": "f", "id": 337, "pid": 2952, "tid": 2952, "ts": 7277399286353.986,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286370.664, "dur": 16.279
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286369.870, "dur": 17.758,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 338
+    }
+  },
+  {
+    "ph": "f", "id": 338, "pid": 2952, "tid": 2952, "ts": 7277399286369.870,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286388.513, "dur": 15.130
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286387.879, "dur": 16.415,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 339
+    }
+  },
+  {
+    "ph": "f", "id": 339, "pid": 2952, "tid": 2952, "ts": 7277399286387.879,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286405.185, "dur": 14.777
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286404.557, "dur": 16.017,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 340
+    }
+  },
+  {
+    "ph": "f", "id": 340, "pid": 2952, "tid": 2952, "ts": 7277399286404.557,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286421.538, "dur": 15.254
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286420.848, "dur": 16.627,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 341
+    }
+  },
+  {
+    "ph": "f", "id": 341, "pid": 2952, "tid": 2952, "ts": 7277399286420.848,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286439.195, "dur": 13.164
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286437.744, "dur": 15.339,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 342
+    }
+  },
+  {
+    "ph": "f", "id": 342, "pid": 2952, "tid": 2952, "ts": 7277399286437.744,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286454.114, "dur": 12.177
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286453.331, "dur": 13.638,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 343
+    }
+  },
+  {
+    "ph": "f", "id": 343, "pid": 2952, "tid": 2952, "ts": 7277399286453.331,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286467.848, "dur": 12.520
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286467.230, "dur": 13.692,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 344
+    }
+  },
+  {
+    "ph": "f", "id": 344, "pid": 2952, "tid": 2952, "ts": 7277399286467.230,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286481.758, "dur": 12.074
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286481.150, "dur": 13.336,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 345
+    }
+  },
+  {
+    "ph": "f", "id": 345, "pid": 2952, "tid": 2952, "ts": 7277399286481.150,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286496.017, "dur": 12.874
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286494.733, "dur": 14.767,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 346
+    }
+  },
+  {
+    "ph": "f", "id": 346, "pid": 2952, "tid": 2952, "ts": 7277399286494.733,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286510.825, "dur": 13.587
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286509.761, "dur": 15.346,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 347
+    }
+  },
+  {
+    "ph": "f", "id": 347, "pid": 2952, "tid": 2952, "ts": 7277399286509.761,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286526.030, "dur": 12.993
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286525.311, "dur": 36.256,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 348
+    }
+  },
+  {
+    "ph": "f", "id": 348, "pid": 2952, "tid": 2952, "ts": 7277399286525.311,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286562.409, "dur": 13.711
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286561.812, "dur": 15.066,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 349
+    }
+  },
+  {
+    "ph": "f", "id": 349, "pid": 2952, "tid": 2952, "ts": 7277399286561.812,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286578.012, "dur": 12.847
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286577.279, "dur": 14.238,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 350
+    }
+  },
+  {
+    "ph": "f", "id": 350, "pid": 2952, "tid": 2952, "ts": 7277399286577.279,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286592.826, "dur": 14.167
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286591.796, "dur": 15.866,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 351
+    }
+  },
+  {
+    "ph": "f", "id": 351, "pid": 2952, "tid": 2952, "ts": 7277399286591.796,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286608.690, "dur": 12.689
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286607.920, "dur": 14.089,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 352
+    }
+  },
+  {
+    "ph": "f", "id": 352, "pid": 2952, "tid": 2952, "ts": 7277399286607.920,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286622.826, "dur": 12.418
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286622.265, "dur": 13.599,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 353
+    }
+  },
+  {
+    "ph": "f", "id": 353, "pid": 2952, "tid": 2952, "ts": 7277399286622.265,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286637.997, "dur": 13.243
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286636.127, "dur": 15.708,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 354
+    }
+  },
+  {
+    "ph": "f", "id": 354, "pid": 2952, "tid": 2952, "ts": 7277399286636.127,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286653.752, "dur": 13.233
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286652.590, "dur": 15.047,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 355
+    }
+  },
+  {
+    "ph": "f", "id": 355, "pid": 2952, "tid": 2952, "ts": 7277399286652.590,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286668.582, "dur": 13.575
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286667.876, "dur": 14.944,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 356
+    }
+  },
+  {
+    "ph": "f", "id": 356, "pid": 2952, "tid": 2952, "ts": 7277399286667.876,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399286683.735, "dur": 13.555
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaFuncSetAttribute", "pid": 2952, "tid": 2952,
+    "ts": 7277399286683.078, "dur": 14.892,
+    "args": {
+      "External id": 1,      "cbid": 273, "correlation": 357
+    }
+  },
+  {
+    "ph": "f", "id": 357, "pid": 2952, "tid": 2952, "ts": 7277399286683.078,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "overhead", "name": "Lazy Function Loading", "pid": -1, "tid": 0,
+    "ts": 7277399348574.800, "dur": 50.586
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaOccupancyMaxActiveBlocksPerMultiprocessor", "pid": 2952, "tid": 2952,
+    "ts": 7277399348570.235, "dur": 59.052,
+    "args": {
+      "External id": 1,      "cbid": 210, "correlation": 418
+    }
+  },
+  {
+    "ph": "f", "id": 418, "pid": 2952, "tid": 2952, "ts": 7277399348570.235,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaOccupancyMaxActiveBlocksPerMultiprocessor", "pid": 2952, "tid": 2952,
+    "ts": 7277399348641.831, "dur": 0.519,
+    "args": {
+      "External id": 1,      "cbid": 210, "correlation": 419
+    }
+  },
+  {
+    "ph": "f", "id": 419, "pid": 2952, "tid": 2952, "ts": 7277399348641.831,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "kernel", "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn", "pid": 0, "tid": 7,
+    "ts": 7277399348666.333, "dur": 117.440,
+    "args": {
+      "External id": 1,      "queued": 0, "device": 0, "context": 1,      "stream": 7, "correlation": 421,      "registers per thread": 234,      "shared memory": 32768,      "blocks per SM": 2.285714,      "warps per SM": 9.142858,      "grid": [8, 8, 1],      "block": [128, 1, 1],      "est. achieved occupancy %": 17
+    }
+  },
+  {
+    "ph": "f", "id": 421, "pid": 0, "tid": 7, "ts": 7277399348666.333,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaLaunchKernel", "pid": 2952, "tid": 2952,
+    "ts": 7277399348645.265, "dur": 26.088,
+    "args": {
+      "External id": 1,      "cbid": 211, "correlation": 421
+    }
+  },
+  {
+    "ph": "s", "id": 421, "pid": 2952, "tid": 2952, "ts": 7277399348645.265,
+    "cat": "ac2g", "name": "ac2g"
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaOccupancyMaxActiveBlocksPerMultiprocessor", "pid": 2952, "tid": 2952,
+    "ts": 7277399348780.098, "dur": 1.108,
+    "args": {
+      "External id": 2,      "cbid": 210, "correlation": 434
+    }
+  },
+  {
+    "ph": "f", "id": 434, "pid": 2952, "tid": 2952, "ts": 7277399348780.098,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "kernel", "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn", "pid": 0, "tid": 7,
+    "ts": 7277399348790.973, "dur": 117.056,
+    "args": {
+      "External id": 2,      "queued": 0, "device": 0, "context": 1,      "stream": 7, "correlation": 436,      "registers per thread": 234,      "shared memory": 32768,      "blocks per SM": 2.285714,      "warps per SM": 9.142858,      "grid": [8, 8, 1],      "block": [128, 1, 1],      "est. achieved occupancy %": 17
+    }
+  },
+  {
+    "ph": "f", "id": 436, "pid": 0, "tid": 7, "ts": 7277399348790.973,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaLaunchKernel", "pid": 2952, "tid": 2952,
+    "ts": 7277399348782.418, "dur": 7.966,
+    "args": {
+      "External id": 2,      "cbid": 211, "correlation": 436
+    }
+  },
+  {
+    "ph": "s", "id": 436, "pid": 2952, "tid": 2952, "ts": 7277399348782.418,
+    "cat": "ac2g", "name": "ac2g"
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaOccupancyMaxActiveBlocksPerMultiprocessor", "pid": 2952, "tid": 2952,
+    "ts": 7277399348809.714, "dur": 0.753,
+    "args": {
+      "External id": 3,      "cbid": 210, "correlation": 449
+    }
+  },
+  {
+    "ph": "f", "id": 449, "pid": 2952, "tid": 2952, "ts": 7277399348809.714,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "kernel", "name": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn", "pid": 0, "tid": 7,
+    "ts": 7277399348908.733, "dur": 116.800,
+    "args": {
+      "External id": 3,      "queued": 0, "device": 0, "context": 1,      "stream": 7, "correlation": 451,      "registers per thread": 234,      "shared memory": 32768,      "blocks per SM": 2.285714,      "warps per SM": 9.142858,      "grid": [8, 8, 1],      "block": [128, 1, 1],      "est. achieved occupancy %": 17
+    }
+  },
+  {
+    "ph": "f", "id": 451, "pid": 0, "tid": 7, "ts": 7277399348908.733,
+    "cat": "ac2g", "name": "ac2g", "bp": "e"
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaLaunchKernel", "pid": 2952, "tid": 2952,
+    "ts": 7277399348811.404, "dur": 6.160,
+    "args": {
+      "External id": 3,      "cbid": 211, "correlation": 451
+    }
+  },
+  {
+    "ph": "s", "id": 451, "pid": 2952, "tid": 2952, "ts": 7277399348811.404,
+    "cat": "ac2g", "name": "ac2g"
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaDeviceSynchronize", "pid": 2952, "tid": 2952,
+    "ts": 7277399348897.350, "dur": 131.004,
+    "args": {
+            "cbid": 165, "correlation": 457
+    }
+  },
+  {
+    "ph": "s", "id": 457, "pid": 2952, "tid": 2952, "ts": 7277399348897.350,
+    "cat": "ac2g", "name": "ac2g"
+  },
+  {
+    "ph": "X", "cat": "cuda_runtime", "name": "cudaDeviceSynchronize", "pid": 2952, "tid": 2952,
+    "ts": 7277399349060.458, "dur": 1.993,
+    "args": {
+            "cbid": 165, "correlation": 461
+    }
+  },
+  {
+    "ph": "s", "id": 461, "pid": 2952, "tid": 2952, "ts": 7277399349060.458,
+    "cat": "ac2g", "name": "ac2g"
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 2952, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 2952, "tid": 0,
+    "args": {
+      "labels": "CPU"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 2952, "tid": 0,
+    "args": {
+      "sort_index": 2952
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 0, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 0, "tid": 0,
+    "args": {
+      "labels": "GPU 0"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 0, "tid": 0,
+    "args": {
+      "sort_index": 5000000
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 1, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 1, "tid": 0,
+    "args": {
+      "labels": "GPU 1"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 1, "tid": 0,
+    "args": {
+      "sort_index": 5000001
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 2, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 2, "tid": 0,
+    "args": {
+      "labels": "GPU 2"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 2, "tid": 0,
+    "args": {
+      "sort_index": 5000002
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 3, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 3, "tid": 0,
+    "args": {
+      "labels": "GPU 3"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 3, "tid": 0,
+    "args": {
+      "sort_index": 5000003
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 4, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 4, "tid": 0,
+    "args": {
+      "labels": "GPU 4"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 4, "tid": 0,
+    "args": {
+      "sort_index": 5000004
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 5, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 5, "tid": 0,
+    "args": {
+      "labels": "GPU 5"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 5, "tid": 0,
+    "args": {
+      "sort_index": 5000005
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 6, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 6, "tid": 0,
+    "args": {
+      "labels": "GPU 6"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 6, "tid": 0,
+    "args": {
+      "sort_index": 5000006
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 7, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 7, "tid": 0,
+    "args": {
+      "labels": "GPU 7"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 7, "tid": 0,
+    "args": {
+      "sort_index": 5000007
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 8, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 8, "tid": 0,
+    "args": {
+      "labels": "GPU 8"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 8, "tid": 0,
+    "args": {
+      "sort_index": 5000008
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 9, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 9, "tid": 0,
+    "args": {
+      "labels": "GPU 9"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 9, "tid": 0,
+    "args": {
+      "sort_index": 5000009
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 10, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 10, "tid": 0,
+    "args": {
+      "labels": "GPU 10"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 10, "tid": 0,
+    "args": {
+      "sort_index": 5000010
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 11, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 11, "tid": 0,
+    "args": {
+      "labels": "GPU 11"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 11, "tid": 0,
+    "args": {
+      "sort_index": 5000011
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 12, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 12, "tid": 0,
+    "args": {
+      "labels": "GPU 12"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 12, "tid": 0,
+    "args": {
+      "sort_index": 5000012
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 13, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 13, "tid": 0,
+    "args": {
+      "labels": "GPU 13"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 13, "tid": 0,
+    "args": {
+      "sort_index": 5000013
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 14, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 14, "tid": 0,
+    "args": {
+      "labels": "GPU 14"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 14, "tid": 0,
+    "args": {
+      "sort_index": 5000014
+    }
+  },
+  {
+    "name": "process_name", "ph": "M", "ts": 7277399236673.647, "pid": 15, "tid": 0,
+    "args": {
+      "name": "python"
+    }
+  },
+  {
+    "name": "process_labels", "ph": "M", "ts": 7277399236673.647, "pid": 15, "tid": 0,
+    "args": {
+      "labels": "GPU 15"
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 15, "tid": 0,
+    "args": {
+      "sort_index": 5000015
+    }
+  },
+  {
+    "name": "thread_name", "ph": "M", "ts": 7277399236673.647, "pid": 0, "tid": 7,
+    "args": {
+      "name": "stream 7 "
+    }
+  },
+  {
+    "name": "thread_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 0, "tid": 7,
+    "args": {
+      "sort_index": 7
+    }
+  },
+  {
+    "name": "thread_name", "ph": "M", "ts": 7277399236673.647, "pid": 2952, "tid": 2952,
+    "args": {
+      "name": "thread 2952 (python)"
+    }
+  },
+  {
+    "name": "thread_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 2952, "tid": 2952,
+    "args": {
+      "sort_index": 2952
+    }
+  },
+  {
+    "name": "thread_name", "ph": "M", "ts": 7277399236673.647, "pid": 2952, "tid": 2952,
+    "args": {
+      "name": "thread 2952 (python)"
+    }
+  },
+  {
+    "name": "thread_sort_index", "ph": "M", "ts": 7277399236673.647, "pid": 2952, "tid": 2952,
+    "args": {
+      "sort_index": 2952
+    }
+  },
+  {
+    "ph": "X", "cat": "Trace", "ts": 7277399236638.824, "dur": 112433.247,
+    "pid": "Spans", "tid": "PyTorch Profiler",
+    "name": "PyTorch Profiler (0)",
+    "args": {
+      "Op count": 0
+    }
+  },
+  {
+    "name": "process_sort_index", "ph": "M", "ts": 7277399236638.824,
+    "pid": "Spans", "tid": 0,
+    "args": {
+      "sort_index": 536870912
+    }
+  },
+  {
+    "name": "Iteration Start: PyTorch Profiler", "ph": "i", "s": "g",
+    "pid": "Traces", "tid": "Trace PyTorch Profiler", "ts": 7277399236638.824
+  },
+  {
+    "name": "Record Window End", "ph": "i", "s": "g",
+    "pid": "", "tid": "", "ts": 7277399349196.105
+  }
+  ],
+  "traceName": "/work/profile_NVIDIA_GeForce_RTX_3060_cuda_0.json"
+}

@@ -1,0 +1,113 @@
+timestamp,device,device_name,test,status,max_err,detail
+2026-12-24T17:47:00,cpu,CPU,fooocus.vae.z.shape,PASS,,
+2026-12-24T17:47:00,cpu,CPU,fooocus.vae.z.numel,PASS,,
+2026-12-24T17:47:00,cpu,CPU,fooocus.vae.latent_from_image_space,PASS,,
+2026-12-24T17:47:00,cpu,CPU,fooocus.sdpa.shape B=1 H=8 L=77 S=77 D=64,PASS,,
+2026-12-24T17:47:00,cpu,CPU,fooocus.sdpa.err B=1 H=8 L=77 S=77 D=64,PASS,0,
+2026-12-24T17:47:00,cpu,CPU,fooocus.sdpa.shape B=2 H=8 L=77 S=77 D=64,PASS,,
+2026-12-24T17:47:00,cpu,CPU,fooocus.sdpa.err B=2 H=8 L=77 S=77 D=64,PASS,0,
+2026-12-24T17:47:01,cpu,CPU,fooocus.sdpa.shape B=1 H=10 L=4096 S=4096 D=64,PASS,,
+2026-12-24T17:47:01,cpu,CPU,fooocus.sdpa.err B=1 H=10 L=4096 S=4096 D=64,PASS,0,
+2026-12-24T17:47:02,cpu,CPU,fooocus.sdpa.shape B=1 H=10 L=4096 S=77 D=64,PASS,,
+2026-12-24T17:47:02,cpu,CPU,fooocus.sdpa.err B=1 H=10 L=4096 S=77 D=64,PASS,0,
+2026-12-24T17:47:02,cpu,CPU,fooocus.sdpa.shape B=2 H=20 L=128 S=128 D=64,PASS,,
+2026-12-24T17:47:02,cpu,CPU,fooocus.sdpa.err B=2 H=20 L=128 S=128 D=64,PASS,0,
+2026-12-24T17:47:02,cpu,CPU,fooocus.sdpa.mask_broadcast,PASS,5.36442e-07,
+2026-12-24T17:47:02,cpu,CPU,framepack.sdpa.shape B=1 H=32 L=351 D=128 mask=True,PASS,,
+2026-12-24T17:47:02,cpu,CPU,framepack.sdpa.err B=1 H=32 L=351 D=128 mask=True,PASS,0,
+2026-12-24T17:47:02,cpu,CPU,framepack.sdpa.shape B=1 H=12 L=77 D=64 mask=True,PASS,,
+2026-12-24T17:47:02,cpu,CPU,framepack.sdpa.err B=1 H=12 L=77 D=64 mask=True,PASS,0,
+2026-12-24T17:47:03,cpu,CPU,framepack.sdpa.shape B=1 H=16 L=729 D=72 mask=False,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.sdpa.err B=1 H=16 L=729 D=72 mask=False,PASS,0,
+2026-12-24T17:47:03,cpu,CPU,framepack.sdpa.shape B=1 H=24 L=512 D=128 mask=True,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.sdpa.err B=1 H=24 L=512 D=128 mask=True,PASS,0,
+2026-12-24T17:47:03,cpu,CPU,framepack.sdpa.shape B=1 H=1 L=640 D=512 mask=True,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.sdpa.err B=1 H=1 L=640 D=512 mask=True,PASS,1.49012e-07,
+2026-12-24T17:47:03,cpu,CPU,framepack.sdpa.shape B=1 H=1 L=320 D=512 mask=True,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.sdpa.err B=1 H=1 L=320 D=512 mask=True,PASS,4.17233e-07,
+2026-12-24T17:47:03,cpu,CPU,framepack.sdpa.shape B=1 H=24 L=256 D=128 mask=False,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.sdpa.err B=1 H=24 L=256 D=128 mask=False,PASS,0,
+2026-12-24T17:47:03,cpu,CPU,framepack.latent.num_frames,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.history_latents.shape,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.total_latent_sections_5s,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.indices.pre,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.indices.blank,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.indices.latent,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.indices.post,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.indices.2x,PASS,,
+2026-12-24T17:47:03,cpu,CPU,framepack.indices.4x,PASS,,
+2026-12-24T17:47:03,cpu,CPU,stable_audio.dit.patch.shape,PASS,,
+2026-12-24T17:47:03,cpu,CPU,stable_audio.dit.unpatch.roundtrip,PASS,0,
+2026-12-24T17:47:03,cpu,CPU,stable_audio.dit.output_unpatch.shape,PASS,,
+2026-12-24T17:47:03,cpu,CPU,stable_audio.dit.timestep_concat.shape,PASS,,
+2026-12-24T17:47:03,cpu,CPU,stable_audio.dit.prepend_mask.shape,PASS,,
+2026-12-24T17:47:03,cpu,CPU,stable_audio.audio.shape,PASS,,
+2026-12-24T17:47:03,cpu,CPU,stable_audio.latent.shape,PASS,,
+2026-12-24T17:47:03,cpu,CPU,stable_audio.mask.expand.shape,PASS,,
+2026-12-24T17:47:03,cpu,CPU,attn.sdpa_default.shape[cpu] B=1 H=2 L=64 D=32,PASS,,
+2026-12-24T17:47:03,cpu,CPU,attn.sdpa_default.err[cpu] B=1 H=2 L=64 D=32,PASS,4.17233e-07,
+2026-12-24T17:47:03,cpu,CPU,attn.sdpa_math_backend.shape[cpu] B=1 H=2 L=64 D=32,PASS,,
+2026-12-24T17:47:03,cpu,CPU,attn.sdpa_math_backend.err[cpu] B=1 H=2 L=64 D=32,PASS,5.96046e-07,
+2026-12-24T17:47:03,cpu,CPU,attn.vulkan[cpu] B=1 H=2 L=64 D=32,SKIP,,No module named 'vattention.vulkan_sdpa'
+2026-12-24T17:47:04,cpu,CPU,attn.sdpa_default.shape[cpu] B=1 H=4 L=128 D=64,PASS,,
+2026-12-24T17:47:04,cpu,CPU,attn.sdpa_default.err[cpu] B=1 H=4 L=128 D=64,PASS,3.8743e-07,
+2026-12-24T17:47:04,cpu,CPU,attn.sdpa_math_backend.shape[cpu] B=1 H=4 L=128 D=64,PASS,,
+2026-12-24T17:47:04,cpu,CPU,attn.sdpa_math_backend.err[cpu] B=1 H=4 L=128 D=64,PASS,3.27826e-07,
+2026-12-24T17:47:04,cpu,CPU,attn.vulkan[cpu] B=1 H=4 L=128 D=64,SKIP,,No module named 'vattention.vulkan_sdpa'
+2026-12-24T17:47:04,cpu,CPU,attn.sdpa_default.shape[cpu] B=1 H=2 L=32 D=32,PASS,,
+2026-12-24T17:47:04,cpu,CPU,attn.sdpa_default.err[cpu] B=1 H=2 L=32 D=32,PASS,3.57628e-07,
+2026-12-24T17:47:04,cpu,CPU,attn.sdpa_math_backend.shape[cpu] B=1 H=2 L=32 D=32,PASS,,
+2026-12-24T17:47:04,cpu,CPU,attn.sdpa_math_backend.err[cpu] B=1 H=2 L=32 D=32,PASS,5.66244e-07,
+2026-12-24T17:47:04,cpu,CPU,attn.vulkan[cpu] B=1 H=2 L=32 D=32,SKIP,,No module named 'vattention.vulkan_sdpa'
+2026-12-24T17:47:04,cpu,CPU,attn.sdpa_default.shape[cpu] B=1 H=2 L=32 D=32,PASS,,
+2026-12-24T17:47:04,cpu,CPU,attn.sdpa_default.err[cpu] B=1 H=2 L=32 D=32,PASS,3.57628e-07,
+2026-12-24T17:47:04,cpu,CPU,attn.sdpa_math_backend.shape[cpu] B=1 H=2 L=32 D=32,PASS,,
+2026-12-24T17:47:04,cpu,CPU,attn.sdpa_math_backend.err[cpu] B=1 H=2 L=32 D=32,PASS,4.76837e-07,
+2026-12-24T17:47:04,cpu,CPU,attn.vulkan[cpu] B=1 H=2 L=32 D=32,SKIP,,No module named 'vattention.vulkan_sdpa'
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_default.shape[cuda:0] B=1 H=2 L=64 D=32,PASS,,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_default.err[cuda:0] B=1 H=2 L=64 D=32,PASS,1.3113e-06,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_math_backend.shape[cuda:0] B=1 H=2 L=64 D=32,PASS,,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_math_backend.err[cuda:0] B=1 H=2 L=64 D=32,PASS,3.8743e-07,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.vulkan[cuda:0] B=1 H=2 L=64 D=32,SKIP,,No module named 'vattention.vulkan_sdpa'
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_default.shape[cuda:0] B=1 H=4 L=128 D=64,PASS,,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_default.err[cuda:0] B=1 H=4 L=128 D=64,PASS,1.2517e-06,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_math_backend.shape[cuda:0] B=1 H=4 L=128 D=64,PASS,,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_math_backend.err[cuda:0] B=1 H=4 L=128 D=64,PASS,2.68221e-07,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.vulkan[cuda:0] B=1 H=4 L=128 D=64,SKIP,,No module named 'vattention.vulkan_sdpa'
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_default.shape[cuda:0] B=1 H=2 L=32 D=32,PASS,,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_default.err[cuda:0] B=1 H=2 L=32 D=32,PASS,8.9407e-07,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_math_backend.shape[cuda:0] B=1 H=2 L=32 D=32,PASS,,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_math_backend.err[cuda:0] B=1 H=2 L=32 D=32,PASS,5.96046e-07,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.vulkan[cuda:0] B=1 H=2 L=32 D=32,SKIP,,No module named 'vattention.vulkan_sdpa'
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_default.shape[cuda:0] B=1 H=2 L=32 D=32,PASS,,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_default.err[cuda:0] B=1 H=2 L=32 D=32,PASS,8.9407e-07,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_math_backend.shape[cuda:0] B=1 H=2 L=32 D=32,PASS,,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.sdpa_math_backend.err[cuda:0] B=1 H=2 L=32 D=32,PASS,3.57628e-07,
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,attn.vulkan[cuda:0] B=1 H=2 L=32 D=32,SKIP,,No module named 'vattention.vulkan_sdpa'
+2026-12-24T17:47:04,cuda:0,NVIDIA GeForce RTX 3060,gemm.device_info[cuda:0],PASS,,name=NVIDIA GeForce RTX 3060 arch=NVIDIA GeForce RTX 3060 multiprocessors=28 total_mem=11930MiB torch=2.11.0+cu128 hip=None allow_tf32=False
+2026-12-24T17:47:05,cuda:0,NVIDIA GeForce RTX 3060,gemm.profile_trace[cuda:0],PASS,,/work/profile_NVIDIA_GeForce_RTX_3060_cuda_0.json
+2026-12-24T17:47:05,cuda:0,NVIDIA GeForce RTX 3060,gemm.throughput[cuda:0] fp32 17226x3072x3072,PASS,,9.27 TFLOPS (35.1ms) path=simt/vector 32-bit (no FP32-input matrix format) kernel=void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_2
+2026-12-24T17:47:06,cuda:0,NVIDIA GeForce RTX 3060,gemm.throughput[cuda:0] tf32 17226x3072x3072,PASS,,13.33 TFLOPS (24.4ms) path=tensor-core 32-bit kernel=void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_nn_align4>(cutlass_80_ten
+2026-12-24T17:47:06,cuda:0,NVIDIA GeForce RTX 3060,gemm.throughput[cuda:0] bf16 17226x3072x3072,PASS,,26.64 TFLOPS (12.2ms) path=simt/vector 16-bit (no matrix marker in kernel name) kernel=ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_nn
+2026-12-24T17:47:06,cuda:0,NVIDIA GeForce RTX 3060,gemm.throughput[cuda:0] fp16 17226x3072x3072,PASS,,26.65 TFLOPS (12.2ms) path=simt/vector 16-bit (no matrix marker in kernel name) kernel=ampere_fp16_s16816gemm_fp16_256x128_ldg8_f2f_stages_32x3_nn
+2026-12-24T17:47:07,cuda:0,NVIDIA GeForce RTX 3060,gemm.throughput[cuda:0] int8 17226x3072x3072,PASS,,25.48 TFLOPS (12.8ms) path=tensor-core 8-bit kernel=ampere_igemm_int8_128x128_ldg4_nn
+2026-12-24T17:47:07,cuda:0,NVIDIA GeForce RTX 3060,gemm.throughput[cuda:0] fp32 4096x4096x4096,PASS,,7.44 TFLOPS (18.5ms) path=simt/vector 32-bit (no FP32-input matrix format) kernel=ampere_sgemm_128x64_nn
+2026-12-24T17:47:07,cuda:0,NVIDIA GeForce RTX 3060,gemm.throughput[cuda:0] tf32 4096x4096x4096,PASS,,12.70 TFLOPS (10.8ms) path=tensor-core 32-bit kernel=void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_nn_align4>(cutlass_80_ten
+2026-12-24T17:47:07,cuda:0,NVIDIA GeForce RTX 3060,gemm.throughput[cuda:0] bf16 4096x4096x4096,PASS,,25.73 TFLOPS (5.3ms) path=simt/vector 16-bit (no matrix marker in kernel name) kernel=ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_nn
+2026-12-24T17:47:07,cuda:0,NVIDIA GeForce RTX 3060,gemm.throughput[cuda:0] fp16 4096x4096x4096,PASS,,25.88 TFLOPS (5.3ms) path=tensor-core 16-bit kernel=void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_256x128_32x3_nn_align8>(
+2026-12-24T17:47:07,cuda:0,NVIDIA GeForce RTX 3060,gemm.throughput[cuda:0] int8 4096x4096x4096,PASS,,25.46 TFLOPS (5.4ms) path=tensor-core 8-bit kernel=ampere_igemm_int8_128x128_ldg4_nn
+2026-12-24T17:47:07,cpu,CPU,quant.int8_dynamic.shape[cpu],PASS,,
+2026-12-24T17:47:07,cpu,CPU,quant.int8_dynamic.err[cpu],PASS,,
+2026-12-24T17:47:08,cpu,CPU,quant.int8_weight_only.shape[cpu],PASS,,
+2026-12-24T17:47:08,cpu,CPU,quant.int8_weight_only.err[cpu],PASS,,
+2026-12-24T17:47:08,cpu,CPU,quant.int4_weight_only.shape[cpu],PASS,,
+2026-12-24T17:47:08,cpu,CPU,quant.int4_weight_only.err[cpu],PASS,,
+2026-12-24T17:47:08,cpu,CPU,quant.nf4_manual.shape[cpu],PASS,,
+2026-12-24T17:47:08,cpu,CPU,quant.nf4_manual.err[cpu],PASS,,
+2026-12-24T17:47:08,cuda:0,NVIDIA GeForce RTX 3060,quant.int8_dynamic[cuda:0],SKIP,,"Expected all tensors to be on the same device, but got mat2 is on cuda:0, different from other tensors on cpu (when checking argument in method wrapper_CUDA_mm)"
+2026-12-24T17:47:08,cuda:0,NVIDIA GeForce RTX 3060,quant.int8_weight_only.shape[cuda:0],PASS,,
+2026-12-24T17:47:08,cuda:0,NVIDIA GeForce RTX 3060,quant.int8_weight_only.err[cuda:0],PASS,,
+2026-12-24T17:47:08,cuda:0,NVIDIA GeForce RTX 3060,quant.int4_weight_only.shape[cuda:0],PASS,,
+2026-12-24T17:47:08,cuda:0,NVIDIA GeForce RTX 3060,quant.int4_weight_only.err[cuda:0],PASS,,
+2026-12-24T17:47:08,cuda:0,NVIDIA GeForce RTX 3060,quant.nf4_manual.shape[cuda:0],PASS,,
+2026-12-24T17:47:08,cuda:0,NVIDIA GeForce RTX 3060,quant.nf4_manual.err[cuda:0],PASS,,

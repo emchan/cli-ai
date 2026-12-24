@@ -1,0 +1,2 @@
+name, driver_version, power.draw [W], power.limit [W], temperature.gpu, utilization.gpu [%], memory.used [MiB], memory.total [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], pstate
+NVIDIA GeForce RTX 3060, 620.73.04, 15.12 W, 170.00 W, 55.12, 0 %, 11 MiB, 12288 MiB, 210 MHz, 405 MHz, P8

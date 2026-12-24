@@ -1,0 +1,1 @@
+record-nvidia-perf: interval=5s duration=0s pid=1614317 out=/home/opencode/emchan-repos/cli-ai/logs/perf/trials/longtier-fullprof-rtx3060/nvidia-perf.csv

@@ -1,0 +1,10 @@
+=== longtier-cuda fullprof-rtx3060-clean start 2026-12-24T13:17:42-08:00 pres=20 stop=[complete] args=[--seconds 5.0 --steps 25] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_LOAD_ORDER=transformer_first FRAMEPACK_PROFILE=1 FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB=8192 FRAMEPACK_QUANT_CACHE_ONLY=1] nvidia-smi=[13.70 W, 53.97, 0 %, 11 MiB] out=/home/opencode/emchan-repos/cli-ai/logs/perf/trials/longtier-fullprof-rtx3060-clean
+=== recorder pid=1824316 (wrapper pid=1824316)
+=== process exited rc=0 (complete mode)
+nvidia-smi before=[13.70 W, 53.97, 0 %, 11 MiB] after=[15.12 W, 55.12, 0 %, 11 MiB]
+last memstats:
+[memstats] t=21:47:26 allocated=1012275712 peak=5882923008 reserved=6457131008 cum_alloc_bytes=19789167917056 cum_freed_bytes=19788155641344 segments=0 blocks=-1
+[memstats] t=21:47:36 allocated=245409280 peak=5882923008 reserved=320864256 cum_alloc_bytes=19871062139392 cum_freed_bytes=19870816730112 segments=0 blocks=-1
+[memstats] t=21:47:46 allocated=221241344 peak=5882923008 reserved=320864256 cum_alloc_bytes=19871062139392 cum_freed_bytes=19870840898048 segments=0 blocks=-1
+mp4: 890K
+done 2026-12-24T13:48:07-08:00 -> /home/opencode/emchan-repos/cli-ai/logs/perf/trials/longtier-fullprof-rtx3060-clean

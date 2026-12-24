@@ -1,0 +1,138 @@
+==============================================================================
+Full-weights FramePack profile summary: logs/perf/trials/longtier-fullprof-rtx3060
+label=fullprof-rtx3060 start=2026-12-24T12:15:23-08:00 end=2026-12-24T13:16:09-08:00 rc=0
+hw=RTX3060
+git=205d8454fed36385b8a81b54d5776851b2a1ffd1
+kernel=7.0.0-31-generic
+gpu=NVIDIA GeForce RTX 3060
+driver=620.73.04
+nvidia_smi_version=NVIDIA-SMI version  : 620.73.04;NVML version        : 620.73;DRIVER version      : Deprecated, see "KMD version" instead;CUDA version        : Deprecated, see "CUDA UMD version" instead;KMD version         : 620.73.04;CUDA UMD version    : 13.5;
+podman_container=cli-ai (image docker.io/library/ubuntu:24.04)
+torch=2.11.0+cu128 cuda=12.8
+python=Python 3.12.3
+extra_env=TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_LOAD_ORDER=transformer_first FRAMEPACK_PROFILE=1 FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB=8192 FRAMEPACK_QUANT_CACHE_ONLY=1
+note=ROCm-only env vars in extra_env are no-ops on CUDA; attention uses upstream CUDA SDPA path
+preservation=20 args=--seconds 5.0 --steps 25 quantization=int4 seed=31337 teacache=default(0.15)
+mp4_saved=2026-12-24T13:15:44-08:00 (913373 B)
+runtime_log=logs/framepack-202612242015-cli-ai-RTX3060.log.gz
+output=logs/perf/trials/longtier-fullprof-rtx3060
+==============================================================================
+
+-- stdout stage / sampling --
+completed sections (Sampling N/N s/it avg):
+  section 25: elapsed=24:24 avg=58.57 s/it
+  section 25: elapsed=15:52 avg=38.12 s/it
+  section 25: elapsed=07:08 avg=17.12 s/it
+  section 25: elapsed=05:59 avg=14.36 s/it
+  Saved /work/logs/perf/trials/longtier-fullprof-rtx3060/wedge-test.mp4 (latent frames: 9)
+  Saved /work/logs/perf/trials/longtier-fullprof-rtx3060/wedge-test.mp4 (latent frames: 18)
+  Saved /work/logs/perf/trials/longtier-fullprof-rtx3060/wedge-test.mp4 (latent frames: 27)
+  Saved /work/logs/perf/trials/longtier-fullprof-rtx3060/wedge-test.mp4 (latent frames: 37)
+
+mp4 saved at UTC 21:15:44 (epoch 1798146945); telemetry clipped there
+
+-- stage wall times (runtime log) --
+       11.9s  Loading models
+        1.0s  Loading quantized cache
+       88.1s  Text encoding
+        0.1s  Image processing
+        7.1s  VAE encoding
+       53.9s  CLIP Vision encoding
+        0.1s  Sampling
+     1468.5s  Sampling section 1/4
+       39.9s  VAE decoding section 1/4
+      957.2s  Sampling section 2/4
+       61.5s  VAE decoding section 2/4
+      430.0s  Sampling section 3/4
+       64.9s  VAE decoding section 3/4
+      359.7s  Sampling section 4/4
+       69.0s  VAE decoding section 4/4
+             total 3612.9s (60.2 min)
+
+-- runtime-log telemetry --
+  proc RSS (GB): max=16.8 mean=9.9
+  host RAM used (GB): max=30.7 min-avail=0.5
+  torch alloc (GB): max=1.9 reserved max=6.0
+  system CPU% mean=81.5 max=99.9 (process CPU not populated by runtime logger in this setup)
+
+-- nvidia-perf.csv telemetry (5 s samples) --
+  [all]
+    gpu_util%: mean=44.19 p50=35.00 max=100.00 (n=629)
+    power W:   mean=82.18 p50=76.82 max=157.40 (n=629)
+    temp C:    mean=66.65 p50=64.91 max=81.69 (n=629)
+    SM clock MHz: mean=1884.07 p50=1927.00 max=1965.00 (n=629)
+    mem clock MHz: mean=7235.22 p50=7301.00 max=7301.00 (n=629)
+    VRAM used GB: mean=1.98GB p50=1.90GB max=6.23GB (n=629)
+    VRAM total GB: mean=12.00GB p50=12.00GB max=12.00GB (n=629)
+    host MemAvailable GB: mean=9.81GB p50=10.79GB max=19.79GB (n=629)
+    CPU util%:  mean=83.31 p50=88.00 max=100.00 (n=629)
+    CPU MHz:    mean=3594.28 p50=3600.00 max=3600.00 (n=629)
+    proc CPU%:  mean=0.00 p50=0.00 max=0.00 (n=629)
+    GPU mem util%: mean=10.03 p50=5.00 max=53.00 (n=629)
+  [active(util>=50%)]
+    gpu_util%: mean=87.33 p50=95.00 max=100.00 (n=274)
+    power W:   mean=113.15 p50=121.91 max=157.40 (n=274)
+    temp C:    mean=74.17 p50=76.03 max=81.69 (n=274)
+    SM clock MHz: mean=1910.42 p50=1912.00 max=1957.00 (n=274)
+    mem clock MHz: mean=7301.00 p50=7301.00 max=7301.00 (n=274)
+    VRAM used GB: mean=2.49GB p50=2.17GB max=6.23GB (n=274)
+    VRAM total GB: mean=12.00GB p50=12.00GB max=12.00GB (n=274)
+    host MemAvailable GB: mean=13.55GB p50=14.31GB max=19.79GB (n=274)
+    CPU util%:  mean=88.18 p50=88.00 max=100.00 (n=274)
+    CPU MHz:    mean=3600.00 p50=3600.00 max=3600.00 (n=274)
+    proc CPU%:  mean=0.00 p50=0.00 max=0.00 (n=274)
+    GPU mem util%: mean=19.29 p50=20.00 max=53.00 (n=274)
+
+-- torch profiler step-2 traces (4) --
+  step2-trace-sec1.json: kernel busy 20.09s
+       9.61s  47.8%    60x aten::_flash_attention_forward
+       6.58s  32.7%   257x aten::addmm
+       2.33s  11.6%   258x aten::mm
+       0.31s   1.6%   318x aten::cat
+       0.25s   1.3%    40x aten::bmm
+       0.24s   1.2%   504x aten::add
+       0.16s   0.8%   384x aten::mul
+       0.16s   0.8%    80x aten::gelu
+       0.10s   0.5%   393x aten::copy_
+       0.09s   0.5%   187x aten::sub
+       0.08s   0.4%   120x triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_vie
+       0.08s   0.4%   160x triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0
+  step2-trace-sec2.json: kernel busy 19.84s
+       9.37s  47.2%    60x aten::_flash_attention_forward
+       6.59s  33.2%   257x aten::addmm
+       2.30s  11.6%   258x aten::mm
+       0.31s   1.6%   318x aten::cat
+       0.26s   1.3%    40x aten::bmm
+       0.24s   1.2%   504x aten::add
+       0.16s   0.8%   384x aten::mul
+       0.16s   0.8%    80x aten::gelu
+       0.10s   0.5%   393x aten::copy_
+       0.09s   0.5%   187x aten::sub
+       0.08s   0.4%   120x triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_vie
+       0.08s   0.4%   160x triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0
+  step2-trace-sec3.json: kernel busy 19.98s
+       9.44s  47.2%    60x aten::_flash_attention_forward
+       6.64s  33.3%   257x aten::addmm
+       2.31s  11.6%   258x aten::mm
+       0.31s   1.6%   318x aten::cat
+       0.26s   1.3%    40x aten::bmm
+       0.24s   1.2%   504x aten::add
+       0.16s   0.8%   384x aten::mul
+       0.16s   0.8%    80x aten::gelu
+       0.10s   0.5%   393x aten::copy_
+       0.09s   0.5%   187x aten::sub
+       0.08s   0.4%   120x triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_vie
+       0.08s   0.4%   160x triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0
+  step2-trace-sec4.json: kernel busy 20.17s
+       9.50s  47.1%    60x aten::_flash_attention_forward
+       6.72s  33.3%   257x aten::addmm
+       2.36s  11.7%   258x aten::mm
+       0.31s   1.6%   318x aten::cat
+       0.26s   1.3%    40x aten::bmm
+       0.24s   1.2%   504x aten::add
+       0.16s   0.8%   384x aten::mul
+       0.16s   0.8%    80x aten::gelu
+       0.10s   0.5%   393x aten::copy_
+       0.09s   0.4%   187x aten::sub
+       0.08s   0.4%   120x triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_vie
+       0.08s   0.4%   160x triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0
