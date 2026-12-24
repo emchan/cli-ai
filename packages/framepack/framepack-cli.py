@@ -2228,11 +2228,21 @@ def load_models(quant_mode=None):
                 except Exception as e:
                     print(f"Could not recover {_cache_tmp}: {e}", flush=True)
 
-    transformer = HunyuanVideoTransformer3DModelPacked.from_pretrained(
-        "lllyasviel/FramePackI2V_HY",
-        torch_dtype=transformer_dtype,
-        low_cpu_mem_usage=True,
-    ).cpu()
+    if os.environ.get("FRAMEPACK_QUANT_CACHE_ONLY") == "1" and _quant_cache_file is not None and os.path.isfile(_quant_cache_file):
+        # Low-RAM hosts (e.g. the 31 GiB RTX 3060 box): the full bf16
+        # transformer (~26 GiB) alone would not fit alongside the text
+        # encoder, so build the module skeleton on the meta device and let
+        # the mmap'd quantized cache load below populate every tensor.
+        print("FRAMEPACK_QUANT_CACHE_ONLY=1: skipping full bf16 transformer load; using quantized cache skeleton", flush=True)
+        _tcfg = HunyuanVideoTransformer3DModelPacked.load_config("lllyasviel/FramePackI2V_HY")
+        with torch.device("meta"):
+            transformer = HunyuanVideoTransformer3DModelPacked.from_config(_tcfg)
+    else:
+        transformer = HunyuanVideoTransformer3DModelPacked.from_pretrained(
+            "lllyasviel/FramePackI2V_HY",
+            torch_dtype=transformer_dtype,
+            low_cpu_mem_usage=True,
+        ).cpu()
 
     # A cached quantized state dict can replace the transformer weights without
     # requantizing. It is memory-mapped, so the quantized tensors are paged in

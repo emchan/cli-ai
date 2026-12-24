@@ -134,7 +134,9 @@ def parse_amd_perf(path, end_epoch=None):
         out[label] = {}
         for k in ("gpu_util_pct", "power_w", "temp_edge_c", "sclk_mhz", "mclk_mhz",
                   "fclk_mhz", "socclk_mhz", "gtt_used_b", "vram_used_b",
-                  "mem_available_b", "proc_read_b", "proc_write_b"):
+                  "vram_total_b", "mem_available_b", "proc_read_b", "proc_write_b",
+                  "cpu_util_pct", "cpu_freq_mhz", "proc_cpu_pct",
+                  "gpu_mem_util_pct"):
             s = stat(k, pred)
             if s:
                 out[label][k] = s
@@ -236,20 +238,31 @@ def main():
             print(f"  system CPU% mean={sum(rt['cpu_sys'])/len(rt['cpu_sys']):.1f} max={max(rt['cpu_sys']):.1f} "
                   f"(process CPU not populated by runtime logger in this setup)")
 
-    perf = parse_amd_perf(os.path.join(d, "amd-perf.csv"), end_epoch)
+    perf_path = os.path.join(d, "nvidia-perf.csv")
+    if not os.path.exists(perf_path):
+        perf_path = os.path.join(d, "amd-perf.csv")
+    is_nvidia = os.path.basename(perf_path) == "nvidia-perf.csv"
+    perf = parse_amd_perf(perf_path, end_epoch)
     if perf:
-        print("\n-- amd-perf.csv telemetry (5 s samples) --")
+        print(f"\n-- {os.path.basename(perf_path)} telemetry (5 s samples) --")
         for label in ("all", "active(util>=50%)"):
             print(f"  [{label}]")
             p = perf[label]
             if "gpu_util_pct" in p: print("    gpu_util%:", fmt_stat(p["gpu_util_pct"]))
             if "power_w" in p: print("    power W:  ", fmt_stat(p["power_w"]))
             if "temp_edge_c" in p: print("    temp C:   ", fmt_stat(p["temp_edge_c"]))
-            if "sclk_mhz" in p: print("    sclk MHz: ", fmt_stat(p["sclk_mhz"]))
-            if "mclk_mhz" in p: print("    mclk MHz: ", fmt_stat(p["mclk_mhz"]))
+            if "sclk_mhz" in p:
+                print("    SM clock MHz:" if is_nvidia else "    sclk MHz: ", fmt_stat(p["sclk_mhz"]))
+            if "mclk_mhz" in p:
+                print("    mem clock MHz:" if is_nvidia else "    mclk MHz: ", fmt_stat(p["mclk_mhz"]))
             if "gtt_used_b" in p: print("    GTT used GB:", fmt_stat(p["gtt_used_b"], "GB", 1/2**30))
             if "vram_used_b" in p: print("    VRAM used GB:", fmt_stat(p["vram_used_b"], "GB", 1/2**30))
+            if "vram_total_b" in p: print("    VRAM total GB:", fmt_stat(p["vram_total_b"], "GB", 1/2**30))
             if "mem_available_b" in p: print("    host MemAvailable GB:", fmt_stat(p["mem_available_b"], "GB", 1/2**30))
+            if "cpu_util_pct" in p: print("    CPU util%: ", fmt_stat(p["cpu_util_pct"]))
+            if "cpu_freq_mhz" in p: print("    CPU MHz:   ", fmt_stat(p["cpu_freq_mhz"]))
+            if "proc_cpu_pct" in p: print("    proc CPU%: ", fmt_stat(p["proc_cpu_pct"]))
+            if "gpu_mem_util_pct" in p: print("    GPU mem util%:", fmt_stat(p["gpu_mem_util_pct"]))
 
     traces = sorted([f for f in os.listdir(d) if f.startswith("step2-trace-sec") and f.endswith(".json")])
     print(f"\n-- torch profiler step-2 traces ({len(traces)}) --")
