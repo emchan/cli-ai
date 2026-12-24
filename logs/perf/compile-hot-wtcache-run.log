@@ -1,0 +1,9 @@
+=== longtier compile-hot-wtcache start 2026-12-23T19:52:00-08:00 pres=20 stop=[Sampling 3/8] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_LINEAR_TRANSPOSE_CACHE_MB=8192] resets_before=0 gtt_before=40075264 out=/home/opencode/cli-ai/logs/perf/trials/longtier-compile-hot-wtcache
+=== reached [Sampling 3/8]
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=03:59:07 allocated=32929224192 peak=33149942272 reserved=35114713088 cum_alloc_bytes=806356803072 cum_freed_bytes=773427578880 segments=0 blocks=-1
+[memstats] t=03:59:17 allocated=31604903424 peak=33149942272 reserved=33038532608 cum_alloc_bytes=827059114496 cum_freed_bytes=795454211072 segments=0 blocks=-1
+[memstats] t=03:59:27 allocated=31604903424 peak=33149942272 reserved=33017561088 cum_alloc_bytes=847430350336 cum_freed_bytes=815825446912 segments=0 blocks=-1
+mp4: none
+done 2026-12-23T19:59:54-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-compile-hot-wtcache

@@ -1,0 +1,1336 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)
+FramePack attention: chunked SDPA for long sequences (ROCm)
+FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)
+FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
+FramePack compile-hot: rope + RMSNorm + AdaLN compiled (inductor)
+Free VRAM 55.99605941772461 GB
+High-VRAM Mode: False
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 45.19it/s]
+You are using a model of type clip_text_model to instantiate a model of type clip. This is not supported for all configurations of models and can yield errors.
+You are using a model of type siglip_vision_model to instantiate a model of type siglip. This is not supported for all configurations of models and can yield errors.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 1416.99it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 12.00it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 14.34it/s]
+transformer.high_quality_fp32_output_for_inference = False
+Output: /work/logs/perf/trials/longtier-compile-hot2/wedge-test.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-8dd39be84938071c.ckpt.pt
+[memstats] t=03:29:09 allocated=0 peak=0 reserved=0 cum_alloc_bytes=0 cum_freed_bytes=0 segments=0 blocks=-1
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+[memstats] t=03:29:19 allocated=1469215232 peak=1603898368 reserved=1621098496 cum_alloc_bytes=22243547136 cum_freed_bytes=20774331904 segments=0 blocks=-1
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 150994944, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 94371840, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 2949120, provided ptr: 0 size: 0
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+Generation checkpoint could not be loaded ('history_latents'); starting over.
+latent_padding_size = 0, is_last_section = True
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 20.0 GB
+[memstats] t=03:29:29 allocated=7080668672 peak=7080668672 reserved=7115636736 cum_alloc_bytes=66578762752 cum_freed_bytes=59498094080 segments=0 blocks=-1
+[memstats] t=03:29:39 allocated=19729812992 peak=19729812992 reserved=19761463296 cum_alloc_bytes=91854902272 cum_freed_bytes=72125089280 segments=0 blocks=-1
+  0%|          | 0/8 [00:00<?, ?it/s]W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429] WON'T CONVERT forward /root/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py line 473 
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429] due to: 
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429] Traceback (most recent call last):
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2333, in __call__
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     result = self._inner_convert(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         frame, cache_entry, hooks, frame_state, skip=skip + 1
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 778, in __call__
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         frame.f_code,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ...<18 lines>...
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         convert_frame_box=self._box,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2116, in _compile
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_utils_internal.py", line 114, in wrapper_function
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return function(*args, **kwargs)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile_inner(code, one_graph, hooks)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     dynamo_output = compile_frame(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ...<11 lines>...
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     bytecode, tracer_output = transform_code_object(code, transform)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = transformations(instructions, code_options)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1569, in transform
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = trace_frame(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ...<14 lines>...
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 369, in _fn
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return fn(*args, **kwargs)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     run_tracer()
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     tracer.run()
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 2094, in run
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     while self.step():
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]           ~~~~~~~~~^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1747, in step
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     self.dispatch_table[inst.opcode](self, inst)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1103, in wrapper
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return handle_graph_break(self, inst, speculation.reason)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1177, in handle_graph_break
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     all_stack_locals_metadata = self.output.compile_subgraph(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         self, reason=reason, stack_pops=int(push) - stack_effect
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         tx, pass2.graph_output_vars(), root
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = self.call_user_compiler(gm, example_inputs)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return self._call_user_compiler(gm, example_inputs)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = compiler_fn(gm, example_inputs)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_gm = compiler_fn(gm, example_inputs)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/__init__.py", line 2905, in __call__
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return compile_fx(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ...<2 lines>...
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=self.name,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return _maybe_wrap_and_compile_fx_main(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return _compile_fx_main(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3324, in _compile_fx_main
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/scheduler.py", line 9312, in create_backend
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     raise TritonMissing(inspect.currentframe())
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429] torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429] Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429] Traceback (most recent call last):
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2333, in __call__
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     result = self._inner_convert(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         frame, cache_entry, hooks, frame_state, skip=skip + 1
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 778, in __call__
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         frame.f_code,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ...<18 lines>...
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         convert_frame_box=self._box,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2116, in _compile
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_utils_internal.py", line 114, in wrapper_function
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return function(*args, **kwargs)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile_inner(code, one_graph, hooks)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     dynamo_output = compile_frame(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ...<11 lines>...
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     bytecode, tracer_output = transform_code_object(code, transform)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = transformations(instructions, code_options)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1569, in transform
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = trace_frame(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ...<14 lines>...
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 369, in _fn
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return fn(*args, **kwargs)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     run_tracer()
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     tracer.run()
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 2094, in run
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     while self.step():
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]           ~~~~~~~~~^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1747, in step
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     self.dispatch_table[inst.opcode](self, inst)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1103, in wrapper
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return handle_graph_break(self, inst, speculation.reason)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1177, in handle_graph_break
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     all_stack_locals_metadata = self.output.compile_subgraph(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         self, reason=reason, stack_pops=int(push) - stack_effect
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         tx, pass2.graph_output_vars(), root
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = self.call_user_compiler(gm, example_inputs)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return self._call_user_compiler(gm, example_inputs)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = compiler_fn(gm, example_inputs)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_gm = compiler_fn(gm, example_inputs)
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/__init__.py", line 2905, in __call__
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return compile_fx(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ...<2 lines>...
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=self.name,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return _maybe_wrap_and_compile_fx_main(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     return _compile_fx_main(
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3324, in _compile_fx_main
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/scheduler.py", line 9312, in create_backend
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429]     raise TritonMissing(inspect.currentframe())
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429] torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429] Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+W1224 03:29:47.087000 2370 torch/_dynamo/convert_frame.py:2429] 
+/work/build-gfx1103/src/pytorch/torch/_dynamo/variables/functions.py:2604: UserWarning: Dynamo does not know how to trace the builtin `_thread.get_ident.` This function is either a Python builtin (e.g. _warnings.warn) or a third-party C/C++ Python extension (perhaps created with pybind).
+If it is a Python builtin, please file an issue on GitHub so the PyTorch team can add support for it and see the next case for a workaround.
+If it is a third-party C/C++ Python extension, please either wrap it into a PyTorch-understood custom operator (see https://pytorch.org/tutorials/advanced/custom_ops_landing_page.html for more details) or, if it is traceable, use `torch.compiler.allow_in_graph`.
+  torch._dynamo.utils.warn_once(explanation + "\n" + "\n".join(hints))
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429] WON'T CONVERT torch_dynamo_resume_in___call___at_552 /work/packages/runtime_log.py line 552 
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429] due to: 
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429] Traceback (most recent call last):
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2333, in __call__
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     result = self._inner_convert(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         frame, cache_entry, hooks, frame_state, skip=skip + 1
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 778, in __call__
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         frame.f_code,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ...<18 lines>...
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         convert_frame_box=self._box,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2116, in _compile
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_utils_internal.py", line 114, in wrapper_function
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return function(*args, **kwargs)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile_inner(code, one_graph, hooks)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     dynamo_output = compile_frame(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ...<11 lines>...
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     bytecode, tracer_output = transform_code_object(code, transform)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = transformations(instructions, code_options)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1569, in transform
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = trace_frame(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ...<14 lines>...
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 369, in _fn
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return fn(*args, **kwargs)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     run_tracer()
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     tracer.run()
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 2094, in run
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     while self.step():
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]           ~~~~~~~~~^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1747, in step
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     self.dispatch_table[inst.opcode](self, inst)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1103, in wrapper
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return handle_graph_break(self, inst, speculation.reason)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1177, in handle_graph_break
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     all_stack_locals_metadata = self.output.compile_subgraph(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         self, reason=reason, stack_pops=int(push) - stack_effect
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         tx, pass2.graph_output_vars(), root
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = self.call_user_compiler(gm, example_inputs)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return self._call_user_compiler(gm, example_inputs)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = compiler_fn(gm, example_inputs)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_gm = compiler_fn(gm, example_inputs)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/__init__.py", line 2905, in __call__
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return compile_fx(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ...<2 lines>...
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=self.name,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return _maybe_wrap_and_compile_fx_main(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return _compile_fx_main(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3324, in _compile_fx_main
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/scheduler.py", line 9312, in create_backend
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     raise TritonMissing(inspect.currentframe())
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429] torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429] Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429] Traceback (most recent call last):
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2333, in __call__
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     result = self._inner_convert(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         frame, cache_entry, hooks, frame_state, skip=skip + 1
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 778, in __call__
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         frame.f_code,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ...<18 lines>...
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         convert_frame_box=self._box,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2116, in _compile
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_utils_internal.py", line 114, in wrapper_function
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return function(*args, **kwargs)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile_inner(code, one_graph, hooks)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     dynamo_output = compile_frame(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ...<11 lines>...
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     bytecode, tracer_output = transform_code_object(code, transform)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = transformations(instructions, code_options)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1569, in transform
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = trace_frame(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ...<14 lines>...
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 369, in _fn
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return fn(*args, **kwargs)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     run_tracer()
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     tracer.run()
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 2094, in run
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     while self.step():
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]           ~~~~~~~~~^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1747, in step
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     self.dispatch_table[inst.opcode](self, inst)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1103, in wrapper
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return handle_graph_break(self, inst, speculation.reason)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1177, in handle_graph_break
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     all_stack_locals_metadata = self.output.compile_subgraph(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         self, reason=reason, stack_pops=int(push) - stack_effect
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         tx, pass2.graph_output_vars(), root
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = self.call_user_compiler(gm, example_inputs)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return self._call_user_compiler(gm, example_inputs)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = compiler_fn(gm, example_inputs)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_gm = compiler_fn(gm, example_inputs)
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/__init__.py", line 2905, in __call__
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return compile_fx(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ...<2 lines>...
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=self.name,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return _maybe_wrap_and_compile_fx_main(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     return _compile_fx_main(
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3324, in _compile_fx_main
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/scheduler.py", line 9312, in create_backend
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429]     raise TritonMissing(inspect.currentframe())
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429] torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429] Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+W1224 03:29:47.213000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429] WON'T CONVERT LayerNorm_forward /root/.cache/framepack-src/FramePack/diffusers_helper/dit_common.py line 10 
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429] due to: 
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429] Traceback (most recent call last):
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2333, in __call__
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     result = self._inner_convert(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         frame, cache_entry, hooks, frame_state, skip=skip + 1
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 778, in __call__
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         frame.f_code,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<18 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         convert_frame_box=self._box,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2116, in _compile
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_utils_internal.py", line 114, in wrapper_function
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     return function(*args, **kwargs)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile_inner(code, one_graph, hooks)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     dynamo_output = compile_frame(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<11 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     bytecode, tracer_output = transform_code_object(code, transform)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = transformations(instructions, code_options)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1569, in transform
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = trace_frame(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<14 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 369, in _fn
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     return fn(*args, **kwargs)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     run_tracer()
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     tracer.run()
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 2094, in run
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     while self.step():
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]           ~~~~~~~~~^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1747, in step
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     self.dispatch_table[inst.opcode](self, inst)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 5891, in RETURN_VALUE
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     self._return(inst)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 5864, in _return
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     all_stack_locals_metadata = self.output.compile_subgraph(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         self,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         stack_pops=1 if inst.opname == "RETURN_VALUE" else 0,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         tx, pass2.graph_output_vars(), root
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = self.call_user_compiler(gm, example_inputs)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     return self._call_user_compiler(gm, example_inputs)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = compiler_fn(gm, example_inputs)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_gm = compiler_fn(gm, example_inputs)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/__init__.py", line 2905, in __call__
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     return compile_fx(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<2 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=self.name,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     return _maybe_wrap_and_compile_fx_main(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     return _compile_fx_main(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3324, in _compile_fx_main
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/scheduler.py", line 9312, in create_backend
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     raise TritonMissing(inspect.currentframe())
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429] torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429] Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429] Traceback (most recent call last):
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2333, in __call__
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     result = self._inner_convert(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         frame, cache_entry, hooks, frame_state, skip=skip + 1
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 778, in __call__
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         frame.f_code,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<18 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         convert_frame_box=self._box,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2116, in _compile
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_utils_internal.py", line 114, in wrapper_function
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     return function(*args, **kwargs)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile_inner(code, one_graph, hooks)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     dynamo_output = compile_frame(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<11 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     bytecode, tracer_output = transform_code_object(code, transform)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = transformations(instructions, code_options)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1569, in transform
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = trace_frame(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<14 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 369, in _fn
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     return fn(*args, **kwargs)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     run_tracer()
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     tracer.run()
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 2094, in run
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     while self.step():
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]           ~~~~~~~~~^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1747, in step
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     self.dispatch_table[inst.opcode](self, inst)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 5891, in RETURN_VALUE
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     self._return(inst)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 5864, in _return
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     all_stack_locals_metadata = self.output.compile_subgraph(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         self,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         stack_pops=1 if inst.opname == "RETURN_VALUE" else 0,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         tx, pass2.graph_output_vars(), root
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = self.call_user_compiler(gm, example_inputs)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     return self._call_user_compiler(gm, example_inputs)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = compiler_fn(gm, example_inputs)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_gm = compiler_fn(gm, example_inputs)
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/__init__.py", line 2905, in __call__
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     return compile_fx(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<2 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=self.name,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     return _maybe_wrap_and_compile_fx_main(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     return _compile_fx_main(
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3324, in _compile_fx_main
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/scheduler.py", line 9312, in create_backend
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429]     raise TritonMissing(inspect.currentframe())
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429] torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429] Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+W1224 03:29:47.364000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429] WON'T CONVERT _rms_pure /work/packages/framepack/framepack-cli.py line 1399 
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429] due to: 
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429] Traceback (most recent call last):
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2333, in __call__
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     result = self._inner_convert(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         frame, cache_entry, hooks, frame_state, skip=skip + 1
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 778, in __call__
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         frame.f_code,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<18 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         convert_frame_box=self._box,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2116, in _compile
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_utils_internal.py", line 114, in wrapper_function
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     return function(*args, **kwargs)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile_inner(code, one_graph, hooks)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     dynamo_output = compile_frame(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<11 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     bytecode, tracer_output = transform_code_object(code, transform)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = transformations(instructions, code_options)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1569, in transform
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = trace_frame(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<14 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 369, in _fn
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     return fn(*args, **kwargs)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     run_tracer()
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     tracer.run()
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 2094, in run
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     while self.step():
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]           ~~~~~~~~~^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1747, in step
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     self.dispatch_table[inst.opcode](self, inst)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 5891, in RETURN_VALUE
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     self._return(inst)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 5864, in _return
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     all_stack_locals_metadata = self.output.compile_subgraph(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         self,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         stack_pops=1 if inst.opname == "RETURN_VALUE" else 0,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         tx, pass2.graph_output_vars(), root
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = self.call_user_compiler(gm, example_inputs)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     return self._call_user_compiler(gm, example_inputs)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = compiler_fn(gm, example_inputs)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_gm = compiler_fn(gm, example_inputs)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/__init__.py", line 2905, in __call__
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     return compile_fx(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<2 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=self.name,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     return _maybe_wrap_and_compile_fx_main(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     return _compile_fx_main(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3324, in _compile_fx_main
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/scheduler.py", line 9312, in create_backend
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     raise TritonMissing(inspect.currentframe())
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429] torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429] Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429] Traceback (most recent call last):
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2333, in __call__
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     result = self._inner_convert(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         frame, cache_entry, hooks, frame_state, skip=skip + 1
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 778, in __call__
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         frame.f_code,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<18 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         convert_frame_box=self._box,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2116, in _compile
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_utils_internal.py", line 114, in wrapper_function
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     return function(*args, **kwargs)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile_inner(code, one_graph, hooks)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     dynamo_output = compile_frame(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<11 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     bytecode, tracer_output = transform_code_object(code, transform)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = transformations(instructions, code_options)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1569, in transform
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = trace_frame(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<14 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 369, in _fn
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     return fn(*args, **kwargs)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     run_tracer()
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     tracer.run()
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 2094, in run
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     while self.step():
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]           ~~~~~~~~~^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1747, in step
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     self.dispatch_table[inst.opcode](self, inst)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 5891, in RETURN_VALUE
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     self._return(inst)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 5864, in _return
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     all_stack_locals_metadata = self.output.compile_subgraph(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         self,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         stack_pops=1 if inst.opname == "RETURN_VALUE" else 0,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         tx, pass2.graph_output_vars(), root
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = self.call_user_compiler(gm, example_inputs)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     return self._call_user_compiler(gm, example_inputs)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = compiler_fn(gm, example_inputs)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_gm = compiler_fn(gm, example_inputs)
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/__init__.py", line 2905, in __call__
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     return compile_fx(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<2 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=self.name,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     return _maybe_wrap_and_compile_fx_main(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     return _compile_fx_main(
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3324, in _compile_fx_main
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/scheduler.py", line 9312, in create_backend
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429]     raise TritonMissing(inspect.currentframe())
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429] torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429] Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+W1224 03:29:47.803000 2370 torch/_dynamo/convert_frame.py:2429] 
+[memstats] t=03:29:49 allocated=26053682176 peak=27121165312 reserved=26138902528 cum_alloc_bytes=112609525760 cum_freed_bytes=86555843584 segments=0 blocks=-1
+[memstats] t=03:29:59 allocated=26151937024 peak=27121165312 reserved=26243760128 cum_alloc_bytes=145094809600 cum_freed_bytes=118942872576 segments=0 blocks=-1
+W1224 03:30:07.245000 2370 torch/_dynamo/convert_frame.py:2008] [2/64] torch._dynamo hit config.recompile_limit (64)
+W1224 03:30:07.245000 2370 torch/_dynamo/convert_frame.py:2008] [2/64]    function: '__call__' (/work/packages/runtime_log.py:542)
+W1224 03:30:07.245000 2370 torch/_dynamo/convert_frame.py:2008] [2/64]    last reason: 2/63: ___check_type_id(self, 95898866264592), type=<class 'diffusers_helper.memory.DynamicSwap_SiLU'>  # stack.append(self._get_name())  # packages/runtime_log.py:551 in __call__ (HINT: type DynamicSwap_SiLU)
+W1224 03:30:07.245000 2370 torch/_dynamo/convert_frame.py:2008] [2/64] User stack trace:
+W1224 03:30:07.245000 2370 torch/_dynamo/convert_frame.py:2008] [2/64]   File "/work/packages/runtime_log.py", line 551, in __call__
+W1224 03:30:07.245000 2370 torch/_dynamo/convert_frame.py:2008] [2/64]     stack.append(self._get_name())
+W1224 03:30:07.245000 2370 torch/_dynamo/convert_frame.py:2008] [2/64] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1224 03:30:07.245000 2370 torch/_dynamo/convert_frame.py:2008] [2/64] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+[memstats] t=03:30:09 allocated=26694716416 peak=27121165312 reserved=27168604160 cum_alloc_bytes=182820459520 cum_freed_bytes=156125743104 segments=0 blocks=-1
+[memstats] t=03:30:19 allocated=26694716416 peak=27121165312 reserved=27252490240 cum_alloc_bytes=221548567552 cum_freed_bytes=194853851136 segments=0 blocks=-1
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429] WON'T CONVERT forward /root/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py line 496 
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429] due to: 
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429] Traceback (most recent call last):
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2333, in __call__
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     result = self._inner_convert(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         frame, cache_entry, hooks, frame_state, skip=skip + 1
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 778, in __call__
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         frame.f_code,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ...<18 lines>...
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         convert_frame_box=self._box,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2116, in _compile
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_utils_internal.py", line 114, in wrapper_function
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return function(*args, **kwargs)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile_inner(code, one_graph, hooks)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     dynamo_output = compile_frame(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ...<11 lines>...
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     bytecode, tracer_output = transform_code_object(code, transform)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = transformations(instructions, code_options)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1569, in transform
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = trace_frame(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ...<14 lines>...
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 369, in _fn
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return fn(*args, **kwargs)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     run_tracer()
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     tracer.run()
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 2094, in run
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     while self.step():
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]           ~~~~~~~~~^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1747, in step
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     self.dispatch_table[inst.opcode](self, inst)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1103, in wrapper
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return handle_graph_break(self, inst, speculation.reason)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1177, in handle_graph_break
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     all_stack_locals_metadata = self.output.compile_subgraph(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         self, reason=reason, stack_pops=int(push) - stack_effect
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         tx, pass2.graph_output_vars(), root
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = self.call_user_compiler(gm, example_inputs)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return self._call_user_compiler(gm, example_inputs)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = compiler_fn(gm, example_inputs)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_gm = compiler_fn(gm, example_inputs)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/__init__.py", line 2905, in __call__
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return compile_fx(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ...<2 lines>...
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=self.name,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return _maybe_wrap_and_compile_fx_main(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return _compile_fx_main(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3324, in _compile_fx_main
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/scheduler.py", line 9312, in create_backend
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     raise TritonMissing(inspect.currentframe())
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429] torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429] Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429] Traceback (most recent call last):
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2333, in __call__
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     result = self._inner_convert(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         frame, cache_entry, hooks, frame_state, skip=skip + 1
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 778, in __call__
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         frame.f_code,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ...<18 lines>...
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         convert_frame_box=self._box,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2116, in _compile
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_utils_internal.py", line 114, in wrapper_function
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return function(*args, **kwargs)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile_inner(code, one_graph, hooks)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     dynamo_output = compile_frame(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ...<11 lines>...
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     bytecode, tracer_output = transform_code_object(code, transform)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = transformations(instructions, code_options)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1569, in transform
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = trace_frame(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ...<14 lines>...
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 369, in _fn
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return fn(*args, **kwargs)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     run_tracer()
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     tracer.run()
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 2094, in run
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     while self.step():
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]           ~~~~~~~~~^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1747, in step
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     self.dispatch_table[inst.opcode](self, inst)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1103, in wrapper
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return handle_graph_break(self, inst, speculation.reason)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1177, in handle_graph_break
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     all_stack_locals_metadata = self.output.compile_subgraph(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         self, reason=reason, stack_pops=int(push) - stack_effect
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         tx, pass2.graph_output_vars(), root
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = self.call_user_compiler(gm, example_inputs)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return self._call_user_compiler(gm, example_inputs)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = compiler_fn(gm, example_inputs)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_gm = compiler_fn(gm, example_inputs)
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/__init__.py", line 2905, in __call__
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return compile_fx(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ...<2 lines>...
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=self.name,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return _maybe_wrap_and_compile_fx_main(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     return _compile_fx_main(
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3324, in _compile_fx_main
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/scheduler.py", line 9312, in create_backend
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429]     raise TritonMissing(inspect.currentframe())
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429] torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429] Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+W1224 03:30:23.989000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429] WON'T CONVERT apply_rotary_emb_transposed /root/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py line 99 
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429] due to: 
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429] Traceback (most recent call last):
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2333, in __call__
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     result = self._inner_convert(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         frame, cache_entry, hooks, frame_state, skip=skip + 1
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 778, in __call__
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         frame.f_code,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<18 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         convert_frame_box=self._box,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2116, in _compile
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_utils_internal.py", line 114, in wrapper_function
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     return function(*args, **kwargs)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile_inner(code, one_graph, hooks)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     dynamo_output = compile_frame(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<11 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     bytecode, tracer_output = transform_code_object(code, transform)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = transformations(instructions, code_options)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1569, in transform
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = trace_frame(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<14 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 369, in _fn
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     return fn(*args, **kwargs)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     run_tracer()
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     tracer.run()
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 2094, in run
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     while self.step():
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]           ~~~~~~~~~^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1747, in step
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     self.dispatch_table[inst.opcode](self, inst)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 5891, in RETURN_VALUE
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     self._return(inst)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 5864, in _return
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     all_stack_locals_metadata = self.output.compile_subgraph(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         self,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         stack_pops=1 if inst.opname == "RETURN_VALUE" else 0,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         tx, pass2.graph_output_vars(), root
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = self.call_user_compiler(gm, example_inputs)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     return self._call_user_compiler(gm, example_inputs)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = compiler_fn(gm, example_inputs)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_gm = compiler_fn(gm, example_inputs)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/__init__.py", line 2905, in __call__
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     return compile_fx(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<2 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=self.name,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     return _maybe_wrap_and_compile_fx_main(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     return _compile_fx_main(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3324, in _compile_fx_main
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/scheduler.py", line 9312, in create_backend
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     raise TritonMissing(inspect.currentframe())
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429] torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429] Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429] Traceback (most recent call last):
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2333, in __call__
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     result = self._inner_convert(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         frame, cache_entry, hooks, frame_state, skip=skip + 1
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 778, in __call__
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         frame.f_code,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<18 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         convert_frame_box=self._box,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 2116, in _compile
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]                                   ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_utils_internal.py", line 114, in wrapper_function
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     return function(*args, **kwargs)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1701, in compile_inner
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     result = _compile_inner(code, one_graph, hooks)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1761, in _compile_inner
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     dynamo_output = compile_frame(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<11 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1598, in compile_frame
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     bytecode, tracer_output = transform_code_object(code, transform)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/bytecode_transformation.py", line 1843, in transform_code_object
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = transformations(instructions, code_options)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 1569, in transform
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     tracer_output = trace_frame(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         code,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<14 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         package=package,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 369, in _fn
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     return fn(*args, **kwargs)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 968, in trace_frame
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     run_tracer()
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/convert_frame.py", line 949, in run_tracer
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     tracer.run()
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 2094, in run
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     while self.step():
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]           ~~~~~~~~~^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 1747, in step
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     self.dispatch_table[inst.opcode](self, inst)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 5891, in RETURN_VALUE
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     self._return(inst)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ~~~~~~~~~~~~^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/symbolic_convert.py", line 5864, in _return
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     all_stack_locals_metadata = self.output.compile_subgraph(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         self,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         stack_pops=1 if inst.opname == "RETURN_VALUE" else 0,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2318, in compile_subgraph
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     instructions, subgraph_pycode = self.compile_and_call_fx_graph(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         tx, pass2.graph_output_vars(), root
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 2993, in compile_and_call_fx_graph
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = self.call_user_compiler(gm, example_inputs)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3170, in call_user_compiler
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     return self._call_user_compiler(gm, example_inputs)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]            ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/output_graph.py", line 3232, in _call_user_compiler
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_fn = compiler_fn(gm, example_inputs)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_dynamo/repro/after_dynamo.py", line 163, in __call__
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     compiled_gm = compiler_fn(gm, example_inputs)
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/__init__.py", line 2905, in __call__
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     return compile_fx(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<2 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=self.name,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3020, in compile_fx
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     return _maybe_wrap_and_compile_fx_main(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3104, in _maybe_wrap_and_compile_fx_main
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     return _compile_fx_main(
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         model_,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ...<4 lines>...
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]         compile_region_name=compile_region_name,
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     )
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/compile_fx.py", line 3324, in _compile_fx_main
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     raise e.remove_dynamo_frames() from None  # see TORCHDYNAMO_VERBOSE=1
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]   File "/work/build-gfx1103/src/pytorch/torch/_inductor/scheduler.py", line 9312, in create_backend
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429]     raise TritonMissing(inspect.currentframe())
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429] torch._inductor.exc.TritonMissing: Cannot find a working triton installation. Either the package is not installed or it is too old. More information on installing Triton can be found at: https://github.com/triton-lang/triton
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429] 
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429] Set TORCHDYNAMO_VERBOSE=1 for the internal stack trace (please do this especially if you're reporting a bug to PyTorch). For even more developer context, set TORCH_LOGS="+dynamo"
+W1224 03:30:24.729000 2370 torch/_dynamo/convert_frame.py:2429] 
+[memstats] t=03:30:30 allocated=27191931904 peak=27784680448 reserved=27418165248 cum_alloc_bytes=263105654784 cum_freed_bytes=235913722880 segments=0 blocks=-1
+[memstats] t=03:30:40 allocated=26602390528 peak=27784680448 reserved=26663190528 cum_alloc_bytes=312732499968 cum_freed_bytes=286130109440 segments=0 blocks=-1
+[memstats] t=03:30:50 allocated=27374900224 peak=27784680448 reserved=28194111488 cum_alloc_bytes=362585662464 cum_freed_bytes=335210762240 segments=0 blocks=-1
+[memstats] t=03:31:00 allocated=27043824640 peak=27784680448 reserved=27208450048 cum_alloc_bytes=406797283328 cum_freed_bytes=379753458688 segments=0 blocks=-1
+[memstats] t=03:31:10 allocated=27081573376 peak=27784680448 reserved=27208450048 cum_alloc_bytes=450056138752 cum_freed_bytes=422974565376 segments=0 blocks=-1
+[memstats] t=03:31:20 allocated=27043824640 peak=27784680448 reserved=27103592448 cum_alloc_bytes=491909419008 cum_freed_bytes=464865594368 segments=0 blocks=-1
+[memstats] t=03:31:31 allocated=27043824640 peak=27784680448 reserved=27103592448 cum_alloc_bytes=534465486848 cum_freed_bytes=507421662208 segments=0 blocks=-1
+Sampling 1/8 (12%) 12%|█▎        | 1/8 [01:55<13:25, 115.06s/it][memstats] t=03:31:41 allocated=26708164608 peak=27784680448 reserved=27548188672 cum_alloc_bytes=586285726208 cum_freed_bytes=559577561600 segments=0 blocks=-1
+[memstats] t=03:31:51 allocated=26522093568 peak=27784680448 reserved=26686259200 cum_alloc_bytes=632713779712 cum_freed_bytes=606191686144 segments=0 blocks=-1
+[memstats] t=03:32:02 allocated=26705061888 peak=27784680448 reserved=27420262400 cum_alloc_bytes=684063903232 cum_freed_bytes=657358841344 segments=0 blocks=-1
+[memstats] t=03:32:12 allocated=26310420480 peak=27784680448 reserved=26392657920 cum_alloc_bytes=729917615616 cum_freed_bytes=703607195136 segments=0 blocks=-1
+[memstats] t=03:32:22 allocated=27091918848 peak=27795025920 reserved=27250393088 cum_alloc_bytes=775015594496 cum_freed_bytes=747923675648 segments=0 blocks=-1
+[memstats] t=03:32:32 allocated=26060924928 peak=27795025920 reserved=26096959488 cum_alloc_bytes=824055610880 cum_freed_bytes=797994685952 segments=0 blocks=-1
+[memstats] t=03:32:42 allocated=27385245696 peak=27795025920 reserved=28194111488 cum_alloc_bytes=874791816704 cum_freed_bytes=847406571008 segments=0 blocks=-1
+[memstats] t=03:32:52 allocated=27795025920 peak=27795025920 reserved=28068282368 cum_alloc_bytes=924217285120 cum_freed_bytes=896422259200 segments=0 blocks=-1
+[memstats] t=03:33:02 allocated=27054170112 peak=27795025920 reserved=27103592448 cum_alloc_bytes=970070718976 cum_freed_bytes=943016548864 segments=0 blocks=-1
+[memstats] t=03:33:13 allocated=26060924928 peak=27795025920 reserved=26117931008 cum_alloc_bytes=1019813522944 cum_freed_bytes=993752598016 segments=0 blocks=-1
+[memstats] t=03:33:23 allocated=27385245696 peak=27795025920 reserved=28194111488 cum_alloc_bytes=1070549728768 cum_freed_bytes=1043164483072 segments=0 blocks=-1
+Sampling 2/8 (25%) 25%|██▌       | 2/8 [03:43<11:08, 111.41s/it][memstats] t=03:33:34 allocated=27142196736 peak=27795025920 reserved=27441233920 cum_alloc_bytes=1125242210816 cum_freed_bytes=1098100014080 segments=0 blocks=-1
+[memstats] t=03:33:45 allocated=27142196736 peak=27795025920 reserved=27462205440 cum_alloc_bytes=1178575761920 cum_freed_bytes=1151433565184 segments=0 blocks=-1
+[memstats] t=03:33:55 allocated=27142196736 peak=27795025920 reserved=27483176960 cum_alloc_bytes=1231909313024 cum_freed_bytes=1204767116288 segments=0 blocks=-1
+[memstats] t=03:34:06 allocated=26074713600 peak=27808814592 reserved=26159874048 cum_alloc_bytes=1285232403968 cum_freed_bytes=1259157690368 segments=0 blocks=-1
+[memstats] t=03:34:16 allocated=27399034368 peak=27808814592 reserved=28257026048 cum_alloc_bytes=1335968609792 cum_freed_bytes=1308569575424 segments=0 blocks=-1
+[memstats] t=03:34:27 allocated=27399034368 peak=27808814592 reserved=28236054528 cum_alloc_bytes=1387035891200 cum_freed_bytes=1359636856832 segments=0 blocks=-1
+[memstats] t=03:34:38 allocated=27399034368 peak=27808814592 reserved=28277997568 cum_alloc_bytes=1438103172608 cum_freed_bytes=1410704138240 segments=0 blocks=-1
+[memstats] t=03:34:48 allocated=27808814592 peak=27808814592 reserved=28110225408 cum_alloc_bytes=1487528641024 cum_freed_bytes=1459719826432 segments=0 blocks=-1
+[memstats] t=03:34:58 allocated=27067958784 peak=27808814592 reserved=27145535488 cum_alloc_bytes=1533382074880 cum_freed_bytes=1506314116096 segments=0 blocks=-1
+[memstats] t=03:35:08 allocated=26074713600 peak=27808814592 reserved=26180845568 cum_alloc_bytes=1583124878848 cum_freed_bytes=1557050165248 segments=0 blocks=-1
+Sampling 3/8 (37%) 38%|███▊      | 3/8 [05:30<09:06, 109.27s/it]

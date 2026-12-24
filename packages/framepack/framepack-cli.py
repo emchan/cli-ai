@@ -34,6 +34,22 @@ import time
 # Reduce CUDA memory fragmentation; must be set before torch initializes CUDA.
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 
+# FRAMEPACK_COMPILE_HOT=1: expose the bundled Triton wheel BEFORE torch (or
+# torch._inductor) is imported. torch/_inductor/runtime/hints.py picks its
+# AttrsDescriptor strategy at import time; adding triton-rocm to sys.path
+# later leaves it in the "triton unavailable" namedtuple fallback, and
+# inductor then generates kernel sources that reference AttrsDescriptor
+# without importing it (NameError at load).
+if os.environ.get("FRAMEPACK_COMPILE_HOT", "0") == "1":
+    for _cand in (os.path.join(os.getcwd(), "triton-rocm"), "/work/triton-rocm"):
+        if os.path.isdir(os.path.join(_cand, "triton")):
+            if _cand not in sys.path:
+                sys.path.insert(0, _cand)
+            _pp = os.environ.get("PYTHONPATH", "")
+            if _cand not in _pp.split(os.pathsep):
+                os.environ["PYTHONPATH"] = _cand + (os.pathsep + _pp if _pp else "")
+            break
+
 # Optional runtime tracing for diffing CUDA vs ROCm runs.
 try:
     _pkg_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1353,6 +1369,83 @@ def configure_attention_backend(requested):
     # SageAttention is already first in upstream's dispatch order.
 
     print(f"FramePack attention: {requested} (forced)", flush=True)
+
+
+def _enable_compile_hot():
+    """FRAMEPACK_COMPILE_HOT=1: compile only the three hot elementwise leaves
+    (rope, RMSNorm, AdaLN) with inductor, instead of the whole model forward.
+
+    Measured at seq=17226/H=24/C=128 bf16 (microbench): rope 42.3->3.4 ms
+    (~4.7 s/step over 120 calls), RMSNorm 29.9->3.4 ms (~3.2 s/step over 120
+    big calls), AdaLN ~10.6->6.6 ms (~0.5 s/step). The whole-model
+    torch.compile was net 0% (fragmented graphs / recompile guards); the
+    leaf functions have no graph breaks and fuse into single Triton kernels.
+    Outputs differ from eager by <=1 ULP in a small fraction of elements.
+    Default off.
+    """
+    if os.environ.get("FRAMEPACK_COMPILE_HOT", "0") != "1" or BACKEND == "cpu":
+        return
+    try:
+        try:
+            import triton  # noqa: F401
+        except Exception:
+            for _cand in (os.path.join(INVOCATION_DIR, "triton-rocm"), "/work/triton-rocm"):
+                if os.path.isdir(os.path.join(_cand, "triton")) and _cand not in sys.path:
+                    sys.path.insert(0, _cand)
+                    # Inductor compiles in subprocess workers that only inherit
+                    # the environment, not runtime sys.path edits.
+                    _pp = os.environ.get("PYTHONPATH", "")
+                    if _cand not in _pp.split(os.pathsep):
+                        os.environ["PYTHONPATH"] = (
+                            _cand + (os.pathsep + _pp if _pp else ""))
+            import triton  # noqa: F401
+        # Some import earlier in the process already called the @functools.cache
+        # helpers while triton was not yet importable; clear the cached False.
+        try:
+            from torch.utils import _triton as _tut
+            for _n in ("has_triton_package", "get_triton_version"):
+                _f = getattr(_tut, _n, None)
+                if _f is not None and hasattr(_f, "cache_clear"):
+                    _f.cache_clear()
+        except Exception:
+            pass
+        import torch._dynamo.config as _dc
+        _dc.suppress_errors = True
+        for _attr in ("cache_size_limit", "recompile_limit"):
+            if hasattr(_dc, _attr):
+                setattr(_dc, _attr, 64)
+        if hasattr(_dc, "accumulated_cache_size_limit"):
+            _dc.accumulated_cache_size_limit = 512
+        import diffusers_helper.models.hunyuan_video_packed as _hv
+        from diffusers.models.normalization import RMSNorm as _RMSNorm
+
+        _hv.apply_rotary_emb_transposed = torch.compile(
+            _hv.apply_rotary_emb_transposed, backend="inductor")
+
+        def _rms_pure(hidden_states, weight, eps):
+            input_dtype = hidden_states.dtype
+            variance = hidden_states.to(torch.float32).pow(2).mean(-1, keepdim=True)
+            hidden_states = hidden_states * torch.rsqrt(variance + eps)
+            if weight is None:
+                return hidden_states.to(input_dtype)
+            return hidden_states.to(input_dtype) * weight.to(input_dtype)
+
+        _rms_compiled = torch.compile(_rms_pure, backend="inductor")
+
+        def _rms_forward(self, hidden_states):
+            w = self.weight
+            if w is None:
+                input_dtype = hidden_states.dtype
+                variance = hidden_states.to(torch.float32).pow(2).mean(-1, keepdim=True)
+                return (hidden_states * torch.rsqrt(variance + self.eps)).to(input_dtype)
+            return _rms_compiled(hidden_states, w, self.eps)
+
+        _RMSNorm.forward = _rms_forward
+        for _cls in (_hv.AdaLayerNormZero, _hv.AdaLayerNormZeroSingle):
+            _cls.forward = torch.compile(_cls.forward, backend="inductor")
+        print("FramePack compile-hot: rope + RMSNorm + AdaLN compiled (inductor)", flush=True)
+    except Exception as _e:
+        print(f"FramePack compile-hot disabled ({type(_e).__name__}: {_e})", flush=True)
 
 
 def sanitize_filename(text: str) -> str:
@@ -3196,6 +3289,7 @@ def main():
     log_execution(f"START pid={os.getpid()} args={' '.join(sys.argv[1:])}")
 
     configure_attention_backend(args.attention_backend)
+    _enable_compile_hot()
     load_models(args.quantization)
 
     if args.output:

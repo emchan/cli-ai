@@ -1,0 +1,9 @@
+=== longtier compile-hot4 start 2026-12-23T19:45:20-08:00 pres=20 stop=[Sampling 3/8] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_COMPILE_HOT=1] resets_before=0 gtt_before=40075264 out=/home/opencode/cli-ai/logs/perf/trials/longtier-compile-hot4
+=== reached [Sampling 3/8]
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=03:50:59 allocated=27067958784 peak=27619752448 reserved=27145535488 cum_alloc_bytes=848908250624 cum_freed_bytes=821840291840 segments=0 blocks=-1
+[memstats] t=03:51:10 allocated=27399034368 peak=27619752448 reserved=28236054528 cum_alloc_bytes=877578742272 cum_freed_bytes=850179707904 segments=0 blocks=-1
+[memstats] t=03:51:20 allocated=26074713600 peak=27619752448 reserved=26180845568 cum_alloc_bytes=903714255360 cum_freed_bytes=877639541760 segments=0 blocks=-1
+mp4: none
+done 2026-12-23T19:51:39-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-compile-hot4
