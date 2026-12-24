@@ -11,7 +11,9 @@ import gzip
 import json
 import os
 import re
+import time
 from collections import defaultdict
+from datetime import datetime
 
 
 def read_text_maybe_gz(path):
@@ -32,22 +34,49 @@ def read_text_maybe_gz(path):
     return open(path, errors="replace").read()
 
 
-def parse_runtime_log(path):
+def parse_runtime_log(path, end_hms=None):
     txt = read_text_maybe_gz(path)
-    ev = re.findall(r"(\d\d:\d\d:\d\d\.\d+) event STAGE: (.+)", txt)
-    def sec(s):
-        h, m, x = s.split(":")
+    # Clip samples at the mp4-save time (excludes post-run cleanup hangs).
+    if end_hms:
+        def hms(s):
+            h, m, x = s.split(":")
+            return int(h) * 3600 + int(m) * 60 + float(x)
+        end_s = hms(end_hms)
+        first_hdr = re.search(r"===== sample #\d+ (\S+) ", txt)
+        start_s = hms(first_hdr.group(1).split("T")[-1][:8]) if first_hdr else 0
+        def tsec(ts):
+            t = hms(ts)
+            return t + 86400 if t < start_s - 12 * 3600 else t
+        cut = None
+        for m in re.finditer(r"===== sample #\d+ (\S+) ", txt):
+            ts = m.group(1).split("T")[-1]
+            if tsec(ts[:8]) > end_s + 1:
+                cut = m.start()
+                break
+        if cut is not None:
+            txt = txt[:cut]
+
+    ev = re.findall(r"(\d\d):(\d\d):(\d\d\.\d+) event STAGE: (.+)", txt)
+    def sec(t):
+        h, m, x = t
         return int(h) * 3600 + int(m) * 60 + float(x)
     stages = []
     prev = None
-    for ts, label in ev:
-        cur = sec(ts)
+    for h, m, s, label in ev:
+        cur = sec((h, m, s))
         if prev is not None:
             stages.append((prev[1], cur - prev[0]))
         prev = (cur, label)
-    m = re.search(r"(\d\d:\d\d:\d\d\.\d+) event END", txt)
-    end = sec(m.group(1)) if m else None
-    if prev and end:
+    m = re.search(r"(\d\d):(\d\d):(\d\d\.\d+) event END", txt)
+    if m:
+        end = sec((m.group(1), m.group(2), m.group(3)))
+        if prev:
+            stages.append((prev[1], end - prev[0]))
+    elif prev and end_hms:
+        hh, mm, ss = end_hms.split(":")
+        end = int(hh) * 3600 + int(mm) * 60 + float(ss)
+        if end < prev[0]:
+            end += 86400
         stages.append((prev[1], end - prev[0]))
     # telemetry samples from runtime log
     rss, ram_used, ram_avail, t_alloc, t_res = [], [], [], [], []
@@ -66,13 +95,20 @@ def parse_runtime_log(path):
             "cpu_proc": cpu_proc, "cpu_sys": cpu_sys}
 
 
-def parse_amd_perf(path):
+def parse_amd_perf(path, end_epoch=None):
     if not os.path.exists(path):
         return None
     rows = []
     with open(path, newline="") as f:
         r = csv.DictReader(f)
         for row in r:
+            if end_epoch is not None:
+                try:
+                    ts = row.get("timestamp", "")
+                    if ts and datetime.fromisoformat(ts).timestamp() > end_epoch:
+                        continue
+                except ValueError:
+                    pass
             try:
                 row["_elapsed"] = float(row.get("elapsed_s", "0"))
             except ValueError:
@@ -107,13 +143,16 @@ def parse_amd_perf(path):
 
 def parse_stdout_log(path):
     txt = open(path, errors="replace").read()
-    # final tqdm lines for each section (Sampling 25/25 or any total)
+    # Final tqdm lines for each section: after each "Sampling N/N (100%)" header
+    # tqdm prints one/two [MM:SS<..., X s/it] summaries; the last avg*N matches
+    # the elapsed (outer bar).
     secs = []
-    for line in re.split(r"[\r\n]", txt):
-        if "Sampling 25/25 (100%)" in line or re.search(r"Sampling \d+/\d+ \(100%\)", line):
-            m = re.search(r"Sampling (\d+)/(\d+) \(100%\).*\[([0-9:]+)<[^,]*, ([0-9.]+)s/it\]", line)
-            if m:
-                secs.append((int(m.group(1)), m.group(3), float(m.group(4))))
+    for block in txt.split("Sampling 25/25 (100%)")[1:]:
+        chunk = block[:260]
+        ms = re.findall(r"\[([0-9:]+)<[^,]*, ([0-9.]+)s/it\]", chunk)
+        if ms:
+            elapsed, avg = ms[-1]
+            secs.append((25, elapsed, float(avg)))
     return {"sections": secs, "saved": re.findall(r"Saved .*", txt)}
 
 
@@ -171,7 +210,12 @@ def main():
     for s in so.get("saved", []):
         print(" ", s)
 
-    rt = parse_runtime_log(args.runtime or os.path.join(d, "runtime-log.log.gz"))
+    mp4 = os.path.join(d, "wedge-test.mp4")
+    end_epoch = os.path.getmtime(mp4) if os.path.exists(mp4) else None
+    end_hms = time.strftime("%H:%M:%S", time.gmtime(end_epoch)) if end_epoch else None
+    if end_epoch:
+        print(f"\nmp4 saved at UTC {end_hms} (epoch {end_epoch:.0f}); telemetry clipped there")
+    rt = parse_runtime_log(args.runtime or os.path.join(d, "runtime-log.log.gz"), end_hms)
     print("\n-- stage wall times (runtime log) --")
     tot = sum(x for _, x in rt["stages"])
     for name, dur in rt["stages"]:
@@ -185,11 +229,14 @@ def main():
             print(f"  host RAM used (GB): max={max(rt['ram_used']):.1f} min-avail={min(rt['ram_avail']):.1f}")
         if rt["torch_alloc"]:
             print(f"  torch alloc (GB): max={max(rt['torch_alloc']):.1f} reserved max={max(rt['torch_reserved']):.1f}")
-        if rt["cpu_proc"]:
+        if rt["cpu_proc"] and max(rt["cpu_proc"]) > 0:
             print(f"  process CPU% mean={sum(rt['cpu_proc'])/len(rt['cpu_proc']):.1f} max={max(rt['cpu_proc']):.1f}; "
                   f"system% mean={sum(rt['cpu_sys'])/len(rt['cpu_sys']):.1f} max={max(rt['cpu_sys']):.1f}")
+        elif rt["cpu_sys"]:
+            print(f"  system CPU% mean={sum(rt['cpu_sys'])/len(rt['cpu_sys']):.1f} max={max(rt['cpu_sys']):.1f} "
+                  f"(process CPU not populated by runtime logger in this setup)")
 
-    perf = parse_amd_perf(os.path.join(d, "amd-perf.csv"))
+    perf = parse_amd_perf(os.path.join(d, "amd-perf.csv"), end_epoch)
     if perf:
         print("\n-- amd-perf.csv telemetry (5 s samples) --")
         for label in ("all", "active(util>=50%)"):
@@ -211,7 +258,8 @@ def main():
         total, top = analyze_trace(os.path.join(d, t), csv_out)
         print(f"  {t}: kernel busy {total:.2f}s")
         for nm, (c, dur) in top[:12]:
-            print(f"    {dur/1e6:7.2f}s {100*dur/total if total else 0:5.1f}% {c:5d}x {nm[:70]}")
+            pct = 100.0 * dur / (total * 1e6) if total else 0.0
+            print(f"    {dur/1e6:7.2f}s {pct:5.1f}% {c:5d}x {nm[:70]}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,16 @@
+label=fullprof-amd
+hw=AMD780M
+start=2026-12-24T00:14:08-08:00
+mp4_saved=2026-12-24T01:53:45-08:00 (99.4 min; all 4 sections, 37 latent frames)
+cleanup=process hung in end-of-run unload HSA copy after Saved; cleaned up/killed 08:38 PST (run usable through Saved)
+git=a927ea9 (run code; working tree identical at start)
+kernel=7.0.0-31-generic
+amdgpu_srcversion=44AF80E1E63E03A32B5F8DC (patched module)
+firmware:
+  gc_11_0_1_me=62c5e749
+  gc_11_0_1_mec=b0a4006b
+  gc_11_0_1_mes_2=962f56c7
+  gc_11_0_1_pfp=449c72ca
+config: 5.0 s / 4 sections / 25 steps, int4 weights, preservation=20, seed=31337, teacache=default(0.15), examples beach.png (704x544 bucket), prompt "big waves crashing before a storm"
+env: TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_LOAD_ORDER=transformer_first FRAMEPACK_PROFILE=1 FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB=8192
+output=logs/perf/trials/longtier-fullprof-amd/wedge-test.mp4 (4,255,403 B)

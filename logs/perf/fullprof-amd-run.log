@@ -1,0 +1,9 @@
+=== longtier fullprof-amd start 2026-12-24T00:14:08-08:00 pres=20 stop=[complete] args=[--seconds 5.0 --steps 25] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_LOAD_ORDER=transformer_first FRAMEPACK_PROFILE=1 FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB=8192] resets_before=0 gtt_before=40062976 out=/home/opencode/cli-ai/logs/perf/trials/longtier-fullprof-amd
+=== process exited rc=137 (complete mode)
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=16:37:35 allocated=7871320064 peak=31014563840 reserved=26075987968 cum_alloc_bytes=22039545460736 cum_freed_bytes=22031674140672 segments=0 blocks=-1
+[memstats] t=16:37:45 allocated=7871320064 peak=31014563840 reserved=26075987968 cum_alloc_bytes=22039545460736 cum_freed_bytes=22031674140672 segments=0 blocks=-1
+[memstats] t=16:37:55 allocated=7871320064 peak=31014563840 reserved=26075987968 cum_alloc_bytes=22039545460736 cum_freed_bytes=22031674140672 segments=0 blocks=-1
+mp4: 4.1M
+done 2026-12-24T08:38:12-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-fullprof-amd

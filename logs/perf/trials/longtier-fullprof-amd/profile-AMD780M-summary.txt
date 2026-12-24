@@ -1,0 +1,127 @@
+==============================================================================
+Full-weights FramePack profile summary: logs/perf/trials/longtier-fullprof-amd
+label=fullprof-amd
+hw=AMD780M
+start=2026-12-24T00:14:08-08:00
+mp4_saved=2026-12-24T01:53:45-08:00 (99.4 min; all 4 sections, 37 latent frames)
+cleanup=process hung in end-of-run unload HSA copy after Saved; cleaned up/killed 08:38 PST (run usable through Saved)
+git=a927ea9 (run code; working tree identical at start)
+kernel=7.0.0-31-generic
+amdgpu_srcversion=44AF80E1E63E03A32B5F8DC (patched module)
+firmware:
+  gc_11_0_1_me=62c5e749
+  gc_11_0_1_mec=b0a4006b
+  gc_11_0_1_mes_2=962f56c7
+  gc_11_0_1_pfp=449c72ca
+config: 5.0 s / 4 sections / 25 steps, int4 weights, preservation=20, seed=31337, teacache=default(0.15), examples beach.png (704x544 bucket), prompt "big waves crashing before a storm"
+env: TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_LOAD_ORDER=transformer_first FRAMEPACK_PROFILE=1 FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB=8192
+output=logs/perf/trials/longtier-fullprof-amd/wedge-test.mp4 (4,255,403 B)
+==============================================================================
+
+-- stdout stage / sampling --
+completed sections (Sampling N/N s/it avg):
+  section 25: elapsed=19:54 avg=47.76 s/it
+  section 25: elapsed=24:17 avg=58.31 s/it
+  section 25: elapsed=21:41 avg=52.05 s/it
+  section 25: elapsed=22:12 avg=53.28 s/it
+  Saved /work/logs/perf/trials/longtier-fullprof-amd/wedge-test.mp4 (latent frames: 9)
+  Saved /work/logs/perf/trials/longtier-fullprof-amd/wedge-test.mp4 (latent frames: 18)
+  Saved /work/logs/perf/trials/longtier-fullprof-amd/wedge-test.mp4 (latent frames: 27)
+  Saved /work/logs/perf/trials/longtier-fullprof-amd/wedge-test.mp4 (latent frames: 37)
+
+mp4 saved at UTC 09:53:45 (epoch 1798106025); telemetry clipped there
+
+-- stage wall times (runtime log) --
+        3.6s  Loading models
+       11.0s  Text encoding
+        2.3s  VAE encoding
+        2.2s  CLIP Vision encoding
+     1230.6s  Sampling section 1/4
+      100.6s  VAE decoding section 1/4
+     1457.8s  Sampling section 2/4
+      168.1s  VAE decoding section 2/4
+     1301.4s  Sampling section 3/4
+      169.3s  VAE decoding section 3/4
+     1332.2s  Sampling section 4/4
+      189.3s  VAE decoding section 4/4
+             total 5968.4s (99.5 min)
+
+-- runtime-log telemetry --
+  proc RSS (GB): max=18.0 mean=8.1
+  host RAM used (GB): max=41.9 min-avail=16.7
+  torch alloc (GB): max=28.9 reserved max=29.8
+  system CPU% mean=8.6 max=20.2 (process CPU not populated by runtime logger in this setup)
+
+-- amd-perf.csv telemetry (5 s samples) --
+  [all]
+    gpu_util%: mean=91.19 p50=97.00 max=99.00 (n=1164)
+    power W:   mean=50.61 p50=54.18 max=65.13 (n=1164)
+    temp C:    mean=65.52 p50=67.00 max=74.00 (n=1164)
+    sclk MHz:  mean=2314.76 p50=2441.00 max=2700.00 (n=1164)
+    mclk MHz:  mean=2753.61 p50=2800.00 max=2800.00 (n=1164)
+    GTT used GB: mean=29.86GB p50=30.55GB max=31.08GB (n=1164)
+    VRAM used GB: mean=0.27GB p50=0.27GB max=0.27GB (n=1164)
+    host MemAvailable GB: mean=18.71GB p50=18.09GB max=54.34GB (n=1164)
+  [active(util>=50%)]
+    gpu_util%: mean=93.44 p50=97.00 max=99.00 (n=1126)
+    power W:   mean=51.46 p50=54.20 max=65.13 (n=1126)
+    temp C:    mean=66.24 p50=67.00 max=74.00 (n=1126)
+    sclk MHz:  mean=2357.26 p50=2455.00 max=2700.00 (n=1126)
+    mclk MHz:  mean=2771.23 p50=2800.00 max=2800.00 (n=1126)
+    GTT used GB: mean=30.04GB p50=30.55GB max=31.08GB (n=1126)
+    VRAM used GB: mean=0.27GB p50=0.27GB max=0.27GB (n=1126)
+    host MemAvailable GB: mean=18.51GB p50=18.08GB max=36.28GB (n=1126)
+
+-- torch profiler step-2 traces (4) --
+  step2-trace-sec1.json: kernel busy 93.26s
+      38.15s  40.9%   514x aten::addmm
+      36.39s  39.0%    60x aten::_efficient_attention_forward
+      11.57s  12.4%   293x aten::mm
+       1.96s   2.1%   323x aten::cat
+       1.79s   1.9%   242x aten::copy_
+       1.09s   1.2%   504x aten::add
+       0.75s   0.8%    80x aten::gelu
+       0.44s   0.5%   120x triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_vie
+       0.43s   0.5%   160x triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0
+       0.33s   0.4%   212x aten::mul
+       0.24s   0.3%    81x triton_red_fused_add_mul_native_layer_norm_split_0
+       0.08s   0.1%    45x aten::native_layer_norm
+  step2-trace-sec2.json: kernel busy 122.03s
+      51.72s  42.4%   514x aten::addmm
+      50.73s  41.6%    60x aten::_efficient_attention_forward
+      11.66s   9.6%   293x aten::mm
+       2.27s   1.9%   242x aten::copy_
+       2.22s   1.8%   323x aten::cat
+       1.09s   0.9%   504x aten::add
+       0.76s   0.6%    80x aten::gelu
+       0.44s   0.4%   120x triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_vie
+       0.43s   0.4%   160x triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0
+       0.34s   0.3%   212x aten::mul
+       0.23s   0.2%    81x triton_red_fused_add_mul_native_layer_norm_split_0
+       0.08s   0.1%    45x aten::native_layer_norm
+  step2-trace-sec3.json: kernel busy 99.44s
+      40.46s  40.7%    60x aten::_efficient_attention_forward
+      39.70s  39.9%   514x aten::addmm
+      12.04s  12.1%   293x aten::mm
+       1.96s   2.0%   323x aten::cat
+       1.78s   1.8%   242x aten::copy_
+       1.09s   1.1%   504x aten::add
+       0.83s   0.8%    80x aten::gelu
+       0.44s   0.4%   120x triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_vie
+       0.44s   0.4%   160x triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0
+       0.34s   0.3%   212x aten::mul
+       0.23s   0.2%    81x triton_red_fused_add_mul_native_layer_norm_split_0
+       0.08s   0.1%    45x aten::native_layer_norm
+  step2-trace-sec4.json: kernel busy 102.52s
+      42.02s  41.0%   514x aten::addmm
+      41.72s  40.7%    60x aten::_efficient_attention_forward
+      11.57s  11.3%   293x aten::mm
+       1.99s   1.9%   323x aten::cat
+       1.81s   1.8%   242x aten::copy_
+       1.09s   1.1%   504x aten::add
+       0.76s   0.7%    80x aten::gelu
+       0.44s   0.4%   120x triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_vie
+       0.43s   0.4%   160x triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0
+       0.34s   0.3%   212x aten::mul
+       0.23s   0.2%    81x triton_red_fused_add_mul_native_layer_norm_split_0
+       0.08s   0.1%    45x aten::native_layer_norm
