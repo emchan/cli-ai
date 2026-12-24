@@ -1,0 +1,2 @@
+/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/attention_processor.py:3313: UserWarning: Mem Efficient attention on gfx11 does not support head_dim > 256; falling back to MATH. Got head_dim 512 (Triggered internally at /work/build-gfx1103/src/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1187.)
+  hidden_states = F.scaled_dot_product_attention(

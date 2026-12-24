@@ -1,0 +1,25 @@
+loading vae...
+loaded; moving to cuda...
+on cuda
+start default_tiled ...
+conv3d RAW fallback: in=(1, 16, 5, 32, 32) w=(16, 16, 1, 1, 1) stride=(1, 1, 1) pad=(0, 0, 0) groups=1 cuda=True
+  [    0.5s] conv3d decomp #1 (raw=2)
+conv3d DECOMP: in=(1, 512, 7, 34, 34) w=(512, 512, 3, 3, 3) stride=(1, 1, 1) pad=(0, 0, 0)
+/work/build-gfx1103/torch-venv/lib/python3.14/site-packages/diffusers/models/attention_processor.py:3313: UserWarning: Mem Efficient attention on gfx11 does not support head_dim > 256; falling back to MATH. Got head_dim 512 (Triggered internally at /work/build-gfx1103/src/pytorch/aten/src/ATen/native/transformers/hip/sdp_utils.cpp:1187.)
+  hidden_states = F.scaled_dot_product_attention(
+  [    4.0s] conv3d decomp #51 (raw=4)
+  [    4.4s] conv3d decomp #101 (raw=6)
+  [   12.4s] conv3d decomp #151 (raw=10)
+  [   12.9s] conv3d decomp #201 (raw=12)
+  [   12.9s] conv3d decomp #251 (raw=16)
+  [  399.1s] conv3d decomp #301 (raw=18)
+  [  416.1s] conv3d decomp #351 (raw=22)
+  [  635.8s] conv3d decomp #401 (raw=24)
+  [  725.3s] conv3d decomp #451 (raw=28)
+  [  725.3s] conv3d decomp #501 (raw=30)
+  [  725.3s] conv3d decomp #551 (raw=34)
+  [  725.3s] conv3d decomp #601 (raw=36)
+  [  725.4s] conv3d decomp #651 (raw=40)
+  [  725.4s] conv3d decomp #701 (raw=42)
+  [  725.4s] conv3d decomp #751 (raw=46)
+  [  725.4s] conv3d decomp #801 (raw=48)

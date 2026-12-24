@@ -18,6 +18,7 @@ Run inside the container:
 import gc
 import math
 import os
+import sys
 import time
 
 os.environ.setdefault("HF_HOME", "/work/hf_downloads")
@@ -37,6 +38,8 @@ def _triple(v):
 
 
 _orig_conv3d = _F3.conv3d
+_conv3d_stats = {"decomp": 0, "raw": 0}
+_T0 = time.perf_counter()
 
 
 def _conv3d_decomp(input, weight, bias=None, stride=1, padding=0, dilation=1, groups=1):
@@ -49,7 +52,18 @@ def _conv3d_decomp(input, weight, bias=None, stride=1, padding=0, dilation=1, gr
         or _triple(stride)[0] != 1
         or weight.shape[1] < 64
     ):
+        _conv3d_stats["raw"] += 1
+        if _conv3d_stats["raw"] == 1:
+            print(f"conv3d RAW fallback: in={tuple(input.shape)} w={tuple(weight.shape)} "
+                  f"stride={stride} pad={padding} groups={groups} cuda={input.is_cuda}", flush=True)
         return _orig_conv3d(input, weight, bias, stride, padding, dilation, groups)
+    _conv3d_stats["decomp"] += 1
+    if _conv3d_stats["decomp"] % 50 == 1:
+        print(f"  [{time.perf_counter()-_T0:7.1f}s] conv3d decomp "
+              f"#{_conv3d_stats['decomp']} (raw={_conv3d_stats['raw']})", flush=True)
+    if _conv3d_stats["decomp"] == 1:
+        print(f"conv3d DECOMP: in={tuple(input.shape)} w={tuple(weight.shape)} "
+              f"stride={stride} pad={padding}", flush=True)
     pt, ph, pw = _triple(padding)
     st = _triple(stride)
     x = input
@@ -72,10 +86,39 @@ def _conv3d_decomp(input, weight, bias=None, stride=1, padding=0, dilation=1, gr
 
 _F3.conv3d = _conv3d_decomp
 
+_orig_conv2d = _F3.conv2d
+
+
+def _conv2d_trace(input, weight, *a, **kw):
+    if os.environ.get("BENCH_TRACE_CONV") == "1":
+        print(f"  [{time.perf_counter()-_T0:7.1f}s] conv2d in={tuple(input.shape)} "
+              f"w={tuple(weight.shape)} stride={a[0] if a else kw.get('stride')} "
+              f"pad={a[1] if len(a) > 1 else kw.get('padding')}", flush=True)
+    return _orig_conv2d(input, weight, *a, **kw)
+
+
+_F3.conv2d = _conv2d_trace
+
+_orig_sdpa = torch.nn.functional.scaled_dot_product_attention
+_sdpa_shapes = {}
+
+
+def _sdpa_track(q, k, v, *a, **kw):
+    key = (tuple(q.shape), kw.get("attn_mask") is not None, kw.get("is_causal", False))
+    if key not in _sdpa_shapes:
+        _sdpa_shapes[key] = 0
+        print(f"  [{time.perf_counter()-_T0:7.1f}s] sdpa shape={key}",
+              flush=True)
+    _sdpa_shapes[key] += 1
+    return _orig_sdpa(q, k, v, *a, **kw)
+
+
+torch.nn.functional.scaled_dot_product_attention = _sdpa_track
+
 torch.manual_seed(0)
 dev = "cuda"
 dtype = torch.float16
-latent = (torch.randn(1, 16, 9, 68, 88, device=dev, dtype=dtype) * 0.5).contiguous()
+latent = (torch.randn(1, 16, 10, 68, 88, device=dev, dtype=dtype) * 0.5).contiguous()
 
 
 def configure(vae, mode):
@@ -129,8 +172,8 @@ def main():
     vae.enable_slicing()
 
     base = None
-    modes = ["default_tiled", "temporal_only", "spatial_only",
-             "spatial384_temp_on", "spatial512_temp_on", "single_pass"]
+    modes = sys.argv[1:] or ["default_tiled", "temporal_only", "spatial_only",
+                             "spatial384_temp_on", "spatial512_temp_on", "single_pass"]
     for mode in modes:
         configure(vae, mode)
         print(f"start {mode} ...", flush=True)
@@ -144,6 +187,8 @@ def main():
                 out = decode(vae)  # cold: includes MIOpen kernel compile
             torch.cuda.synchronize()
             cold = time.perf_counter() - t0
+            print(f"  {mode} cold done in {cold:.2f}s conv3d={dict(_conv3d_stats)}",
+                  flush=True)
             del out; gc.collect(); torch.cuda.empty_cache()
             torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats()
             t0 = time.perf_counter()
