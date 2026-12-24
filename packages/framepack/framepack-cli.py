@@ -2948,7 +2948,9 @@ def run_generation(
                     _step_prof.stop()
                     print("\n=== profile: sampling step 2 ===", flush=True)
                     print(_step_prof.key_averages().table(sort_by="cuda_time_total", row_limit=25, max_name_column_width=70), flush=True)
-                    _step_prof.export_chrome_trace(os.path.join(os.path.dirname(os.path.abspath(output_path)), "step2-trace.json"))
+                    _step_prof.export_chrome_trace(os.path.join(
+                        os.path.dirname(os.path.abspath(output_path)),
+                        f"step2-trace-sec{section_index + 1}.json"))
                     _step_prof = None
                 if _mod_timing_on and current_step == 1:
                     _install_module_timing(transformer)
