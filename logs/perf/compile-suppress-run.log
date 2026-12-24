@@ -1,0 +1,9 @@
+=== longtier compile-suppress start 2026-12-23T16:29:07-08:00 pres=20 stop=[Sampling 3/8] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 PYTHONPATH=/work/triton-rocm FRAMEPACK_TORCH_COMPILE=1 TORCHDYNAMO_VERBOSE=1] resets_before=0 gtt_before=42172416 out=/home/opencode/cli-ai/logs/perf/trials/longtier-compile-suppress
+=== reached [Sampling 3/8]
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=00:36:01 allocated=26322424832 peak=28056525824 reserved=26411532288 cum_alloc_bytes=1555350516224 cum_freed_bytes=1529028091392 segments=0 blocks=-1
+[memstats] t=00:36:11 allocated=27646745600 peak=28056525824 reserved=28508684288 cum_alloc_bytes=1606086722048 cum_freed_bytes=1578439976448 segments=0 blocks=-1
+[memstats] t=00:36:21 allocated=27536387072 peak=28056525824 reserved=27963424768 cum_alloc_bytes=1651518062080 cum_freed_bytes=1623981675008 segments=0 blocks=-1
+mp4: none
+done 2026-12-23T16:36:40-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-compile-suppress

@@ -2845,6 +2845,16 @@ def run_generation(
             if os.environ.get("FRAMEPACK_TORCH_COMPILE") == "1":
                 import torch._dynamo.config as _dycfg
                 import torch._dynamo.utils as _dyutil
+                # Fall back to eager per-frame if the backend errors (e.g. the
+                # inductor sympy ModularIndexing bug) instead of killing the run.
+                if os.environ.get("FRAMEPACK_COMPILE_SUPPRESS", "1") == "1":
+                    _dycfg.suppress_errors = True
+                # DynamicSwap's hacked_get_attr wraps every weight access in
+                # torch.nn.Parameter(...); with the default True this graph-
+                # breaks at every weight (hundreds per step) and fragments the
+                # compiled graph. False lets dynamo trace through it.
+                if os.environ.get("FRAMEPACK_COMPILE_PARAM_CTOR", "1") == "1":
+                    _dycfg.graph_break_on_nn_param_ctor = False
                 _fwd_orig = transformer.forward
                 _compiled = torch.compile(
                     _fwd_orig, backend="inductor",
@@ -2855,7 +2865,9 @@ def run_generation(
                 print("FramePack: compile obj=" + type(_compiled).__name__
                       + f" is_orig={_compiled is _fwd_orig}"
                       + f" orig_file={_ofile}"
-                      + f" suppress_errors={_dycfg.suppress_errors}", flush=True)
+                      + f" suppress_errors={_dycfg.suppress_errors}"
+                      + f" param_ctor_break={_dycfg.graph_break_on_nn_param_ctor}",
+                      flush=True)
                 _fwd_calls = {"n": 0}
 
                 def _fwd_traced(*_a, **_k):

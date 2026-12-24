@@ -1,0 +1,9 @@
+=== longtier compile-pctor start 2026-12-23T16:57:43-08:00 pres=20 stop=[Sampling 5/8] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 PYTHONPATH=/work/triton-rocm FRAMEPACK_TORCH_COMPILE=1] resets_before=0 gtt_before=42172416 out=/home/opencode/cli-ai/logs/perf/trials/longtier-compile-pctor
+=== reached [Sampling 5/8]
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=01:08:08 allocated=27537034752 peak=27946814976 reserved=28361883648 cum_alloc_bytes=2610388540928 cum_freed_bytes=2582851506176 segments=0 blocks=-1
+[memstats] t=01:08:18 allocated=27946814976 peak=27946814976 reserved=28152168448 cum_alloc_bytes=2658380694016 cum_freed_bytes=2630433879040 segments=0 blocks=-1
+[memstats] t=01:08:28 allocated=26212713984 peak=27946814976 reserved=26285703168 cum_alloc_bytes=2704342965760 cum_freed_bytes=2678130251776 segments=0 blocks=-1
+mp4: none
+done 2026-12-23T17:08:44-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-compile-pctor

@@ -1,0 +1,80 @@
+Dec 23 13:46:05 beelink kernel: kfd kfd: Allocated 3969056 bytes on gart
+Dec 23 13:46:05 beelink kernel: kfd kfd: Total number of KFD nodes to be created: 1
+Dec 23 13:46:05 beelink kernel: amdgpu: Virtual CRAT table created for GPU
+Dec 23 13:46:05 beelink kernel: amdgpu: Topology: Add GPU node [0x1002:0x1900]
+Dec 23 13:46:05 beelink kernel: kfd kfd: added device 1002:1900
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: SE 1, SH per SE 2, CU per SH 6, active_cu_number 12
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: Runtime PM not available
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: [drm] Registered 4 planes with drm panic
+Dec 23 13:46:05 beelink kernel: [drm] Initialized amdgpu 3.64.0 for 0000:64:00.0 on minor 1
+Dec 23 13:46:05 beelink kernel: fbcon: amdgpudrmfb (fb0) is primary device
+Dec 23 13:46:05 beelink kernel: fbcon: Deferring console take-over
+Dec 23 13:46:05 beelink kernel: amdgpu 0000:64:00.0: [drm] fb0: amdgpudrmfb frame buffer device
+Dec 23 13:46:05 beelink kernel: [drm] pre_validate_dsc:1667 MST_DSC dsc precompute is not needed
+Dec 23 13:46:05 beelink kernel: Bluetooth: BNEP (Ethernet Emulation) ver 1.3
+Dec 23 13:46:05 beelink kernel: Bluetooth: BNEP filters: protocol multicast
+Dec 23 13:46:05 beelink kernel: Bluetooth: BNEP socket layer initialized
+Dec 23 13:46:05 beelink kernel: Bluetooth: MGMT ver 1.23
+Dec 23 13:46:05 beelink kernel: NET: Registered PF_ALG protocol family
+Dec 23 13:46:05 beelink kernel: nvme nvme0: using unchecked data buffer
+Dec 23 13:46:05 beelink kernel: block nvme0n1: No UUID available providing old NGUID
+Dec 23 13:46:05 beelink kernel: NET: Registered PF_QIPCRTR protocol family
+Dec 23 13:46:05 beelink kernel: evm: overlay not supported
+Dec 23 13:46:05 beelink kernel: loop9: detected capacity change from 0 to 8
+Dec 23 13:46:06 beelink kernel: kauditd_printk_skb: 141 callbacks suppressed
+Dec 23 13:46:06 beelink kernel: audit: type=1400 audit(1798062366.356:152): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=1430 comm="cupsd" capability=12  capname="net_admin"
+Dec 23 13:46:06 beelink systemd-journald[411]: /var/log/journal/0b483950266c43358c8df5e0288a66c1/user-1000.journal: Journal file uses a different sequence number ID, rotating.
+Dec 23 13:46:07 beelink kernel: Bluetooth: RFCOMM TTY layer initialized
+Dec 23 13:46:07 beelink kernel: Bluetooth: RFCOMM socket layer initialized
+Dec 23 13:46:07 beelink kernel: Bluetooth: RFCOMM ver 1.11
+Dec 23 13:46:13 beelink kernel: atlantic 0000:01:00.0 eno1: atlantic: link change old 0 new 1000
+Dec 23 13:46:15 beelink kernel: TCP: eno1: Driver has suspect GRO implementation, TCP performance may be compromised.
+Dec 23 13:47:56 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 23 13:48:06 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 23 13:59:09 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 23 14:01:11 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 23 14:08:19 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+Dec 23 14:28:09 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/compat1504295968/lower1' does not support file handles, falling back to xino=off.
+Dec 23 14:28:09 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/metacopy-check880120787/l1' does not support file handles, falling back to xino=off.
+Dec 23 14:28:09 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/opaque-bug-check2417718412/l2' does not support file handles, falling back to xino=off.
+Dec 23 14:28:21 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/l/HXAOGJ5TZWRDUJR7ZZVY6DDGU6' does not support file handles, falling back to xino=off.
+Dec 23 14:30:26 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+Dec 23 14:41:26 beelink kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/volatile-check3908294025/lower' does not support file handles, falling back to xino=off.
+Dec 23 14:42:00 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 23 14:42:01 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 23 14:42:01 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 23 14:42:02 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 23 14:42:06 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+Dec 23 14:42:09 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+Dec 23 14:42:18 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+Dec 23 14:48:39 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 23 14:48:47 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 23 14:48:51 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 23 14:48:51 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 23 14:49:00 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 23 14:49:01 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 131 times, consider switching to WQ_UNBOUND
+Dec 23 14:49:03 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 23 14:54:25 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 23 14:56:59 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 23 14:58:57 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 23 15:00:35 beelink kernel: audit: type=1400 audit(1798066835.073:153): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=62666 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 23 15:05:05 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+Dec 23 15:21:51 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 23 15:21:51 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 23 15:43:10 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+Dec 23 15:43:28 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 23 15:45:35 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 259 times, consider switching to WQ_UNBOUND
+Dec 23 15:47:03 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND

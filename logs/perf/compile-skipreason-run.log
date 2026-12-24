@@ -1,0 +1,9 @@
+=== longtier compile-skipreason start 2026-12-23T16:05:34-08:00 pres=20 stop=[Sampling 1/8] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 PYTHONPATH=/work/triton-rocm FRAMEPACK_TORCH_COMPILE=1 TORCH_LOGS=torch._dynamo.convert_frame] resets_before=0 gtt_before=40075264 out=/home/opencode/cli-ai/logs/perf/trials/longtier-compile-skipreason
+=== reached [Sampling 1/8]
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=00:08:02 allocated=27374900224 peak=27784680448 reserved=28194111488 cum_alloc_bytes=530427436032 cum_freed_bytes=503052535808 segments=0 blocks=-1
+[memstats] t=00:08:12 allocated=27374900224 peak=27784680448 reserved=28194111488 cum_alloc_bytes=581494717440 cum_freed_bytes=554119817216 segments=0 blocks=-1
+Sampling 1/8 (12%) 12%|█▎        | 1/8 [01:55<13:27, 115.33s/it][memstats] t=00:08:22 allocated=27122466816 peak=27784680448 reserved=27338473472 cum_alloc_bytes=630773766656 cum_freed_bytes=603651299840 segments=0 blocks=-1
+mp4: none
+done 2026-12-23T16:08:38-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-compile-skipreason
