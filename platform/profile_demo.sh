@@ -10,13 +10,29 @@
 # Artifacts: logs/perf/trials/longtier-<label>/
 #   wedge-test.log, wedge-test.mp4, amd-perf.csv, dmesg.log,
 #   journal-tail80.log, step2-trace-sec1..4.json, profile-meta.txt,
-#   profile-summary.txt, profile-kernels-sec*.csv, runtime-log.log.gz
+#   profile-<HW>-summary.txt, profile-kernels-sec*.csv, runtime-log.log.gz
+# (<HW> = e.g. AMD780M / RTX3060; override with HW_TAG=...)
 # Driver log: logs/perf/<label>-run.log
 set -u
 cd "$(dirname "$0")/.."
 LABEL="${1:-fullprof-amd}"
 OPT="${FRAMEPACK_PROFILE_OPTIMIZED:-1}"
 OUT="logs/perf/trials/longtier-$LABEL"
+# Hardware tag for the summary filename (profile-<HW>-summary.txt).
+# Override with HW_TAG=... if detection is ambiguous.
+if [ -z "${HW_TAG:-}" ]; then
+  if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi -L 2>/dev/null | grep -q "RTX 3060"; then
+    HW_TAG=RTX3060
+  elif lspci 2>/dev/null | grep -qiE "Phoenix3|Radeon 780M"; then
+    HW_TAG=AMD780M
+  elif lspci 2>/dev/null | grep -qi "RTX 3060"; then
+    HW_TAG=RTX3060
+  elif lspci 2>/dev/null | grep -qiE "VGA.*AMD|Display.*AMD"; then
+    HW_TAG=AMDGPU
+  else
+    HW_TAG=GPU
+  fi
+fi
 EXTRA="TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_LOAD_ORDER=transformer_first FRAMEPACK_PROFILE=1"
 if [ "$OPT" = "1" ]; then
   EXTRA="$EXTRA FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB=8192"
@@ -36,6 +52,7 @@ END=$(date -Is)
 RUNTIME=$(ls -t logs/framepack-*.log.gz 2>/dev/null | head -1 || true)
 {
   echo "label=$LABEL start=$START end=$END rc=$RC"
+  echo "hw=$HW_TAG"
   echo "git=$(git rev-parse HEAD 2>/dev/null || true)"
   echo "kernel=$(uname -r)"
   echo "amdgpu_srcversion=$(cat /sys/module/amdgpu/srcversion 2>/dev/null || true)"
@@ -52,5 +69,5 @@ RUNTIME=$(ls -t logs/framepack-*.log.gz 2>/dev/null | head -1 || true)
 if [ -n "$RUNTIME" ] && [ -f "$RUNTIME" ]; then
   cp -f "$RUNTIME" "$OUT/runtime-log.log.gz"
 fi
-python3 platform/analyze_profile_run.py "$OUT" --runtime "$RUNTIME" > "$OUT/profile-summary.txt" 2>&1 || true
-echo "PROFILE_DONE rc=$RC out=$OUT $(date -Is)"
+python3 platform/analyze_profile_run.py "$OUT" --runtime "$RUNTIME" > "$OUT/profile-${HW_TAG}-summary.txt" 2>&1 || true
+echo "PROFILE_DONE rc=$RC out=$OUT summary=$OUT/profile-${HW_TAG}-summary.txt $(date -Is)"
