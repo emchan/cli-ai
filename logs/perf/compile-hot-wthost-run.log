@@ -1,0 +1,9 @@
+=== longtier compile-hot-wthost start 2026-12-23T23:18:54-08:00 pres=20 stop=[Sampling 3/8] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB=8192] resets_before=0 gtt_before=40062976 out=/home/opencode/cli-ai/logs/perf/trials/longtier-compile-hot-wthost
+=== reached [Sampling 3/8]
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=07:24:51 allocated=27067958784 peak=27619752448 reserved=27187478528 cum_alloc_bytes=813928274432 cum_freed_bytes=786860315648 segments=0 blocks=-1
+[memstats] t=07:25:02 allocated=27399034368 peak=27619752448 reserved=28257026048 cum_alloc_bytes=841409680896 cum_freed_bytes=814010646528 segments=0 blocks=-1
+[memstats] t=07:25:12 allocated=26074713600 peak=27619752448 reserved=26159874048 cum_alloc_bytes=866525978112 cum_freed_bytes=840451264512 segments=0 blocks=-1
+mp4: none
+done 2026-12-23T23:25:31-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-compile-hot-wthost

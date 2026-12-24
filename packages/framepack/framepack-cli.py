@@ -915,6 +915,16 @@ _transpose_cls_cache = {}
 _WT_CACHE_MB = int(os.environ.get("FRAMEPACK_LINEAR_TRANSPOSE_CACHE_MB", "0") or 0)
 _wt_cache = {}
 _wt_cache_bytes = [0]
+# Optional HOST-side cache of dequantized, pre-transposed square weights
+# (MiB budget, default 0 = off). Avoids the per-call GPU dequantize + transpose
+# copy (~7-11 ms x ~293 calls/step): each forward copies the already-transposed
+# bf16 weight CPU->GPU (18.9 MB at ~25 GB/s = 0.76 ms measured) instead. Costs
+# host RAM only (~5.5 GiB for all square weights), no GPU memory (unlike the
+# GPU cache above, which slowed steps 38% via memory pressure). Persists across
+# sections; never cleared at offload points.
+_WT_HOST_CACHE_MB = int(os.environ.get("FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB", "0") or 0)
+_wt_host_cache = {}
+_wt_host_bytes = [0]
 
 
 def _wt_cache_clear():
@@ -941,10 +951,15 @@ def _install_linear_transpose(model):
         cls = _transpose_cls_cache.get(orig)
         if cls is None:
             def _ft_forward(self, x):
-                wt = _wt_cache.get(id(self)) if _WT_CACHE_MB > 0 else None
+                key = id(self)
+                wt = _wt_cache.get(key) if _WT_CACHE_MB > 0 else None
                 if wt is not None:
-                    _wt_cache[id(self)] = _wt_cache.pop(id(self))
-                else:
+                    _wt_cache[key] = _wt_cache.pop(key)
+                elif _WT_HOST_CACHE_MB > 0:
+                    _wh = _wt_host_cache.get(key)
+                    if _wh is not None and _wh.dtype == x.dtype:
+                        wt = _wh.to(device=x.device)
+                if wt is None:
                     w = self.weight
                     try:
                         wbf = w.dequantize()
@@ -961,8 +976,16 @@ def _install_linear_transpose(model):
                                 _old_key, _old_wt = next(iter(_wt_cache.items()))
                                 del _wt_cache[_old_key]
                                 _wt_cache_bytes[0] -= _old_wt.numel() * _old_wt.element_size()
-                            _wt_cache[id(self)] = wt
+                            _wt_cache[key] = wt
                             _wt_cache_bytes[0] += _nbytes
+                    if _WT_HOST_CACHE_MB > 0 and key not in _wt_host_cache:
+                        _nbytes = wt.numel() * wt.element_size()
+                        if _wt_host_bytes[0] + _nbytes <= _WT_HOST_CACHE_MB * 1024 * 1024:
+                            try:
+                                _wt_host_cache[key] = wt.detach().to("cpu")
+                                _wt_host_bytes[0] += _nbytes
+                            except Exception:
+                                pass
                 y = torch.matmul(x, wt)
                 if self.bias is not None:
                     y = y + self.bias
