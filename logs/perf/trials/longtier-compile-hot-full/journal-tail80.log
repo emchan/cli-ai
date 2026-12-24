@@ -1,0 +1,80 @@
+Dec 23 18:24:31 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:31 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:31 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:31 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:24:35 beelink kernel: amdgpu: SVM mapping failed, exceeds resident system memory limit
+Dec 23 18:26:42 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 23 18:29:28 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 23 18:30:29 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 23 18:32:54 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 23 18:33:08 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 23 18:33:14 beelink kernel: workqueue: svm_range_restore_work [amdgpu] hogged CPU for >10000us 515 times, consider switching to WQ_UNBOUND
+Dec 23 18:41:52 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 23 18:42:41 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 23 18:51:41 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 23 18:53:12 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 23 18:57:40 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+Dec 23 19:00:15 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 23 19:06:16 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 35 times, consider switching to WQ_UNBOUND
+Dec 23 19:12:26 beelink kernel: workqueue: mmput_async_fn hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+Dec 23 19:21:48 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 23 19:27:49 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 4 times, consider switching to WQ_UNBOUND
+Dec 23 19:35:17 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 5 times, consider switching to WQ_UNBOUND
+Dec 23 19:35:17 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 11 times, consider switching to WQ_UNBOUND
+Dec 23 19:36:52 beelink kernel: workqueue: svm_range_deferred_list_work [amdgpu] hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND
+Dec 23 19:51:23 beelink kernel: workqueue: kfd_process_wq_release [amdgpu] hogged CPU for >10000us 7 times, consider switching to WQ_UNBOUND
+Dec 23 20:21:40 beelink kernel: workqueue: amdgpu_amdkfd_restore_userptr_worker [amdgpu] hogged CPU for >10000us 67 times, consider switching to WQ_UNBOUND
+Dec 23 20:24:46 beelink kernel: hrtimer: interrupt took 7023 ns
+Dec 23 20:32:43 beelink systemd-journald[412]: Under memory pressure, flushing caches.
+Dec 23 20:34:21 beelink kernel: workqueue: delayed_fput hogged CPU for >10000us 19 times, consider switching to WQ_UNBOUND

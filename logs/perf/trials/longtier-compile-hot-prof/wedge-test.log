@@ -1,0 +1,176 @@
+[cli-ai-podman] container=cli-ai image=docker.io/rocm/dev-ubuntu-24.04:7.2 accel=rocm workdir=/work config=/home/opencode/.config/opencode
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+FramePack attention: PyTorch SDPA mem-efficient+AOTriton (ROCm)
+FramePack attention: chunked SDPA for long sequences (ROCm)
+FramePack: tiny linalg.solve via CPU Gauss-Jordan (ROCm rocSOLVER workaround)
+FramePack: conv3d via temporal-tap conv2d decomposition (ROCm MIOpen workaround)
+FramePack compile-hot: rope + RMSNorm + AdaLN compiled (inductor)
+Free VRAM 55.99605941772461 GB
+High-VRAM Mode: False
+`torch_dtype` is deprecated! Use `dtype` instead!
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 45.06it/s]
+You are using a model of type clip_text_model to instantiate a model of type clip. This is not supported for all configurations of models and can yield errors.
+You are using a model of type siglip_vision_model to instantiate a model of type siglip. This is not supported for all configurations of models and can yield errors.
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]Fetching 3 files: 100%|██████████| 3/3 [00:00<00:00, 576.27it/s]
+Loading checkpoint shards:   0%|          | 0/3 [00:00<?, ?it/s]Loading checkpoint shards:  67%|██████▋   | 2/3 [00:00<00:00, 12.53it/s]Loading checkpoint shards: 100%|██████████| 3/3 [00:00<00:00, 14.46it/s]
+transformer.high_quality_fp32_output_for_inference = False
+Output: /work/logs/perf/trials/longtier-compile-hot-prof/wedge-test.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-0d91512f3ec0f018.ckpt.pt
+[memstats] t=04:35:04 allocated=0 peak=0 reserved=0 cum_alloc_bytes=0 cum_freed_bytes=0 segments=0 blocks=-1
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+[memstats] t=04:35:14 allocated=1580895232 peak=1590959104 reserved=1616904192 cum_alloc_bytes=20236553728 cum_freed_bytes=18655658496 segments=0 blocks=-1
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 150994944, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 75497472, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 37748736, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 9437184, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 18874368, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 4718592, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 94371840, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 47185920, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <ConvWinoFuryRxS<2-3>>, workspace required: 2048, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 23592960, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 5898240, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 11796480, provided ptr: 0 size: 0
+MIOpen(HIP): Warning [IsEnoughWorkspace] [GetSolutionsFallback WTI] Solver <GemmFwdRest>, workspace required: 2949120, provided ptr: 0 size: 0
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+Generation checkpoint could not be loaded ('history_latents'); starting over.
+latent_padding_size = 0, is_last_section = True
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 20.0 GB
+[memstats] t=04:35:24 allocated=5154992640 peak=5154992640 reserved=5186256896 cum_alloc_bytes=62709021696 cum_freed_bytes=57554029056 segments=0 blocks=-1
+[memstats] t=04:35:34 allocated=11838313984 peak=11838313984 reserved=11855200256 cum_alloc_bytes=75979516928 cum_freed_bytes=64141202944 segments=0 blocks=-1
+[memstats] t=04:35:44 allocated=17351062016 peak=17351062016 reserved=17370710016 cum_alloc_bytes=87041348608 cum_freed_bytes=69690286592 segments=0 blocks=-1
+[memstats] t=04:35:54 allocated=25802563584 peak=25802563584 reserved=25824329728 cum_alloc_bytes=104017802752 cum_freed_bytes=78215239168 segments=0 blocks=-1
+  0%|          | 0/8 [00:00<?, ?it/s]/work/build-gfx1103/src/pytorch/torch/_dynamo/variables/functions.py:2604: UserWarning: Dynamo does not know how to trace the builtin `_thread.get_ident.` This function is either a Python builtin (e.g. _warnings.warn) or a third-party C/C++ Python extension (perhaps created with pybind).
+If it is a Python builtin, please file an issue on GitHub so the PyTorch team can add support for it and see the next case for a workaround.
+If it is a third-party C/C++ Python extension, please either wrap it into a PyTorch-understood custom operator (see https://pytorch.org/tutorials/advanced/custom_ops_landing_page.html for more details) or, if it is traceable, use `torch.compiler.allow_in_graph`.
+  torch._dynamo.utils.warn_once(explanation + "\n" + "\n".join(hints))
+[memstats] t=04:36:05 allocated=26377345024 peak=27121171456 reserved=27210547200 cum_alloc_bytes=114072529920 cum_freed_bytes=87695184896 segments=0 blocks=-1
+[memstats] t=04:36:15 allocated=26405911552 peak=27121171456 reserved=26453475328 cum_alloc_bytes=130231852032 cum_freed_bytes=103825940480 segments=0 blocks=-1
+[memstats] t=04:36:25 allocated=26046100480 peak=27121171456 reserved=26138902528 cum_alloc_bytes=148366732288 cum_freed_bytes=122320631808 segments=0 blocks=-1
+[memstats] t=04:36:35 allocated=26046100480 peak=27121171456 reserved=26138902528 cum_alloc_bytes=167080512512 cum_freed_bytes=141034412032 segments=0 blocks=-1
+W1224 04:36:41.629000 4575 torch/_dynamo/convert_frame.py:2008] [4/64] torch._dynamo hit config.recompile_limit (64)
+W1224 04:36:41.629000 4575 torch/_dynamo/convert_frame.py:2008] [4/64]    function: 'hacked_get_attr' (/root/.cache/framepack-src/FramePack/diffusers_helper/memory.py:18)
+W1224 04:36:41.629000 4575 torch/_dynamo/convert_frame.py:2008] [4/64]    last reason: 4/63: name == 'bias'                                           # if name in _parameters:  # oot/.cache/framepack-src/FramePack/diffusers_helper/memory.py:21 in hacked_get_attr
+W1224 04:36:41.629000 4575 torch/_dynamo/convert_frame.py:2008] [4/64] User stack trace:
+W1224 04:36:41.629000 4575 torch/_dynamo/convert_frame.py:2008] [4/64]   File "/root/.cache/framepack-src/FramePack/diffusers_helper/memory.py", line 21, in hacked_get_attr
+W1224 04:36:41.629000 4575 torch/_dynamo/convert_frame.py:2008] [4/64]     if name in _parameters:
+W1224 04:36:41.629000 4575 torch/_dynamo/convert_frame.py:2008] [4/64] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1224 04:36:41.629000 4575 torch/_dynamo/convert_frame.py:2008] [4/64] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+[memstats] t=04:36:45 allocated=26050579456 peak=27121171456 reserved=26138902528 cum_alloc_bytes=190366852096 cum_freed_bytes=164316272640 segments=0 blocks=-1
+[memstats] t=04:36:55 allocated=27081573376 peak=27595618304 reserved=27208450048 cum_alloc_bytes=214432358400 cum_freed_bytes=187350785024 segments=0 blocks=-1
+[memstats] t=04:37:05 allocated=26050579456 peak=27595618304 reserved=26117931008 cum_alloc_bytes=238430398464 cum_freed_bytes=212379819008 segments=0 blocks=-1
+[memstats] t=04:37:16 allocated=26050579456 peak=27595618304 reserved=26138902528 cum_alloc_bytes=264234835968 cum_freed_bytes=238184256512 segments=0 blocks=-1
+[memstats] t=04:37:27 allocated=27374900224 peak=27595618304 reserved=28215083008 cum_alloc_bytes=289708197888 cum_freed_bytes=262333297664 segments=0 blocks=-1
+W1224 04:37:33.020000 4575 torch/_dynamo/convert_frame.py:2008] [1/64] torch._dynamo hit config.recompile_limit (64)
+W1224 04:37:33.020000 4575 torch/_dynamo/convert_frame.py:2008] [1/64]    function: '__call__' (/work/packages/runtime_log.py:542)
+W1224 04:37:33.020000 4575 torch/_dynamo/convert_frame.py:2008] [1/64]    last reason: 1/63: ___check_type_id(self, 101615042708512), type=<class 'diffusers_helper.memory.DynamicSwap_Linear'>  # stack.append(self._get_name())  # packages/runtime_log.py:551 in __call__ (HINT: type DynamicSwap_Linear)
+W1224 04:37:33.020000 4575 torch/_dynamo/convert_frame.py:2008] [1/64] User stack trace:
+W1224 04:37:33.020000 4575 torch/_dynamo/convert_frame.py:2008] [1/64]   File "/work/packages/runtime_log.py", line 551, in __call__
+W1224 04:37:33.020000 4575 torch/_dynamo/convert_frame.py:2008] [1/64]     stack.append(self._get_name())
+W1224 04:37:33.020000 4575 torch/_dynamo/convert_frame.py:2008] [1/64] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1224 04:37:33.020000 4575 torch/_dynamo/convert_frame.py:2008] [1/64] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+[memstats] t=04:37:37 allocated=27081573376 peak=27595618304 reserved=27208450048 cum_alloc_bytes=313349368832 cum_freed_bytes=286267795456 segments=0 blocks=-1
+[memstats] t=04:37:47 allocated=26050579456 peak=27595618304 reserved=26117931008 cum_alloc_bytes=337347408896 cum_freed_bytes=311296829440 segments=0 blocks=-1
+[memstats] t=04:37:57 allocated=27374900224 peak=27595618304 reserved=28194111488 cum_alloc_bytes=362820770816 cum_freed_bytes=335445870592 segments=0 blocks=-1
+Sampling 1/8 (12%)USDT:2026-12-24 04:38:01 4575:4575 SyncActivityProfilerHandler.cpp:39] profiler_start
+ 12%|█▎        | 1/8 [02:06<14:48, 126.93s/it][memstats] t=04:38:08 allocated=26387690496 peak=27595618304 reserved=27273461760 cum_alloc_bytes=391518225920 cum_freed_bytes=365130535424 segments=0 blocks=-1
+[memstats] t=04:38:18 allocated=26387690496 peak=27595618304 reserved=27189575680 cum_alloc_bytes=419588896256 cum_freed_bytes=393201205760 segments=0 blocks=-1
+[memstats] t=04:38:28 allocated=27128408064 peak=27595618304 reserved=27504148480 cum_alloc_bytes=448731516416 cum_freed_bytes=421603108352 segments=0 blocks=-1
+[memstats] t=04:38:38 allocated=27385245696 peak=27605963776 reserved=28194111488 cum_alloc_bytes=476082951680 cum_freed_bytes=448697705984 segments=0 blocks=-1
+[memstats] t=04:38:48 allocated=26060924928 peak=27605963776 reserved=26138902528 cum_alloc_bytes=502218464768 cum_freed_bytes=476157539840 segments=0 blocks=-1
+[memstats] t=04:38:58 allocated=26612736000 peak=27605963776 reserved=26705133568 cum_alloc_bytes=528685078016 cum_freed_bytes=502072342016 segments=0 blocks=-1
+[memstats] t=04:39:09 allocated=27054170112 peak=27605963776 reserved=27124563968 cum_alloc_bytes=554930949632 cum_freed_bytes=527876779520 segments=0 blocks=-1
+[memstats] t=04:39:19 allocated=27385245696 peak=27605963776 reserved=27439136768 cum_alloc_bytes=582718572032 cum_freed_bytes=555333326336 segments=0 blocks=-1
+[memstats] t=04:39:29 allocated=27495605248 peak=27605963776 reserved=27648851968 cum_alloc_bytes=608743727616 cum_freed_bytes=581248122368 segments=0 blocks=-1
+[memstats] t=04:39:39 allocated=27091918848 peak=27605963776 reserved=27250393088 cum_alloc_bytes=633047049728 cum_freed_bytes=605955130880 segments=0 blocks=-1
+Sampling 2/8 (25%)USDT:2026-12-24 04:39:42 4575:4575 SyncActivityProfilerHandler.cpp:46] profiler_stop
+
+=== profile: sampling step 2 ===
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                                  Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                    PythonDispatchMode         0.41%     413.705ms        76.93%       77.041s      12.334ms       0.000us         0.00%       97.171s      15.557ms          6246  
+                                                          aten::linear         0.00%       4.344ms         3.68%        3.685s       7.198ms       0.000us         0.00%       77.834s     152.020ms           512  
+                                    aten::scaled_dot_product_attention         0.00%       3.215ms         2.14%        2.146s      17.308ms       0.000us         0.00%       74.664s     602.129ms           124  
+                                                           aten::addmm         0.04%      42.043ms         1.82%        1.823s       7.122ms       38.917s        39.57%       38.917s     152.020ms           256  
+                         aten::_scaled_dot_product_efficient_attention         0.00%     752.918us         1.06%        1.060s      17.663ms       0.000us         0.00%       37.313s     621.880ms            60  
+                                    aten::_efficient_attention_forward         0.01%       5.107ms         1.06%        1.058s      17.635ms       37.313s        37.94%       37.313s     621.880ms            60  
+                                                           attn_fwd.kd         0.00%       0.000us         0.00%       0.000us       0.000us       37.313s        37.94%       37.313s     621.877ms            60  
+                                                          aten::matmul         0.01%       5.253ms         0.73%     731.613ms       1.240ms       0.000us         0.00%       23.003s      38.988ms           590  
+Cijk_Alik_Bljk_BBS_BH_MT128x128x32_MI16x16x16x1_SN_1LDSB0_AMAS3_BL1...         0.00%       0.000us         0.00%       0.000us       0.000us       19.146s        19.47%       19.146s     303.907ms            63  
+Cijk_Alik_Bljk_BBS_BH_MT128x128x32_MI16x16x16x1_SN_1LDSB0_AMAS3_BL1...         0.00%       0.000us         0.00%       0.000us       0.000us       18.618s        18.93%       18.618s     221.649ms            84  
+                                                         hipMemRelease         0.07%      69.451ms         0.07%      69.451ms      13.164us       13.059s        13.28%       13.059s       2.475ms          5276  
+                                                              aten::mm         0.03%      32.329ms         0.35%     351.559ms       1.200ms       11.496s        11.69%       11.496s      39.237ms           293  
+                                                           hipMemUnmap         0.16%     155.416ms         0.16%     155.416ms      29.457us       11.444s        11.64%       11.444s       2.169ms          5276  
+Cijk_Ailk_Bljk_BBS_BH_MT128x128x16_MI16x16x16x1_SN_1LDSB0_AMAS3_BL1...         0.00%       0.000us         0.00%       0.000us       0.000us       11.316s        11.51%       11.316s      56.581ms           200  
+                                                      aten::contiguous         0.00%       2.722ms         4.75%        4.762s       5.034ms       0.000us         0.00%        8.799s       9.302ms           946  
+void at::native::elementwise_kernel_manual_unroll<128, 8, at::nativ...         0.00%       0.000us         0.00%       0.000us       0.000us        5.151s         5.24%        5.151s       7.999ms           644  
+                                                           aten::copy_         0.02%      23.615ms         0.13%     133.252ms     117.300us        4.948s         5.03%        4.949s       4.356ms          1136  
+                                                           aten::clone         0.00%       3.325ms         2.36%        2.368s       4.717ms       0.000us         0.00%        4.401s       8.767ms           502  
+                                                             aten::cat         0.02%      19.439ms        49.81%       49.884s      77.701ms        1.997s         2.03%        3.992s       6.219ms           642  
+                                                             aten::add         0.02%      24.658ms        26.07%       26.105s      25.872ms        1.152s         1.17%        2.304s       2.283ms          1009  
+                                                            aten::gelu         0.01%      11.002ms        38.19%       38.250s     239.060ms     898.485ms         0.91%        1.797s      11.231ms           160  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_contig<...         0.00%       0.000us         0.00%       0.000us       0.000us        1.292s         1.31%        1.292s       8.025ms           161  
+                                                  hipStreamSynchronize        22.54%       22.572s        22.54%       22.572s      86.482ms        1.027s         1.04%        1.027s       3.934ms           261  
+void at::native::vectorized_elementwise_kernel<8, at::native::GeluC...         0.00%       0.000us         0.00%       0.000us       0.000us     898.485ms         0.91%     898.485ms      11.231ms            80  
+                                                              aten::to         0.01%      12.249ms         0.39%     393.308ms      96.850us       0.000us         0.00%     810.219ms     199.512us          4061  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 100.149s
+Self CUDA time total: 98.339s
+
+ 25%|██▌       | 2/8 [03:50<11:18, 113.06s/it][memstats] t=04:39:49 allocated=26401479168 peak=27605963776 reserved=27273461760 cum_alloc_bytes=654966507008 cum_freed_bytes=628565027840 segments=0 blocks=-1
+[memstats] t=04:39:59 allocated=26401479168 peak=27605963776 reserved=27231518720 cum_alloc_bytes=683037177344 cum_freed_bytes=656635698176 segments=0 blocks=-1
+[memstats] t=04:40:09 allocated=27142196736 peak=27605963776 reserved=27525120000 cum_alloc_bytes=712179797504 cum_freed_bytes=685037600768 segments=0 blocks=-1
+[memstats] t=04:40:19 allocated=26074713600 peak=27619752448 reserved=26159874048 cum_alloc_bytes=740240013824 cum_freed_bytes=714165300224 segments=0 blocks=-1
+[memstats] t=04:40:29 allocated=27067958784 peak=27619752448 reserved=27145535488 cum_alloc_bytes=767148061184 cum_freed_bytes=740080102400 segments=0 blocks=-1
+[memstats] t=04:40:39 allocated=27399034368 peak=27619752448 reserved=27502051328 cum_alloc_bytes=794935683584 cum_freed_bytes=767536649216 segments=0 blocks=-1
+[memstats] t=04:40:50 allocated=27399034368 peak=27619752448 reserved=28236054528 cum_alloc_bytes=821622990336 cum_freed_bytes=794223955968 segments=0 blocks=-1
+[memstats] t=04:41:00 allocated=26074713600 peak=27619752448 reserved=26180845568 cum_alloc_bytes=847758503424 cum_freed_bytes=821683789824 segments=0 blocks=-1
+[memstats] t=04:41:10 allocated=27067958784 peak=27619752448 reserved=27145535488 cum_alloc_bytes=874666550784 cum_freed_bytes=847598592000 segments=0 blocks=-1
+[memstats] t=04:41:20 allocated=27399034368 peak=27619752448 reserved=27481079808 cum_alloc_bytes=902454173184 cum_freed_bytes=875055138816 segments=0 blocks=-1
+Sampling 3/8 (37%) 38%|███▊      | 3/8 [05:28<08:51, 106.21s/it]
