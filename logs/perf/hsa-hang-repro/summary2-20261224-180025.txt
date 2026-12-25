@@ -1,0 +1,22 @@
+repro campaign2 20261224-180025: modes=gtt trials=4 iters=30 gb=20
+20261224-180025 base-gtt-t1 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 base-gtt-t2 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 base-gtt-t3 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 base-gtt-t4 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 sdma0-gtt-t1 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 sdma0-gtt-t2 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 sdma0-gtt-t3 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 sdma0-gtt-t4 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 queues1-gtt-t1 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 queues1-gtt-t2 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 queues1-gtt-t3 mode=gtt iters=30 gb=20 rc=0 verdict=OK 211s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 queues1-gtt-t4 mode=gtt iters=30 gb=20 rc=0 verdict=OK 211s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 tools0-gtt-t1 mode=gtt iters=30 gb=20 rc=0 verdict=OK 211s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 tools0-gtt-t2 mode=gtt iters=30 gb=20 rc=0 verdict=OK 211s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 tools0-gtt-t3 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 tools0-gtt-t4 mode=gtt iters=30 gb=20 rc=0 verdict=OK 211s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 sdma0_tools0-gtt-t1 mode=gtt iters=30 gb=20 rc=0 verdict=OK 211s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 sdma0_tools0-gtt-t2 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 sdma0_tools0-gtt-t3 mode=gtt iters=30 gb=20 rc=0 verdict=OK 212s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-180025 sdma0_tools0-gtt-t4 mode=gtt iters=30 gb=20 rc=0 verdict=OK 211s gtt_before=0.04GiB gtt_after=0.04GiB
+CAMPAIGN2_DONE 20261224-180025 2026-12-24T19:11:02-08:00

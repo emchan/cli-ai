@@ -1,0 +1,34 @@
+[repro 02:32:19] mode=gtt iters=30 gb=20.0 timeout=120.0s device=AMD Radeon 780M Graphics torch=2.14.1a0+git5c48869 hip=7.2.26015
+[repro 02:32:19] env: GPU_MAX_HW_QUEUES=1 ROCM_PATH=/opt/rocm
+[repro 02:32:26] gtt iter 1/30: alloc 1.30s d2h 4.30s free 1.34s gtt_used=0.2GiB
+[repro 02:32:33] gtt iter 2/30: alloc 1.27s d2h 4.28s free 1.34s gtt_used=0.2GiB
+[repro 02:32:40] gtt iter 3/30: alloc 1.27s d2h 4.27s free 1.34s gtt_used=0.2GiB
+[repro 02:32:47] gtt iter 4/30: alloc 1.27s d2h 4.30s free 1.34s gtt_used=0.2GiB
+[repro 02:32:54] gtt iter 5/30: alloc 1.27s d2h 4.30s free 1.36s gtt_used=0.2GiB
+[repro 02:33:01] gtt iter 6/30: alloc 1.28s d2h 4.31s free 1.36s gtt_used=0.2GiB
+[repro 02:33:08] gtt iter 7/30: alloc 1.27s d2h 4.31s free 1.34s gtt_used=0.2GiB
+[repro 02:33:14] gtt iter 8/30: alloc 1.28s d2h 4.29s free 1.36s gtt_used=0.2GiB
+[repro 02:33:21] gtt iter 9/30: alloc 1.28s d2h 4.29s free 1.34s gtt_used=0.2GiB
+[repro 02:33:28] gtt iter 10/30: alloc 1.27s d2h 4.26s free 1.34s gtt_used=0.2GiB
+[repro 02:33:35] gtt iter 11/30: alloc 1.28s d2h 4.30s free 1.36s gtt_used=0.2GiB
+[repro 02:33:42] gtt iter 12/30: alloc 1.28s d2h 4.30s free 1.35s gtt_used=0.2GiB
+[repro 02:33:49] gtt iter 13/30: alloc 1.28s d2h 4.31s free 1.33s gtt_used=0.2GiB
+[repro 02:33:56] gtt iter 14/30: alloc 1.27s d2h 4.28s free 1.35s gtt_used=0.2GiB
+[repro 02:34:03] gtt iter 15/30: alloc 1.27s d2h 4.32s free 1.34s gtt_used=0.2GiB
+[repro 02:34:10] gtt iter 16/30: alloc 1.28s d2h 4.29s free 1.35s gtt_used=0.2GiB
+[repro 02:34:17] gtt iter 17/30: alloc 1.28s d2h 4.30s free 1.35s gtt_used=0.2GiB
+[repro 02:34:24] gtt iter 18/30: alloc 1.28s d2h 4.29s free 1.36s gtt_used=0.2GiB
+[repro 02:34:31] gtt iter 19/30: alloc 1.27s d2h 4.27s free 1.34s gtt_used=0.2GiB
+[repro 02:34:37] gtt iter 20/30: alloc 1.27s d2h 4.30s free 1.35s gtt_used=0.2GiB
+[repro 02:34:44] gtt iter 21/30: alloc 1.28s d2h 4.30s free 1.34s gtt_used=0.2GiB
+[repro 02:34:51] gtt iter 22/30: alloc 1.28s d2h 4.28s free 1.34s gtt_used=0.2GiB
+[repro 02:34:58] gtt iter 23/30: alloc 1.28s d2h 4.31s free 1.35s gtt_used=0.2GiB
+[repro 02:35:05] gtt iter 24/30: alloc 1.28s d2h 4.29s free 1.34s gtt_used=0.2GiB
+[repro 02:35:12] gtt iter 25/30: alloc 1.27s d2h 4.28s free 1.35s gtt_used=0.2GiB
+[repro 02:35:19] gtt iter 26/30: alloc 1.28s d2h 4.29s free 1.35s gtt_used=0.2GiB
+[repro 02:35:26] gtt iter 27/30: alloc 1.29s d2h 4.29s free 1.35s gtt_used=0.2GiB
+[repro 02:35:33] gtt iter 28/30: alloc 1.28s d2h 4.32s free 1.35s gtt_used=0.2GiB
+[repro 02:35:40] gtt iter 29/30: alloc 1.27s d2h 4.29s free 1.36s gtt_used=0.2GiB
+[repro 02:35:47] gtt iter 30/30: alloc 1.27s d2h 4.29s free 1.36s gtt_used=0.2GiB
+[repro 02:35:47] gtt done: 30 iters
+[repro 02:35:47] mode=gtt completed rc=0 in 207.5s

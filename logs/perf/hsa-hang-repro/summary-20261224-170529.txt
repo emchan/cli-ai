@@ -1,0 +1,26 @@
+repro campaign 20261224-170529: modes=storm trials=6 iters=50 gb=4
+20261224-170529 base-storm-t1 mode=storm iters=50 gb=4 rc=0 verdict=OK 90s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 base-storm-t2 mode=storm iters=50 gb=4 rc=0 verdict=OK 90s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 base-storm-t3 mode=storm iters=50 gb=4 rc=0 verdict=OK 90s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 base-storm-t4 mode=storm iters=50 gb=4 rc=0 verdict=OK 89s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 base-storm-t5 mode=storm iters=50 gb=4 rc=0 verdict=OK 90s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 base-storm-t6 mode=storm iters=50 gb=4 rc=0 verdict=OK 92s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 sdma0-storm-t1 mode=storm iters=50 gb=4 rc=0 verdict=OK 91s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 sdma0-storm-t2 mode=storm iters=50 gb=4 rc=0 verdict=OK 91s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 sdma0-storm-t3 mode=storm iters=50 gb=4 rc=0 verdict=OK 90s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 sdma0-storm-t4 mode=storm iters=50 gb=4 rc=0 verdict=OK 90s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 sdma0-storm-t5 mode=storm iters=50 gb=4 rc=0 verdict=OK 89s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 sdma0-storm-t6 mode=storm iters=50 gb=4 rc=0 verdict=OK 89s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 queues1-storm-t1 mode=storm iters=50 gb=4 rc=0 verdict=OK 88s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 queues1-storm-t2 mode=storm iters=50 gb=4 rc=0 verdict=OK 89s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 queues1-storm-t3 mode=storm iters=50 gb=4 rc=0 verdict=OK 88s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 queues1-storm-t4 mode=storm iters=50 gb=4 rc=0 verdict=OK 89s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 queues1-storm-t5 mode=storm iters=50 gb=4 rc=0 verdict=OK 89s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 queues1-storm-t6 mode=storm iters=50 gb=4 rc=0 verdict=OK 88s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 sdma0_queues1-storm-t1 mode=storm iters=50 gb=4 rc=0 verdict=OK 88s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 sdma0_queues1-storm-t2 mode=storm iters=50 gb=4 rc=0 verdict=OK 89s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 sdma0_queues1-storm-t3 mode=storm iters=50 gb=4 rc=0 verdict=OK 89s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 sdma0_queues1-storm-t4 mode=storm iters=50 gb=4 rc=0 verdict=OK 90s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 sdma0_queues1-storm-t5 mode=storm iters=50 gb=4 rc=0 verdict=OK 88s gtt_before=0.04GiB gtt_after=0.04GiB
+20261224-170529 sdma0_queues1-storm-t6 mode=storm iters=50 gb=4 rc=0 verdict=OK 88s gtt_before=0.04GiB gtt_after=0.04GiB
+CAMPAIGN_DONE 20261224-170529 2026-12-24T17:41:16-08:00

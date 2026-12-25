@@ -1,0 +1,5 @@
+mitigation validation start 2026-12-24T21:16:35-08:00 N=3 gtt_before=0.04GiB
+mit-1 rc=0 998s gtt_after=0.04GiB mp4_bytes=0 saved_lines=0 unload_lines=0 (expect 0 unload with mitigation)
+mit-2 rc=0 1000s gtt_after=0.04GiB mp4_bytes=0 saved_lines=0 unload_lines=0 (expect 0 unload with mitigation)
+mit-3 rc=0 1000s gtt_after=0.04GiB mp4_bytes=0 saved_lines=0 unload_lines=0 (expect 0 unload with mitigation)
+mitigation validation done 2026-12-24T22:06:34-08:00 gtt_end=0.04GiB

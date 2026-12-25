@@ -1,0 +1,9 @@
+=== longtier hsa-mit-2 start 2026-12-24T21:33:13-08:00 pres=20 stop=[complete] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1] resets_before=0 gtt_before=43200512 out=/home/opencode/cli-ai/logs/perf/trials/longtier-hsa-mit-2
+=== process exited rc=0 (complete mode)
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=05:49:10 allocated=26822332416 peak=30683976704 reserved=26889682944 cum_alloc_bytes=5321632579584 cum_freed_bytes=5294810247168 segments=0 blocks=-1
+[memstats] t=05:49:20 allocated=26909213696 peak=30683976704 reserved=26952597504 cum_alloc_bytes=5460557140992 cum_freed_bytes=5433647927296 segments=0 blocks=-1
+[memstats] t=05:49:30 allocated=25806393344 peak=30683976704 reserved=25824329728 cum_alloc_bytes=5588251277824 cum_freed_bytes=5562444884480 segments=0 blocks=-1
+mp4: 434K
+done 2026-12-24T21:49:53-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-hsa-mit-2

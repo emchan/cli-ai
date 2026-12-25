@@ -2502,6 +2502,17 @@ def run_generation(
     total_latent_sections = int(max(round(total_latent_sections), 1))
 
     dynamic_swap = not high_vram
+    # End-of-run HSA hang mitigation (see learnings/OPTIMIZATIONS.md, bug
+    # "end-of-run HSA copy hang"): the intermittent libhsa-runtime64 busy-spin
+    # hangs the process in the finally-block unload_complete_models ->
+    # Module.to(cpu) copies after the mp4 is saved. At successful completion the
+    # process is about to exit and the driver reclaims all GPU memory on process
+    # teardown, so that exit-time unload is redundant work; skip it by default
+    # (FRAMEPACK_EOR_SKIP_UNLOAD=0 restores the old behavior). On exceptions
+    # _gen_ok stays False and the cleanup still runs (needed for the OOM retry
+    # loop in main()).
+    _gen_ok = False
+    _eor_skip_unload = os.environ.get("FRAMEPACK_EOR_SKIP_UNLOAD", "1") == "1"
     try:
         if dynamic_swap:
             # Filter None: some encoders are optional and an OOM here must not
@@ -3194,6 +3205,7 @@ def run_generation(
                         os.remove(_p)
                 except OSError:
                     pass
+        _gen_ok = True
     except Exception as e:
         traceback.print_exc()
         message = str(e)
@@ -3210,13 +3222,22 @@ def run_generation(
                 pass
         raise
     finally:
+        # See _gen_ok/_eor_skip_unload above: on successful completion the
+        # process exits immediately afterwards and the driver reclaims all GPU
+        # memory, so the exit-time unload (multi-GB Module.to(cpu) copies — the
+        # site of the intermittent end-of-run libhsa-runtime64 busy-spin hang)
+        # is skipped by default. Exception paths still clean up (OOM retry).
         if dynamic_swap:
-            try:
-                unload_complete_models(
-                    *[m for m in (text_encoder, text_encoder_2, image_encoder, vae, transformer) if m is not None]
-                )
-            except Exception:
-                pass
+            if _gen_ok and _eor_skip_unload:
+                print("FramePack: generation OK; skipped exit-time unload "
+                      "(FRAMEPACK_EOR_SKIP_UNLOAD, end-of-run HSA hang mitigation)", flush=True)
+            else:
+                try:
+                    unload_complete_models(
+                        *[m for m in (text_encoder, text_encoder_2, image_encoder, vae, transformer) if m is not None]
+                    )
+                except Exception:
+                    pass
 
     return output_path
 
