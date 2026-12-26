@@ -1,0 +1,6 @@
+tunableop combined A/B start 2026-12-25T21:25:21-08:00
+opt-base rc=0 wall=944s s_it=97.88 (n=9) mp4_bytes=454399
+opt-tunable rc=0 wall=886s s_it=86.97 (n=9) mp4_bytes=763953
+opt-base2 rc=0 wall=951s s_it=96.92 (n=9) mp4_bytes=494933
+opt-tunable2 rc=0 wall=879s s_it=87.21 (n=9) mp4_bytes=485862
+tunableop combined A/B done 2026-12-25T22:26:22-08:00
