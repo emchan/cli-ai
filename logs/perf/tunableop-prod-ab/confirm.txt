@@ -1,0 +1,5 @@
+tunableop confirm start 2026-12-25T14:00:47-08:00
+tab-clean2 rc=0 wall=923s s_it=93.68 (n=9) mp4_bytes=431839
+tab-base2 rc=0 wall=1001s s_it=105.10 (n=9) mp4_bytes=434943
+tab-clean3 rc=0 wall=905s s_it=92.83 (n=9) mp4_bytes=457383
+tunableop confirm done 2026-12-25T14:47:56-08:00

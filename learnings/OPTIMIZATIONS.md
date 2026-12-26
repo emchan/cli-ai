@@ -50,6 +50,11 @@ Adopted (opt-in) stack: **contiguous q/k/v flash-longseq attention** + **`FRAMEP
 So: **~2.8× per sampling step, 2.3× end-to-end on the real 4-section demo** (profiled run includes
 per-section step-2 profiler overhead, so non-profiled is marginally better).
 
+**Optional further gain (opt-in, not in the stack above):** `PYTORCH_TUNABLEOP_ENABLED=1` +
+`TUNING=0` + a retained tuned CSV gives a confirmed **~10.6% per-step** reduction on top of the
+adopted stack (prod A/B 12-25: base 103.6/105.1 vs tuned 93.0/93.7/92.8 s/it). One-time tuning
+cost ~53 min/recipe; CSV is shape/token-count specific so it is per-recipe, hence opt-in (§4.2).
+
 ## 3. Timeline (what we discovered, in order)
 
 | Date (2026) | Discovery / action | Outcome |
@@ -74,6 +79,7 @@ per-section step-2 profiler overhead, so non-profiled is marginally better).
 | 12-24 | Clock/power / release-mode allocator / VAE-resident sizing. | No headroom (sclk/mclk pinned, 65 W max, not power-capped) / wall neutral / VAE-resident 276 ms (0.01%). Closed. |
 | 12-24 | Full 5s profiled demo (optimized 780M) + RTX 3060 clean comparison. | 780M **99.6 min** (2.30× vs 228.6). RTX 3060 clean **29.8 min** (3.33× faster than 780M); 780M uses more energy (85.4 vs 63.6 Wh) so RTX ~1.34× better perf/W. |
 | 12-24 | Roofline analysis. | 780M is memory-bandwidth-roofed (~89.6 GB/s shared DDR5) vs RTX 360 GB/s GDDR6; explains 3.3–5.2× gap. Remaining software headroom ≈ ≤10% (mostly VAE decode). |
+| 12-25 | **TunableOp production A/B + confirmation (5 runs).** | **CONFIRMED ~10.6% per-step end-to-end** (base 103.6/105.1 vs tuned 93.0/93.7/92.8 s/it; base2 interleaved between cleans stayed ~105 → not drift). Opt-in workflow: tune once (~53 min/recipe) → retained CSV → ~10% at zero overhead. Earlier "may not transfer" speculation was wrong; corrected §4.2. |
 
 ## 4. Optimizations tried (detail, with measured effect)
 
@@ -94,7 +100,7 @@ per-section step-2 profiler overhead, so non-profiled is marginally better).
 | **QKV fusion** | Neutral | 204 vs 198 ms (separate). | No win. |
 | **contiguous() removal beyond the fix** | Closed, ceiling <1% | ~240 SDPA calls × 3 × ~106 MB ≈ 25 GB ≈ 0.8 s/step (<1% of 109 s). | Layout is load-bearing (strided 5.3× slower); would need fused QKV+transpose GEMM, and QKV fusion was neutral. |
 | **Tensile / rocBLAS custom GEMM tuning** | No headroom / not usable | rocBLAS 5.45 TFLOPS vs custom 2.48 TFLOPS (earlier); gemm-tune ran >25 min no CSV (benchmarked every installed solution, no new kernels). | Default within ~5%; no practical win. |
-| **PyTorch TunableOp (`PYTORCH_TUNABLEOP_ENABLED`)** | Real GEMM gain, config-fragile | Isolated GEMM (TN form, 17962 tok): square 67.4→58.8 ms (**12.8%**), up 287→225 (**21.7%**), down 264→237 (**10.2%**). GEMM `addmm`+`mm` = **~52% of per-step kernel time** (largest bucket). Runtime tuning works but is ~27 min/recipe. | **Not adopted as default.** TunableOp keys on the *exact* problem ID = GEMM transpose form + packed token count. The only pre-tuned CSV on hand was `BFloat16_NN` @17962 tok (a pre-transposed `mm` path), but the default `nn.Linear`→`F.linear(x,w.t())` path emits `BFloat16_TN` @prod tok → that CSV can never hit it (verified: tuned leg == base, problem IDs `tn_` vs `nn_`). A usable CSV is per-recipe (form + token-count specific), and token count varies with input res/length, so a static CSV is fragile. Prod is memory-BW-bound (DynamicSwap weight streaming), so isolated-GEMM gains may not transfer end-to-end. Harness kept to generate a per-recipe CSV on demand: `platform/benchmark/bench_tunableop_gemm.py` (`--leg base/tuned/tune`). |
+| **PyTorch TunableOp (`PYTORCH_TUNABLEOP_ENABLED`)** | **Real ~10% end-to-end — CONFIRMED; opt-in** | Prod A/B (short recipe, 5 runs): base 103.6/105.1 s/it vs TunableOp 93.0/93.7/92.8 s/it = **~10.6% per-step** (wall 991-1001→905-923 s). base2 run *between* the cleans stayed ~105 → not cache/thermal drift. Isolated GEMM (TN,17962): square 67.4→55.8 (**17%**), up 287→225 (**22%**), down 264→228 (**14%**). GEMM = ~52% of step time (largest bucket). | **Opt-in (default off), not default-on.** Gains are real and DO transfer end-to-end (earlier "may not transfer" speculation was wrong), but two costs keep it out of the default stack: (1) one-time tuning ~53 min/recipe (84 shapes; tune leg 4174 s vs base 991 s); (2) the CSV keys on the *exact* problem ID (GEMM transpose form + packed token count), which varies per input res/length → a static shipped CSV is fragile (the only pre-tuned CSV on hand was `BFloat16_NN`, the wrong form for the default `F.linear` TN path, so it never hit; removed). Workflow: first run `TUNING=1`+`FILENAME` (builds retained CSV), then `TUNING=0`+`FILENAME` (~10% at zero overhead). Harness: `bench_tunableop_gemm.py`; campaigns `run_tunableop_prod_ab.sh` / `run_tunableop_confirm.sh`. |
 | **TeaCache 0.20 (vs 0.15 default)** | Real speed, quality trade | **181.7 vs 228.6 min (-20.5%)**; PSNR mean 21.80 dB, worst 13.53 dB (frames 0/16/32 = 27.5/25.7/24.0 dB). 0.30 was worse (19.8/19.3/14.9). | Opt-in only; **default stays 0.15** (visible drift). Not an equivalent-output win. |
 | **VAE-resident (`FRAMEPACK_VAE_RESIDENT=1`)** | Unsafe / no gain | ~276 ms/boundary (0.01% of sampling leg), sized; 2-section A/B structurally blind (flag started False). | Section-2 VAE decode hung (GPU 2%, cum_alloc frozen, py-spy identical frames 10 s apart in `_conv3d_decomp`). Killed. Not safe. |
 | **VAE decode tiling (larger/smaller/untiled)** | Blocked | Decode ~280 s of 3354 s (8.3%) / 627 s of 5968 s (10.5%) of wall; 36 tile decodes = ~2.4–2.7× full-volume compute in principle. | MIOpen conv2d cold-find/shape-sensitive by orders of magnitude (warm 0.08 s vs cold >90–240 s; same shape flips with cache state). Raw conv3d path (no decomposition) caused 25 min timeout + **GPU ring timeout/reset**. A/B uninterpretable without warmed per-config MIOpen DB. Not adopted. |
@@ -176,10 +182,12 @@ regression — same ~20 s kernels, 87% active util, min MemAvailable 0.5 GB.)
 
 ### Remaining headroom
 
-- **Small, realistic (≈ ≤10%)**: VAE decode (10.5% of wall) — only if MIOpen cold-find/shape issue is
-  solved (persistent per-shape user-db / pre-tuned find) then re-bench tiling. Marginal: raise host
-  transpose cache budget if RAM allows (diminishing; first 8 GB gave -2.6%); drop profiler overhead in
-  production runs (measurement). Non-sampling stages are ~10.5%+tiny.
+- **Small, realistic (≈ ≤10%)**: **TunableOp (confirmed, opt-in): ~10.6% per-step** (12-25 prod A/B;
+  needs one-time ~53 min/recipe tuning + per-recipe CSV, hence opt-in). VAE decode (10.5% of wall) —
+  only if MIOpen cold-find/shape issue is solved (persistent per-shape user-db / pre-tuned find) then
+  re-bench tiling. Marginal: raise host transpose cache budget if RAM allows (diminishing; first 8 GB
+  gave -2.6%); drop profiler overhead in production runs (measurement). Non-sampling stages are
+  ~10.5%+tiny.
 - **Not real / ruled out**: whole/block torch.compile, GPU transpose cache, DynamicSwap GPU-copy
   cache, Tensile custom GEMM, QKV fusion, contiguous-beyond-fix, VAE-resident, clock/power,
   ROCm 10.2 (H2D regression), AOTriton tune, bad firmware path. TeaCache/latent-window trade quality.

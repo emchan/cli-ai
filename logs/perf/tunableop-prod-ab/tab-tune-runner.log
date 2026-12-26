@@ -1,0 +1,9 @@
+=== longtier tab-tune start 2026-12-25T11:59:24-08:00 pres=20 stop=[complete] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 PYTORCH_TUNABLEOP_ENABLED=1 PYTORCH_TUNABLEOP_TUNING=1 PYTORCH_TUNABLEOP_FILENAME=/work/logs/perf/tunableop-prod12-%d.csv PYTORCH_TUNABLEOP_MAX_TUNING_DURATION_MS=3000 PYTORCH_TUNABLEOP_MAX_TUNING_ITERATIONS=100] resets_before=0 gtt_before=43200512 out=/home/opencode/cli-ai/logs/perf/trials/longtier-tab-tune
+=== process exited rc=0 (complete mode)
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=21:08:10 allocated=28036905984 peak=30763668480 reserved=28546433024 cum_alloc_bytes=5339327326208 cum_freed_bytes=5311290420224 segments=0 blocks=-1
+[memstats] t=21:08:20 allocated=26543449088 peak=30763668480 reserved=26617053184 cum_alloc_bytes=5465235337216 cum_freed_bytes=5438691888128 segments=0 blocks=-1
+[memstats] t=21:08:30 allocated=26539332608 peak=30763668480 reserved=26596081664 cum_alloc_bytes=5550765744640 cum_freed_bytes=5524226412032 segments=0 blocks=-1
+mp4: 700K
+done 2026-12-25T13:08:58-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-tab-tune

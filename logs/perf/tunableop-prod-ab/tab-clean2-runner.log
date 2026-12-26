@@ -1,0 +1,9 @@
+=== longtier tab-clean2 start 2026-12-25T14:00:47-08:00 pres=20 stop=[complete] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 PYTORCH_TUNABLEOP_ENABLED=1 PYTORCH_TUNABLEOP_TUNING=0 PYTORCH_TUNABLEOP_FILENAME=/work/logs/perf/tunableop-prod12-%d.csv] resets_before=0 gtt_before=43200512 out=/home/opencode/cli-ai/logs/perf/trials/longtier-tab-clean2
+=== process exited rc=0 (complete mode)
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=22:15:24 allocated=26556285952 peak=30763668480 reserved=26638024704 cum_alloc_bytes=5304095222784 cum_freed_bytes=5277538936832 segments=0 blocks=-1
+[memstats] t=22:15:36 allocated=26495042560 peak=30763668480 reserved=26575110144 cum_alloc_bytes=5458177949696 cum_freed_bytes=5431682907136 segments=0 blocks=-1
+[memstats] t=22:15:46 allocated=26639650816 peak=30763668480 reserved=26682064896 cum_alloc_bytes=5580059344896 cum_freed_bytes=5553419694080 segments=0 blocks=-1
+mp4: 422K
+done 2026-12-25T14:16:10-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-tab-clean2

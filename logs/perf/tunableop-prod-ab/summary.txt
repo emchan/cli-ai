@@ -1,0 +1,7 @@
+tunableop prod A/B start 2026-12-25T11:42:53-08:00 gtt=0.04GiB
+tab-base rc=0 wall=991s s_it=103.59 (n=9) mp4_bytes=453155 gtt=0.04GiB
+tab-tune rc=0 wall=4174s s_it=798.80 (n=9) mp4_bytes=716410 gtt=0.04GiB
+tab-clean rc=0 wall=916s s_it=92.99 (n=9) mp4_bytes=488744 gtt=0.04GiB
+tunableop prod A/B done 2026-12-25T13:24:14-08:00
+99 /work/logs/perf/tunableop-prod12-0.csv
+84
