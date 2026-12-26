@@ -1,0 +1,9 @@
+=== longtier opt-tunable2 start 2026-12-25T22:11:43-08:00 pres=20 stop=[complete] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB=8192 PYTORCH_TUNABLEOP_ENABLED=1 PYTORCH_TUNABLEOP_TUNING=0 PYTORCH_TUNABLEOP_FILENAME=/work/logs/perf/tunableop-prod12-%d.csv] resets_before=0 gtt_before=43200512 out=/home/opencode/cli-ai/logs/perf/trials/longtier-opt-tunable2
+=== process exited rc=0 (complete mode)
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=06:25:40 allocated=26495042560 peak=30763668480 reserved=26575110144 cum_alloc_bytes=3321015494656 cum_freed_bytes=3294520452096 segments=0 blocks=-1
+[memstats] t=06:25:50 allocated=27215365120 peak=30763668480 reserved=27351056384 cum_alloc_bytes=3400431418368 cum_freed_bytes=3373216053248 segments=0 blocks=-1
+[memstats] t=06:26:00 allocated=25861917184 peak=30763668480 reserved=25908215808 cum_alloc_bytes=3451168514560 cum_freed_bytes=3425306597376 segments=0 blocks=-1
+mp4: 475K
+done 2026-12-25T22:26:22-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-opt-tunable2

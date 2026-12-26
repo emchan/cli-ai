@@ -1,0 +1,9 @@
+=== longtier tab-cachetune start 2026-12-25T18:36:11-08:00 pres=20 stop=[complete] args=[--seconds 1.2 --steps 8 --no-teacache] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 PYTORCH_TUNABLEOP_ENABLED=1 PYTORCH_TUNABLEOP_TUNING=1 PYTORCH_TUNABLEOP_FILENAME=/work/logs/perf/tunableop-prod12-%d.csv PYTORCH_TUNABLEOP_MAX_TUNING_DURATION_MS=3000 PYTORCH_TUNABLEOP_MAX_TUNING_ITERATIONS=100] resets_before=0 gtt_before=43200512 out=/home/opencode/cli-ai/logs/perf/trials/longtier-tab-cachetune
+=== process exited rc=0 (complete mode)
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=02:50:28 allocated=27139818496 peak=30763668480 reserved=27644657664 cum_alloc_bytes=5332925082624 cum_freed_bytes=5305785264128 segments=0 blocks=-1
+[memstats] t=02:50:38 allocated=27028443136 peak=30763668480 reserved=27099398144 cum_alloc_bytes=5482139301888 cum_freed_bytes=5455110858752 segments=0 blocks=-1
+[memstats] t=02:50:48 allocated=25861917184 peak=30763668480 reserved=25908215808 cum_alloc_bytes=5588330969600 cum_freed_bytes=5562469052416 segments=0 blocks=-1
+mp4: 691K
+done 2026-12-25T18:51:11-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-tab-cachetune
