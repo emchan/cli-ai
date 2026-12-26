@@ -1,0 +1,80 @@
+Dec 26 13:56:33 popsycl kernel: 2788052 total pagecache pages
+Dec 26 13:56:33 popsycl kernel: 508692 pages in swap cache
+Dec 26 13:56:33 popsycl kernel: Free swap  = 5063208kB
+Dec 26 13:56:33 popsycl kernel: Total swap = 67108860kB
+Dec 26 13:56:33 popsycl kernel: 8355114 pages RAM
+Dec 26 13:56:33 popsycl kernel: 0 pages HighMem/MovableOnly
+Dec 26 13:56:33 popsycl kernel: 173047 pages reserved
+Dec 26 13:56:33 popsycl kernel: 0 pages cma reserved
+Dec 26 13:56:33 popsycl kernel: 0 pages hwpoisoned
+Dec 26 13:56:33 popsycl kernel: Memory cgroup min protection 0kB -- low protection 0kB
+Dec 26 13:56:33 popsycl systemd-journald[887070]: Under memory pressure, flushing caches.
+Dec 26 14:02:05 popsycl kernel: warn_alloc: 400 callbacks suppressed
+Dec 26 14:02:06 popsycl kernel: kswapd0: page allocation failure: order:0, mode:0x40cc0(GFP_KERNEL|__GFP_COMP), nodemask=(null),cpuset=/,mems_allowed=0
+Dec 26 14:02:06 popsycl kernel: CPU: 4 UID: 0 PID: 82 Comm: kswapd0 Tainted: G           OE       7.0.0-31-generic #31~24.04.1-Ubuntu PREEMPT(lazy) 
+Dec 26 14:02:06 popsycl kernel: Tainted: [O]=OOT_MODULE, [E]=UNSIGNED_MODULE
+Dec 26 14:02:06 popsycl kernel: Hardware name: Micro-Star International Co., Ltd. MS-7C08/H310M PRO-M2 PLUS (MS-7C08), BIOS 1.20 04/08/2019
+Dec 26 14:02:06 popsycl kernel: Call Trace:
+Dec 26 14:02:06 popsycl kernel:  <TASK>
+Dec 26 14:02:06 popsycl kernel:  dump_stack_lvl+0x76/0xa0
+Dec 26 14:02:06 popsycl kernel:  dump_stack+0x10/0x20
+Dec 26 14:02:06 popsycl kernel:  warn_alloc+0x171/0x1f0
+Dec 26 14:02:06 popsycl kernel:  __alloc_pages_slowpath.constprop.0+0x609/0xa00
+Dec 26 14:02:06 popsycl kernel:  __alloc_frozen_pages_noprof+0x34a/0x370
+Dec 26 14:02:06 popsycl kernel:  alloc_pages_mpol+0x7e/0x1a0
+Dec 26 14:02:06 popsycl kernel:  folio_alloc_mpol_noprof+0x14/0x40
+Dec 26 14:02:06 popsycl kernel:  swap_cache_alloc_folio+0x9a/0xf0
+Dec 26 14:02:06 popsycl kernel:  zswap_writeback_entry+0x6a/0x220
+Dec 26 14:02:06 popsycl kernel:  shrink_memcg_cb+0x9c/0x140
+Dec 26 14:02:06 popsycl kernel:  __list_lru_walk_one+0x110/0x290
+Dec 26 14:02:06 popsycl kernel:  ? __pfx_shrink_memcg_cb+0x10/0x10
+Dec 26 14:02:06 popsycl kernel:  list_lru_walk_one+0x10/0x30
+Dec 26 14:02:06 popsycl kernel:  zswap_shrinker_scan+0x6c/0xd0
+Dec 26 14:02:06 popsycl kernel:  ? zswap_shrinker_count+0xfa/0x1c0
+Dec 26 14:02:06 popsycl kernel:  do_shrink_slab+0x148/0x400
+Dec 26 14:02:06 popsycl kernel:  shrink_slab_memcg+0x158/0x2b0
+Dec 26 14:02:06 popsycl kernel:  shrink_slab+0x164/0x180
+Dec 26 14:02:06 popsycl kernel:  shrink_one+0xe8/0x1c0
+Dec 26 14:02:06 popsycl kernel:  shrink_many+0x17b/0x310
+Dec 26 14:02:06 popsycl kernel:  shrink_node+0x4e1/0x590
+Dec 26 14:02:06 popsycl kernel:  balance_pgdat+0x2fa/0x980
+Dec 26 14:02:06 popsycl kernel:  kswapd+0xf1/0x1a0
+Dec 26 14:02:06 popsycl kernel:  ? __pfx_kswapd+0x10/0x10
+Dec 26 14:02:06 popsycl kernel:  kthread+0xfb/0x140
+Dec 26 14:02:06 popsycl kernel:  ? __pfx_kthread+0x10/0x10
+Dec 26 14:02:06 popsycl kernel:  ret_from_fork+0x1f8/0x2b0
+Dec 26 14:02:06 popsycl kernel:  ? __pfx_kthread+0x10/0x10
+Dec 26 14:02:06 popsycl kernel:  ret_from_fork_asm+0x1a/0x30
+Dec 26 14:02:06 popsycl kernel:  </TASK>
+Dec 26 14:02:06 popsycl kernel: Mem-Info:
+Dec 26 14:02:06 popsycl kernel: active_anon:3332766 inactive_anon:1733463 isolated_anon:0
+                                 active_file:164510 inactive_file:950714 isolated_file:0
+                                 unevictable:22587 dirty:0 writeback:0
+                                 slab_reclaimable:205725 slab_unreclaimable:153228
+                                 mapped:768068 shmem:29994 pagetables:145908
+                                 sec_pagetables:0 bounce:0
+                                 kernel_misc_reclaimable:0
+                                 free:33033 free_pcp:475 free_cma:32921
+Dec 26 14:02:06 popsycl kernel: Node 0 active_anon:13331064kB inactive_anon:6933852kB active_file:658040kB inactive_file:3802856kB unevictable:90348kB isolated(anon):0kB isolated(file):0kB mapped:3072272kB dirty:0kB writeback:0kB shmem:119976kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:3559424kB kernel_stack:12160kB pagetables:583632kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB
+Dec 26 14:02:06 popsycl kernel: Node 0 DMA free:8kB boost:0kB min:32kB low:44kB high:56kB reserved_highatomic:0KB free_highatomic:0KB active_anon:56kB inactive_anon:11060kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:64kB zspages:0kB present:15988kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:8kB local_pcp:0kB free_cma:0kB
+Dec 26 14:02:06 popsycl kernel: lowmem_reserve[]: 0 1852 31946 31946 31946
+Dec 26 14:02:06 popsycl kernel: Node 0 DMA32 free:5756kB boost:9576kB min:12976kB low:14468kB high:15960kB reserved_highatomic:0KB free_highatomic:0KB active_anon:553752kB inactive_anon:439716kB active_file:4660kB inactive_file:805888kB unevictable:1076kB writepending:0kB zspages:16424kB present:1963572kB managed:1897372kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:5764kB
+Dec 26 14:02:06 popsycl kernel: lowmem_reserve[]: 0 0 30093 30093 30093
+Dec 26 14:02:06 popsycl kernel: Node 0 Normal free:126368kB boost:180744kB min:244888kB low:273064kB high:301240kB reserved_highatomic:0KB free_highatomic:0KB active_anon:12777428kB inactive_anon:6482680kB active_file:653380kB inactive_file:2996968kB unevictable:89272kB writepending:0kB zspages:5099168kB present:31440896kB managed:30815536kB mlocked:0kB bounce:0kB free_pcp:1892kB local_pcp:8kB free_cma:125920kB
+Dec 26 14:02:06 popsycl kernel: lowmem_reserve[]: 0 0 0 0 0
+Dec 26 14:02:06 popsycl kernel: Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 0kB
+Dec 26 14:02:06 popsycl kernel: Node 0 DMA32: 153*4kB (C) 92*8kB (C) 42*16kB (C) 31*32kB (C) 17*64kB (C) 3*128kB (C) 5*256kB (C) 0*512kB 0*1024kB 0*2048kB 0*4096kB = 5764kB
+Dec 26 14:02:06 popsycl kernel: Node 0 Normal: 11678*4kB (C) 7638*8kB (C) 882*16kB (C) 101*32kB (C) 13*64kB (C) 2*128kB (C) 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 126248kB
+Dec 26 14:02:06 popsycl kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+Dec 26 14:02:06 popsycl kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+Dec 26 14:02:06 popsycl kernel: 1762817 total pagecache pages
+Dec 26 14:02:06 popsycl kernel: 617600 pages in swap cache
+Dec 26 14:02:06 popsycl kernel: Free swap  = 9771224kB
+Dec 26 14:02:06 popsycl kernel: Total swap = 67108860kB
+Dec 26 14:02:06 popsycl kernel: 8355114 pages RAM
+Dec 26 14:02:06 popsycl kernel: 0 pages HighMem/MovableOnly
+Dec 26 14:02:06 popsycl kernel: 173047 pages reserved
+Dec 26 14:02:06 popsycl kernel: 0 pages cma reserved
+Dec 26 14:02:06 popsycl kernel: 0 pages hwpoisoned
+Dec 26 14:02:07 popsycl kernel: Memory cgroup min protection 0kB -- low protection 0kB
+Dec 26 14:02:07 popsycl systemd-journald[887070]: Under memory pressure, flushing caches.

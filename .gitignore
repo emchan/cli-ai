@@ -10,3 +10,12 @@ framepack-gen-checkpoints/
 framepack-quant-cache/
 trace-runs/
 build-cuda/
+# DETAIL raw captures (large; distilled summaries are committed instead)
+logs/perf/trials/*/strace.log.gz
+logs/perf/trials/*/strace-part2.log.gz
+logs/perf/trials/*/strace-tail.log.gz
+logs/perf/trials/*/cuda-libcalls.log
+logs/perf/trials/*/ltrace-supplementary-mini.log.gz
+logs/perf/trials/*/wedge-test.mp4
+logs/perf/trials/longtier-fullprof-detail-rtx3060-1/
+logs/perf/trials/longtier-fullprof-detail-rtx3060-2/

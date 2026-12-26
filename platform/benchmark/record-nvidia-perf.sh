@@ -49,7 +49,7 @@ PREV_CPU_IDLE=""
 PREV_PROC_TICKS=""
 PREV_PROC_TS=""
 
-printf 'timestamp,elapsed_s,gpu_util_pct,power_w,temp_edge_c,sclk_mhz,mclk_mhz,fclk_mhz,socclk_mhz,gtt_used_b,gtt_delta_b,gtt_total_b,vram_used_b,vram_total_b,mem_available_b,swap_free_b,proc_read_b,proc_write_b,cpu_util_pct,cpu_freq_mhz,proc_cpu_pct,gpu_mem_util_pct,pstate\n' > "$OUT"
+printf 'timestamp,elapsed_s,gpu_util_pct,power_w,temp_edge_c,sclk_mhz,mclk_mhz,fclk_mhz,socclk_mhz,gtt_used_b,gtt_delta_b,gtt_total_b,vram_used_b,vram_total_b,mem_available_b,swap_free_b,proc_read_b,proc_write_b,cpu_util_pct,cpu_freq_mhz,proc_cpu_pct,gpu_mem_util_pct,pstate,power_instant_w,power_limit_w,temp_mem_c,throttle_reasons_active,fan_pct,pcie_link_gen,pcie_link_width,sclk_video_mhz,cpu_freq_sysfs_mhz,proc_rss_kb,loadavg1,loadavg5,loadavg15\n' > "$OUT"
 echo "record-nvidia-perf: interval=${INTERVAL}s duration=${DURATION}s pid=${PID} out=$OUT"
 
 clean_port() { # strip units/spaces; N/A -> empty
@@ -82,8 +82,8 @@ while :; do
     NOW="$(date +%s)"
     ELAPSED=$(( NOW - START ))
 
-    smi="$(nvidia-smi --query-gpu=utilization.gpu,power.draw,temperature.gpu,clocks.current.sm,clocks.current.memory,clocks.current.graphics,memory.used,memory.total,utilization.memory,pstate --format=csv,noheader,nounits 2>/dev/null | head -n1 || true)"
-    IFS=',' read -r g_util g_power g_temp g_sm g_memclk g_gfx g_mem g_memtot g_memutil g_pstate <<< "$smi"
+    smi="$(nvidia-smi --query-gpu=utilization.gpu,power.draw,temperature.gpu,clocks.current.sm,clocks.current.memory,clocks.current.graphics,memory.used,memory.total,utilization.memory,pstate,power.draw.instant,power.limit,temperature.memory,clocks_throttle_reasons.active,fan.speed,pcie.link.gen.current,pcie.link.width.current,clocks.current.video --format=csv,noheader,nounits 2>/dev/null | head -n1 || true)"
+    IFS=',' read -r g_util g_power g_temp g_sm g_memclk g_gfx g_mem g_memtot g_memutil g_pstate g_powinst g_powlim g_tempmem g_throttle g_fan g_pciegen g_pciewid g_vidclk <<< "$smi"
     g_util="$(clean_port "${g_util:-}")"
     g_power="$(clean_port "${g_power:-}")"
     g_temp="$(clean_port "${g_temp:-}")"
@@ -94,6 +94,13 @@ while :; do
     g_memtot="$(clean_port "${g_memtot:-}")"
     g_memutil="$(clean_port "${g_memutil:-}")"
     g_pstate="$(clean_port "${g_pstate:-}")"
+    g_powinst="$(clean_port "${g_powinst:-}")"; g_powlim="$(clean_port "${g_powlim:-}")"
+    g_tempmem="$(clean_port "${g_tempmem:-}")"; g_throttle="$(clean_port "${g_throttle:-}")"
+    g_fan="$(clean_port "${g_fan:-}")"; g_pciegen="$(clean_port "${g_pciegen:-}")"
+    g_pciewid="$(clean_port "${g_pciewid:-}")"; g_vidclk="$(clean_port "${g_vidclk:-}")"
+    cpu_mhz_sysfs="$(for c in /sys/devices/system/cpu/cpu[0-9]*/cpufreq/scaling_cur_freq; do cat "$c" 2>/dev/null; done | awk '{s+=$1;n++} END {if(n) printf "%.0f", s/n/1000}')"
+    proc_rss=""; [[ "$PID" != "0" && -r "/proc/$PID/status" ]] && proc_rss="$(awk '/^VmRSS:/ {print $2}' "/proc/$PID/status")"
+    la1="$(awk '{print $1}' /proc/loadavg 2>/dev/null)"; la5="$(awk '{print $2}' /proc/loadavg 2>/dev/null)"; la15="$(awk '{print $3}' /proc/loadavg 2>/dev/null)"
     vram_used=""
     vram_total=""
     [[ -n "$g_mem" ]] && vram_used=$(( g_mem * 1048576 ))
@@ -125,11 +132,12 @@ while :; do
     proc_read="$(proc_io read_bytes)"
     proc_write="$(proc_io write_bytes)"
 
-    printf '%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s\n' \
+    printf '%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s\n' \
         "$TS" "$ELAPSED" "$g_util" "$g_power" "$g_temp" "$g_sm" "$g_memclk" "$g_gfx" "" \
         "" "" "" "$vram_used" "$vram_total" \
         "$mem_avail" "$swap_free" "$proc_read" "$proc_write" \
-        "$cpu_util" "$cpu_mhz" "$proc_cpu" "$g_memutil" "$g_pstate" >> "$OUT"
+        "$cpu_util" "$cpu_mhz" "$proc_cpu" "$g_memutil" "$g_pstate" \
+        "$g_powinst" "$g_powlim" "$g_tempmem" "$g_throttle" "$g_fan" "$g_pciegen" "$g_pciewid" "$g_vidclk" "$cpu_mhz_sysfs" "$proc_rss" "${la1:-}" "${la5:-}" "${la15:-}" >> "$OUT"
     ROWS=$(( ROWS + 1 ))
     if [[ "$DURATION" -gt 0 && "$ELAPSED" -ge "$DURATION" ]]; then
         break
