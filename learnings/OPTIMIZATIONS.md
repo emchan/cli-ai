@@ -121,6 +121,31 @@ tuning cost ~53 min/recipe; CSV is shape/token-count specific so it is per-recip
 | **AOTriton tuning (gfx1103 build)** | Ties stock | S4096 flash 33.6→33.6 ms, S8192 109.4→109.4, S17226 514.0→503.1 (-2.1%); errs ≤9.8e-4. | Parity; no meaningful gain. (Note: bench needed `TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1` set before torch import.) |
 | **latent-window / roundup_power2_divisions** | Rejected earlier / quality-changing | roundup wedged at decode (bd959a2); latent window -26% @ step 6. | Wedge risk / quality trade. |
 
+### 4.3 Low-precision (int8 / int4 / fp8) — what actually works on gfx1103
+
+Consolidated probe suite: **`platform/benchmark/probe_lowbit_precision.py`** (sections:
+`core` / `intmm` / `backends` / `triton` / `production` / `torchao` / `int4` / `all`).
+All numbers below reproduced ≥2× via that script (torch 2.14.1a0, triton-rocm 3.5.1, py3.14).
+
+| Path | Result at prod shape (M=17226,K=3072,N=3072) | Verdict |
+|---|---|---|
+| **Triton `tl.dot` int8→int32 (tuned)** | **BM128 BN256 BK32 w8 s2: 40.3 ms / 8.06 TFLOPS = 1.29× bf16** (bf16 torch.mm 52 ms / 6.25 TFLOPS). Reproduced 1.298×/1.283×/1.286× across runs. BK=32 variants fastest; some configs catastrophic (0.3–0.6 TFLOPS) → **per-shape tuning required**. | **WORKS — real int8 matrix-core engagement.** RDNA3 WMMA int8 is reachable from Triton; this is the only low-precision path that beats bf16 on gfx1103. |
+| Same, full production path (per-call dyn act quant + GEMM + dequant) | Shape-dependent: FFN-up (17226,3072,**12288**) **1.17×**, FFN-down (17226,**12288**,3072) **1.18×**; square (17226,3072,3072) **0.91–0.93×**; small (4096,…) **0.91×**. relerr ~1.3–1.4% (low). | **Viably positive on the large FFN GEMMs only.** Per-call activation quant overhead (~4 torch ops) eats the win on small/square shapes. Production integration = quantized-weight module + per-shape config table; expected step-time win bounded by GEMM share (~52%) × FFN-share × 1.18 ≈ few %, only if square shapes stay bf16. |
+| `torch._int_mm(int8,int8)` | Correct (max abs diff 0 vs fp32 ref) but **3.22 TFLOPS = 0.51× bf16**; full dyn-act path even slower. | Works, not the path (falls off the WMMA-tuned route; ~2× slower than bf16). |
+| `torch.mm(int8,int8)` | `NotImplementedError: addmm_cuda not implemented for Int8`. | Unusable. |
+| torchao `IntxWeightOnlyConfig(int4)` | Silently **bf16-backed** (`IntxUnpackedToInt8Tensor` subclass, element_size 1… actually stores unpacked int8-in-bf16); 7% output error vs bf16; **no memory or speed win** (GEMM 4.8% *slower*). | **Dead end via torchao** (no int4 kernel for gfx1103; falls back). torchao uninstalled from prod venv (clean state). |
+| torchao `Int8DynamicActivationInt8WeightConfig` | **2.35× slower + 37% peak mem** vs bf16 (bf16 fallback + quant overhead). | Dead end via torchao. |
+| fp8 (`_scaled_mm`, e4m3/e5m2) | RDNA3 silicon has **no fp8 matrix ops** (gate: MI300+/RDNA4 only). | Closed for gfx1103; **shim live on Strix Point/RDNA4** (`0935cfc`: arch-detect + auto fp8 when ROCm ≥ 6.3 whitelists gfx1200/1201). |
+| **int4 (any route)** | `hasattr(tl,"int4") = False`; triton-rocm AMD backend exposes no int4/mxfp WMMA. Only options: manual 2×int4-per-byte packing + inline-asm WMMA, or pack-to-int8 storage (storage win only, compute = int8 path). | **CLOSED — not practical via Triton.** int8 (above) is the achievable low-precision win; int4 would need hand-written asm kernels for a bounded, shape-tuned gain. |
+
+**Enabling note (py3.14):** triton-rocm 3.5.1 `code_generator.py:1172/1174` uses removed
+`ast.Num` → every `range`-loop Triton kernel fails on Python 3.14 until shimmed
+(`ast.Num = lambda value: ast.Constant(value=value)`; the consolidated probe does this at import).
+
+**Bottom line:** int8 is enabled and real (1.29× raw GEMM, 1.17–1.18× on prod FFN shapes with
+per-call act quant); int4 is closed (no Triton dtype, torchao falls back, asm route not
+worth the maintenance). fp8 stays closed on gfx1103 and auto-enables on the Strix Point machine.
+
 ## 5. Bugs found and fixed along the way
 
 | Bug | Symptom | Root cause | Fix |
@@ -191,7 +216,9 @@ regression — same ~20 s kernels, 87% active util, min MemAvailable 0.5 GB.)
 ### Remaining headroom
 
 - **Small, realistic (≈ ≤10%)**: **TunableOp (confirmed, opt-in): ~10.6% per-step** (12-25 prod A/B;
-  needs one-time ~53 min/recipe tuning + per-recipe CSV, hence opt-in). VAE decode (10.5% of wall) —
+  needs one-time ~53 min/recipe tuning + per-recipe CSV, hence opt-in). **Triton int8 tl.dot
+  (probe-verified, §4.3): 1.29× raw GEMM, 1.17–1.18× on prod FFN shapes** — not yet integrated
+  (needs quantized-weight module + per-shape config; bounded few-% step win). VAE decode (10.5% of wall) —
   only if MIOpen cold-find/shape issue is solved (persistent per-shape user-db / pre-tuned find) then
   re-bench tiling. Marginal: raise host transpose cache budget if RAM allows (diminishing; first 8 GB
   gave -2.6%); drop profiler overhead in production runs (measurement). Non-sampling stages are
