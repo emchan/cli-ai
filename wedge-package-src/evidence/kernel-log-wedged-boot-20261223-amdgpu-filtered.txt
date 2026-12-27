@@ -1,0 +1,142 @@
+Dec 23 09:29:43 beelink kernel: Command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-31-generic root=UUID=021f169f-d656-4e70-99a3-a39ef0484910 ro amdgpu.gttsize=57344 ttm.pages_limit=14680064 quiet splash vt.handoff=7
+Dec 23 09:29:43 beelink kernel: Kernel command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-31-generic root=UUID=021f169f-d656-4e70-99a3-a39ef0484910 ro amdgpu.gttsize=57344 ttm.pages_limit=14680064 quiet splash vt.handoff=7
+Dec 23 09:29:44 beelink kernel: amdgpu: loading out-of-tree module taints kernel.
+Dec 23 09:29:44 beelink kernel: amdgpu: module verification failed: signature and/or required key missing - tainting kernel
+Dec 23 09:29:45 beelink kernel: amdgpu: Virtual CRAT table created for CPU
+Dec 23 09:29:45 beelink kernel: amdgpu: Topology: Add CPU node
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: enabling device (0006 -> 0007)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: initializing kernel modesetting (IP DISCOVERY 0x1002:0x1900 0x1F66:0x0031 0xB6).
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: register mmio base: 0xDCB00000
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: register mmio size: 524288
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: detected ip block number 0 <common_v1_0_0> (soc21_common)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: detected ip block number 1 <gmc_v11_0_0> (gmc_v11_0)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: detected ip block number 2 <ih_v6_0_0> (ih_v6_0)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: detected ip block number 3 <psp_v13_0_4> (psp)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: detected ip block number 4 <smu_v13_0_0> (smu)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: detected ip block number 5 <dce_v1_0_0> (dm)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: detected ip block number 6 <gfx_v11_0_0> (gfx_v11_0)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: detected ip block number 7 <sdma_v6_0_0> (sdma_v6_0)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: detected ip block number 8 <vcn_v4_0_0> (vcn_v4_0)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: detected ip block number 9 <jpeg_v4_0_0> (jpeg_v4_0)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: detected ip block number 10 <mes_v11_0_0> (mes_v11_0)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: Fetched VBIOS from VFCT
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: [drm] ATOM BIOS: 113-PHXGENERIC-001
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: vgaarb: deactivate vga console
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: Trusted Memory Zone (TMZ) feature enabled
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: vm size is 262144 GB, 4 levels, block size is 9-bit, fragment size is 9-bit
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: VRAM: 4096M 0x0000008000000000 - 0x00000080FFFFFFFF (4096M used)
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: GART: 512M 0x00007FFF00000000 - 0x00007FFF1FFFFFFF
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: [drm] Detected VRAM RAM=4096M, BAR=4096M
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: [drm] RAM width 128bits DDR5
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0:  4096M of VRAM memory ready
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: [drm] Configuring gttsize via module parameter is deprecated, please use ttm.pages_limit
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0:  57344M of GTT memory ready.
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: [drm] GART: num cpu pages 131072, num gpu pages 131072
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: [drm] Loading DMUB firmware via PSP: version=0x08005700
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: [VCN instance 0] Found VCN firmware Version ENC: 1.19 DEC: 7 VEP: 0 Revision: 0
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: MES: vmid_mask_mmhub 0x0000ff00, vmid_mask_gfxhub 0x0000ff00
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: MES: gfx_hqd_mask 0x00000002, compute_hqd_mask 0x0000000c, sdma_hqd_mask 0x000000fc
+Dec 23 09:29:45 beelink kernel: amdgpu 0000:64:00.0: reserve 0x4000000 from 0x80f8000000 for PSP TMR
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: RAS: optional ras ta ucode is not available
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: RAP: optional rap ta ucode is not available
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: SECUREDISPLAY: optional securedisplay ta ucode is not available
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: SMU is initialized successfully!
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] Display Core v3.2.369 initialized on DCN 3.1.4
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] DP-HDMI FRL PCON supported
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] DMUB hardware initialized: version=0x08005700
+Dec 23 09:29:46 beelink kernel: snd_hda_intel 0000:64:00.1: bound 0000:64:00.0 (ops amdgpu_dm_audio_component_bind_ops [amdgpu])
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] DP-1: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] HDMI-A-1: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] DP-2: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] DP-3: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] DP-4: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] DP-5: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] DP-6: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] DP-7: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] DP-8: PSR support 0, DC PSR ver -1, sink PSR ver 0 DPCD caps 0x0 su_y_granularity 0
+Dec 23 09:29:46 beelink kernel: amdgpu: Virtual CRAT table created for GPU
+Dec 23 09:29:46 beelink kernel: amdgpu: Topology: Add GPU node [0x1002:0x1900]
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: SE 1, SH per SE 2, CU per SH 6, active_cu_number 12
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: Runtime PM not available
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] Registered 4 planes with drm panic
+Dec 23 09:29:46 beelink kernel: [drm] Initialized amdgpu 3.64.0 for 0000:64:00.0 on minor 0
+Dec 23 09:29:46 beelink kernel: fbcon: amdgpudrmfb (fb0) is primary device
+Dec 23 09:29:46 beelink kernel: amdgpu 0000:64:00.0: [drm] fb0: amdgpudrmfb frame buffer device
+Dec 23 09:38:04 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 23 09:38:04 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 23 09:38:04 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 23 09:38:04 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card0/device/devcoredump/data
+Dec 23 09:38:04 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 timeout, signaled seq=92490, emitted seq=92492
+Dec 23 09:38:04 beelink kernel: amdgpu 0000:64:00.0:  Process opencode pid 1657 thread opencode pid 1657
+Dec 23 09:38:04 beelink kernel: amdgpu 0000:64:00.0: Starting gfx_0.0.0 ring reset
+Dec 23 09:38:05 beelink kernel: amdgpu 0000:64:00.0: Ring gfx_0.0.0 reset succeeded
+Dec 23 09:38:05 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 23 09:38:07 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 23 09:38:07 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 23 09:38:07 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 23 09:38:07 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card0/device/devcoredump/data
+Dec 23 09:38:07 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 timeout, signaled seq=92788, emitted seq=92790
+Dec 23 09:38:07 beelink kernel: amdgpu 0000:64:00.0:  Process opencode pid 1657 thread opencode pid 1657
+Dec 23 09:38:07 beelink kernel: amdgpu 0000:64:00.0: Starting gfx_0.0.0 ring reset
+Dec 23 09:38:07 beelink kernel: amdgpu 0000:64:00.0: Ring gfx_0.0.0 reset succeeded
+Dec 23 09:38:07 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 23 09:38:10 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 23 09:38:10 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 23 09:38:10 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 23 09:38:10 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card0/device/devcoredump/data
+Dec 23 09:38:10 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 timeout, signaled seq=92822, emitted seq=92824
+Dec 23 09:38:10 beelink kernel: amdgpu 0000:64:00.0:  Process opencode pid 1657 thread opencode pid 1657
+Dec 23 09:38:10 beelink kernel: amdgpu 0000:64:00.0: Starting gfx_0.0.0 ring reset
+Dec 23 09:38:10 beelink kernel: amdgpu 0000:64:00.0: Ring gfx_0.0.0 reset succeeded
+Dec 23 09:38:10 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset
+Dec 23 11:55:04 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 23 11:55:04 beelink kernel: amdgpu 0000:64:00.0: failed to remove hardware queue from MES, doorbell=0x1002
+Dec 23 11:55:04 beelink kernel: amdgpu 0000:64:00.0: MES might be in unrecoverable state, issue a GPU reset
+Dec 23 11:55:04 beelink kernel: amdgpu 0000:64:00.0: Failed to evict queue 1
+Dec 23 11:55:04 beelink kernel: amdgpu 0000:64:00.0: Failed to evict process queues
+Dec 23 11:55:04 beelink kernel: amdgpu: Failed to quiesce KFD
+Dec 23 11:55:04 beelink kernel: amdgpu 0000:64:00.0: GPU reset begin!. Source:  3
+Dec 23 11:55:04 beelink kernel: amdgpu 0000:64:00.0: remove_all_kfd_queues_mes: Failed to remove queue 0 for dev 41702
+Dec 23 11:55:04 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State
+Dec 23 11:55:04 beelink kernel: amdgpu 0000:64:00.0: Dumping IP State Completed
+Dec 23 11:55:07 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 23 11:55:07 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: MES failed to respond to msg=REMOVE_QUEUE
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: failed to unmap legacy queue
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: MODE2 reset
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: GPU reset succeeded, trying to resume
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: [drm] PCIE GART of 512M enabled (table at 0x00000080FFD00000).
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: [drm] AMDGPU device coredump file has been created
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: [drm] Check your /sys/class/drm/card0/device/devcoredump/data
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: SMU is resuming...
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: SMU is resumed successfully!
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: [drm] DMUB hardware initialized: version=0x08005700
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring gfx_0.0.0 uses VM inv eng 0 on hub 0
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.0 uses VM inv eng 1 on hub 0
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.0 uses VM inv eng 4 on hub 0
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.0 uses VM inv eng 6 on hub 0
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.0 uses VM inv eng 7 on hub 0
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.0.1 uses VM inv eng 8 on hub 0
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.1.1 uses VM inv eng 9 on hub 0
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.2.1 uses VM inv eng 10 on hub 0
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring comp_1.3.1 uses VM inv eng 11 on hub 0
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring sdma0 uses VM inv eng 12 on hub 0
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring vcn_unified_0 uses VM inv eng 0 on hub 8
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring jpeg_dec uses VM inv eng 1 on hub 8
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: ring mes_kiq_3.1.0 uses VM inv eng 13 on hub 0
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: GPU reset(4) succeeded!
+Dec 23 11:55:09 beelink kernel: amdgpu 0000:64:00.0: [drm] device wedged, but recovered through reset

@@ -1,2 +1,9 @@
 === longtier s8-384-notranspose start 2026-12-23T01:52:05-08:00 pres=20 stop=[Sampling 3/8] args=[--seconds 2.4 --steps 8 --no-teacache] extra=[FRAMEPACK_LINEAR_TRANSPOSE=0 CLI_AI_RUNTIME_LOG=0 TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1] resets_before=0 gtt_before=42184704 out=/home/opencode/cli-ai/logs/perf/trials/longtier-s8-384-notranspose
 === process died
+resets_delta=0 (before=0 after=0)
+last memstats:
+[memstats] t=09:58:36 allocated=27128408064 peak=27784680448 reserved=27525120000 cum_alloc_bytes=681045493248 cum_freed_bytes=653917085184 segments=0 blocks=-1
+[memstats] t=09:58:49 allocated=27128408064 peak=27784680448 reserved=27483176960 cum_alloc_bytes=703582800384 cum_freed_bytes=676454392320 segments=0 blocks=-1
+[memstats] t=09:58:59 allocated=27795025920 peak=27795025920 reserved=28068282368 cum_alloc_bytes=725065814528 cum_freed_bytes=697270788608 segments=0 blocks=-1
+mp4: none
+done 2026-12-23T01:59:18-08:00 -> /home/opencode/cli-ai/logs/perf/trials/longtier-s8-384-notranspose

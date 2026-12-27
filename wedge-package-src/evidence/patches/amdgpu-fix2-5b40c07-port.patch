@@ -1,0 +1,25 @@
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_device.c
+@@ -6289,6 +6289,21 @@
+ {
+ 	struct amdgpu_device *tmp_adev = NULL;
+ 	int i;
++
++	/* Stop job submission first, the preparation below can take seconds */
++	list_for_each_entry(tmp_adev, device_list, reset_list) {
++		for (i = 0; i < AMDGPU_MAX_RINGS; ++i) {
++			struct amdgpu_ring *ring = tmp_adev->rings[i];
++
++			if (!amdgpu_ring_sched_ready(ring))
++				continue;
++
++			drm_sched_wqueue_stop(&ring->sched);
++
++			if (need_emergency_restart)
++				amdgpu_job_stop_all_jobs_on_sched(&ring->sched);
++		}
++	}
+ 
+ 	/* block all schedulers and reset given job's ring */
+ 	list_for_each_entry(tmp_adev, device_list, reset_list) {

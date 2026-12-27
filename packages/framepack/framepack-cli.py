@@ -140,6 +140,45 @@ if ROCM_AVAILABLE:
     os.environ.setdefault("HIP_VISIBLE_DEVICES", "0")
     os.environ.setdefault("MIOPEN_FIND_MODE", "FAST")
 
+    # PyTorch TunableOp: default-ON when a retained tuning CSV exists (confirmed
+    # ~10.6% end-to-end on gfx1103; see learnings/OPTIMIZATIONS.md §4.2). The CSV
+    # keys on exact problem IDs (dtype/transpose/M/N/K); non-matching shapes fall
+    # back to default kernel selection, so a stale CSV after a resolution/shape
+    # change is harmless — re-tune to refresh. The retained CSV is machine/arch-
+    # specific: do not share it across different GPU archs (re-tune there instead).
+    #   FRAMEPACK_TUNABLEOP unset / on  -> use the retained CSV if present, else off
+    #   FRAMEPACK_TUNABLEOP=tune        -> tuning mode: build/append the CSV for this
+    #                                      machine's shapes (one-time ~53 min/recipe)
+    #   FRAMEPACK_TUNABLEOP=off          -> force off
+    #   FRAMEPACK_TUNABLEOP_CSV=path     -> override the CSV location
+    def _tunableop_csv_path():
+        override = os.environ.get("FRAMEPACK_TUNABLEOP_CSV", "").strip()
+        if override:
+            return os.path.abspath(os.path.expanduser(override))
+        repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        return os.path.join(repo_root, "logs", "perf", "tunableop-cache", "tunableop.csv")
+
+    _top_mode = os.environ.get("FRAMEPACK_TUNABLEOP", "").strip().lower()
+    if _top_mode not in ("0", "off", "false", "no"):
+        _top_csv = _tunableop_csv_path()
+        _top_tuning = 1 if _top_mode == "tune" else 0
+        os.environ["PYTORCH_TUNABLEOP_ENABLED"] = "1"
+        os.environ["PYTORCH_TUNABLEOP_TUNING"] = str(_top_tuning)
+        os.environ["PYTORCH_TUNABLEOP_FILENAME"] = _top_csv
+        if _top_tuning:
+            os.makedirs(os.path.dirname(_top_csv), exist_ok=True)
+            os.environ.setdefault("PYTORCH_TUNABLEOP_VERBOSE", "1")
+            print(f"[tunableop] tuning mode: building/appending {_top_csv} (one-time per recipe)", flush=True)
+        elif os.path.exists(_top_csv):
+            os.environ.setdefault("PYTORCH_TUNABLEOP_VERBOSE", "0")
+            print(f"[tunableop] enabled (inference, retained CSV: {_top_csv})", flush=True)
+        else:
+            # Explicitly requested but nothing retained: TunableOp stays idle
+            # (enabled with an empty lookup table). Build one with =tune.
+            os.environ.pop("PYTORCH_TUNABLEOP_ENABLED", None)
+            print(f"[tunableop] no retained CSV at {_top_csv}; disabled "
+                  "(run with FRAMEPACK_TUNABLEOP=tune to build one)", flush=True)
+
 if TPU_AVAILABLE:
     # Use the pre-installed torch_tpu stack instead of building a CUDA venv.
     os.environ["FRAMEPACK_CLI_SKIP_VENV"] = "1"

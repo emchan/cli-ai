@@ -19,3 +19,6 @@ logs/perf/trials/*/ltrace-supplementary-mini.log.gz
 logs/perf/trials/*/wedge-test.mp4
 logs/perf/trials/longtier-fullprof-detail-rtx3060-1/
 logs/perf/trials/longtier-fullprof-detail-rtx3060-2/
+
+# Regenerable wedge artifact (source is tracked: wedge-package-src/)
+GFX1103-wedge.zip
