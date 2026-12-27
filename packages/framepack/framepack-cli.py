@@ -668,6 +668,60 @@ except Exception:
     _torchao_is_linear = None
     _TORCHAO_HANDLER = None
     _NF4_WEIGHT_ONLY_CONFIG = None
+    _Float8Cfg = None
+
+# --- fp8 shim: arch detection -------------------------------------------
+# torch's _scaled_mm fp8 GEMM gate (aten/src/ATen/native/hip/
+# ScaledBlasDeviceUtils.cpp, scaled_mm_arch_allowed) whitelists, on ROCm:
+#   gfx942 (CDNA3/MI300), gfx1200+gfx1201 (RDNA4/Strix Point, ROCm>=6.3),
+#   gfx950 (CDNA4/MI350, ROCm>=6.5), gfx1250 (ROCm>=7.14).
+# RDNA3 (gfx1100/gfx1101/gfx1102/gfx1103 = 780M/Phoenix) has NO fp8 matrix
+# instructions in silicon (AMD precision-support: RDNA3 matrix-core fp8 = unsupported),
+# so fp8 GEMM is impossible there regardless of software. This shim detects the
+# arch and only enables fp8 on hardware that actually has it.
+def _detect_gpu_arch():
+    """GPU arch string on ROCm (e.g. 'gfx1103', 'gfx1200'); '' if unknown."""
+    try:
+        import torch
+        if torch.cuda.is_available():
+            return str(getattr(torch.cuda.get_device_properties(0), "gcnArchName", "") or "")
+    except Exception:
+        pass
+    return ""
+
+_FP8_ARCHS = frozenset({"gfx1200", "gfx1201", "gfx942", "gfx950", "gfx1250"})
+
+def _fp8_gemm_capable():
+    """True iff the current GPU arch has hardware fp8 matrix support."""
+    return _detect_gpu_arch() in _FP8_ARCHS
+
+def _resolve_quant_mode(quant_mode):
+    """Resolve the transformer quantization mode, auto-enabling fp8 on capable GPUs.
+
+    Explicit --quantization values always win. When unset, fp8 is chosen
+    automatically on architectures with hardware fp8 matrix support (RDNA4
+    gfx1200/gfx1201, CDNA3 gfx942, CDNA4 gfx950, gfx1250); elsewhere nf4.
+    Env override: FRAMEPACK_FP8=1 forces fp8 (when capable), FRAMEPACK_FP8=0
+    forces nf4 (disables auto-fp8).
+    """
+    if quant_mode is not None:
+        return str(quant_mode).lower()
+    force = os.environ.get("FRAMEPACK_FP8", "").strip().lower()
+    arch = _detect_gpu_arch()
+    if force == "1":
+        if _fp8_gemm_capable():
+            return "fp8"
+        print(f"[fp8-shim] FRAMEPACK_FP8=1 but arch {arch or 'unknown'} has no fp8 "
+              "matrix support; using nf4", flush=True)
+        return "nf4"
+    if force == "0":
+        return "nf4"
+    if _fp8_gemm_capable():
+        print(f"[fp8-shim] arch {_detect_gpu_arch()} has hardware fp8 matrix support; "
+              "using fp8 weight quantization (override: --quantization int4/nf4 or "
+              "FRAMEPACK_FP8=0)", flush=True)
+        return "fp8"
+    return "nf4"
 
 # FramePack's dit_common imports `LayerNorm` from diffusers.models.normalization,
 # which was removed in diffusers >= 0.35. The upstream class is the same as
@@ -2172,16 +2226,19 @@ def load_models(quant_mode=None):
     global text_encoder, text_encoder_2, tokenizer, tokenizer_2, vae
     global feature_extractor, image_encoder, transformer
 
+    quant_mode = _resolve_quant_mode(quant_mode)
+
+    if quant_mode == "fp8" and not TORCHAO_AVAILABLE:
+        raise RuntimeError(
+            "fp8 quantization requested (auto-detected or --quantization fp8) but "
+            "torchao is not installed. On fp8-capable GPUs (RDNA4/Strix Point, "
+            "CDNA3+) install torchao to enable fp8 weight quantization, or use "
+            "--quantization int4/nf4."
+        )
+
     if TEST_MODE:
         _load_dummy_framepack_models(quant_mode)
         return
-
-    if quant_mode is None:
-        quant_mode = "nf4"
-    quant_mode = str(quant_mode).lower()
-    global free_mem_gb, high_vram
-    global text_encoder, text_encoder_2, tokenizer, tokenizer_2, vae
-    global feature_extractor, image_encoder, transformer
 
     set_status_stage("Loading models")
     log_execution("STAGE: Loading models")
@@ -2343,6 +2400,18 @@ def load_models(quant_mode=None):
                 return _IntxCfg(weight_dtype=torch.int4)
             if mode == "int3":
                 return _IntxCfg(weight_dtype=torch.int3)
+            if mode == "fp8":
+                # fp8 shim: weight-only float8 (E4M3) quantization. On RDNA4/
+                # CDNA3+ this halves weight storage vs bf16; whether the GEMM
+                # itself runs in fp8 (vs dequant-to-bf16) depends on the
+                # torchao/ROCm build -- verify on-target with bench_fp8_gemm.py.
+                if _Float8Cfg is None:
+                    raise RuntimeError(
+                        "fp8 quantization requested but torchao Float8WeightOnlyConfig "
+                        "is not available (torchao missing?). Install torchao or use "
+                        "--quantization int4/nf4."
+                    )
+                return _Float8Cfg()
             raise ValueError(f"Unknown quantization mode: {mode}")
 
         _quant_cfg = _make_quant_cfg(quant_mode)
@@ -3269,9 +3338,11 @@ def main():
     parser.add_argument("--no-teacache", dest="teacache", action="store_false", help="Disable TeaCache.")
     parser.add_argument("--crf", type=int, default=16, help="MP4 CRF (lower = better quality).")
     parser.add_argument(
-        "--quantization", "--quant", dest="quantization", default="nf4",
-        choices=["nf4", "int4", "int3", "none"],
-        help="Transformer weight quantization mode. Default: nf4.",
+        "--quantization", "--quant", dest="quantization", default=None,
+        choices=["nf4", "int4", "int3", "fp8", "none"],
+        help="Transformer weight quantization mode. Default: auto — fp8 on GPUs "
+             "with hardware fp8 matrix support (RDNA4/CDNA3+), else nf4. "
+             "FRAMEPACK_FP8=1/0 overrides auto-detection.",
     )
     parser.add_argument(
         "--attention-backend", "--attention", dest="attention_backend",
@@ -3285,6 +3356,15 @@ def main():
         help="Run the same pipeline with dummy random tensors and no model downloads.",
     )
     args = parser.parse_args()
+
+    # fp8 shim diagnostic: show the detected GPU arch so fp8 availability is
+    # verifiable on any machine (esp. Strix Point / RDNA4 = gfx1200/gfx1201).
+    _arch = _detect_gpu_arch()
+    if _arch:
+        print(f"[fp8-shim] GPU arch: {_arch}"
+              f"{' (fp8-capable)' if _arch in _FP8_ARCHS else ' (no fp8 matrix support)'}"
+              f", torchao: {'available' if TORCHAO_AVAILABLE else 'missing'}",
+              flush=True)
 
     if BACKEND == "xpu" and TEST_MODE:
         # Pipeline smoke test on the Intel iGPU: cap steps/length so it
