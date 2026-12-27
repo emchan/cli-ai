@@ -136,15 +136,34 @@ All numbers below reproduced ≥2× via that script (torch 2.14.1a0, triton-rocm
 | torchao `IntxWeightOnlyConfig(int4)` | Silently **bf16-backed** (`IntxUnpackedToInt8Tensor` subclass, element_size 1… actually stores unpacked int8-in-bf16); 7% output error vs bf16; **no memory or speed win** (GEMM 4.8% *slower*). | **Dead end via torchao** (no int4 kernel for gfx1103; falls back). torchao uninstalled from prod venv (clean state). |
 | torchao `Int8DynamicActivationInt8WeightConfig` | **2.35× slower + 37% peak mem** vs bf16 (bf16 fallback + quant overhead). | Dead end via torchao. |
 | fp8 (`_scaled_mm`, e4m3/e5m2) | RDNA3 silicon has **no fp8 matrix ops** (gate: MI300+/RDNA4 only). | Closed for gfx1103; **shim live on Strix Point/RDNA4** (`0935cfc`: arch-detect + auto fp8 when ROCm ≥ 6.3 whitelists gfx1200/1201). |
-| **int4 (any route)** | `hasattr(tl,"int4") = False`; triton-rocm AMD backend exposes no int4/mxfp WMMA. Only options: manual 2×int4-per-byte packing + inline-asm WMMA, or pack-to-int8 storage (storage win only, compute = int8 path). | **CLOSED — not practical via Triton.** int8 (above) is the achievable low-precision win; int4 would need hand-written asm kernels for a bounded, shape-tuned gain. |
+| **int4 (any route)** | **HW instruction EXISTS and WORKS on silicon — but is SLOWER than int8.** `v_dot8_i32_iu4` (8×int4 MACs/instr) is emitted by the gfx1103 LLVM backend via `__builtin_amdgcn_sudot8` and runs **correctly on the 780M** (semantics verified: builtin flag args (0,·,0,·,·,0)=unsigned nibbles, (1,·,1,·,·,0)=signed nibbles; 0/4096 mismatches vs CPU refs). BUT register-resident issue rate = **0.402× the int8 `v_dot4_i32_iu8`** (stable 0.402 across 3 runs; symmetric codegen verified) → int4 MAC throughput = 8×0.402/4 = **0.80× int8**. | **Enabled at instruction level, NOT a speed path.** int4 halves weight storage vs int8 but production GEMMs are compute-bound (measured ~5–7 GB/s traffic vs 89.6 GB/s BW), so storage doesn't convert to speed. **int8 remains the recommended low-precision path on gfx1103.** Triton has no int4 `tl.dot` dtype; the instruction is reachable only via clang builtins / inline asm — and an int4 GEMM would be ~0.8× the int8 Triton GEMM, so not worth integrating for speed. Probes: `platform/benchmark/int4_wmma_validate.hip`, `int4_throughput.hip`. |
 
 **Enabling note (py3.14):** triton-rocm 3.5.1 `code_generator.py:1172/1174` uses removed
 `ast.Num` → every `range`-loop Triton kernel fails on Python 3.14 until shimmed
 (`ast.Num = lambda value: ast.Constant(value=value)`; the consolidated probe does this at import).
 
+**All-shapes sweep (int4 vs int8, `platform/benchmark/int4_vs_int8_shapes.hip`):** one kernel
+structure templated on dtype (int4 = `v_dot8_i32_iu4` via 8 nibbles/i32; int8 =
+`v_dot4_i32_iu8` via 4 bytes/i32), W=(KW,N) n-fastest coalesced, 4 outputs/thread, split-K
+for small M. Stable across runs:
+
+| Regime | M | Winner | Ratio (int8 time / int4 time) | Why |
+|---|---|---|---|---|
+| Bandwidth-bound (weights read ~once) | 1–256 | **int4** | **1.30–1.95×** | Halved weight bytes dominate; M=1 runs at 54–76 GB/s ≈ the 89.6 GB/s ceiling, win ≈ the 2× byte ratio |
+| Cache transition | 1024–4096 | int8 | 1.1–1.9× | Working set vs cache shifts the balance; near the 1.24× MAC-throughput ratio at M=1024 |
+| Prod M, naive per-row kernel | 17226+ | int4 | 1.8–2.3× | **Access-pattern artifact, not a production effect**: each thread re-reads all of W → M× weight traffic (int8 logical 162 GB vs int4 81 GB); both hierarchy-bound at ~140–150 GB/s logical, int4 needs half the bytes. Production GEMMs are tiled (W reused across M) and compute-bound (measured 5–7 GB/s vs 89.6 ceiling) → int8's 1.24× MAC advantage governs there. Naive kernel hits only 0.28–0.65 TOPS vs tuned Triton int8's 8.06 TFLOPS. |
+
+This empirically confirms the roofline analysis: **int4's bandwidth advantage converts to
+speed only below the ridge point (M ≲ 80–205)** — the regime FramePack never enters (its
+GEMM M = sequence length = 17k+). int4 remains valuable for VRAM *capacity* (½ int8, ¼ bf16)
+and one-time weight load, but not for compute-bound production GEMM speed.
+
 **Bottom line:** int8 is enabled and real (1.29× raw GEMM, 1.17–1.18× on prod FFN shapes with
-per-call act quant); int4 is closed (no Triton dtype, torchao falls back, asm route not
-worth the maintenance). fp8 stays closed on gfx1103 and auto-enables on the Strix Point machine.
+per-call act quant) and remains the recommended low-precision path. int4 is enabled at the
+instruction level and verified correct on silicon, but delivers only 0.80× int8 MAC throughput
+(0.402× issue rate × 8 vs 4 MACs/instr) — a win only in the bandwidth-bound/small-M regime
+(sweep above), which FramePack doesn't have; not worth hand-written asm kernels for speed here.
+fp8 stays closed on gfx1103 and auto-enables on the Strix Point machine.
 
 ## 5. Bugs found and fixed along the way
 
