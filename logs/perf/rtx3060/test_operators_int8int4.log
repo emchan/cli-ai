@@ -1,0 +1,148 @@
+/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+Skipping import of cpp extensions due to incompatible torch version 2.11.0+cu128 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+/work/test_operators.py:626: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  q = torch.ao.quantization.quantize_dynamic(q, {torch.nn.Linear}, dtype=torch.qint8)
+/work/test_operators.py:626: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10. 
+For migrations of users: 
+1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead 
+2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e) 
+3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e) 
+see https://github.com/pytorch/ao/issues/2259 for more details
+  q = torch.ao.quantization.quantize_dynamic(q, {torch.nn.Linear}, dtype=torch.qint8)
+ok  fooocus.vae.z.shape
+ok  fooocus.vae.z.numel
+ok  fooocus.vae.latent_from_image_space
+ok  fooocus.sdpa.shape B=1 H=8 L=77 S=77 D=64
+ok  fooocus.sdpa.err B=1 H=8 L=77 S=77 D=64
+ok  fooocus.sdpa.shape B=2 H=8 L=77 S=77 D=64
+ok  fooocus.sdpa.err B=2 H=8 L=77 S=77 D=64
+ok  fooocus.sdpa.shape B=1 H=10 L=4096 S=4096 D=64
+ok  fooocus.sdpa.err B=1 H=10 L=4096 S=4096 D=64
+ok  fooocus.sdpa.shape B=1 H=10 L=4096 S=77 D=64
+ok  fooocus.sdpa.err B=1 H=10 L=4096 S=77 D=64
+ok  fooocus.sdpa.shape B=2 H=20 L=128 S=128 D=64
+ok  fooocus.sdpa.err B=2 H=20 L=128 S=128 D=64
+ok  fooocus.sdpa.mask_broadcast
+ok  framepack.sdpa.shape B=1 H=32 L=351 D=128 mask=True
+ok  framepack.sdpa.err B=1 H=32 L=351 D=128 mask=True
+ok  framepack.sdpa.shape B=1 H=12 L=77 D=64 mask=True
+ok  framepack.sdpa.err B=1 H=12 L=77 D=64 mask=True
+ok  framepack.sdpa.shape B=1 H=16 L=729 D=72 mask=False
+ok  framepack.sdpa.err B=1 H=16 L=729 D=72 mask=False
+ok  framepack.sdpa.shape B=1 H=24 L=512 D=128 mask=True
+ok  framepack.sdpa.err B=1 H=24 L=512 D=128 mask=True
+ok  framepack.sdpa.shape B=1 H=1 L=640 D=512 mask=True
+ok  framepack.sdpa.err B=1 H=1 L=640 D=512 mask=True
+ok  framepack.sdpa.shape B=1 H=1 L=320 D=512 mask=True
+ok  framepack.sdpa.err B=1 H=1 L=320 D=512 mask=True
+ok  framepack.sdpa.shape B=1 H=24 L=256 D=128 mask=False
+ok  framepack.sdpa.err B=1 H=24 L=256 D=128 mask=False
+ok  framepack.latent.num_frames
+ok  framepack.history_latents.shape
+ok  framepack.total_latent_sections_5s
+ok  framepack.indices.pre
+ok  framepack.indices.blank
+ok  framepack.indices.latent
+ok  framepack.indices.post
+ok  framepack.indices.2x
+ok  framepack.indices.4x
+ok  stable_audio.dit.patch.shape
+ok  stable_audio.dit.unpatch.roundtrip
+ok  stable_audio.dit.output_unpatch.shape
+ok  stable_audio.dit.timestep_concat.shape
+ok  stable_audio.dit.prepend_mask.shape
+ok  stable_audio.audio.shape
+ok  stable_audio.latent.shape
+ok  stable_audio.mask.expand.shape
+devices: ['cpu', 'cuda:0']
+== device: cpu (CPU) ==
+ok  attn.sdpa_default.shape[cpu] B=1 H=2 L=64 D=32
+ok  attn.sdpa_default.err[cpu] B=1 H=2 L=64 D=32
+ok  attn.sdpa_math_backend.shape[cpu] B=1 H=2 L=64 D=32
+ok  attn.sdpa_math_backend.err[cpu] B=1 H=2 L=64 D=32
+skip attn.vulkan[cpu] B=1 H=2 L=64 D=32: No module named 'vattention.vulkan_sdpa'
+ok  attn.sdpa_default.shape[cpu] B=1 H=4 L=128 D=64
+ok  attn.sdpa_default.err[cpu] B=1 H=4 L=128 D=64
+ok  attn.sdpa_math_backend.shape[cpu] B=1 H=4 L=128 D=64
+ok  attn.sdpa_math_backend.err[cpu] B=1 H=4 L=128 D=64
+skip attn.vulkan[cpu] B=1 H=4 L=128 D=64: No module named 'vattention.vulkan_sdpa'
+ok  attn.sdpa_default.shape[cpu] B=1 H=2 L=32 D=32
+ok  attn.sdpa_default.err[cpu] B=1 H=2 L=32 D=32
+ok  attn.sdpa_math_backend.shape[cpu] B=1 H=2 L=32 D=32
+ok  attn.sdpa_math_backend.err[cpu] B=1 H=2 L=32 D=32
+skip attn.vulkan[cpu] B=1 H=2 L=32 D=32: No module named 'vattention.vulkan_sdpa'
+ok  attn.sdpa_default.shape[cpu] B=1 H=2 L=32 D=32
+ok  attn.sdpa_default.err[cpu] B=1 H=2 L=32 D=32
+ok  attn.sdpa_math_backend.shape[cpu] B=1 H=2 L=32 D=32
+ok  attn.sdpa_math_backend.err[cpu] B=1 H=2 L=32 D=32
+skip attn.vulkan[cpu] B=1 H=2 L=32 D=32: No module named 'vattention.vulkan_sdpa'
+== device: cuda:0 (NVIDIA GeForce RTX 3060) ==
+ok  attn.sdpa_default.shape[cuda:0] B=1 H=2 L=64 D=32
+ok  attn.sdpa_default.err[cuda:0] B=1 H=2 L=64 D=32
+ok  attn.sdpa_math_backend.shape[cuda:0] B=1 H=2 L=64 D=32
+ok  attn.sdpa_math_backend.err[cuda:0] B=1 H=2 L=64 D=32
+skip attn.vulkan[cuda:0] B=1 H=2 L=64 D=32: No module named 'vattention.vulkan_sdpa'
+ok  attn.sdpa_default.shape[cuda:0] B=1 H=4 L=128 D=64
+ok  attn.sdpa_default.err[cuda:0] B=1 H=4 L=128 D=64
+ok  attn.sdpa_math_backend.shape[cuda:0] B=1 H=4 L=128 D=64
+ok  attn.sdpa_math_backend.err[cuda:0] B=1 H=4 L=128 D=64
+skip attn.vulkan[cuda:0] B=1 H=4 L=128 D=64: No module named 'vattention.vulkan_sdpa'
+ok  attn.sdpa_default.shape[cuda:0] B=1 H=2 L=32 D=32
+ok  attn.sdpa_default.err[cuda:0] B=1 H=2 L=32 D=32
+ok  attn.sdpa_math_backend.shape[cuda:0] B=1 H=2 L=32 D=32
+ok  attn.sdpa_math_backend.err[cuda:0] B=1 H=2 L=32 D=32
+skip attn.vulkan[cuda:0] B=1 H=2 L=32 D=32: No module named 'vattention.vulkan_sdpa'
+ok  attn.sdpa_default.shape[cuda:0] B=1 H=2 L=32 D=32
+ok  attn.sdpa_default.err[cuda:0] B=1 H=2 L=32 D=32
+ok  attn.sdpa_math_backend.shape[cuda:0] B=1 H=2 L=32 D=32
+ok  attn.sdpa_math_backend.err[cuda:0] B=1 H=2 L=32 D=32
+skip attn.vulkan[cuda:0] B=1 H=2 L=32 D=32: No module named 'vattention.vulkan_sdpa'
+== GEMM throughput device: cuda:0 (NVIDIA GeForce RTX 3060) ==
+ok  gemm.device_info[cuda:0]: name=NVIDIA GeForce RTX 3060 arch=NVIDIA GeForce RTX 3060 multiprocessors=28 total_mem=11930MiB torch=2.11.0+cu128 hip=None allow_tf32=False
+profile trace: /work/logs/perf/rtx3060/profile_NVIDIA_GeForce_RTX_3060_cuda_0.json
+ok  gemm.throughput[cuda:0] fp32 17226x3072x3072: 9.28 TFLOPS (35.0ms) path=simt/vector 32-bit (no FP32-input matrix format) kernel=void cutlass::Kernel2<cutlass_80_simt_sgemm_256x128_8x4_nn_align1>(cutlass_80_simt_sgemm_2
+ok  gemm.throughput[cuda:0] tf32 17226x3072x3072: 13.31 TFLOPS (24.4ms) path=tensor-core 32-bit kernel=void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_256x128_16x3_nn_align4>(cutlass_80_ten
+ok  gemm.throughput[cuda:0] bf16 17226x3072x3072: 26.55 TFLOPS (12.2ms) path=simt/vector 16-bit (no matrix marker in kernel name) kernel=ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_nn
+ok  gemm.throughput[cuda:0] fp16 17226x3072x3072: 26.67 TFLOPS (12.2ms) path=simt/vector 16-bit (no matrix marker in kernel name) kernel=ampere_fp16_s16816gemm_fp16_256x128_ldg8_f2f_stages_32x3_nn
+ok  gemm.throughput[cuda:0] int8 17226x3072x3072: 25.47 TFLOPS (12.8ms) path=tensor-core 8-bit kernel=ampere_igemm_int8_128x128_ldg4_nn
+ok  gemm.throughput[cuda:0] int8_wo 17226x3072x3072: 25.94 TFLOPS (12.5ms) path=tensor-core 8-bit kernel=void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8
+ok  gemm.throughput[cuda:0] int4_wo 17226x3072x3072: 25.87 TFLOPS (12.6ms) path=tensor-core 4-bit kernel=void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8
+ok  gemm.throughput[cuda:0] fp32 4096x4096x4096: 7.44 TFLOPS (18.5ms) path=simt/vector 32-bit (no FP32-input matrix format) kernel=ampere_sgemm_128x64_nn
+ok  gemm.throughput[cuda:0] tf32 4096x4096x4096: 12.72 TFLOPS (10.8ms) path=tensor-core 32-bit kernel=void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_128x256_16x3_nn_align4>(cutlass_80_ten
+ok  gemm.throughput[cuda:0] bf16 4096x4096x4096: 25.80 TFLOPS (5.3ms) path=simt/vector 16-bit (no matrix marker in kernel name) kernel=ampere_bf16_s16816gemm_bf16_256x128_ldg8_f2f_stages_32x3_nn
+ok  gemm.throughput[cuda:0] fp16 4096x4096x4096: 25.90 TFLOPS (5.3ms) path=tensor-core 16-bit kernel=void cutlass::Kernel2<cutlass_80_tensorop_f16_s16816gemm_relu_f16_256x128_32x3_nn_align8>(
+ok  gemm.throughput[cuda:0] int8 4096x4096x4096: 25.18 TFLOPS (5.5ms) path=tensor-core 8-bit kernel=ampere_igemm_int8_128x128_ldg4_nn
+ok  gemm.throughput[cuda:0] int8_wo 4096x4096x4096: 22.82 TFLOPS (6.0ms) path=tensor-core 8-bit kernel=void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8
+ok  gemm.throughput[cuda:0] int4_wo 4096x4096x4096: 22.81 TFLOPS (6.0ms) path=tensor-core 4-bit kernel=void cutlass::Kernel2<cutlass_80_tensorop_bf16_s16816gemm_relu_bf16_256x128_32x3_tn_align8
+== quantized weights device: cpu (CPU) ==
+ok  quant.int8_dynamic.shape[cpu]
+ok  quant.int8_dynamic.err[cpu]
+ok  quant.int8_dynamic.max_err[cpu]=0.0000
+ok  quant.int8_weight_only.shape[cpu]
+ok  quant.int8_weight_only.err[cpu]
+ok  quant.int8_weight_only.max_err[cpu]=0.0053
+ok  quant.int4_weight_only.shape[cpu]
+ok  quant.int4_weight_only.err[cpu]
+ok  quant.int4_weight_only.max_err[cpu]=0.0826
+ok  quant.nf4_manual.shape[cpu]
+ok  quant.nf4_manual.err[cpu]
+ok  quant.nf4_manual.max_err[cpu]=0.1161
+== quantized weights device: cuda:0 (NVIDIA GeForce RTX 3060) ==
+skip quant.int8_dynamic[cuda:0]: Expected all tensors to be on the same device, but got mat2 is on cuda:0, different from other tensors on cpu (when checking argument in method wrapper_CUDA_mm)
+ok  quant.int8_weight_only.shape[cuda:0]
+ok  quant.int8_weight_only.err[cuda:0]
+ok  quant.int8_weight_only.max_err[cuda:0]=0.0053
+ok  quant.int4_weight_only.shape[cuda:0]
+ok  quant.int4_weight_only.err[cuda:0]
+ok  quant.int4_weight_only.max_err[cuda:0]=0.0688
+ok  quant.nf4_manual.shape[cuda:0]
+ok  quant.nf4_manual.err[cuda:0]
+ok  quant.nf4_manual.max_err[cuda:0]=0.1161
+results csv: /work/logs/perf/rtx3060/test_operators_results_int8int4.csv (116 rows)
+shape/operator tests: PASS
