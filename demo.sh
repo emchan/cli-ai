@@ -5,10 +5,12 @@ set -euo pipefail
 if [[ "${CLI_AI_NO_CONTAINER:-}" != "1" && "${CLI_AI_IN_CONTAINER:-}" != "1" && ! -f /.dockerenv && ! -f /run/.containerenv ]]; then
   container_env=(env CLI_AI_IN_CONTAINER=1)
   [[ -n "${CLI_AI_BACKEND:-}" ]] && container_env+=("CLI_AI_BACKEND=$CLI_AI_BACKEND")
+  [[ -n "${CLI_AI_ATTENTION:-}" ]] && container_env+=("CLI_AI_ATTENTION=$CLI_AI_ATTENTION")
   [[ -n "${FRAMEPACK_PRESERVATION:-}" ]] && container_env+=("FRAMEPACK_PRESERVATION=$FRAMEPACK_PRESERVATION")
   [[ -n "${FRAMEPACK_FLASH_LONGSEQ:-}" ]] && container_env+=("FRAMEPACK_FLASH_LONGSEQ=$FRAMEPACK_FLASH_LONGSEQ")
   [[ -n "${FRAMEPACK_ATTENTION_CHUNKED:-}" ]] && container_env+=("FRAMEPACK_ATTENTION_CHUNKED=$FRAMEPACK_ATTENTION_CHUNKED")
   [[ -n "${FRAMEPACK_DYNAMIC_SWAP_CACHE:-}" ]] && container_env+=("FRAMEPACK_DYNAMIC_SWAP_CACHE=$FRAMEPACK_DYNAMIC_SWAP_CACHE")
+  [[ -n "${FRAMEPACK_TUNABLEOP:-}" ]] && container_env+=("FRAMEPACK_TUNABLEOP=$FRAMEPACK_TUNABLEOP")
   [[ -n "${HIP_LAUNCH_BLOCKING:-}" ]] && container_env+=("HIP_LAUNCH_BLOCKING=$HIP_LAUNCH_BLOCKING")
   [[ -n "${HSA_USERPTR_FOR_PAGED_MEM:-}" ]] && container_env+=("HSA_USERPTR_FOR_PAGED_MEM=$HSA_USERPTR_FOR_PAGED_MEM")
   [[ -n "${AMD_SERIALIZE_KERNEL:-}" ]] && container_env+=("AMD_SERIALIZE_KERNEL=$AMD_SERIALIZE_KERNEL")
@@ -58,8 +60,9 @@ if [[ -x "$PWD/build-gfx1103/torch-venv/bin/python" && "${CLI_AI_BACKEND:-}" != 
   EXTRA_ARGS+=(--quantization int4)
 fi
 
-# The video output name includes a short GPU tag (e.g. ...-31337-AMD780M-int4bf16.mp4),
-# matching the naming style used by test.sh trace dirs and runtime logs.
+# The video output name includes a short GPU tag (e.g. ...-31337-AMD780M-int4bf16.mp4
+# or ...-31337-RTX3060.mp4), matching the naming style used by test.sh trace
+# dirs and runtime logs.
 detect_gpu_tag() {
   case "${CLI_AI_BACKEND:-}" in
     cpu) echo "CPU"; return ;;
@@ -131,6 +134,24 @@ for _arg in "${EXTRA_ARGS[@]:-}"; do
   esac
 done
 
-[ -f beach.png ] || "$PY" packages/fooocus/fooocus-cli.py "idyllic beach scape with roaring waves and a lighthouse" --output beach.png
-"$PY" packages/framepack/framepack-cli.py beach.png "big waves crashing before a storm" "${EXTRA_ARGS[@]}" \
-  --seed 31337 --output "big_waves_crashing_before_a_storm-31337-${GPU_TAG}-${PRECISION_TAG}.mp4"
+# On Intel XPU, watch for GPU-idle hangs (common on Gen9). Warn after 10 min idle.
+INTEL_GPU_WATCH_PID=""
+if [[ "${CLI_AI_BACKEND:-}" == "xpu" || "${CLI_AI_BACKEND:-}" == "intel" ]]; then
+  _watch_script="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/platform/watch_intel_gpu.sh"
+  if command -v intel_gpu_top >/dev/null 2>&1 && [[ -x "$_watch_script" ]]; then
+    echo "[demo] starting Intel GPU monitor (warn after 600s idle)..."
+    "$_watch_script" --interval 2000 --warn-seconds 600 &
+    INTEL_GPU_WATCH_PID=$!
+    cleanup_intel_watch() { [[ -n "${INTEL_GPU_WATCH_PID}" ]] && kill "${INTEL_GPU_WATCH_PID}" 2>/dev/null || true; }
+    trap cleanup_intel_watch EXIT
+  else
+    echo "[demo] Intel GPU monitor skipped (intel_gpu_top or platform/watch_intel_gpu.sh not available)"
+  fi
+fi
+
+ATTENTION_ARG=()
+if [[ -n "${CLI_AI_ATTENTION:-}" ]]; then ATTENTION_ARG=(--attention "$CLI_AI_ATTENTION"); echo "[demo] attention=${CLI_AI_ATTENTION}"; fi
+[ -f beach.png ] || "$PY" packages/fooocus/fooocus-cli.py "idyllic beach scape with roaring waves and a lighthouse" --output beach.png "${ATTENTION_ARG[@]}"
+mkdir -p artifacts
+"$PY" packages/framepack/framepack-cli.py beach.png "big waves crashing before a storm" "${ATTENTION_ARG[@]}" "${EXTRA_ARGS[@]}" \
+  --seed 31337 --output "artifacts/big_waves_crashing_before_a_storm-31337-${GPU_TAG}-${PRECISION_TAG}.mp4"

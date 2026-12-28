@@ -199,7 +199,7 @@ TORCH_INDEX_URL = {
     "xpu": "https://download.pytorch.org/whl/xpu",
 }.get(BACKEND)
 
-ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage")
+ATTENTION_CHOICES = ("auto", "sdpa", "xformers", "flash", "sage", "vattention", "vattention-vulkan")
 
 # pip package name -> import probe used to verify the kernel is importable in
 # the interpreter FramePack will actually run in.
@@ -353,9 +353,14 @@ def _ensure_torch_build(python):
     # No --no-deps: torch's matching CUDA runtime libraries must be installed
     # too, otherwise a previously installed (different) CUDA stack is left in
     # place and `import torch` fails on missing libcudart/libcublasLt.
+    if BACKEND == "xpu":
+        # Pin: torch 2.14+/2.15+xpu hangs on Gen9.5 (Iris Plus 655) in oneDNN linear ops.
+        pkgs = ["torch==2.9.1+xpu", "torchvision==0.24.1+xpu"]
+    else:
+        pkgs = ["torch", "torchvision"]
     subprocess.run(
         [python, "-m", "pip", "install", "--force-reinstall",
-         "torch", "torchvision", "--index-url", TORCH_INDEX_URL],
+         *pkgs, "--index-url", TORCH_INDEX_URL],
         check=True,
     )
 
@@ -694,7 +699,8 @@ try:
     from torchao.quantization import quantize_ as _torchao_quantize
     from torchao.quantization import Float8WeightOnlyConfig as _Float8Cfg
     from torchao.quantization import Int8WeightOnlyConfig as _Int8Cfg
-    from torchao.quantization import IntxWeightOnlyConfig as _IntxCfg
+    from torchao.quantization import Int4WeightOnlyConfig as _Int4Cfg
+    from torchao.quantization import UIntXWeightOnlyConfig as _UIntXCfg
     from torchao.quantization.quant_api import _is_linear as _torchao_is_linear
     from torchao.quantization.transform_module import _QUANTIZE_CONFIG_HANDLER as _TORCHAO_HANDLER
     try:
@@ -803,20 +809,52 @@ elif BACKEND == "xpu":
     import math as _math
     import torch.nn.functional as _F
 
+    # Prefer the experimental vattention reference/chunked implementation
+    # (borrowed flash-attention project; see packages/vattention/).
+    try:
+        from vattention.attention_ref import sdpa_chunked as _vatt_sdpa_chunked
+    except Exception:
+        _vatt_sdpa_chunked = None
+
     def _sdpa_math(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False):
+        q_chunk = int(os.environ.get("CLI_AI_XPU_SDPA_CHUNK", "256"))
+        if _vatt_sdpa_chunked is not None:
+            return _vatt_sdpa_chunked(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p,
+                                      is_causal=is_causal, scale=scale, q_chunk=q_chunk)
         scale = scale if scale is not None else 1.0 / _math.sqrt(query.size(-1))
-        attn = torch.matmul(query, key.transpose(-2, -1)) * scale
-        if is_causal:
-            L, S = query.size(-2), key.size(-2)
-            causal = torch.ones(L, S, dtype=torch.bool, device=query.device).tril(0)
-            attn = attn.masked_fill(~causal, float("-inf"))
-        if attn_mask is not None:
-            if attn_mask.dtype == torch.bool:
-                attn = attn.masked_fill(~attn_mask, float("-inf"))
-            else:
-                attn = attn + attn_mask
-        attn = torch.softmax(attn.float(), dim=-1).to(query.dtype)
-        return torch.matmul(attn, value)
+        # Fallback: chunked over query tokens to avoid materializing a full
+        # Nq x Nk score matrix (Gen9 iGPU OOM/hangs on large shapes).
+        L = query.size(-2)
+        if q_chunk <= 0 or q_chunk >= L:
+            q_chunk = L
+        outs = []
+        for q_start in range(0, L, q_chunk):
+            q_end = min(q_start + q_chunk, L)
+            q = query[..., q_start:q_end, :]
+            attn = torch.matmul(q, key.transpose(-2, -1)) * scale
+            if is_causal:
+                S = key.size(-2)
+                q_idx = torch.arange(q_start, q_end, device=query.device).unsqueeze(-1)
+                k_idx = torch.arange(S, device=query.device).unsqueeze(0)
+                attn = attn.masked_fill(k_idx > q_idx, float("-inf"))
+            if attn_mask is not None:
+                m = attn_mask
+                if m.dim() >= 2 and m.size(-2) == L:
+                    m = m[..., q_start:q_end, :]
+                if m.dtype == torch.bool:
+                    attn = attn.masked_fill(~m, float("-inf"))
+                else:
+                    attn = attn + m
+            attn = torch.softmax(attn.float(), dim=-1).to(query.dtype)
+            outs.append(torch.matmul(attn, value))
+        return outs[0] if len(outs) == 1 else torch.cat(outs, dim=-2)
+
+    if os.environ.get("CLI_AI_XPU_SDPA_COMPILE", "0") == "1":
+        try:
+            _sdpa_math = torch.compile(_sdpa_math, dynamic=True)
+            print("[XPU] compiled chunked SDPA", flush=True)
+        except Exception as e:
+            print(f"[XPU] SDPA compile failed, using eager: {e}", flush=True)
 
     _F.scaled_dot_product_attention = _sdpa_math
 
@@ -1106,8 +1144,33 @@ def configure_attention_backend(requested):
     CUDA-only for optional kernels; ROCm can still force safe PyTorch SDPA math.
     """
     requested = (requested or "auto").lower()
+
+    if requested in ("vattention", "vattention-vulkan"):
+        # Experimental: monkey-patch SDPA to the borrowed vattention reference.
+        # "vattention" = pure-torch chunked reference. "vattention-vulkan" =
+        # minimal Vulkan compute dispatch (proof-of-concept; falls back to ref).
+        try:
+            import torch.nn.functional as _F
+            if requested == "vattention-vulkan":
+                from vattention.vulkan_sdpa import sdpa_vulkan as _vatt_impl
+            else:
+                from vattention.attention_ref import sdpa_chunked as _vatt_impl
+        except Exception as exc:
+            print(f"FramePack attention: {requested} unavailable ({exc}); using defaults.", flush=True)
+            return
+        def _vatt_sdpa(query, key, value, attn_mask=None, dropout_p=0.0, is_causal=False, scale=None, enable_gqa=False, **kwargs):
+            if requested == "vattention-vulkan":
+                return _vatt_impl(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p, is_causal=is_causal, scale=scale)
+            q_chunk = int(os.environ.get("CLI_AI_VATTENTION_CHUNK", os.environ.get("CLI_AI_XPU_SDPA_CHUNK", "256")))
+            return _vatt_impl(query, key, value, attn_mask=attn_mask, dropout_p=dropout_p,
+                              is_causal=is_causal, scale=scale, q_chunk=q_chunk)
+        _F.scaled_dot_product_attention = _vatt_sdpa
+        label = "vulkan compute (proof-of-concept, fallback to ref)" if requested == "vattention-vulkan" else "chunked reference"
+        print(f"FramePack attention: {requested} ({label}, monkey-patched)", flush=True)
+        return
+
     if BACKEND != "cuda":
-        if requested not in ("auto", "sdpa"):
+        if requested not in ("auto", "sdpa", "vattention", "vattention-vulkan"):
             print(
                 f"Attention backend '{requested}' is only supported on CUDA; "
                 f"keeping the existing {BACKEND} attention path.",
@@ -2433,24 +2496,23 @@ def load_models(quant_mode=None):
             mode = mode.lower()
             if mode == "nf4":
                 if _NF4_WEIGHT_ONLY_CONFIG is None:
-                    raise RuntimeError("NF4WeightOnlyConfig is not available in this torchao build")
+                    print("NF4WeightOnlyConfig is not available in this torchao build; using int4.", flush=True)
+                    return _Int4Cfg()
                 return _NF4_WEIGHT_ONLY_CONFIG()
             if mode == "int4":
-                return _IntxCfg(weight_dtype=torch.int4)
-            if mode == "int3":
-                return _IntxCfg(weight_dtype=torch.int3)
+                return _Int4Cfg()
+            if mode == "int8":
+                return _Int8Cfg()
             if mode == "fp8":
-                # fp8 shim: weight-only float8 (E4M3) quantization. On RDNA4/
-                # CDNA3+ this halves weight storage vs bf16; whether the GEMM
-                # itself runs in fp8 (vs dequant-to-bf16) depends on the
-                # torchao/ROCm build -- verify on-target with bench_fp8_gemm.py.
                 if _Float8Cfg is None:
-                    raise RuntimeError(
-                        "fp8 quantization requested but torchao Float8WeightOnlyConfig "
-                        "is not available (torchao missing?). Install torchao or use "
-                        "--quantization int4/nf4."
-                    )
+                    raise RuntimeError("Float8WeightOnlyConfig is not available in this torchao build")
                 return _Float8Cfg()
+            if mode == "int3":
+                raise ValueError("int3 is not supported by this torchao build (no IntxWeightOnlyConfig)")
+            if mode == "uint4":
+                # Plain uint4 layout: DynamicSwap can page it CPU->CUDA,
+                # unlike Int4WeightOnlyConfig's tensor-core-tiled layout.
+                return _UIntXCfg(torch.uint4)
             raise ValueError(f"Unknown quantization mode: {mode}")
 
         _quant_cfg = _make_quant_cfg(quant_mode)
@@ -3378,10 +3440,11 @@ def main():
     parser.add_argument("--crf", type=int, default=16, help="MP4 CRF (lower = better quality).")
     parser.add_argument(
         "--quantization", "--quant", dest="quantization", default=None,
-        choices=["nf4", "int4", "int3", "fp8", "none"],
+        choices=["nf4", "int4", "int8", "fp8", "int3", "uint4", "none"],
         help="Transformer weight quantization mode. Default: auto — fp8 on GPUs "
              "with hardware fp8 matrix support (RDNA4/CDNA3+), else nf4. "
-             "FRAMEPACK_FP8=1/0 overrides auto-detection.",
+             "FRAMEPACK_FP8=1/0 overrides auto-detection. int8/uint4/int3 need a "
+             "torchao build exposing them (int3 raises on the torchao-0.9 API).",
     )
     parser.add_argument(
         "--attention-backend", "--attention", dest="attention_backend",

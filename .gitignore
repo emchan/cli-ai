@@ -22,3 +22,4 @@ logs/perf/trials/longtier-fullprof-detail-rtx3060-2/
 
 # Regenerable wedge artifact (source is tracked: wedge-package-src/)
 GFX1103-wedge.zip
+.vattn_bridge/

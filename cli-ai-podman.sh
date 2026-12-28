@@ -144,13 +144,55 @@ case "$ACCEL" in
             [[ -x /usr/bin/nvidia-smi ]] && gpu_args+=(-v /usr/bin/nvidia-smi:/usr/bin/nvidia-smi:ro)
             for lib in /usr/lib/x86_64-linux-gnu/libcuda.so* \
                        /usr/lib/x86_64-linux-gnu/libnvidia-*.so* \
+                       /usr/lib/x86_64-linux-gnu/libGLX_nvidia.so* \
+                       /usr/lib/x86_64-linux-gnu/libEGL_nvidia.so* \
+                       /usr/lib/x86_64-linux-gnu/libGLESv*_nvidia.so* \
                        /usr/lib/x86_64-linux-gnu/libcudadebugger.so*; do
                 [[ -e "$lib" ]] && gpu_args+=(-v "$lib:$lib:ro")
+            done
+            # Vulkan ICD for NVIDIA (needed by vattention-vulkan backend)
+            for icd in /usr/share/vulkan/icd.d/nvidia_icd*.json /usr/share/glvnd/egl_vendor.d/10_nvidia*.json; do
+                [[ -e "$icd" ]] && gpu_args+=(-v "$icd:$icd:ro")
             done
             progress "gpu: NVIDIA device nodes + driver libraries (no CDI)"
         fi
         ;;
     rocm)
+        if [[ -e /dev/dxg ]]; then
+            # WSL2: the AMD GPU is exposed as /dev/dxg (paravirtualized); there
+            # is no /dev/kfd and the /dev/dri nodes are permission-blocked
+            # stubs. The ROCm HSA runtime reaches the GPU through /dev/dxg +
+            # the WSL driver libraries in /usr/lib/wsl/lib (libdxcore.so).
+            gpu_args+=(--device=/dev/dxg)
+            if [[ -d /usr/lib/wsl/lib ]]; then
+                gpu_args+=(-v /usr/lib/wsl:/usr/lib/wsl:ro)
+            fi
+            # The HSA runtime's DXG backend is librocdxg, which ships with the
+            # host ROCm install (e.g. /opt/rocm-*/lib), not with the WSL libs.
+            # Expose every SONAME variant at a stable path inside the container.
+            # /opt/rocm is a symlink to /opt/rocm-<ver>, so dedupe by basename.
+            _rocdxg_mounted=""
+            for lib in /opt/rocm*/lib/librocdxg.so* /usr/lib/x86_64-linux-gnu/librocdxg.so*; do
+                [[ -e "$lib" ]] || continue
+                _base="$(basename "$lib")"
+                [[ " $_rocdxg_mounted " == *" $_base "* ]] && continue
+                _rocdxg_mounted+=" $_base"
+                gpu_args+=(-v "$lib:/opt/rocdxg/$_base:ro")
+            done
+            # librocdxg resolves its supplemental PCI device-ID table relative
+            # to its own directory: the /opt/rocdxg copy probes
+            # /opt/share/rocdxg/dids.conf. Without the GPU's entry (e.g.
+            # 0x15BF for the Radeon 780M) it logs "No WDDM adapters found",
+            # hsa_init fails, and torch sees zero GPUs. Mount the host's table
+            # (shipped with the host ROCm install) at exactly that path.
+            for dids in /opt/rocm*/share/rocdxg/dids.conf; do
+                [[ -e "$dids" ]] || continue
+                gpu_args+=(-v "$dids":/opt/share/rocdxg/dids.conf:ro)
+                break
+            done
+            WSL_GPU=1
+            progress "gpu: AMD via WSL2 (/dev/dxg)"
+        fi
         if [[ -e /dev/kfd ]]; then
             gpu_args+=(--device=/dev/kfd)
         fi
@@ -174,8 +216,8 @@ case "$ACCEL" in
         ;;
 esac
 
-# The Intel iGPU (e.g. for OpenVINO) uses the DRM render nodes, so pass them in
-# any accelerator mode unless the vendor branch above already did.
+# The Intel iGPU (e.g. for OpenVINO / PyTorch XPU) uses the DRM render nodes,
+# so pass them in any accelerator mode unless the vendor branch above already did.
 if [[ -d /dev/dri ]] && [[ " ${gpu_args[*]:-} " != *"/dev/dri"* ]]; then
     gpu_args+=(--device=/dev/dri)
 fi
@@ -183,6 +225,28 @@ if [[ -d /dev/dri ]] && [[ " ${gpu_args[*]:-} " != *"keep-groups"* ]]; then
     oci_runtime="$("${PODMAN[@]}" info --format '{{.Host.OCIRuntime.Name}}' 2>/dev/null || true)"
     if [[ "$oci_runtime" == "crun" ]]; then
         gpu_args+=(--group-add keep-groups)
+    fi
+fi
+
+# Intel Level Zero / OpenCL GPU userspace drivers are installed on the host.
+# Mount them into the container so torch.xpu / OpenCL can see the iGPU.
+if [[ -d /dev/dri ]]; then
+    for lib in /usr/lib/x86_64-linux-gnu/libze_intel_gpu.so* \
+               /usr/lib/x86_64-linux-gnu/libze_loader.so* \
+               /usr/lib/x86_64-linux-gnu/libze_tracing_layer.so* \
+               /usr/lib/x86_64-linux-gnu/libze_validation_layer.so* \
+               /usr/lib/x86_64-linux-gnu/libigdgmm.so* \
+               /usr/lib/x86_64-linux-gnu/libigc.so* \
+               /usr/lib/x86_64-linux-gnu/libigdfcl.so* \
+               /usr/lib/x86_64-linux-gnu/libigdrcl.so* \
+               /usr/lib/x86_64-linux-gnu/intel-opencl/libigdrcl.so*; do
+        [[ -e "$lib" ]] || continue
+        # Avoid duplicate mounts.
+        [[ " ${gpu_args[*]:-} " == *" $lib:$lib:"* ]] && continue
+        gpu_args+=(-v "$lib:$lib:ro")
+    done
+    if [[ -d /usr/lib/x86_64-linux-gnu/intel-opencl ]]; then
+        gpu_args+=(-v /usr/lib/x86_64-linux-gnu/intel-opencl:/usr/lib/x86_64-linux-gnu/intel-opencl:ro)
     fi
 fi
 
@@ -212,8 +276,29 @@ else
         if [[ -n "${HSA_OVERRIDE_GFX_VERSION:-}" ]]; then
             build_env+=(-e "HSA_OVERRIDE_GFX_VERSION=$HSA_OVERRIDE_GFX_VERSION")
         fi
+        if [[ "${WSL_GPU:-0}" == "1" ]]; then
+            # WSL driver libraries (libdxcore.so et al.) are not in the
+            # default loader path of the image; the ROCm HSA runtime needs
+            # them to reach the paravirtualized GPU via /dev/dxg. /opt/rocdxg
+            # holds librocdxg (the HSA DXG backend) mounted from the host.
+            build_env+=(-e "LD_LIBRARY_PATH=/usr/lib/wsl/lib:/opt/rocdxg")
+            # WSL2 exposes no /dev/kfd, so the rocprofiler registration scan
+            # finds no agents and aborts the HSA runtime ("Found 0 rocprofiler
+            # agents"); disable it. DXG detection must be on for /dev/dxg.
+            build_env+=(-e "HSA_ENABLE_DXG_DETECTION=1")
+            build_env+=(-e "ROCPROFILER_REGISTER_ENABLED=0")
+            # The torch wheels ship Tensile kernels for gfx1100/1101/1102/1150
+            # but not gfx1103, so native matmul fails with "Cannot read
+            # TensileLibrary.dat". The 11.0.2 override maps the GPU onto the
+            # gfx1102 kernels (same RDNA3 ISA); override via the environment
+            # if a different mapping is ever needed.
+            if [[ -z "${HSA_OVERRIDE_GFX_VERSION:-}" ]]; then
+                build_env+=(-e "HSA_OVERRIDE_GFX_VERSION=11.0.2")
+            fi
+        fi
     elif [[ "$ACCEL" == "cuda" ]]; then
         build_env+=(-e "CUDA_HOME=${CUDA_HOME:-/usr/local/cuda}")
+        build_env+=(-e "NVIDIA_DRIVER_CAPABILITIES=${NVIDIA_DRIVER_CAPABILITIES:-all}")
         if [[ "${WSL_GPU:-0}" == "1" ]]; then
             # WSL driver libraries (libcuda.so et al.) are not in the default
             # loader path of the image.
@@ -225,6 +310,7 @@ else
     fi
     "${PODMAN[@]}" run -d --name "$CONTAINER" \
         --init \
+        --privileged \
         --security-opt label=disable \
         --security-opt seccomp=unconfined \
         --cap-add=SYS_PTRACE \
@@ -316,12 +402,12 @@ else
     '
     progress "provisioning done"
 
-    if [[ "$ACCEL" == "rocm" && -e /dev/kfd ]]; then
+    if [[ "$ACCEL" == "rocm" ]] && [[ -e /dev/kfd || -e /dev/dxg ]]; then
         if "${PODMAN[@]}" exec "$CONTAINER" rocminfo >/dev/null 2>&1; then
             echo "[cli-ai-podman] GPU visible (rocminfo OK)"
             progress "gpu check: OK (rocminfo)"
         else
-            echo "[cli-ai-podman] WARNING: rocminfo failed - AMD GPU may not be passed through (check /dev/kfd + video/render/nogroup groups)" >&2
+            echo "[cli-ai-podman] WARNING: rocminfo failed - AMD GPU may not be passed through (check /dev/kfd or /dev/dxg + video/render/nogroup groups)" >&2
             progress "gpu check: FAILED (rocminfo)"
         fi
     elif [[ "$ACCEL" == "cuda" ]]; then
