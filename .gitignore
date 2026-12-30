@@ -12,6 +12,7 @@ trace-runs/
 build-cuda/
 # DETAIL raw captures (large; distilled summaries are committed instead)
 logs/perf/trials/*/strace.log.gz
+logs/perf/trials/*/hip-libcalls.log
 logs/perf/trials/*/strace-part2.log.gz
 logs/perf/trials/*/strace-tail.log.gz
 logs/perf/trials/*/cuda-libcalls.log

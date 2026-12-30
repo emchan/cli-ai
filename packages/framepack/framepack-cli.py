@@ -151,12 +151,27 @@ if ROCM_AVAILABLE:
     #                                      machine's shapes (one-time ~53 min/recipe)
     #   FRAMEPACK_TUNABLEOP=off          -> force off
     #   FRAMEPACK_TUNABLEOP_CSV=path     -> override the CSV location
+    #
+    # NOTE: PyTorch's TunableOp rewrites PYTORCH_TUNABLEOP_FILENAME, inserting the
+    # device ordinal (ATen TuningContext::SetFilename): before the final '.' in
+    # this build (tunableop.csv -> tunableop-0.csv), appended without a dash on
+    # upstream main (tunableop.csv -> tunableop0.csv), or via a literal %d token.
+    # The retained CSV is therefore named tunableop-0.csv and the existence check
+    # below accepts any of the resolved spellings.
     def _tunableop_csv_path():
         override = os.environ.get("FRAMEPACK_TUNABLEOP_CSV", "").strip()
         if override:
             return os.path.abspath(os.path.expanduser(override))
         repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         return os.path.join(repo_root, "logs", "perf", "tunableop-cache", "tunableop.csv")
+
+    def _resolve_tunableop_csv(base):
+        # Return the on-disk CSV PyTorch will actually read for device 0, or None.
+        stem, ext = os.path.splitext(base)
+        for cand in (base, f"{stem}-0{ext}", f"{stem}0{ext}"):
+            if os.path.exists(cand):
+                return cand
+        return None
 
     _top_mode = os.environ.get("FRAMEPACK_TUNABLEOP", "").strip().lower()
     if _top_mode not in ("0", "off", "false", "no"):
@@ -169,15 +184,17 @@ if ROCM_AVAILABLE:
             os.makedirs(os.path.dirname(_top_csv), exist_ok=True)
             os.environ.setdefault("PYTORCH_TUNABLEOP_VERBOSE", "1")
             print(f"[tunableop] tuning mode: building/appending {_top_csv} (one-time per recipe)", flush=True)
-        elif os.path.exists(_top_csv):
-            os.environ.setdefault("PYTORCH_TUNABLEOP_VERBOSE", "0")
-            print(f"[tunableop] enabled (inference, retained CSV: {_top_csv})", flush=True)
         else:
-            # Explicitly requested but nothing retained: TunableOp stays idle
-            # (enabled with an empty lookup table). Build one with =tune.
-            os.environ.pop("PYTORCH_TUNABLEOP_ENABLED", None)
-            print(f"[tunableop] no retained CSV at {_top_csv}; disabled "
-                  "(run with FRAMEPACK_TUNABLEOP=tune to build one)", flush=True)
+            _top_resolved = _resolve_tunableop_csv(_top_csv)
+            if _top_resolved:
+                os.environ.setdefault("PYTORCH_TUNABLEOP_VERBOSE", "0")
+                print(f"[tunableop] enabled (inference, retained CSV: {_top_resolved})", flush=True)
+            else:
+                # Explicitly requested but nothing retained: TunableOp stays idle
+                # (enabled with an empty lookup table). Build one with =tune.
+                os.environ.pop("PYTORCH_TUNABLEOP_ENABLED", None)
+                print(f"[tunableop] no retained CSV at {_top_csv}; disabled "
+                      "(run with FRAMEPACK_TUNABLEOP=tune to build one)", flush=True)
 
 if TPU_AVAILABLE:
     # Use the pre-installed torch_tpu stack instead of building a CUDA venv.
@@ -1182,22 +1199,27 @@ def configure_attention_backend(requested):
             # OOMs at FramePack sequence lengths (~17k tokens). Use the
             # memory-efficient (AOTriton) backend, which bounds memory; math
             # stays enabled as a fallback for unsupported shapes.
-            # Experimental (FlyDSL JIT) AOTriton kernels are DISABLED by
-            # default: on gfx1103 they deterministically compute garbage
-            # for masked seq=5120/head_dim=512 shapes (meanabs 65 vs
-            # correct 0.80; 100% NaN downstream in tiled VAE decode).
-            # Root cause (2026-12-12): no BLOCK_DMODEL=512 kernel exists
-            # on gfx11, and torch ignored attn_fwd errors, returning
-            # uninitialized output. Now patched (gfx11 guard + error
-            # checks): exp=1 D>256 raises cleanly, D<=256 correct.
-            # NOTE: with experimental=0 the dispatcher never selects
-            # mem-efficient for tested shapes (profiler: MATH kernels
-            # only; explicit EFFICIENT_ATTENTION forcing reports "No
-            # available kernel"), so exp=0 "correctness" is math
-            # fallback, not prebuilt AOT kernels running.
-            # Set TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 to opt in.
+            # Experimental (FlyDSL JIT) AOTriton kernels: ENABLED by default
+            # since 2026-12-30. History: they were disabled after the
+            # 2026-12-12 gfx1103 incident (masked seq=5120/head_dim=512
+            # shapes computed garbage — meanabs 65 vs correct 0.80, 100%
+            # NaN downstream in tiled VAE decode; root cause: no
+            # BLOCK_DMODEL=512 kernel on gfx11 + torch ignoring attn_fwd
+            # errors and returning uninitialized output). That is patched
+            # now (gfx11 guard + error checks): exp=1 D>256 raises cleanly,
+            # D<=256 correct — verified for every FramePack shape
+            # (head_dim=128) by platform/benchmark/probe_sdpa_exp_equivalence.py
+            # (maxabs <=0.0078 vs fp32 reference = bf16 rounding level,
+            # nan=0, exp=0 and exp=1).
+            # exp=0 is a ~3.3x per-step regression, not a correctness win:
+            # the dispatcher never selects mem-efficient for tested shapes
+            # (profiler: MATH kernels only), so long unmasked attention
+            # falls to chunked math (~300-373 s/it vs ~102 s/it; the
+            # 2026-12-29/30 "slowdown anomaly", learnings/OPTIMIZATIONS.md
+            # §5). Escape hatch: export
+            # TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=0.
             try:
-                os.environ.setdefault("TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL", "0")
+                os.environ.setdefault("TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL", "1")
                 torch.backends.cuda.enable_flash_sdp(False)
                 torch.backends.cuda.enable_mem_efficient_sdp(True)
                 torch.backends.cuda.enable_math_sdp(True)
@@ -1343,7 +1365,11 @@ def configure_attention_backend(requested):
                     ):
                         _sdpa_dbg_pre("orig", query, key, value, args, kwargs)
                         return _sdpa_dbg("orig", query, key, value, args, kwargs, _orig_sdpa(query, key, value, *args, **kwargs))
-                    if os.environ.get("FRAMEPACK_FLASH_LONGSEQ", "0") == "1":
+                    # Default-on since 2026-12-30 (flash config is permanent:
+                    # exp=1 note above + probe_sdpa_exp_equivalence.py).
+                    # FRAMEPACK_FLASH_LONGSEQ=0 falls back to manual chunked
+                    # math for long unmasked attention (~3.3x slower per step).
+                    if os.environ.get("FRAMEPACK_FLASH_LONGSEQ", "1") == "1":
                         # Long unmasked attention via the dispatcher (fused
                         # flash/efficient kernels) instead of manual chunked
                         # math: measured ~6-8x faster at S4096/H24/D128

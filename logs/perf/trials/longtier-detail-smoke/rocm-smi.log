@@ -1,0 +1,32 @@
+
+
+============================ ROCm System Management Interface ============================
+=============================== Current clock frequencies ================================
+GPU[0]		: fclk clock level: 1: (1400Mhz)
+GPU[0]		: mclk clock level: 1: (2800Mhz)
+GPU[0]		: sclk clock level: 0: (800Mhz)
+GPU[0]		: socclk clock level: 0: (400Mhz)
+==========================================================================================
+=================================== Power Consumption ====================================
+GPU[0]		: Current Socket Graphics Package Power (W): 15.146
+==========================================================================================
+=================================== % time GPU is busy ===================================
+GPU[0]		: GPU use (%): 0
+==========================================================================================
+=================================== Current Memory Use ===================================
+GPU[0]		: GPU Memory Allocated (VRAM%): 4
+GPU[0]		: Memory Activity: N/A
+GPU[0]		: Not supported on the given system
+==========================================================================================
+====================================== Product Info ======================================
+GPU[0]		: Card Series: 		AMD Radeon 780M Graphics
+GPU[0]		: Card Model: 		0x1900
+GPU[0]		: Card Vendor: 		Advanced Micro Devices, Inc. [AMD/ATI]
+GPU[0]		: Card SKU: 		PHXGENERIC
+GPU[0]		: Subsystem ID: 	0x0031
+GPU[0]		: Device Rev: 		0xb6
+GPU[0]		: Node ID: 		1
+GPU[0]		: GUID: 		41702
+GPU[0]		: GFX Version: 		gfx1103
+==========================================================================================
+================================== End of ROCm SMI Log ===================================

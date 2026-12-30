@@ -1,0 +1,4 @@
+strace.log.gz bytes=74878354 lines=13803163
+hip-libcalls.log bytes=12159298 lines=93783
+ltrace-window.log bytes=0
+proc-maps-early.txt bytes=267316

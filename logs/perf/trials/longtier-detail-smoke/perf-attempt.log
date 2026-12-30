@@ -1,0 +1,2 @@
+perf_event_paranoid=4
+perf attempts done (hardware events blocked if paranoid>=2)
