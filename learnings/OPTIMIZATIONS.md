@@ -257,3 +257,67 @@ regression — same ~20 s kernels, 87% active util, min MemAvailable 0.5 GB.)
   The 780M now runs near its bandwidth roof at ~94% util; the remaining 3.3× gap to an RTX 3060 is a
   **silicon/bandwidth limit** (89.6 vs 360 GB/s), not fixable in code. Perf/W is close (RTX ~1.34×
   better) because low APU wattage is offset by proportionally longer runtime.
+
+## 8. Cross-hardware comparison (2026-12-28): GEMM shapes + full demo
+
+Sources: `test_operators.py` GEMM rows (dummy resident weights, math only);
+RTX `logs/perf/rtx3060/test_operators_results_int8int4.csv`, Intel
+`logs/perf/intel/test_operators_results_xpu29.csv`, AMD numbers from §4/§7
+and `platform/benchmark/probe_lowbit_precision.py` (int8/int4 characterization).
+
+### 8.1 Dense GEMM throughput at the FramePack production shape (17226×3072×3072)
+
+| precision / path | RTX 3060 (12 GB, CUDA) | Radeon 780M (gfx1103, ROCm) | Intel UHD 630 (Gen9, XPU) |
+|---|---|---|---|
+| fp32 | 9.28 TFLOPS | 0.85 | no row (skipped: pathological, see §8.3) |
+| tf32 | 13.31 | — (no TF32 format) | — |
+| bf16 | 26.55 | 6.32 | no row (timeout >15 min) |
+| fp16 | 26.67 | 6.35 | no row (timeout) |
+| int8 `torch._int_mm` | 25.47 | ~3.2 (0.51× bf16) | no row (timeout) |
+| int8 tuned (Triton `tl.dot`) | — | **8.06** (1.29× bf16; FFN shapes 1.17–1.18× prod path) | — |
+| int8 weight-only (torchao) | 25.94 | silently bf16-backed (~6.0, dead end) | no row (timeout) |
+| int4 weight-only (torchao) | 25.87 | silently bf16-backed (dead end); HW int4 = 0.80× int8 MAC rate, bandwidth-regime win only (§4) | no row (timeout) |
+| fp8 | (tensor-core capable silicon; not benched here) | **closed — no HW support on RDNA3** | — |
+
+RTX at 4096³ (same run): fp32 7.44, tf32 12.72, bf16 25.80, fp16 25.90,
+int8 25.18, int8_wo 22.82, int4_wo 22.81 TFLOPS. Note on method: wo rows
+dequantize into a bf16 CUTLASS GEMM on CUDA, so they track bf16
+(dequant overlapped at prod M); on gfx1103 torchao int4/int8 silently
+fall back to bf16-backed tensors — the real int8 win there is the tuned
+Triton kernel (8.06), not torchao.
+
+### 8.2 Intel UHD 630 at 1024³ (the only completed Intel GEMM shape)
+
+| precision / path | ms/iter | effective |
+|---|---|---|
+| bf16 | 364.1 | 5.9 GFLOPS |
+| fp16 | 366.2 | 5.9 GFLOPS |
+| int8 (`torch._int_mm`) | 1158.8 | 1.9 GFLOPS |
+| int8_wo (torchao) | 354.1 | 6.1 GFLOPS |
+| int4_wo (torchao) | 355.4 | 6.0 GFLOPS |
+| fp32 | skipped by design (below) | — |
+
+2.147 GFLOP/iter; profiler classification uninformative on XPU (CPU-side
+activities only; top kernel `aten::mm` / `torchao::dequantize_affine`).
+Quant correctness PASS: int8_wo err 0.0053, int4_wo 0.0688, NF4 manual 0.1161.
+
+### 8.3 Intel shape ceiling (why §8.1 Intel column is empty)
+
+- fp32: skipped (did not finish warmup in >10 min attempts; guard in
+  `test_gemm_throughput`).
+- bf16 at 2048³ / 4096³ / prod shape: no row in >15–19 min each; py-spy
+  native stack = spin in L0 `urQueueFinish` (`sched_yield` loop in
+  `libze_intel_gpu`), neo_compiler_cache static. bf16 1024³ works only
+  after ~42 s first-kernel JIT.
+- Stack that works at 1024³: NEO 24.22.29735 + L0 1.3.29735 (24.39 drops
+  Gen9 enumeration) with torch 2.9.1+xpu (2.16+xpu hangs on first matmul).
+  Details in `learnings/intel-gpu.md`.
+
+### 8.4 Full-demo end-to-end (5 s, 4×25 steps, int4, seed 31337)
+
+| device | wall (stages) | sampling/step (tqdm avg) | notes |
+|---|---|---|---|
+| RTX 3060 clean | **29.8 min** (1790.7 s) | 14.4–16.6 s/it | profiled step kernel busy ~19.9–20.3 s (TeaCache skips) |
+| Radeon 780M optimized | 99.6 min (5968 s) | 47.8–58.3 s/it | §6; 3.33× slower than RTX |
+| RTX 3060 + detailed tracing (-3) | 66.1 min wall | ~28–40 s/it sections | tracing overhead + loaded host; GPU kernel/step unchanged (~19.9 s) |
+| Intel UHD 630 | — | — | no full demo; XPU smoke-test mode only (`learnings/intel-gpu.md`) |

@@ -222,3 +222,54 @@ Use the RTX 3060 (CUDA) or the CPU for real generation. The iGPU can run the
 Fooocus/FramePack smoke-test pipelines through PyTorch XPU with the workarounds
 above (pinned torch), but only as a slow smoke test. OpenVINO also works for
 small converted models.
+
+## GEMM shape benchmark on UHD 630 (2026-12-27): int8/int4 rows at 1024³; ≥2048³ impractical
+
+Same `test_operators.py` GEMM section as the RTX 3060 run (now extended with
+int8_wo/int4_wo torchao weight-only rows; shapes prod 17226x3072x3072 +
+4096³, plus `TEST_OPERATORS_GEMM_SHAPES` override). Results CSV:
+`logs/perf/intel/test_operators_results_xpu29.csv`.
+
+Setup rediscovered (both losses from the earlier notes repeated):
+- Intel GPU apt repo (`repositories.intel.com/gpu/ubuntu noble client`) is
+  required for `intel-level-zero-gpu`. The repo's current NEO
+  **24.39.31294 dropped Gen9 enumeration entirely** (clinfo: 1 platform,
+  NVIDIA only, even as root). Downgrading to the matched pair
+  `intel-opencl-icd 24.22.29735.27-914~24.04` +
+  `intel-level-zero-gpu 1.3.29735.27-914~24.04` restores enumeration
+  (the notes' exact 24.26.30049.10 pair is no longer in the repo).
+- torch **2.16.0+xpu hangs on the first matmul** on Gen9 (second
+  confirmation the pairing matters); torch **2.9.1+xpu works**. Venv:
+  `~/venv-xpu29` (python3.12) + torchao 0.14.1 `--no-deps`.
+  Pitfall: don't put venvs under `/tmp/opencode` — it's a 16 GB tmpfs and
+  two torch venvs filled it (`No space left on device` mid-install).
+
+Measured (1024³, 5 iters; 2.147 GFLOP/iter):
+
+| precision | ms/iter | TFLOPS |
+|---|---|---|
+| bf16 | 364.1 | 0.01 |
+| fp16 | 366.2 | 0.01 |
+| int8 (`torch._int_mm`) | 1158.8 | 0.00 |
+| int8_wo (torchao) | 354.1 | 0.01 |
+| int4_wo (torchao) | 355.4 | 0.01 |
+| fp32 | SKIP (by design, below) | — |
+
+Quant correctness on XPU: int8_wo err 0.0053, int4_wo 0.0688, NF4 manual
+0.1161 (PASS); `int8_dynamic` SKIP (CPU-only path device mismatch,
+pre-existing). Profiler classification is uninformative on XPU (CPU-only
+profiler activities; top kernel = `aten::mm` / `torchao::dequantize_affine`).
+
+Shape ceiling (each: killed after >15–19 min with no row; py-spy native
+stack = busy-spin in `urQueueFinish` (L0) via `torch.xpu.synchronize`,
+neo_compiler_cache not growing):
+- fp32 at 1024³ skipped by an explicit guard in `test_gemm_throughput`
+  (did not complete warmup in earlier >10 min attempts at prod shape).
+- bf16 at 2048³, 4096³ and prod 17226x3072x3072: no completed row.
+  bf16 1024³ works only after a ~42 s first-kernel JIT.
+Interpretation: oneDNN-on-Gen9 GEMM JIT/execution does not scale to
+benchmark shapes in this stack; the 1024³ rows (~6 GFLOPS effective,
+ref-kernel class) are the usable Intel numbers. Gen9 has no bf16/int8
+matrix hardware in the SYCL path used here regardless — int8/int4 rows
+are dequantize/ref kernels, ~3× slower than bf16 at 1024³ for `_int_mm`.
+

@@ -1,0 +1,3 @@
+device xpu:0 (Intel(R) UHD Graphics 630) torch=2.9.1+xpu
+ok  gemm.device_info[xpu:0]: name=Intel(R) UHD Graphics 630 props_error=AssertionError torch=2.9.1+xpu hip=None allow_tf32=False
+skip gemm.throughput[xpu:0] fp32 2048x2048x2048: fp32 GEMM pathological on Gen9 XPU (oneDNN ref path)
