@@ -152,12 +152,15 @@ if ROCM_AVAILABLE:
     #   FRAMEPACK_TUNABLEOP=off          -> force off
     #   FRAMEPACK_TUNABLEOP_CSV=path     -> override the CSV location
     #
-    # NOTE: PyTorch's TunableOp rewrites PYTORCH_TUNABLEOP_FILENAME, inserting the
-    # device ordinal (ATen TuningContext::SetFilename): before the final '.' in
-    # this build (tunableop.csv -> tunableop-0.csv), appended without a dash on
-    # upstream main (tunableop.csv -> tunableop0.csv), or via a literal %d token.
-    # The retained CSV is therefore named tunableop-0.csv and the existence check
-    # below accepts any of the resolved spellings.
+    # NOTE: PyTorch's TunableOp rewrites PYTORCH_TUNABLEOP_FILENAME via ATen
+    # TuningContext::SetFilename: with no '%d' token it inserts the device
+    # ordinal before the final '.' — in this build WITHOUT a dash (verified
+    # empirically 2026-12-30: base form tunableop.csv resolves to
+    # tunableop0.csv, which does not exist -> TunableOp is a silent no-op;
+    # the bench's _resolve() documents the same behavior). The CLI therefore
+    # sets the '%d'-token form (tunableop-%d.csv -> tunableop-0.csv, the
+    # retained CSV name), making the resolved name deterministic across
+    # builds; the existence check below accepts any resolved spelling.
     def _tunableop_csv_path():
         override = os.environ.get("FRAMEPACK_TUNABLEOP_CSV", "").strip()
         if override:
@@ -179,7 +182,14 @@ if ROCM_AVAILABLE:
         _top_tuning = 1 if _top_mode == "tune" else 0
         os.environ["PYTORCH_TUNABLEOP_ENABLED"] = "1"
         os.environ["PYTORCH_TUNABLEOP_TUNING"] = str(_top_tuning)
-        os.environ["PYTORCH_TUNABLEOP_FILENAME"] = _top_csv
+        # '%d'-token form: ATen substitutes the device ordinal for the token,
+        # so the resolved name is the retained tunableop-0.csv on every build
+        # (base form is build-specific: tunableop0.csv here, tunableop-0.csv
+        # on some upstreams — see NOTE above; empirically verified 2026-12-30).
+        _tstem, _tdot, _text = _top_csv.rpartition(".")
+        os.environ["PYTORCH_TUNABLEOP_FILENAME"] = (
+            f"{_tstem}-%d.{_text}" if _tdot else _top_csv
+        )
         if _top_tuning:
             os.makedirs(os.path.dirname(_top_csv), exist_ok=True)
             os.environ.setdefault("PYTORCH_TUNABLEOP_VERBOSE", "1")
