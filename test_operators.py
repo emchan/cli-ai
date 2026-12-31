@@ -354,7 +354,8 @@ def _classify_precision_path(kernel_name, dtype_label):
     The raw kernel name is always recorded alongside the classification.
     """
     name = (kernel_name or "").lower()
-    bits = {"fp32": 32, "tf32": 32, "bf16": 16, "fp16": 16, "int8": 8}.get(dtype_label, 0)
+    bits = {"fp32": 32, "tf32": 32, "bf16": 16, "fp16": 16, "int8": 8,
+            "int8_wo": 8, "int4_wo": 4}.get(dtype_label, 0)
     if "tf32" in name:
         return "tensor-core tf32 (32-bit in, 10-bit mantissa)"
     if dtype_label == "fp32":
@@ -374,7 +375,12 @@ def _profile_top_kernel(fn, dev):
     """Run fn under torch.profiler; return (top_kernel_name, classification_hint)."""
     from torch.profiler import ProfilerActivity, profile
 
-    sync = torch.cuda.synchronize if dev.type == "cuda" else (lambda: None)
+    if dev.type == "cuda":
+        sync = torch.cuda.synchronize
+    elif dev.type == "xpu" and hasattr(torch, "xpu"):
+        sync = torch.xpu.synchronize
+    else:
+        sync = lambda: None
     acts = [ProfilerActivity.CPU]
     if dev.type == "cuda":
         acts.append(ProfilerActivity.CUDA)
@@ -430,8 +436,12 @@ def test_gemm_throughput(device=None):
     Shapes: the FramePack production GEMM (17226x3072 @ 3072x3072)
     and a square 4096^3. Precisions: fp32 (TF32 off), bf16, fp16,
     tf32 (NVIDIA only; RDNA3 has no TF32 tensor path), int8 via
-    torch._int_mm when available. Set TEST_OPERATORS_SKIP_GEMM=1 to
-    skip, TEST_OPERATORS_GEMM_ITERS=N to override iteration counts.
+    torch._int_mm when available, and int8/int4 weight-only quantized
+    Linear (torchao IntxWeightOnlyConfig, bf16 activations — the
+    FramePack int4 deployment path; effective TFLOPS counts dense
+    flops, timing includes dequantization) when torchao supports the
+    device. Set TEST_OPERATORS_SKIP_GEMM=1 to skip,
+    TEST_OPERATORS_GEMM_ITERS=N to override iteration counts.
 
     Profiling: for each precision, a short torch.profiler capture
     identifies the top GPU kernel and classifies the execution path
@@ -454,8 +464,17 @@ def test_gemm_throughput(device=None):
     devname = str(dev)
     is_rocm = getattr(torch.version, "hip", None) is not None
     iters = int(os.environ.get("TEST_OPERATORS_GEMM_ITERS", "20"))
-    shapes = [(17226, 3072, 3072), (4096, 4096, 4096)]
-    sync = torch.cuda.synchronize if dev.type == "cuda" else lambda: None
+    _shapes_env = os.environ.get("TEST_OPERATORS_GEMM_SHAPES", "")
+    if _shapes_env:
+        shapes = [tuple(int(v) for v in part.split("x")) for part in _shapes_env.split(",") if part.strip()]
+    else:
+        shapes = [(17226, 3072, 3072), (4096, 4096, 4096)]
+    if dev.type == "cuda":
+        sync = torch.cuda.synchronize
+    elif dev.type == "xpu" and hasattr(torch, "xpu"):
+        sync = torch.xpu.synchronize
+    else:
+        sync = lambda: None
 
     def bench_mm(a, b, n):
         with torch.no_grad():
@@ -512,12 +531,22 @@ def test_gemm_throughput(device=None):
         except Exception as e:
             skip(f"gemm.profile_trace[{devname}]", e)
 
-    prev_tf32 = torch.backends.cuda.matmul.allow_tf32
+    try:
+        prev_tf32 = torch.backends.cuda.matmul.allow_tf32
+    except Exception:
+        prev_tf32 = None
     try:
         for (m, n, k) in shapes:
             # fp32 with TF32 disabled for a pure-FP32 number on NVIDIA.
+            # XPU/Gen9: skip - oneDNN FP32 GEMM at prod shape does not
+            # complete warmup in >10 min on UHD 630 (observed 2026-12-27).
             try:
-                torch.backends.cuda.matmul.allow_tf32 = False
+                if dev.type == "xpu":
+                    raise RuntimeError("fp32 GEMM pathological on Gen9 XPU (oneDNN ref path)")
+                try:
+                    torch.backends.cuda.matmul.allow_tf32 = False
+                except Exception:
+                    pass
                 a = torch.randn(m, k, device=dev, dtype=torch.float32)
                 b = torch.randn(k, n, device=dev, dtype=torch.float32)
                 record("fp32", m, n, k, bench_mm(a, b, max(3, iters // 4)), profile_fn=lambda: torch.mm(a, b))
@@ -525,7 +554,7 @@ def test_gemm_throughput(device=None):
             except Exception as e:
                 skip(f"gemm.throughput[{devname}] fp32 {m}x{n}x{k}", e)
             # TF32 tensor cores: NVIDIA only (RDNA3 WMMA has no TF32 format).
-            if not is_rocm:
+            if dev.type == "cuda" and not is_rocm:
                 try:
                     torch.backends.cuda.matmul.allow_tf32 = True
                     a = torch.randn(m, k, device=dev, dtype=torch.float32)
@@ -561,11 +590,39 @@ def test_gemm_throughput(device=None):
                 del a, b
             except Exception as e:
                 skip(f"gemm.throughput[{devname}] int8 {m}x{n}x{k}", e)
+            # int8/int4 weight-only quantized Linear (torchao): the actual
+            # FramePack deployment path (quantized weights, bf16 compute,
+            # dequantize inside the timed loop). Effective TFLOPS = dense
+            # flops / time, so this is comparable to the bf16 row above.
+            for label, wdt in [("int8_wo", torch.int8), ("int4_wo", torch.int4)]:
+                try:
+                    import copy as _copy
+                    from torchao.quantization import IntxWeightOnlyConfig, quantize_ as _qz
+                    qlin = _copy.deepcopy(torch.nn.Linear(k, n, bias=False)).eval().to(dev).to(torch.bfloat16)
+                    _qz(qlin, IntxWeightOnlyConfig(weight_dtype=wdt))
+                    qa = torch.randn(m, k, device=dev, dtype=torch.bfloat16)
+                    with torch.no_grad():
+                        for _ in range(2):
+                            _ = qlin(qa)
+                        sync()
+                        t0 = _time.perf_counter()
+                        for _ in range(iters):
+                            _ = qlin(qa)
+                        sync()
+                    record(label, m, n, k, (_time.perf_counter() - t0) / iters,
+                           profile_fn=lambda ql=qlin, x=qa: ql(x))
+                    del qlin, qa
+                except Exception as e:
+                    skip(f"gemm.throughput[{devname}] {label} {m}x{n}x{k}", e)
             sync()
             if dev.type == "cuda":
                 torch.cuda.empty_cache()
     finally:
-        torch.backends.cuda.matmul.allow_tf32 = prev_tf32
+        if prev_tf32 is not None:
+            try:
+                torch.backends.cuda.matmul.allow_tf32 = prev_tf32
+            except Exception:
+                pass
 
 
 def test_quantized_weights(device=None):

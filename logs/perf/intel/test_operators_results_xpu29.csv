@@ -1,0 +1,15 @@
+timestamp,device,device_name,test,status,max_err,detail
+2026-12-27T18:05:12,xpu:0,Intel(R) UHD Graphics 630,gemm.device_info[xpu:0],PASS,,name=Intel(R) UHD Graphics 630 props_error=AssertionError torch=2.9.1+xpu hip=None allow_tf32=False
+2026-12-27T18:05:12,xpu:0,Intel(R) UHD Graphics 630,gemm.throughput[xpu:0] fp32 1024x1024x1024,SKIP,,fp32 GEMM pathological on Gen9 XPU (oneDNN ref path)
+2026-12-27T18:05:18,xpu:0,Intel(R) UHD Graphics 630,gemm.throughput[xpu:0] bf16 1024x1024x1024,PASS,,0.01 TFLOPS (364.1ms) path=simt/vector 16-bit (no matrix marker in kernel name) kernel=aten::mm
+2026-12-27T18:05:22,xpu:0,Intel(R) UHD Graphics 630,gemm.throughput[xpu:0] fp16 1024x1024x1024,PASS,,0.01 TFLOPS (366.2ms) path=simt/vector 16-bit (no matrix marker in kernel name) kernel=aten::mm
+2026-12-27T18:05:43,xpu:0,Intel(R) UHD Graphics 630,gemm.throughput[xpu:0] int8 1024x1024x1024,PASS,,0.00 TFLOPS (1158.8ms) path=simt/vector 8-bit (no matrix marker in kernel name) kernel=aten::_int_mm
+2026-12-27T18:10:05,xpu:0,Intel(R) UHD Graphics 630,gemm.throughput[xpu:0] int8_wo 1024x1024x1024,PASS,,0.01 TFLOPS (354.1ms) path=simt/vector 8-bit (no matrix marker in kernel name) kernel=torchao::dequantize_affine
+2026-12-27T18:10:09,xpu:0,Intel(R) UHD Graphics 630,gemm.throughput[xpu:0] int4_wo 1024x1024x1024,PASS,,0.01 TFLOPS (355.4ms) path=simt/vector 4-bit (no matrix marker in kernel name) kernel=torchao::dequantize_affine
+2026-12-27T18:10:20,xpu:0,Intel(R) UHD Graphics 630,quant.int8_dynamic[xpu:0],SKIP,,"Expected all tensors to be on the same device, but got mat2 is on xpu:0, different from other tensors on cpu (when checking argument in method wrapper_XPU_mm)"
+2026-12-27T18:10:20,xpu:0,Intel(R) UHD Graphics 630,quant.int8_weight_only.shape[xpu:0],PASS,,
+2026-12-27T18:10:20,xpu:0,Intel(R) UHD Graphics 630,quant.int8_weight_only.err[xpu:0],PASS,,
+2026-12-27T18:10:20,xpu:0,Intel(R) UHD Graphics 630,quant.int4_weight_only.shape[xpu:0],PASS,,
+2026-12-27T18:10:20,xpu:0,Intel(R) UHD Graphics 630,quant.int4_weight_only.err[xpu:0],PASS,,
+2026-12-27T18:12:10,xpu:0,Intel(R) UHD Graphics 630,quant.nf4_manual.shape[xpu:0],PASS,,
+2026-12-27T18:12:10,xpu:0,Intel(R) UHD Graphics 630,quant.nf4_manual.err[xpu:0],PASS,,
