@@ -158,26 +158,52 @@ if ROCM_AVAILABLE:
         repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         return os.path.join(repo_root, "logs", "perf", "tunableop-cache", "tunableop.csv")
 
+    # NOTE: PyTorch's TunableOp rewrites PYTORCH_TUNABLEOP_FILENAME via ATen
+    # TuningContext::SetFilename: with no '%d' token it inserts the device
+    # ordinal before the final '.' — in this build WITHOUT a dash (verified
+    # empirically 2026-12-30: base form tunableop.csv resolves to
+    # tunableop0.csv, which does not exist -> TunableOp is a silent no-op;
+    # the bench's _resolve() documents the same behavior). The CLI therefore
+    # sets the '%d'-token form (tunableop-%d.csv -> tunableop-0.csv, the
+    # retained CSV name), making the resolved name deterministic across
+    # builds; the existence check below accepts any resolved spelling.
+    def _resolve_tunableop_csv(base):
+        # Return the on-disk CSV PyTorch will actually read for device 0, or None.
+        stem, ext = os.path.splitext(base)
+        for cand in (base, f"{stem}-0{ext}", f"{stem}0{ext}"):
+            if os.path.exists(cand):
+                return cand
+        return None
+
     _top_mode = os.environ.get("FRAMEPACK_TUNABLEOP", "").strip().lower()
     if _top_mode not in ("0", "off", "false", "no"):
         _top_csv = _tunableop_csv_path()
         _top_tuning = 1 if _top_mode == "tune" else 0
         os.environ["PYTORCH_TUNABLEOP_ENABLED"] = "1"
         os.environ["PYTORCH_TUNABLEOP_TUNING"] = str(_top_tuning)
-        os.environ["PYTORCH_TUNABLEOP_FILENAME"] = _top_csv
+        # '%d'-token form: ATen substitutes the device ordinal for the token,
+        # so the resolved name is the retained tunableop-0.csv on every build
+        # (base form is build-specific: tunableop0.csv here, tunableop-0.csv
+        # on some upstreams — see NOTE above; empirically verified 2026-12-30).
+        _tstem, _tdot, _text = _top_csv.rpartition(".")
+        os.environ["PYTORCH_TUNABLEOP_FILENAME"] = (
+            f"{_tstem}-%d.{_text}" if _tdot else _top_csv
+        )
         if _top_tuning:
             os.makedirs(os.path.dirname(_top_csv), exist_ok=True)
             os.environ.setdefault("PYTORCH_TUNABLEOP_VERBOSE", "1")
             print(f"[tunableop] tuning mode: building/appending {_top_csv} (one-time per recipe)", flush=True)
-        elif os.path.exists(_top_csv):
-            os.environ.setdefault("PYTORCH_TUNABLEOP_VERBOSE", "0")
-            print(f"[tunableop] enabled (inference, retained CSV: {_top_csv})", flush=True)
         else:
-            # Explicitly requested but nothing retained: TunableOp stays idle
-            # (enabled with an empty lookup table). Build one with =tune.
-            os.environ.pop("PYTORCH_TUNABLEOP_ENABLED", None)
-            print(f"[tunableop] no retained CSV at {_top_csv}; disabled "
-                  "(run with FRAMEPACK_TUNABLEOP=tune to build one)", flush=True)
+            _top_resolved = _resolve_tunableop_csv(_top_csv)
+            if _top_resolved:
+                os.environ.setdefault("PYTORCH_TUNABLEOP_VERBOSE", "0")
+                print(f"[tunableop] enabled (inference, retained CSV: {_top_resolved})", flush=True)
+            else:
+                # Explicitly requested but nothing retained: TunableOp stays idle
+                # (enabled with an empty lookup table). Build one with =tune.
+                os.environ.pop("PYTORCH_TUNABLEOP_ENABLED", None)
+                print(f"[tunableop] no retained CSV at {_top_csv}; disabled "
+                      "(run with FRAMEPACK_TUNABLEOP=tune to build one)", flush=True)
 
 if TPU_AVAILABLE:
     # Use the pre-installed torch_tpu stack instead of building a CUDA venv.
