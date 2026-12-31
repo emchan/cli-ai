@@ -1,0 +1,4 @@
+=== longtier-cuda fullprof-detail-rtx3060-1 start 2026-12-26T11:52:08-08:00 pres=20 stop=[complete] args=[--seconds 5.0 --steps 25] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_LOAD_ORDER=transformer_first FRAMEPACK_PROFILE=1 FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_LINEAR_TRANSPOSE_HOST_CACHE_MB=8192 FRAMEPACK_QUANT_CACHE_ONLY=1] nvidia-smi=[14.02 W, 56.28, 0 %, 11 MiB] out=/home/opencode/emchan-repos/cli-ai/logs/perf/trials/longtier-fullprof-detail-rtx3060-1
+=== DETAIL=1 strace=[strace -f -tt -T -yy -s 128 -o /work/logs/perf/trials/longtier-fullprof-detail-rtx3060-1/strace.log] ltrace_window=180s
+=== recorder pid=1223608 (wrapper pid=1223356)
+=== DETAIL watcher pid=1223875 ltrace_window=180s
