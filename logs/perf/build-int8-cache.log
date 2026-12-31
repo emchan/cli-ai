@@ -1,0 +1,24 @@
+Skipping import of cpp extensions due to incompatible torch version 2.11.0+cu128 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+[15:54:33] cache target: /work/framepack-quant-cache/transformer-int8-20754aea4c1925ea.pt
+[15:54:33] snapshot: /work/hf_downloads/hub/models--lllyasviel--FramePackI2V_HY/snapshots/86cef4396041b6002c957852daac4c91aaa47c79
+[15:54:33] 1274 tensors across 3 shards
+[15:54:33] meta skeleton built
+[15:54:33] quantizing 549 linear modules
+[15:54:39] quantized 50/549
+[15:54:48] quantized 100/549
+[15:54:56] quantized 150/549
+[15:55:04] quantized 200/549
+[15:55:12] quantized 250/549
+[15:55:19] quantized 300/549
+[15:55:28] quantized 350/549
+[15:55:35] quantized 400/549
+[15:55:44] quantized 450/549
+[15:56:00] quantized 500/549
+[15:56:07] quantized 549/549
+[15:56:07] state dict keys=1274 missing=0 extra_in_shards=0
+[15:56:07] saving /work/framepack-quant-cache/transformer-int8-20754aea4c1925ea.pt.tmp ...
+[15:57:01] saved /work/framepack-quant-cache/transformer-int8-20754aea4c1925ea.pt (12926294417 bytes = 12.04 GiB)

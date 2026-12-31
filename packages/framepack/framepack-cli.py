@@ -2461,6 +2461,8 @@ def load_models(quant_mode=None):
                 if _NF4_WEIGHT_ONLY_CONFIG is None:
                     raise RuntimeError("NF4WeightOnlyConfig is not available in this torchao build")
                 return _NF4_WEIGHT_ONLY_CONFIG()
+            if mode == "int8":
+                return _Int8Cfg()
             if mode == "int4":
                 return _IntxCfg(weight_dtype=torch.int4)
             if mode == "int3":
@@ -3404,7 +3406,7 @@ def main():
     parser.add_argument("--crf", type=int, default=16, help="MP4 CRF (lower = better quality).")
     parser.add_argument(
         "--quantization", "--quant", dest="quantization", default=None,
-        choices=["nf4", "int4", "int3", "fp8", "none"],
+        choices=["nf4", "int8", "int4", "int3", "fp8", "none"],
         help="Transformer weight quantization mode. Default: auto — fp8 on GPUs "
              "with hardware fp8 matrix support (RDNA4/CDNA3+), else nf4. "
              "FRAMEPACK_FP8=1/0 overrides auto-detection.",

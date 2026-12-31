@@ -42,6 +42,10 @@ def load_cli_module():
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", default="int4", choices=["int4", "int8"])
+    args = ap.parse_args()
     cli = load_cli_module()
     import torch
     from huggingface_hub import snapshot_download
@@ -53,7 +57,7 @@ def main():
         # Quantization is deliberately CPU-only, same as the CLI.
         pass
 
-    cache_path = cli._quant_cache_path(torch.bfloat16, "int4")
+    cache_path = cli._quant_cache_path(torch.bfloat16, args.mode)
     os.makedirs(os.path.dirname(cache_path), exist_ok=True)
     log(f"cache target: {cache_path}")
 
@@ -93,7 +97,7 @@ def main():
         model = cli.HunyuanVideoTransformer3DModelPacked.from_config(tcfg)
     log("meta skeleton built")
 
-    cfg = cli._IntxCfg(weight_dtype=torch.int4)
+    cfg = cli._IntxCfg(weight_dtype=torch.int4) if args.mode == "int4" else cli._Int8Cfg()
     handler = cli._TORCHAO_HANDLER[type(cfg)]
 
     target_names = [

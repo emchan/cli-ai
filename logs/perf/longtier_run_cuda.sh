@@ -70,7 +70,7 @@ setsid ./cli-ai-podman.sh env \
   $TRACE_PREFIX \
   /work/build-cuda/torch-venv/bin/python -u /work/packages/framepack/framepack-cli.py \
   $IMAGE "big waves crashing before a storm" \
-  --gpu-memory-preservation "$PRESERVATION" --quantization int4 --seed 31337 \
+  --gpu-memory-preservation "$PRESERVATION" --quantization "${QUANT:-int4}" --seed 31337 \
   $ARGS \
   --output "$COUT/wedge-test.mp4" > "$LOG" 2>&1 &
 PID=$!

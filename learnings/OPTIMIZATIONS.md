@@ -315,6 +315,19 @@ Quant correctness PASS: int8_wo err 0.0053, int4_wo 0.0688, NF4 manual 0.1161.
 | device | wall (stages) | sampling/step (tqdm avg) | notes |
 |---|---|---|---|
 | RTX 3060 clean | **29.8 min** (1790.7 s) | 14.4–16.6 s/it | profiled step kernel busy ~19.9–20.3 s (TeaCache skips) |
+| RTX 3060 int4 detailed (idle host) | **27.9 min** stages (1675 s) | 343–385 s/section | same tracing as -3; faster than Dec-24 clean (that host was loaded) |
+| RTX 3060 int8 detailed (idle host) | 28.8 min stages (1726 s) | 348–419 s/section | **+3.0% vs int4**; packed-int8 GEMM path, +16% mmap/munmap churn (§8.5) |
 | Radeon 780M optimized | 99.6 min (5968 s) | 47.8–58.3 s/it | §6; 3.33× slower than RTX |
 | RTX 3060 + detailed tracing (-3) | 66.1 min wall | ~28–40 s/it sections | tracing overhead + loaded host; GPU kernel/step unchanged (~19.9 s) |
 | Intel UHD 630 | — | — | no full demo; XPU smoke-test mode only (`learnings/intel-gpu.md`) |
+
+### 8.5 RTX 3060 int4 vs int8 end-to-end (2026-12-31)
+
+Full table + syscall/library-call breakdowns in `learnings/RTX3060.md`
+("End-to-end int8 vs int4 detailed runs"). Headline: int8 is **+3.0%
+slower** than int4 end-to-end on the 3060 (1726.0 vs 1675.0 s stages;
+sampling Σ 1464.5 vs 1415.0 s), despite the microbench tie — its packed
+GEMM path (`_weight_int8pack_mm`, mm 8.92 s/434 calls vs int4's
+addmm+mm 8.89 s split) adds allocation churn (+16% mmap/munmap,
++3% launches/syncs). Kernel busy/step-2: 20.3 vs 19.9 s. Both runs:
+sched_yield ≈73% of filtered syscalls, ioctl ≈59% `/dev/nvidia-uvm`.
