@@ -53,12 +53,12 @@ fi
 
 START=$(date -Is)
 if [ "$USE_CUDA" = "1" ]; then
-  EXTRA_ENV="$EXTRA" PRESERVATION=20 STOP_AT=complete \
+  EXTRA_ENV="$EXTRA" PRESERVATION="${PRESERVATION:-20}" STOP_AT=complete \
     ARGS="--seconds 5.0 --steps 25" \
     bash logs/perf/longtier_run_cuda.sh "$LABEL" \
     > "logs/perf/$LABEL-run.log" 2>&1 < /dev/null
 else
-  EXTRA_ENV="$EXTRA" PRESERVATION=20 STOP_AT=complete \
+  EXTRA_ENV="$EXTRA" PRESERVATION="${PRESERVATION:-20}" STOP_AT=complete \
     ARGS="--seconds 5.0 --steps 25" \
     bash logs/perf/longtier_run.sh "$LABEL" \
     > "logs/perf/$LABEL-run.log" 2>&1 < /dev/null

@@ -788,6 +788,118 @@ def _resolve_quant_mode(quant_mode):
         return "fp8"
     return "nf4"
 
+
+# --- Packed int4 (W4A16) linear ------------------------------------------------
+# Fused Triton dequant-GEMM for int4 weight-only transformer linears
+# (vendored bassrehab/triton-kernels kernel, MIT; see
+# platform/benchmark/triton_w4a16.py). Weights are stored packed int32
+# ([K//8, N], 8 nibbles per int32 along K) with per-group bf16 scales/zeros
+# and dequantized in-register inside the GEMM, so packed weights can stay
+# resident on the GPU (~6.5 GB for the full transformer) instead of being
+# re-streamed as bf16 (host transpose cache) or unpacked int8 storage
+# (torchao Intx) on every forward. Selected with --quantization int4packed.
+_W4A16_MOD = None
+
+
+def _load_w4a16_module():
+    global _W4A16_MOD
+    if _W4A16_MOD is not None:
+        return _W4A16_MOD
+    import importlib.util
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    path = os.path.join(repo_root, "platform", "benchmark", "triton_w4a16.py")
+    if not os.path.isfile(path):
+        raise RuntimeError(f"Packed-int4 Triton kernel not found at {path}")
+    spec = importlib.util.spec_from_file_location("triton_w4a16", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    _W4A16_MOD = mod
+    return mod
+
+
+class PackedInt4Linear(torch.nn.Module):
+    """nn.Linear replacement: y = x @ dequant(qweight) + bias, dequant fused
+    into the Triton GEMM (weights cross memory at 4 bits). Buffers (not
+    parameters) hold the packed weights so DynamicSwap-style parameter
+    swapping does not apply; forward() re-homes buffers to the activation
+    device if a preservation/offload pass moved them to CPU."""
+
+    def __init__(self, in_features, out_features, bias=True, group_size=128):
+        super().__init__()
+        if in_features % group_size != 0:
+            raise ValueError(f"PackedInt4Linear requires in_features % group_size == 0, got {in_features} % {group_size}")
+        self.in_features = in_features
+        self.out_features = out_features
+        self.group_size = group_size
+        self.register_buffer("qweight", torch.zeros(in_features // 8, out_features, dtype=torch.int32))
+        self.register_buffer("scales", torch.ones(in_features // group_size, out_features, dtype=torch.bfloat16))
+        self.register_buffer("zeros", torch.full((in_features // group_size, out_features), 8.0, dtype=torch.bfloat16))
+        self.bias = torch.nn.Parameter(torch.zeros(out_features)) if bias else None
+
+    @classmethod
+    def from_linear(cls, lin, group_size=128):
+        w4 = _load_w4a16_module()
+        packed, scales, zeros = w4.quantize_weight_int4_grouped(
+            lin.weight.detach().t().contiguous(), group_size=group_size, symmetric=True)
+        dev = lin.weight.device
+        new = cls(lin.in_features, lin.out_features, bias=lin.bias is not None, group_size=group_size)
+        new.qweight = packed.to(dev)
+        new.scales = scales.to(dev)
+        new.zeros = zeros.to(dev)
+        if lin.bias is not None:
+            new.bias = torch.nn.Parameter(lin.bias.detach().clone())
+        return new
+
+    def forward(self, x):
+        if self.qweight.device != x.device:
+            self.qweight = self.qweight.to(x.device)
+            self.scales = self.scales.to(x.device)
+            self.zeros = self.zeros.to(x.device)
+        in_dtype = x.dtype
+        shape = x.shape
+        x2 = x.reshape(-1, shape[-1])
+        if x2.dtype != torch.bfloat16:
+            x2 = x2.to(torch.bfloat16)
+        y = _load_w4a16_module().w4a16_gemm(x2, self.qweight, self.scales, self.zeros, self.group_size)
+        y = y.view(*shape[:-1], self.out_features)
+        if self.bias is not None:
+            y = y + self.bias.to(dtype=y.dtype)
+        return y.to(in_dtype)
+
+    def extra_repr(self):
+        return f"in={self.in_features}, out={self.out_features}, group={self.group_size}, bias={self.bias is not None}"
+
+
+def _replace_linears_with_packed(model, from_weights=False, group_size=128):
+    """Replace every nn.Linear in model with PackedInt4Linear. With
+    from_weights=True the packed buffers are populated from the existing
+    (bf16) weights; otherwise empty (meta) buffers for cache loading."""
+    replacements = []
+    for parent in list(model.modules()):
+        for name, child in list(parent.named_children()):
+            if isinstance(child, torch.nn.Linear):
+                replacements.append((parent, name, child))
+    for parent, name, child in replacements:
+        if from_weights:
+            new = PackedInt4Linear.from_linear(child, group_size=group_size)
+        else:
+            new = PackedInt4Linear(child.in_features, child.out_features,
+                                   bias=child.bias is not None, group_size=group_size)
+            new = new.to(child.weight.device if child.weight is not None else "cpu")
+        setattr(parent, name, new)
+    return model
+
+
+def _uninstall_packed_swap(model):
+    """Undo DynamicSwapInstaller wrapping on PackedInt4Linear modules so
+    their buffers are not re-copied host->GPU on every attribute access."""
+    for m in model.modules():
+        if isinstance(m, PackedInt4Linear):
+            try:
+                DynamicSwapInstaller._uninstall_module(m)
+            except Exception:
+                pass
+
 # FramePack's dit_common imports `LayerNorm` from diffusers.models.normalization,
 # which was removed in diffusers >= 0.35. The upstream class is the same as
 # torch.nn.LayerNorm, so restore the alias for newer TPU images.
@@ -2335,7 +2447,7 @@ def load_models(quant_mode=None):
     _quant_cache_hit = False
     _quant_cache_file = (
         _quant_cache_path(transformer_dtype, quant_mode)
-        if (TORCHAO_AVAILABLE and quant_mode != "none")
+        if ((TORCHAO_AVAILABLE or quant_mode == "int4packed") and quant_mode != "none")
         else None
     )
 
@@ -2359,6 +2471,8 @@ def load_models(quant_mode=None):
         _tcfg = HunyuanVideoTransformer3DModelPacked.load_config("lllyasviel/FramePackI2V_HY")
         with torch.device("meta"):
             transformer = HunyuanVideoTransformer3DModelPacked.from_config(_tcfg)
+        if quant_mode == "int4packed":
+            _replace_linears_with_packed(transformer)
     else:
         transformer = HunyuanVideoTransformer3DModelPacked.from_pretrained(
             "lllyasviel/FramePackI2V_HY",
@@ -2415,7 +2529,24 @@ def load_models(quant_mode=None):
     # On a cache hit the quantized transformer was already loaded from the temp
     # folder above; otherwise quantize in memory and precompute the result to
     # the temp folder so later runs can mmap it instead of requantizing.
-    if TORCHAO_AVAILABLE and not _quant_cache_hit and quant_mode != "none":
+    if quant_mode == "int4packed" and not _quant_cache_hit:
+        # Packed-int4 path (Triton W4A16): convert linears in place from the
+        # resident bf16 weights; no torchao handler / partial checkpoint.
+        transformer.to("cpu")
+        set_status_stage("Quantizing transformer (packed int4)")
+        log_execution("STAGE: Quantizing transformer (packed int4)")
+        print("Converting transformer linears to packed int4 (Triton W4A16) on CPU ...", flush=True)
+        _replace_linears_with_packed(transformer, from_weights=True)
+        print("Packed int4 conversion done.", flush=True)
+        if _quant_cache_file is not None:
+            try:
+                _tmp_cache = _quant_cache_file + ".tmp"
+                torch.save(transformer.state_dict(), _tmp_cache)
+                os.replace(_tmp_cache, _quant_cache_file)
+                print("Quantized transformer cache saved.", flush=True)
+            except Exception as e:
+                print(f"Warning: could not save quantized transformer cache: {e}", flush=True)
+    elif TORCHAO_AVAILABLE and not _quant_cache_hit and quant_mode != "none":
         # Quantize on CPU first: the transformer weights are host-resident at
         # this point, and torchao weight-only quantization on the accelerator
         # (notably XPU) is slow/fragile. Placement on the GPU happens later
@@ -2461,6 +2592,8 @@ def load_models(quant_mode=None):
                 if _NF4_WEIGHT_ONLY_CONFIG is None:
                     raise RuntimeError("NF4WeightOnlyConfig is not available in this torchao build")
                 return _NF4_WEIGHT_ONLY_CONFIG()
+            if mode == "int4packed":
+                raise RuntimeError("int4packed is handled by PackedInt4Linear conversion, not a torchao config")
             if mode == "int8":
                 return _Int8Cfg()
             if mode == "int4":
@@ -2530,6 +2663,14 @@ def load_models(quant_mode=None):
         # accelerator. The TPU only has ~16 GiB HBM, so we cannot keep the
         # transformer, text encoders, VAE and image encoder resident together.
         DynamicSwapInstaller.install_model(transformer, device=gpu)
+        if quant_mode == "int4packed":
+            # Packed modules are small enough to stay resident; exclude them
+            # from per-access DynamicSwap copying and place them on the GPU.
+            _uninstall_packed_swap(transformer)
+            for _m in transformer.modules():
+                if isinstance(_m, PackedInt4Linear):
+                    _m.to(gpu)
+            print("PackedInt4Linear modules excluded from DynamicSwap (resident on GPU).", flush=True)
         _install_linear_transpose(transformer)
         DynamicSwapInstaller.install_model(text_encoder, device=gpu)
         _keep_output_capture_on_swapped_model(text_encoder)
@@ -3406,7 +3547,7 @@ def main():
     parser.add_argument("--crf", type=int, default=16, help="MP4 CRF (lower = better quality).")
     parser.add_argument(
         "--quantization", "--quant", dest="quantization", default=None,
-        choices=["nf4", "int8", "int4", "int3", "fp8", "none"],
+        choices=["nf4", "int8", "int4", "int4packed", "int3", "fp8", "none"],
         help="Transformer weight quantization mode. Default: auto — fp8 on GPUs "
              "with hardware fp8 matrix support (RDNA4/CDNA3+), else nf4. "
              "FRAMEPACK_FP8=1/0 overrides auto-detection.",

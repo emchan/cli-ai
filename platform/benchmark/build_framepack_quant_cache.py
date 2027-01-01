@@ -44,7 +44,7 @@ def load_cli_module():
 def main():
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", default="int4", choices=["int4", "int8"])
+    ap.add_argument("--mode", default="int4", choices=["int4", "int8", "packed"])
     args = ap.parse_args()
     cli = load_cli_module()
     import torch
@@ -97,13 +97,21 @@ def main():
         model = cli.HunyuanVideoTransformer3DModelPacked.from_config(tcfg)
     log("meta skeleton built")
 
-    cfg = cli._IntxCfg(weight_dtype=torch.int4) if args.mode == "int4" else cli._Int8Cfg()
-    handler = cli._TORCHAO_HANDLER[type(cfg)]
+    if args.mode == "packed":
+        # Packed-int4 (Triton W4A16) skeleton: PackedInt4Linear modules with
+        # meta buffers, populated directly from shards in the loop below.
+        cli._replace_linears_with_packed(model)
+        packed_mod = cli._load_w4a16_module()
+        cfg = None
+        handler = None
+    else:
+        cfg = cli._IntxCfg(weight_dtype=torch.int4) if args.mode == "int4" else cli._Int8Cfg()
+        handler = cli._TORCHAO_HANDLER[type(cfg)]
 
     target_names = [
         name
         for name, mod in model.named_modules()
-        if name and cli._torchao_is_linear(mod)
+        if name and (isinstance(mod, cli.PackedInt4Linear) if args.mode == "packed" else cli._torchao_is_linear(mod))
     ]
     total = len(target_names)
     log(f"quantizing {total} linear modules")
@@ -116,12 +124,24 @@ def main():
         attr = parts[-1]
         mod = getattr(parent, attr)
         w = get_tensor(fqn + ".weight")
-        mod.weight = torch.nn.Parameter(w, requires_grad=False)
         bkey = fqn + ".bias"
-        if bkey in key_to_shard:
-            mod.bias = torch.nn.Parameter(get_tensor(bkey), requires_grad=False)
-        new_mod = handler(mod, cfg)
-        setattr(parent, attr, new_mod)
+        if args.mode == "packed":
+            # mod is a meta PackedInt4Linear; fill its buffers from the shard
+            # weight [N,K] -> quantize [K,N] grouped along K (gs128 symmetric).
+            packed_q, p_scales, p_zeros = packed_mod.quantize_weight_int4_grouped(
+                w.t().contiguous(), group_size=128, symmetric=True)
+            mod.qweight = packed_q
+            mod.scales = p_scales
+            mod.zeros = p_zeros
+            if bkey in key_to_shard:
+                mod.bias = torch.nn.Parameter(get_tensor(bkey), requires_grad=False)
+            new_mod = mod
+        else:
+            mod.weight = torch.nn.Parameter(w, requires_grad=False)
+            if bkey in key_to_shard:
+                mod.bias = torch.nn.Parameter(get_tensor(bkey), requires_grad=False)
+            new_mod = handler(mod, cfg)
+            setattr(parent, attr, new_mod)
         del mod, new_mod, parent, parts, attr, w
         if idx % 50 == 0 or idx == total:
             gc.collect()
