@@ -1,0 +1,21 @@
+Failed to load /home/opencode/venv-p128/lib/python3.12/site-packages/torchao/_C_cutlass_90a.abi3.so: Could not load this library: /home/opencode/venv-p128/lib/python3.12/site-packages/torchao/_C_cutlass_90a.abi3.so
+Failed to load /home/opencode/venv-p128/lib/python3.12/site-packages/torchao/_C_mxfp8.cpython-310-x86_64-linux-gnu.so: Could not load this library: /home/opencode/venv-p128/lib/python3.12/site-packages/torchao/_C_mxfp8.cpython-310-x86_64-linux-gnu.so
+== 17226x3072x3072 ==
+/home/opencode/venv-p128/lib/python3.12/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+bf16 mm_t resident                     13.20 ms   24.63 TFLOPS
+intx unpacked int4 direct              12.53 ms   25.96 TFLOPS
+  unpacked-vs-bf16 maxrel 0.06298828125
+/home/opencode/venv-p128/lib/python3.12/site-packages/torch/cuda/__init__.py:1061: UserWarning: Can't initialize NVML
+  raw_cnt = _raw_device_count_nvml()
+triton w4a16 gs128 (borrowed)          13.18 ms   24.67 TFLOPS
+/home/opencode/emchan-repos/cli-ai/platform/benchmark/bench_triton_w4a16.py:59: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  print("  w4a16-vs-dequantref maxabs", float((yk.float() - yref.float()).abs().max()),
+  w4a16-vs-dequantref maxabs 0.0 rel 0.0 packed=4.7MB vs bf16=18.9MB
+== 17226x3072x12288 ==
+bf16 mm_t resident                     51.22 ms   25.39 TFLOPS
+intx unpacked int4 direct              50.69 ms   25.66 TFLOPS
+  unpacked-vs-bf16 maxrel 0.0673828125
+triton w4a16 gs128 (borrowed)          53.63 ms   24.25 TFLOPS
+  w4a16-vs-dequantref maxabs 0.0 rel 0.0 packed=18.9MB vs bf16=75.5MB
