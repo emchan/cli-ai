@@ -1,0 +1,12 @@
+=== longtier-cuda fullprof-detail-rtx3060-int4-nohostcache start 2027-01-01T02:53:48-08:00 pres=20 stop=[complete] args=[--seconds 5.0 --steps 25] extra=[TORCH_ROCM_AOTRITON_ENABLE_EXPERIMENTAL=1 FRAMEPACK_FLASH_LONGSEQ=1 FRAMEPACK_LOAD_ORDER=transformer_first FRAMEPACK_PROFILE=1 FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_QUANT_CACHE_ONLY=1] nvidia-smi=[14.84 W, 55.06, 0 %, 14 MiB] out=/home/opencode/emchan-repos/cli-ai/logs/perf/trials/longtier-fullprof-detail-rtx3060-int4-nohostcache
+=== DETAIL=1 strace=[strace -f -tt -T -yy -s 128 -e trace=ioctl,mmap,munmap,mprotect,brk,openat,close,futex,clone,clone3,read,pread64,write,pwrite64,lseek,execve,fork,vfork,wait4,poll,ppoll,sched_yield -o /work/logs/perf/trials/longtier-fullprof-detail-rtx3060-int4-nohostcache/strace.fifo] -> gzip -1 -> /work/logs/perf/trials/longtier-fullprof-detail-rtx3060-int4-nohostcache/strace.log.gz ltrace_window=180s
+=== recorder pid=1953373 (wrapper pid=1953218)
+=== DETAIL watcher pid=1953571 ltrace_window=180s
+=== process exited rc=0 (complete mode)
+nvidia-smi before=[14.84 W, 55.06, 0 %, 14 MiB] after=[14.72 W, 54.22, 0 %, 11 MiB]
+last memstats:
+[memstats] t=11:24:35 allocated=997161472 peak=5882923008 reserved=6457131008 cum_alloc_bytes=20598043954176 cum_freed_bytes=20597046792704 segments=0 blocks=-1
+[memstats] t=11:24:45 allocated=992572928 peak=5882923008 reserved=6457131008 cum_alloc_bytes=20841346657792 cum_freed_bytes=20840354084864 segments=0 blocks=-1
+[memstats] t=11:24:55 allocated=221241344 peak=5882923008 reserved=320864256 cum_alloc_bytes=20881160570368 cum_freed_bytes=20880939329024 segments=0 blocks=-1
+mp4: 879K
+done 2027-01-01T03:25:15-08:00 -> /home/opencode/emchan-repos/cli-ai/logs/perf/trials/longtier-fullprof-detail-rtx3060-int4-nohostcache

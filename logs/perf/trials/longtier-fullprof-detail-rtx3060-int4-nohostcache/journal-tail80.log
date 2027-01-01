@@ -1,0 +1,80 @@
+Dec 30 01:21:46 popsycl kernel:  shrink_one+0xe8/0x1c0
+Dec 30 01:21:46 popsycl kernel:  shrink_many+0x17b/0x310
+Dec 30 01:21:46 popsycl kernel:  shrink_node+0x4e1/0x590
+Dec 30 01:21:46 popsycl kernel:  balance_pgdat+0x2fa/0x980
+Dec 30 01:21:46 popsycl kernel:  kswapd+0xf1/0x1a0
+Dec 30 01:21:46 popsycl kernel:  ? __pfx_kswapd+0x10/0x10
+Dec 30 01:21:46 popsycl kernel:  kthread+0xfb/0x140
+Dec 30 01:21:46 popsycl kernel:  ? __pfx_kthread+0x10/0x10
+Dec 30 01:21:46 popsycl kernel:  ret_from_fork+0x1f8/0x2b0
+Dec 30 01:21:46 popsycl kernel:  ? __pfx_kthread+0x10/0x10
+Dec 30 01:21:46 popsycl kernel:  ret_from_fork_asm+0x1a/0x30
+Dec 30 01:21:46 popsycl kernel:  </TASK>
+Dec 30 01:21:46 popsycl kernel: Mem-Info:
+Dec 30 01:21:46 popsycl kernel: active_anon:3728384 inactive_anon:2854446 isolated_anon:0
+                                 active_file:15819 inactive_file:11563 isolated_file:0
+                                 unevictable:13836 dirty:131 writeback:11
+                                 slab_reclaimable:162441 slab_unreclaimable:128045
+                                 mapped:24541 shmem:17875 pagetables:79451
+                                 sec_pagetables:0 bounce:0
+                                 kernel_misc_reclaimable:0
+                                 free:1798 free_pcp:206 free_cma:1797
+Dec 30 01:21:46 popsycl kernel: Node 0 active_anon:14913536kB inactive_anon:11417784kB active_file:63276kB inactive_file:46252kB unevictable:55344kB isolated(anon):0kB isolated(file):0kB mapped:98164kB dirty:524kB writeback:44kB shmem:71500kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:9226240kB kernel_stack:10176kB pagetables:317804kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB
+Dec 30 01:21:46 popsycl kernel: Node 0 DMA free:4kB boost:0kB min:32kB low:44kB high:56kB reserved_highatomic:0KB free_highatomic:0KB active_anon:92kB inactive_anon:11068kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:8kB zspages:0kB present:15988kB managed:15360kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+Dec 30 01:21:46 popsycl kernel: lowmem_reserve[]: 0 1852 31946 31946 31946
+Dec 30 01:21:46 popsycl kernel: Node 0 DMA32 free:4284kB boost:9576kB min:12976kB low:14468kB high:15960kB reserved_highatomic:0KB free_highatomic:0KB active_anon:1395840kB inactive_anon:455516kB active_file:1352kB inactive_file:624kB unevictable:0kB writepending:96kB zspages:20760kB present:1963572kB managed:1897372kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:4284kB
+Dec 30 01:21:46 popsycl kernel: lowmem_reserve[]: 0 0 30093 30093 30093
+Dec 30 01:21:46 popsycl kernel: Node 0 Normal free:2904kB boost:180744kB min:244888kB low:273064kB high:301240kB reserved_highatomic:0KB free_highatomic:0KB active_anon:13517540kB inactive_anon:10951204kB active_file:61924kB inactive_file:45628kB unevictable:55344kB writepending:564kB zspages:4138708kB present:31440896kB managed:30815536kB mlocked:0kB bounce:0kB free_pcp:824kB local_pcp:824kB free_cma:2904kB
+Dec 30 01:21:46 popsycl kernel: lowmem_reserve[]: 0 0 0 0 0
+Dec 30 01:21:46 popsycl kernel: Node 0 DMA: 0*4kB 0*8kB 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 0kB
+Dec 30 01:21:46 popsycl kernel: Node 0 DMA32: 301*4kB (C) 153*8kB (C) 74*16kB (C) 15*32kB (C) 3*64kB (C) 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 4284kB
+Dec 30 01:21:46 popsycl kernel: Node 0 Normal: 720*4kB (C) 3*8kB (C) 0*16kB 0*32kB 0*64kB 0*128kB 0*256kB 0*512kB 0*1024kB 0*2048kB 0*4096kB = 2904kB
+Dec 30 01:21:46 popsycl kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=1048576kB
+Dec 30 01:21:46 popsycl kernel: Node 0 hugepages_total=0 hugepages_free=0 hugepages_surp=0 hugepages_size=2048kB
+Dec 30 01:21:46 popsycl kernel: 2960524 total pagecache pages
+Dec 30 01:21:46 popsycl kernel: 2915268 pages in swap cache
+Dec 30 01:21:46 popsycl kernel: Free swap  = 102565476kB
+Dec 30 01:21:46 popsycl kernel: Total swap = 134217720kB
+Dec 30 01:21:46 popsycl kernel: 8355114 pages RAM
+Dec 30 01:21:46 popsycl kernel: 0 pages HighMem/MovableOnly
+Dec 30 01:21:46 popsycl kernel: 173047 pages reserved
+Dec 30 01:21:46 popsycl kernel: 0 pages cma reserved
+Dec 30 01:21:46 popsycl kernel: 0 pages hwpoisoned
+Dec 30 01:21:46 popsycl kernel: Memory cgroup min protection 0kB -- low protection 0kB
+Dec 30 01:21:46 popsycl systemd-journald[887070]: Under memory pressure, flushing caches.
+Dec 30 01:21:48 popsycl systemd-journald[887070]: Under memory pressure, flushing caches.
+Dec 30 01:25:43 popsycl systemd-journald[887070]: Under memory pressure, flushing caches.
+Dec 30 01:48:37 popsycl systemd-journald[887070]: Under memory pressure, flushing caches.
+Dec 30 03:00:11 popsycl kernel: audit: type=1400 audit(1798628411.250:261): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=53577 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 30 06:00:11 popsycl kernel: audit: type=1400 audit(1798639211.019:262): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=688159 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 30 09:00:11 popsycl kernel: audit: type=1400 audit(1798650011.194:263): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1330303 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 30 12:00:10 popsycl kernel: audit: type=1400 audit(1798660810.684:264): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1417324 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 30 15:00:11 popsycl kernel: audit: type=1400 audit(1798671611.221:265): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1452695 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 30 18:00:10 popsycl kernel: audit: type=1400 audit(1798682410.618:266): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1485098 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 30 21:00:11 popsycl kernel: audit: type=1400 audit(1798693211.154:267): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1518323 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 31 00:00:01 popsycl kernel: audit: type=1400 audit(1798704001.313:268): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=1551050 comm="cupsd" capability=12  capname="net_admin"
+Dec 31 00:00:10 popsycl kernel: audit: type=1400 audit(1798704010.618:269): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1551115 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 31 03:00:10 popsycl kernel: audit: type=1400 audit(1798714810.623:270): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1583961 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 31 06:00:10 popsycl kernel: audit: type=1400 audit(1798725610.638:271): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1618074 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 31 09:00:11 popsycl kernel: audit: type=1400 audit(1798736411.279:272): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1729916 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 31 12:00:10 popsycl kernel: audit: type=1400 audit(1798747210.638:273): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1764873 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 31 15:00:10 popsycl kernel: audit: type=1400 audit(1798758010.624:274): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1799133 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 31 15:36:05 popsycl kernel: NVRM: Xid (PCI:0000:01:00): 31, pid=1805521, name=python3, channel 0x00000004, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC0 GPCCLIENT_T1_4 faulted @ 0x465_edaa0000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+Dec 31 15:39:20 popsycl kernel: NVRM: Xid (PCI:0000:01:00): 31, pid=1806336, name=python3, channel 0x00000004, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC0 GPCCLIENT_T1_1 faulted @ 0x465_edaa1000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+Dec 31 15:47:34 popsycl kernel: NVRM: Xid (PCI:0000:01:00): 31, pid=1808209, name=python3, channel 0x00000004, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC0 GPCCLIENT_T1_1 faulted @ 0x465_edaa1000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+Dec 31 15:47:37 popsycl kernel: NVRM: Xid (PCI:0000:01:00): 31, pid=1808247, name=python3, channel 0x00000004, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC0 GPCCLIENT_T1_4 faulted @ 0x465_edaa0000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+Dec 31 15:47:41 popsycl kernel: NVRM: Xid (PCI:0000:01:00): 31, pid=1808283, name=python3, channel 0x00000004, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC0 GPCCLIENT_T1_1 faulted @ 0x465_edaa1000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+Dec 31 15:51:09 popsycl kernel: NVRM: Xid (PCI:0000:01:00): 31, pid=1808993, name=python3, channel 0x00000004, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC0 GPCCLIENT_T1_1 faulted @ 0x465_edaa1000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+Dec 31 15:54:02 popsycl kernel: NVRM: Xid (PCI:0000:01:00): 31, pid=1809563, name=python3, channel 0x00000004, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC0 GPCCLIENT_T1_1 faulted @ 0x465_edaa0000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+Dec 31 15:54:06 popsycl kernel: NVRM: Xid (PCI:0000:01:00): 31, pid=1809595, name=python3, channel 0x00000004, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC0 GPCCLIENT_T1_1 faulted @ 0x465_edaa1000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+Dec 31 15:54:10 popsycl kernel: NVRM: Xid (PCI:0000:01:00): 31, pid=1809635, name=python3, channel 0x00000004, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC0 GPCCLIENT_T1_4 faulted @ 0x465_edaa0000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+Dec 31 15:54:25 popsycl kernel: NVRM: Xid (PCI:0000:01:00): 31, pid=1809722, name=python3, channel 0x00000004, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC0 GPCCLIENT_T1_1 faulted @ 0x465_edaa0000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+Dec 31 16:00:01 popsycl kernel: NVRM: Xid (PCI:0000:01:00): 31, pid=1810860, name=python3, channel 0x00000004, intr 00000000. MMU Fault: ENGINE GRAPHICS GPC2 GPCCLIENT_T1_4 faulted @ 0x2fe_c0404000. Fault is of type FAULT_PDE ACCESS_TYPE_VIRT_READ
+Dec 31 18:00:11 popsycl kernel: audit: type=1400 audit(1798768811.029:275): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1833296 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Dec 31 19:38:44 popsycl kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/l/FROU2T2ULSEGIDNXYIJWJJJ7YW' does not support file handles, falling back to xino=off.
+Dec 31 19:40:19 popsycl kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/l/FROU2T2ULSEGIDNXYIJWJJJ7YW' does not support file handles, falling back to xino=off.
+Dec 31 19:45:14 popsycl kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/l/AL4JL4ZKER5ZXAMDYQFIIDPEYA' does not support file handles, falling back to xino=off.
+Dec 31 21:00:10 popsycl kernel: audit: type=1400 audit(1798779610.629:276): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1878354 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Jan 01 00:00:02 popsycl kernel: audit: type=1400 audit(1798790402.343:277): apparmor="DENIED" operation="capable" class="cap" profile="/usr/sbin/cupsd" pid=1917376 comm="cupsd" capability=12  capname="net_admin"
+Jan 01 00:00:11 popsycl kernel: audit: type=1400 audit(1798790411.219:278): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1917412 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
+Jan 01 03:00:11 popsycl kernel: audit: type=1400 audit(1798801211.473:279): apparmor="DENIED" operation="open" class="file" profile="snap.firmware-updater.firmware-notifier" name="/proc/sys/vm/max_map_count" pid=1963124 comm="firmware-notifi" requested_mask="r" denied_mask="r" fsuid=1000 ouid=0
