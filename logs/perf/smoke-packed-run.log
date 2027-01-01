@@ -1,0 +1,10 @@
+=== longtier-cuda smoke-packed start 2027-01-01T10:41:38-08:00 pres=0 stop=[complete] args=[--seconds 1.2 --steps 2] extra=[FRAMEPACK_QUANT_CACHE_ONLY=1 FRAMEPACK_COMPILE_HOT=1 FRAMEPACK_PROFILE=1 FRAMEPACK_MEMSTATS_LOG=1] nvidia-smi=[14.04 W, 56.28, 0 %, 11 MiB] out=/home/opencode/emchan-repos/cli-ai/logs/perf/trials/longtier-smoke-packed
+=== recorder pid=2170266 (wrapper pid=2170111)
+=== process exited rc=0 (complete mode)
+nvidia-smi before=[14.04 W, 56.28, 0 %, 11 MiB] after=[13.95 W, 49.84, 0 %, 11 MiB]
+last memstats:
+[memstats] t=18:45:05 allocated=809470464 peak=9058552832 reserved=6792675328 cum_alloc_bytes=861498084864 cum_freed_bytes=860688614400 segments=0 blocks=-1
+[memstats] t=18:45:15 allocated=848534016 peak=9058552832 reserved=6792675328 cum_alloc_bytes=1125097692160 cum_freed_bytes=1124249158144 segments=0 blocks=-1
+[memstats] t=18:45:25 allocated=884268544 peak=9058552832 reserved=6792675328 cum_alloc_bytes=1372363540480 cum_freed_bytes=1371479271936 segments=0 blocks=-1
+mp4: 377K
+done 2027-01-01T10:45:48-08:00 -> /home/opencode/emchan-repos/cli-ai/logs/perf/trials/longtier-smoke-packed
