@@ -1,0 +1,860 @@
+[cli-ai-podman] no NVIDIA CDI spec; passing device nodes and driver libraries directly
+[cli-ai-podman] container=cli-ai image=docker.io/nvidia/cuda:12.8.1-devel-ubuntu24.04 accel=cuda workdir=/work config=/home/opencode/.config/opencode
+Skipping import of cpp extensions due to incompatible torch version 2.11.0+cu128 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+[fp8-shim] GPU arch: NVIDIA GeForce RTX 3060 (no fp8 matrix support), torchao: available
+FramePack attention: auto (PyTorch SDPA)
+FramePack compile-hot: rope + RMSNorm + AdaLN compiled (inductor)
+Free VRAM 11.53350830078125 GB
+High-VRAM Mode: False
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards: 100%|██████████| 4/4 [00:00<00:00, 3710.95it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.87it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.89it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.96it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.16it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.06it/s]
+FRAMEPACK_QUANT_CACHE_ONLY=1: skipping full bf16 transformer load; using quantized cache skeleton
+Loading quantized transformer weights from temp cache: /work/framepack-quant-cache/transformer-int4packed-70030bc3a2f6643c.pt
+Quantized transformer cache loaded with mmap.
+transformer.high_quality_fp32_output_for_inference = False
+PackedInt4Linear modules excluded from DynamicSwap (resident on GPU).
+Output: /work/logs/perf/trials/longtier-smoke-packed/wedge-test.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-e4912007a1153ac9.ckpt.pt
+[memstats] t=18:41:55 allocated=6836589056 peak=6836589056 reserved=6849298432 cum_alloc_bytes=6836589056 cum_freed_bytes=0 segments=0 blocks=-1
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+[memstats] t=18:42:05 allocated=1324008960 peak=6836589056 reserved=1365245952 cum_alloc_bytes=9276480000 cum_freed_bytes=7952471040 segments=0 blocks=-1
+[memstats] t=18:42:15 allocated=1486974464 peak=6836589056 reserved=1509949440 cum_alloc_bytes=15284777472 cum_freed_bytes=13797803008 segments=0 blocks=-1
+[memstats] t=18:42:25 allocated=1524354560 peak=6836589056 reserved=1566572544 cum_alloc_bytes=21375767552 cum_freed_bytes=19851412992 segments=0 blocks=-1
+[memstats] t=18:42:35 allocated=1449220608 peak=6836589056 reserved=1602224128 cum_alloc_bytes=27357713408 cum_freed_bytes=25908492800 segments=0 blocks=-1
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+Generation checkpoint could not be loaded ('history_latents'); starting over.
+latent_padding_size = 0, is_last_section = True
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 0.0 GB
+[memstats] t=18:42:45 allocated=3370548736 peak=6836589056 reserved=3388997632 cum_alloc_bytes=50526101504 cum_freed_bytes=47155552768 segments=0 blocks=-1
+  0%|          | 0/2 [00:00<?, ?it/s][memstats] t=18:42:55 allocated=7024410624 peak=7292846080 reserved=7358906368 cum_alloc_bytes=59701334528 cum_freed_bytes=52676923904 segments=0 blocks=-1
+[memstats] t=18:43:05 allocated=7292868096 peak=7292868096 reserved=7358906368 cum_alloc_bytes=79842673664 cum_freed_bytes=72549805568 segments=0 blocks=-1
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147] WON'T CONVERT forward /root/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py line 473 
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147] due to: 
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147] Traceback (most recent call last):
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 2052, in __call__
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     result = self._inner_convert(
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]              ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 729, in __call__
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     result = _compile(
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]              ^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1890, in _compile
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     raise InternalTorchDynamoError(
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1827, in _compile
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_utils_internal.py", line 96, in wrapper_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return function(*args, **kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1500, in compile_inner
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return _compile_inner(code, one_graph, hooks)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1534, in _compile_inner
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     dynamo_output = compile_frame(
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1408, in compile_frame
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     bytecode, tracer_output = transform_code_object(code, transform)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/bytecode_transformation.py", line 1608, in transform_code_object
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     tracer_output = transformations(instructions, code_options)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1380, in transform
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     tracer_output = trace_frame(
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 341, in _fn
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return fn(*args, **kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 863, in trace_frame
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     run_tracer()
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 844, in run_tracer
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     tracer.run()
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return inner_fn(self, inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self._call(inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.call_function(fn, args, kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return getattr(self.realize(), name)(*args, **kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/nn_module.py", line 1146, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return variables.UserFunctionVariable(fn, source=source).call_function(
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return super().call_function(tx, args, kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return tracer.inline_call_()
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.run()
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return inner_fn(self, inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self._call(inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.call_function(fn, args, kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return getattr(self.realize(), name)(*args, **kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return super().call_function(tx, args, kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return tracer.inline_call_()
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.run()
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1992, in LOAD_GLOBAL
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self._load_global(inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 6115, in _load_global
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     _, fglobals_vt, global_source = self.get_globals_source_and_value(name)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 6073, in get_globals_source_and_value
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     module_source = self.import_source(module_name)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/utils/_functools.py", line 43, in wrap
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     value = f(self, *args, **kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]             ^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 2027, in import_source
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     value = _import_module(module_name)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 237, in _import_module
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return importlib.import_module(name)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return _bootstrap._gcd_import(name[level:], package, level)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147] torch._dynamo.exc.InternalTorchDynamoError: ModuleNotFoundError: No module named 'triton_w4a16'
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147] Traceback (most recent call last):
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 2052, in __call__
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     result = self._inner_convert(
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]              ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 729, in __call__
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     result = _compile(
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]              ^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1890, in _compile
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     raise InternalTorchDynamoError(
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1827, in _compile
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_utils_internal.py", line 96, in wrapper_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return function(*args, **kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1500, in compile_inner
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return _compile_inner(code, one_graph, hooks)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1534, in _compile_inner
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     dynamo_output = compile_frame(
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1408, in compile_frame
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     bytecode, tracer_output = transform_code_object(code, transform)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/bytecode_transformation.py", line 1608, in transform_code_object
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     tracer_output = transformations(instructions, code_options)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1380, in transform
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     tracer_output = trace_frame(
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 341, in _fn
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return fn(*args, **kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 863, in trace_frame
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     run_tracer()
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 844, in run_tracer
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     tracer.run()
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return inner_fn(self, inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self._call(inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.call_function(fn, args, kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return getattr(self.realize(), name)(*args, **kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/nn_module.py", line 1146, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return variables.UserFunctionVariable(fn, source=source).call_function(
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return super().call_function(tx, args, kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return tracer.inline_call_()
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.run()
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return inner_fn(self, inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self._call(inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.call_function(fn, args, kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return getattr(self.realize(), name)(*args, **kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return super().call_function(tx, args, kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return tracer.inline_call_()
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.run()
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1992, in LOAD_GLOBAL
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     self._load_global(inst)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 6115, in _load_global
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     _, fglobals_vt, global_source = self.get_globals_source_and_value(name)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 6073, in get_globals_source_and_value
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     module_source = self.import_source(module_name)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/utils/_functools.py", line 43, in wrap
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     value = f(self, *args, **kwargs)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]             ^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 2027, in import_source
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     value = _import_module(module_name)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 237, in _import_module
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return importlib.import_module(name)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]     return _bootstrap._gcd_import(name[level:], package, level)
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+W0101 18:43:14.885000 14469 torch/_dynamo/convert_frame.py:2147] torch._dynamo.exc.InternalTorchDynamoError: ModuleNotFoundError: No module named 'triton_w4a16'
+/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py:2082: UserWarning: Dynamo does not know how to trace the builtin `_thread.get_ident.` This function is either a Python builtin (e.g. _warnings.warn) or a third-party C/C++ Python extension (perhaps created with pybind).
+If it is a Python builtin, please file an issue on GitHub so the PyTorch team can add support for it and see the next case for a workaround.
+If it is a third-party C/C++ Python extension, please either wrap it into a PyTorch-understood custom operator (see https://pytorch.org/tutorials/advanced/custom_ops_landing_page.html for more details) or, if it is traceable, use `torch.compiler.allow_in_graph`.
+  torch._dynamo.utils.warn_once(explanation + "\n" + "\n".join(hints))
+[memstats] t=18:43:15 allocated=7036509184 peak=7324848640 reserved=7358906368 cum_alloc_bytes=100265726464 cum_freed_bytes=93229217280 segments=0 blocks=-1
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147] WON'T CONVERT forward /work/packages/framepack/framepack-cli.py line 853 
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147] due to: 
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147] Traceback (most recent call last):
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 2052, in __call__
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     result = self._inner_convert(
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]              ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 729, in __call__
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     result = _compile(
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]              ^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1890, in _compile
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     raise InternalTorchDynamoError(
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1827, in _compile
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_utils_internal.py", line 96, in wrapper_function
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return function(*args, **kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1500, in compile_inner
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return _compile_inner(code, one_graph, hooks)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1534, in _compile_inner
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     dynamo_output = compile_frame(
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1408, in compile_frame
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     bytecode, tracer_output = transform_code_object(code, transform)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/bytecode_transformation.py", line 1608, in transform_code_object
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     tracer_output = transformations(instructions, code_options)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1380, in transform
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     tracer_output = trace_frame(
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 341, in _fn
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return fn(*args, **kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 863, in trace_frame
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     run_tracer()
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 844, in run_tracer
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     tracer.run()
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return inner_fn(self, inst)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self._call(inst)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self.call_function(fn, args, kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return getattr(self.realize(), name)(*args, **kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return super().call_function(tx, args, kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return tracer.inline_call_()
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self.run()
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1992, in LOAD_GLOBAL
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self._load_global(inst)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 6115, in _load_global
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     _, fglobals_vt, global_source = self.get_globals_source_and_value(name)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 6073, in get_globals_source_and_value
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     module_source = self.import_source(module_name)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/utils/_functools.py", line 43, in wrap
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     value = f(self, *args, **kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]             ^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 2027, in import_source
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     value = _import_module(module_name)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 237, in _import_module
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return importlib.import_module(name)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return _bootstrap._gcd_import(name[level:], package, level)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147] torch._dynamo.exc.InternalTorchDynamoError: ModuleNotFoundError: No module named 'triton_w4a16'
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147] Traceback (most recent call last):
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 2052, in __call__
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     result = self._inner_convert(
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]              ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 729, in __call__
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     result = _compile(
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]              ^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1890, in _compile
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     raise InternalTorchDynamoError(
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1827, in _compile
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_utils_internal.py", line 96, in wrapper_function
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return function(*args, **kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1500, in compile_inner
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return _compile_inner(code, one_graph, hooks)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1534, in _compile_inner
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     dynamo_output = compile_frame(
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1408, in compile_frame
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     bytecode, tracer_output = transform_code_object(code, transform)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/bytecode_transformation.py", line 1608, in transform_code_object
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     tracer_output = transformations(instructions, code_options)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1380, in transform
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     tracer_output = trace_frame(
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 341, in _fn
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return fn(*args, **kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 863, in trace_frame
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     run_tracer()
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 844, in run_tracer
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     tracer.run()
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return inner_fn(self, inst)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self._call(inst)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self.call_function(fn, args, kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return getattr(self.realize(), name)(*args, **kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return super().call_function(tx, args, kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return tracer.inline_call_()
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self.run()
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1992, in LOAD_GLOBAL
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     self._load_global(inst)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 6115, in _load_global
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     _, fglobals_vt, global_source = self.get_globals_source_and_value(name)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 6073, in get_globals_source_and_value
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     module_source = self.import_source(module_name)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/utils/_functools.py", line 43, in wrap
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     value = f(self, *args, **kwargs)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]             ^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 2027, in import_source
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     value = _import_module(module_name)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 237, in _import_module
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return importlib.import_module(name)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]     return _bootstrap._gcd_import(name[level:], package, level)
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+W0101 18:43:16.552000 14469 torch/_dynamo/convert_frame.py:2147] torch._dynamo.exc.InternalTorchDynamoError: ModuleNotFoundError: No module named 'triton_w4a16'
+[memstats] t=18:43:25 allocated=7038948352 peak=7324848640 reserved=7358906368 cum_alloc_bytes=100298861568 cum_freed_bytes=93259913216 segments=0 blocks=-1
+[memstats] t=18:43:35 allocated=8271119360 peak=8271119360 reserved=8638169088 cum_alloc_bytes=109740162048 cum_freed_bytes=101469042688 segments=0 blocks=-1
+[memstats] t=18:43:45 allocated=7976219648 peak=8426030080 reserved=9057599488 cum_alloc_bytes=117836635136 cum_freed_bytes=109860415488 segments=0 blocks=-1
+W0101 18:43:54.926000 14469 torch/_dynamo/convert_frame.py:1743] [2/64] torch._dynamo hit config.recompile_limit (64)
+W0101 18:43:54.926000 14469 torch/_dynamo/convert_frame.py:1743] [2/64]    function: '__call__' (/work/packages/runtime_log.py:542)
+W0101 18:43:54.926000 14469 torch/_dynamo/convert_frame.py:1743] [2/64]    last reason: 2/63: ___check_type_id(self, 842096880), type=<class 'diffusers_helper.memory.DynamicSwap_LayerNorm'>  # stack.append(self._get_name())  # packages/runtime_log.py:551 in __call__ (HINT: type DynamicSwap_LayerNorm)
+W0101 18:43:54.926000 14469 torch/_dynamo/convert_frame.py:1743] [2/64] User stack trace:
+W0101 18:43:54.926000 14469 torch/_dynamo/convert_frame.py:1743] [2/64]   File "/work/packages/runtime_log.py", line 551, in __call__
+W0101 18:43:54.926000 14469 torch/_dynamo/convert_frame.py:1743] [2/64]     stack.append(self._get_name())
+W0101 18:43:54.926000 14469 torch/_dynamo/convert_frame.py:1743] [2/64] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W0101 18:43:54.926000 14469 torch/_dynamo/convert_frame.py:1743] [2/64] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+[memstats] t=18:43:55 allocated=7355438080 peak=8426030080 reserved=7438598144 cum_alloc_bytes=188586861568 cum_freed_bytes=181231423488 segments=0 blocks=-1
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147] WON'T CONVERT forward /root/.cache/framepack-src/FramePack/diffusers_helper/models/hunyuan_video_packed.py line 496 
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147] due to: 
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147] Traceback (most recent call last):
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 2052, in __call__
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     result = self._inner_convert(
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]              ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 729, in __call__
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     result = _compile(
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]              ^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1890, in _compile
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     raise InternalTorchDynamoError(
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1827, in _compile
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_utils_internal.py", line 96, in wrapper_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return function(*args, **kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1500, in compile_inner
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return _compile_inner(code, one_graph, hooks)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1534, in _compile_inner
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     dynamo_output = compile_frame(
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1408, in compile_frame
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     bytecode, tracer_output = transform_code_object(code, transform)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/bytecode_transformation.py", line 1608, in transform_code_object
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     tracer_output = transformations(instructions, code_options)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1380, in transform
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     tracer_output = trace_frame(
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 341, in _fn
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return fn(*args, **kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 863, in trace_frame
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     run_tracer()
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 844, in run_tracer
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     tracer.run()
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return inner_fn(self, inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self._call(inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.call_function(fn, args, kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return getattr(self.realize(), name)(*args, **kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/nn_module.py", line 1146, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return variables.UserFunctionVariable(fn, source=source).call_function(
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return super().call_function(tx, args, kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return tracer.inline_call_()
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.run()
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return inner_fn(self, inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self._call(inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.call_function(fn, args, kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return getattr(self.realize(), name)(*args, **kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return super().call_function(tx, args, kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return tracer.inline_call_()
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.run()
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1992, in LOAD_GLOBAL
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self._load_global(inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 6115, in _load_global
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     _, fglobals_vt, global_source = self.get_globals_source_and_value(name)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 6073, in get_globals_source_and_value
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     module_source = self.import_source(module_name)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/utils/_functools.py", line 43, in wrap
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     value = f(self, *args, **kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]             ^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 2027, in import_source
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     value = _import_module(module_name)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 237, in _import_module
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return importlib.import_module(name)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return _bootstrap._gcd_import(name[level:], package, level)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147] torch._dynamo.exc.InternalTorchDynamoError: ModuleNotFoundError: No module named 'triton_w4a16'
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147] Traceback (most recent call last):
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 2052, in __call__
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     result = self._inner_convert(
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]              ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 729, in __call__
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     result = _compile(
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]              ^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1890, in _compile
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     raise InternalTorchDynamoError(
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1827, in _compile
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_utils_internal.py", line 96, in wrapper_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return function(*args, **kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1500, in compile_inner
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return _compile_inner(code, one_graph, hooks)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1534, in _compile_inner
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     dynamo_output = compile_frame(
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1408, in compile_frame
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     bytecode, tracer_output = transform_code_object(code, transform)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/bytecode_transformation.py", line 1608, in transform_code_object
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     tracer_output = transformations(instructions, code_options)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 1380, in transform
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     tracer_output = trace_frame(
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 341, in _fn
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return fn(*args, **kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 863, in trace_frame
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     run_tracer()
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/convert_frame.py", line 844, in run_tracer
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     tracer.run()
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return inner_fn(self, inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self._call(inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.call_function(fn, args, kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return getattr(self.realize(), name)(*args, **kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/nn_module.py", line 1146, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return variables.UserFunctionVariable(fn, source=source).call_function(
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return super().call_function(tx, args, kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return tracer.inline_call_()
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.run()
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1001, in wrapper
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return inner_fn(self, inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4093, in CALL
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self._call(inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 4084, in _call
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.call_function(fn, args, kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1360, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return getattr(self.realize(), name)(*args, **kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 691, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return super().call_function(tx, args, kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/variables/functions.py", line 403, in call_function
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1387, in inline_user_function_return
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5668, in inline_call
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return tracer.inline_call_()
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 5882, in inline_call_
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.run()
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1794, in run
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     while self.step():
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]           ^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1459, in step
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self.dispatch_table[inst.opcode](self, inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 1992, in LOAD_GLOBAL
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     self._load_global(inst)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 6115, in _load_global
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     _, fglobals_vt, global_source = self.get_globals_source_and_value(name)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 6073, in get_globals_source_and_value
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     module_source = self.import_source(module_name)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/utils/_functools.py", line 43, in wrap
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     value = f(self, *args, **kwargs)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]             ^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 2027, in import_source
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     value = _import_module(module_name)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/_dynamo/symbolic_convert.py", line 237, in _import_module
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return importlib.import_module(name)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]     return _bootstrap._gcd_import(name[level:], package, level)
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147]   File "<frozen importlib._bootstrap>", line 1324, in _find_and_load_unlocked
+W0101 18:43:56.898000 14469 torch/_dynamo/convert_frame.py:2147] torch._dynamo.exc.InternalTorchDynamoError: ModuleNotFoundError: No module named 'triton_w4a16'
+[memstats] t=18:44:05 allocated=8175684608 peak=8426030080 reserved=8277458944 cum_alloc_bytes=211282824192 cum_freed_bytes=203107139584 segments=0 blocks=-1
+[memstats] t=18:44:15 allocated=9058552832 peak=9058552832 reserved=9200205824 cum_alloc_bytes=218770870272 cum_freed_bytes=209712317440 segments=0 blocks=-1
+[memstats] t=18:44:25 allocated=7355438080 peak=9058552832 reserved=7438598144 cum_alloc_bytes=329283270656 cum_freed_bytes=321927832576 segments=0 blocks=-1
+Sampling 1/2 (50%)/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+ 50%|█████     | 1/2 [01:46<01:46, 106.06s/it][memstats] t=18:44:35 allocated=7471620096 peak=9058552832 reserved=7543455744 cum_alloc_bytes=434807198208 cum_freed_bytes=427335578112 segments=0 blocks=-1
+[memstats] t=18:44:45 allocated=7471620096 peak=9058552832 reserved=7543455744 cum_alloc_bytes=549399201280 cum_freed_bytes=541927581184 segments=0 blocks=-1
+Sampling 2/2 (100%)
+=== profile: sampling step 2 ===
+[memstats] t=18:44:55 allocated=7117763584 peak=9058552832 reserved=7648313344 cum_alloc_bytes=660054050304 cum_freed_bytes=652936286720 segments=0 blocks=-1
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                                  Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    aten::scaled_dot_product_attention         0.01%       1.845ms         0.10%      21.125ms     170.366us       0.000us         0.00%       18.933s     152.686ms           124  
+                                                    PythonDispatchMode         2.22%     464.249ms         3.79%     791.723ms     123.225us       0.000us         0.00%       10.635s       1.655ms          6425  
+                                                    _w4a16_gemm_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       10.043s        48.14%       10.043s      22.024ms           456  
+                             aten::_scaled_dot_product_flash_attention         0.00%     706.054us         0.03%       6.176ms     102.933us       0.000us         0.00%        9.466s     157.764ms            60  
+                                        aten::_flash_attention_forward         0.01%       1.158ms         0.02%       5.017ms      83.613us        9.466s        45.37%        9.466s     157.764ms            60  
+void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 1...         0.00%       0.000us         0.00%       0.000us       0.000us        9.466s        45.37%        9.466s     157.764ms            60  
+                                                             aten::add         0.50%     104.749ms         1.41%     294.173ms     159.271us     505.167ms         2.42%        1.010s     547.014us          1847  
+                                                             aten::cat         0.27%      56.253ms         0.73%     152.201ms     237.073us     314.123ms         1.51%     627.969ms     978.144us           642  
+void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_...         0.00%       0.000us         0.00%       0.000us       0.000us     426.486ms         2.04%     426.486ms     732.794us           582  
+                                                            aten::gelu         0.01%       1.660ms         0.05%      11.491ms      71.818us     159.030ms         0.76%     318.061ms       1.988ms           160  
+                                                             aten::mul         0.14%      28.496ms         0.39%      81.370ms     143.763us     118.483ms         0.57%     236.923ms     418.592us           566  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectori...         0.00%       0.000us         0.00%       0.000us       0.000us     174.657ms         0.84%     174.657ms     669.184us           261  
+void at::native::vectorized_elementwise_kernel<4, at::native::GeluC...         0.00%       0.000us         0.00%       0.000us       0.000us     159.030ms         0.76%     159.030ms       1.988ms            80  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectori...         0.00%       0.000us         0.00%       0.000us       0.000us     133.941ms         0.64%     133.941ms       3.349ms            40  
+                                                      aten::layer_norm         0.00%       1.035ms         0.21%      43.887ms     230.982us       0.000us         0.00%     127.974ms     673.549us           190  
+void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_...         0.00%       0.000us         0.00%       0.000us       0.000us     118.226ms         0.57%     118.226ms     480.595us           246  
+                                           Torch-Compiled Region: 10/1         0.02%       3.940ms         0.06%      13.142ms     109.513us       0.000us         0.00%      84.180ms     701.501us           120  
+## Call CompiledFxGraph fs4if7azt54kwieailqxmn4mskozb5dfwce3cpevz7y...         0.02%       4.735ms         0.04%       7.798ms      64.979us       0.000us         0.00%      84.180ms     701.501us           120  
+triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_...         0.01%       1.817ms         0.01%       3.063ms      25.525us      84.180ms         0.40%      84.180ms     701.501us           120  
+triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_...         0.00%       0.000us         0.00%       0.000us       0.000us      84.180ms         0.40%      84.180ms     701.501us           120  
+void at::native::vectorized_elementwise_kernel<4, at::native::CUDAF...         0.00%       0.000us         0.00%       0.000us       0.000us      80.166ms         0.38%      80.166ms     361.110us           222  
+                                            Torch-Compiled Region: 9/1         0.03%       7.011ms         0.10%      20.958ms     130.986us       0.000us         0.00%      79.671ms     497.946us           160  
+## Call CompiledFxGraph fg3xvkm5fy73z7zmuzzuf7zrxa2bytpnc3uwsijlwpq...         0.03%       7.219ms         0.06%      11.789ms      73.684us       0.000us         0.00%      79.671ms     497.946us           160  
+                    triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0         0.01%       2.762ms         0.02%       4.570ms      28.565us      79.671ms         0.38%      79.671ms     497.946us           160  
+                    triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0         0.00%       0.000us         0.00%       0.000us       0.000us      79.671ms         0.38%      79.671ms     497.946us           160  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 20.905s
+Self CUDA time total: 20.864s
+
+100%|██████████| 2/2 [02:11<00:00, 58.87s/it] 100%|██████████| 2/2 [02:11<00:00, 65.95s/it]
+
+Offloading DynamicSwap_HunyuanVideoTransformer3DModelPacked from cuda:0 to preserve memory: 8 GB
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+[memstats] t=18:45:05 allocated=809470464 peak=9058552832 reserved=6792675328 cum_alloc_bytes=861498084864 cum_freed_bytes=860688614400 segments=0 blocks=-1
+[memstats] t=18:45:15 allocated=848534016 peak=9058552832 reserved=6792675328 cum_alloc_bytes=1125097692160 cum_freed_bytes=1124249158144 segments=0 blocks=-1
+[memstats] t=18:45:25 allocated=884268544 peak=9058552832 reserved=6792675328 cum_alloc_bytes=1372363540480 cum_freed_bytes=1371479271936 segments=0 blocks=-1
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Saved /work/logs/perf/trials/longtier-smoke-packed/wedge-test.mp4 (latent frames: 10)
+Generation checkpoint saved: 1/1 sections.
+FramePack: generation OK; skipped exit-time unload (FRAMEPACK_EOR_SKIP_UNLOAD, end-of-run HSA hang mitigation)
+Done: /work/logs/perf/trials/longtier-smoke-packed/wedge-test.mp4

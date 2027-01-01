@@ -1,0 +1,7 @@
+nvidia_uvm           2060288  0
+nvidia_drm            172032  3
+nvidia_modeset       1638400  3 nvidia_drm
+nvidia              16875520  34 nvidia_uvm,nvidia_modeset
+drm_ttm_helper         20480  1 nvidia_drm
+drm_display_helper    299008  2 nvidia_drm,i915
+video                  77824  2 i915,nvidia_modeset

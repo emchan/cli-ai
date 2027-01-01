@@ -1,0 +1,1 @@
+record-nvidia-perf: interval=5s duration=0s pid=2177495 out=/home/opencode/emchan-repos/cli-ai/logs/perf/trials/longtier-smoke-packed2/nvidia-perf.csv

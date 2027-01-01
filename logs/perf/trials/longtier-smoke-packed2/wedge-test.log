@@ -1,0 +1,114 @@
+[cli-ai-podman] no NVIDIA CDI spec; passing device nodes and driver libraries directly
+[cli-ai-podman] container=cli-ai image=docker.io/nvidia/cuda:12.8.1-devel-ubuntu24.04 accel=cuda workdir=/work config=/home/opencode/.config/opencode
+Skipping import of cpp extensions due to incompatible torch version 2.11.0+cu128 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+[fp8-shim] GPU arch: NVIDIA GeForce RTX 3060 (no fp8 matrix support), torchao: available
+FramePack attention: auto (PyTorch SDPA)
+FramePack compile-hot: rope + RMSNorm + AdaLN compiled (inductor)
+Free VRAM 11.53350830078125 GB
+High-VRAM Mode: False
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards: 100%|██████████| 4/4 [00:00<00:00, 1598.59it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.51it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  7.16it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.02it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.49it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.36it/s]
+FRAMEPACK_QUANT_CACHE_ONLY=1: skipping full bf16 transformer load; using quantized cache skeleton
+Loading quantized transformer weights from temp cache: /work/framepack-quant-cache/transformer-int4packed-70030bc3a2f6643c.pt
+Quantized transformer cache loaded with mmap.
+transformer.high_quality_fp32_output_for_inference = False
+PackedInt4Linear modules excluded from DynamicSwap (resident on GPU).
+Output: /work/logs/perf/trials/longtier-smoke-packed2/wedge-test.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-a5e835e071453774.ckpt.pt
+[memstats] t=18:47:21 allocated=6836589056 peak=6836589056 reserved=6849298432 cum_alloc_bytes=6836589056 cum_freed_bytes=0 segments=0 blocks=-1
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+[memstats] t=18:47:31 allocated=1465409024 peak=6836589056 reserved=1480589312 cum_alloc_bytes=12453614592 cum_freed_bytes=10988205568 segments=0 blocks=-1
+[memstats] t=18:47:41 allocated=1515728384 peak=6836589056 reserved=1543503872 cum_alloc_bytes=20243302400 cum_freed_bytes=18727574016 segments=0 blocks=-1
+[memstats] t=18:47:51 allocated=1573236224 peak=6836589056 reserved=1600126976 cum_alloc_bytes=26609428992 cum_freed_bytes=25036192768 segments=0 blocks=-1
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+Generation checkpoint could not be loaded ('history_latents'); starting over.
+latent_padding_size = 0, is_last_section = True
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 0.0 GB
+  0%|          | 0/2 [00:00<?, ?it/s][memstats] t=18:48:01 allocated=7292846080 peak=7292846080 reserved=7358906368 cum_alloc_bytes=55943238144 cum_freed_bytes=48650392064 segments=0 blocks=-1
+[memstats] t=18:48:11 allocated=7296000512 peak=7296000512 reserved=7358906368 cum_alloc_bytes=80919610368 cum_freed_bytes=73623609856 segments=0 blocks=-1
+[memstats] t=18:48:21 allocated=7036511232 peak=7324848640 reserved=7358906368 cum_alloc_bytes=100265730560 cum_freed_bytes=93229219328 segments=0 blocks=-1
+[memstats] t=18:48:31 allocated=8271113216 peak=8271113216 reserved=8638169088 cum_alloc_bytes=108728305152 cum_freed_bytes=100457191936 segments=0 blocks=-1
+[memstats] t=18:48:41 allocated=7976213504 peak=8426023936 reserved=9057599488 cum_alloc_bytes=115482600960 cum_freed_bytes=107506387456 segments=0 blocks=-1
+[memstats] t=18:48:51 allocated=7350952960 peak=8426023936 reserved=7459569664 cum_alloc_bytes=142817741312 cum_freed_bytes=135466788352 segments=0 blocks=-1
+[memstats] t=18:49:01 allocated=7350952960 peak=8426023936 reserved=7459569664 cum_alloc_bytes=176311314432 cum_freed_bytes=168960361472 segments=0 blocks=-1
+[memstats] t=18:49:11 allocated=8175684608 peak=8426023936 reserved=8256487424 cum_alloc_bytes=198408707072 cum_freed_bytes=190233022464 segments=0 blocks=-1
+[memstats] t=18:49:21 allocated=8790117376 peak=9058552832 reserved=9137291264 cum_alloc_bytes=205896753152 cum_freed_bytes=197106635776 segments=0 blocks=-1
+[memstats] t=18:49:31 allocated=7355438080 peak=9058552832 reserved=7438598144 cum_alloc_bytes=237143013888 cum_freed_bytes=229787575808 segments=0 blocks=-1
+[memstats] t=18:49:41 allocated=7355438080 peak=9058552832 reserved=7438598144 cum_alloc_bytes=291565791232 cum_freed_bytes=284210353152 segments=0 blocks=-1
+[memstats] t=18:49:51 allocated=7355438080 peak=9058552832 reserved=7438598144 cum_alloc_bytes=345988568576 cum_freed_bytes=338633130496 segments=0 blocks=-1
+Sampling 1/2 (50%)/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+ 50%|█████     | 1/2 [01:57<01:57, 117.87s/it][memstats] t=18:50:02 allocated=7471620096 peak=9058552832 reserved=7543455744 cum_alloc_bytes=425290302464 cum_freed_bytes=417818682368 segments=0 blocks=-1
+[memstats] t=18:50:12 allocated=7471620096 peak=9058552832 reserved=7564427264 cum_alloc_bytes=538324840448 cum_freed_bytes=530853220352 segments=0 blocks=-1
+Sampling 2/2 (100%)
+=== profile: sampling step 2 ===
+[memstats] t=18:50:22 allocated=7117763584 peak=9058552832 reserved=7690256384 cum_alloc_bytes=626712071168 cum_freed_bytes=619594307584 segments=0 blocks=-1
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                                  Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    aten::scaled_dot_product_attention         0.01%       1.336ms         0.10%      19.792ms     159.613us       0.000us         0.00%       18.981s     153.074ms           124  
+                                                    PythonDispatchMode         1.79%     373.029ms         3.10%     645.742ms     120.609us       0.000us         0.00%       10.527s       1.966ms          5354  
+                                                        _PackedW4A16Fn         0.27%      55.758ms         0.75%     156.089ms     332.813us       10.044s        48.32%       10.045s      21.417ms           469  
+                                                    _w4a16_gemm_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       10.044s        48.31%       10.044s      22.026ms           456  
+                             aten::_scaled_dot_product_flash_attention         0.00%     424.099us         0.03%       6.202ms     103.364us       0.000us         0.00%        9.490s     158.164ms            60  
+                                        aten::_flash_attention_forward         0.01%       1.137ms         0.03%       5.368ms      89.462us        9.490s        45.65%        9.490s     158.164ms            60  
+void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 1...         0.00%       0.000us         0.00%       0.000us       0.000us        9.490s        45.65%        9.490s     158.164ms            60  
+                                                             aten::add         0.46%      96.644ms         1.22%     253.042ms     185.923us     460.707ms         2.22%     921.413ms     677.012us          1361  
+                                                             aten::cat         0.27%      55.425ms         0.71%     148.818ms     231.803us     314.246ms         1.51%     628.215ms     978.527us           642  
+void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_...         0.00%       0.000us         0.00%       0.000us       0.000us     382.280ms         1.84%     382.280ms     763.034us           501  
+                                                            aten::gelu         0.01%       1.623ms         0.05%      10.462ms      65.387us     159.017ms         0.76%     318.033ms       1.988ms           160  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectori...         0.00%       0.000us         0.00%       0.000us       0.000us     174.768ms         0.84%     174.768ms     669.610us           261  
+void at::native::vectorized_elementwise_kernel<4, at::native::GeluC...         0.00%       0.000us         0.00%       0.000us       0.000us     159.017ms         0.76%     159.017ms       1.988ms            80  
+                                                             aten::mul         0.02%       4.218ms         0.12%      24.707ms      61.157us      74.215ms         0.36%     148.388ms     367.296us           404  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectori...         0.00%       0.000us         0.00%       0.000us       0.000us     133.992ms         0.64%     133.992ms       3.350ms            40  
+                                            Torch-Compiled Region: 2/1         0.02%       3.976ms         0.06%      13.176ms     109.803us       0.000us         0.00%      84.163ms     701.362us           120  
+## Call CompiledFxGraph fs4if7azt54kwieailqxmn4mskozb5dfwce3cpevz7y...         0.02%       4.686ms         0.04%       7.756ms      64.634us       0.000us         0.00%      84.163ms     701.362us           120  
+triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_...         0.01%       1.823ms         0.01%       3.070ms      25.581us      84.163ms         0.40%      84.163ms     701.362us           120  
+triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_...         0.00%       0.000us         0.00%       0.000us       0.000us      84.163ms         0.40%      84.163ms     701.362us           120  
+void at::native::vectorized_elementwise_kernel<4, at::native::CUDAF...         0.00%       0.000us         0.00%       0.000us       0.000us      80.045ms         0.39%      80.045ms     567.693us           141  
+                                            Torch-Compiled Region: 1/1         0.03%       6.397ms         0.09%      19.768ms     123.548us       0.000us         0.00%      79.666ms     497.912us           160  
+## Call CompiledFxGraph fg3xvkm5fy73z7zmuzzuf7zrxa2bytpnc3uwsijlwpq...         0.03%       6.881ms         0.05%      11.287ms      70.542us       0.000us         0.00%      79.666ms     497.912us           160  
+                    triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0         0.01%       2.671ms         0.02%       4.406ms      27.536us      79.666ms         0.38%      79.666ms     497.912us           160  
+                    triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0         0.00%       0.000us         0.00%       0.000us       0.000us      79.666ms         0.38%      79.666ms     497.912us           160  
+void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_...         0.00%       0.000us         0.00%       0.000us       0.000us      73.958ms         0.36%      73.958ms     448.232us           165  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 20.814s
+Self CUDA time total: 20.789s
+
+100%|██████████| 2/2 [02:22<00:00, 63.31s/it] 100%|██████████| 2/2 [02:22<00:00, 71.49s/it]
+
+Offloading DynamicSwap_HunyuanVideoTransformer3DModelPacked from cuda:0 to preserve memory: 8 GB
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+[memstats] t=18:50:32 allocated=811344384 peak=9058552832 reserved=6792675328 cum_alloc_bytes=881693466112 cum_freed_bytes=880882121728 segments=0 blocks=-1
+[memstats] t=18:50:42 allocated=850413056 peak=9058552832 reserved=6792675328 cum_alloc_bytes=1145314377728 cum_freed_bytes=1144463964672 segments=0 blocks=-1
+[memstats] t=18:50:52 allocated=875968000 peak=9058552832 reserved=6792675328 cum_alloc_bytes=1359973892608 cum_freed_bytes=1359097924608 segments=0 blocks=-1
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Saved /work/logs/perf/trials/longtier-smoke-packed2/wedge-test.mp4 (latent frames: 10)
+Generation checkpoint saved: 1/1 sections.
+FramePack: generation OK; skipped exit-time unload (FRAMEPACK_EOR_SKIP_UNLOAD, end-of-run HSA hang mitigation)
+Done: /work/logs/perf/trials/longtier-smoke-packed2/wedge-test.mp4
