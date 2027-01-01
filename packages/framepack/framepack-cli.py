@@ -813,8 +813,22 @@ def _load_w4a16_module():
     spec = importlib.util.spec_from_file_location("triton_w4a16", path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    sys.modules.setdefault("triton_w4a16", mod)
     _W4A16_MOD = mod
     return mod
+
+
+class _PackedW4A16Fn(torch.autograd.Function):
+    """Opaque boundary for torch.compile: dynamo/inductor trace around this
+    call instead of into the Triton kernel module (which it cannot import)."""
+
+    @staticmethod
+    def forward(ctx, x, qweight, scales, zeros, group_size):
+        return _load_w4a16_module().w4a16_gemm(x, qweight, scales, zeros, group_size)
+
+    @staticmethod
+    def backward(ctx, grad_out):
+        return None, None, None, None, None
 
 
 class PackedInt4Linear(torch.nn.Module):
@@ -860,7 +874,7 @@ class PackedInt4Linear(torch.nn.Module):
         x2 = x.reshape(-1, shape[-1])
         if x2.dtype != torch.bfloat16:
             x2 = x2.to(torch.bfloat16)
-        y = _load_w4a16_module().w4a16_gemm(x2, self.qweight, self.scales, self.zeros, self.group_size)
+        y = _PackedW4A16Fn.apply(x2, self.qweight, self.scales, self.zeros, self.group_size)
         y = y.view(*shape[:-1], self.out_features)
         if self.bias is not None:
             y = y + self.bias.to(dtype=y.dtype)

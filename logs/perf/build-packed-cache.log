@@ -1,0 +1,25 @@
+Skipping import of cpp extensions due to incompatible torch version 2.11.0+cu128 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+[18:32:13] cache target: /work/framepack-quant-cache/transformer-packed-0602809c58dcef8c.pt
+[18:32:13] snapshot: /work/hf_downloads/hub/models--lllyasviel--FramePackI2V_HY/snapshots/86cef4396041b6002c957852daac4c91aaa47c79
+[18:32:13] 1274 tensors across 3 shards
+[18:32:14] meta skeleton built
+[18:32:14] quantizing 549 linear modules
+[18:32:25] quantized 50/549
+[18:32:41] quantized 100/549
+[18:32:57] quantized 150/549
+[18:33:13] quantized 200/549
+[18:33:30] quantized 250/549
+[18:33:45] quantized 300/549
+[18:34:01] quantized 350/549
+[18:34:17] quantized 400/549
+[18:34:34] quantized 450/549
+[18:34:49] quantized 500/549
+[18:35:05] quantized 549/549
+[18:35:05] state dict keys=2372 missing=0 extra_in_shards=549
+[18:35:05] extra keys (not loaded): ['context_embedder.proj_in.weight', 'context_embedder.time_text_embed.text_embedder.linear_1.weight', 'context_embedder.time_text_embed.text_embedder.linear_2.weight', 'context_embedder.time_text_embed.timestep_embedder.linear_1.weight', 'context_embedder.time_text_embed.timestep_embedder.linear_2.weight']...
+[18:35:05] saving /work/framepack-quant-cache/transformer-packed-0602809c58dcef8c.pt.tmp ...
+[18:35:15] saved /work/framepack-quant-cache/transformer-packed-0602809c58dcef8c.pt (6866653937 bytes = 6.40 GiB)

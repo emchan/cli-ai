@@ -317,6 +317,7 @@ Quant correctness PASS: int8_wo err 0.0053, int4_wo 0.0688, NF4 manual 0.1161.
 | RTX 3060 clean | **29.8 min** (1790.7 s) | 14.4–16.6 s/it | profiled step kernel busy ~19.9–20.3 s (TeaCache skips) |
 | RTX 3060 int4 detailed (idle host) | **27.9 min** stages (1675 s) | 343–385 s/section | same tracing as -3; faster than Dec-24 clean (that host was loaded) |
 | RTX 3060 int8 detailed (idle host) | 28.8 min stages (1726 s) | 348–419 s/section | **+3.0% vs int4**; packed-int8 GEMM path, +16% mmap/munmap churn (§8.5) |
+| RTX 3060 int4packed resident (Triton W4A16) | **27.6 min stages (1654 s)** | 316–410 s/section | **−1.2% vs int4 host-cache**; H2D 849→55 GB, kernel busy +5%, VRAM max 8.91 GB; PSNR 18.79 dB vs int4 (quantizer change) |
 | Radeon 780M optimized | 99.6 min (5968 s) | 47.8–58.3 s/it | §6; 3.33× slower than RTX |
 | RTX 3060 + detailed tracing (-3) | 66.1 min wall | ~28–40 s/it sections | tracing overhead + loaded host; GPU kernel/step unchanged (~19.9 s) |
 | Intel UHD 630 | — | — | no full demo; XPU smoke-test mode only (`learnings/intel-gpu.md`) |

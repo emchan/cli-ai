@@ -1,0 +1,382 @@
+[cli-ai-podman] no NVIDIA CDI spec; passing device nodes and driver libraries directly
+[cli-ai-podman] container=cli-ai image=docker.io/nvidia/cuda:12.8.1-devel-ubuntu24.04 accel=cuda workdir=/work config=/home/opencode/.config/opencode
+Skipping import of cpp extensions due to incompatible torch version 2.11.0+cu128 for torchao version 0.14.1             Please see https://github.com/pytorch/ao/issues/2919 for more info
+Currently enabled native sdp backends: ['flash', 'math', 'mem_efficient', 'cudnn']
+Xformers is not installed!
+Flash Attn is not installed!
+Sage Attn is not installed!
+[fp8-shim] GPU arch: NVIDIA GeForce RTX 3060 (no fp8 matrix support), torchao: available
+FramePack attention: auto (PyTorch SDPA)
+FramePack compile-hot: rope + RMSNorm + AdaLN compiled (inductor)
+Free VRAM 11.53350830078125 GB
+High-VRAM Mode: False
+Downloading shards:   0%|          | 0/4 [00:00<?, ?it/s]Downloading shards: 100%|██████████| 4/4 [00:00<00:00, 2686.07it/s]
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  6.31it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.64it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.19it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.62it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.29it/s]
+FRAMEPACK_QUANT_CACHE_ONLY=1: skipping full bf16 transformer load; using quantized cache skeleton
+Loading quantized transformer weights from temp cache: /work/framepack-quant-cache/transformer-int4packed-70030bc3a2f6643c.pt
+Quantized transformer cache loaded with mmap.
+transformer.high_quality_fp32_output_for_inference = False
+PackedInt4Linear modules excluded from DynamicSwap (resident on GPU).
+Output: /work/logs/perf/trials/longtier-fullprof-detail-rtx3060-int4packed/wedge-test.mp4
+Generation checkpoint: /work/framepack-gen-checkpoints/generation-5eed48d8fa334958.ckpt.pt
+[memstats] t=18:52:39 allocated=6836589056 peak=6836589056 reserved=6849298432 cum_alloc_bytes=6836589056 cum_freed_bytes=0 segments=0 blocks=-1
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Unloaded DynamicSwap_HunyuanVideoTransformer3DModelPacked as complete.
+Text encoding ...
+Loaded CLIPTextModel to cuda:0 as complete.
+[memstats] t=18:52:50 allocated=1323290112 peak=6836589056 reserved=1365245952 cum_alloc_bytes=9267372544 cum_freed_bytes=7944082432 segments=0 blocks=-1
+[memstats] t=18:53:00 allocated=1482661376 peak=6836589056 reserved=1507852288 cum_alloc_bytes=14856113152 cum_freed_bytes=13373451776 segments=0 blocks=-1
+[memstats] t=18:53:10 allocated=1534418432 peak=6836589056 reserved=1566572544 cum_alloc_bytes=21513335808 cum_freed_bytes=19978917376 segments=0 blocks=-1
+Generation checkpoint saved: stage=text_encoding.
+Image processing ...
+Generation checkpoint saved: stage=image_processing.
+VAE encoding ...
+[memstats] t=18:53:20 allocated=1315280384 peak=6836589056 reserved=1602224128 cum_alloc_bytes=27389096448 cum_freed_bytes=26073816064 segments=0 blocks=-1
+Unloaded CLIPTextModel as complete.
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+Generation checkpoint saved: stage=vae_encoding.
+CLIP Vision encoding ...
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Loaded SiglipVisionModel to cuda:0 as complete.
+Generation checkpoint saved: stage=clip_vision.
+Unloaded SiglipVisionModel as complete.
+Unloaded LlamaModel as complete.
+Unloaded CLIPTextModel as complete.
+Unloaded SiglipVisionModel as complete.
+Start sampling ...
+Generation checkpoint could not be loaded ('history_latents'); starting over.
+latent_padding_size = 27, is_last_section = False
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 0.0 GB
+[memstats] t=18:53:30 allocated=831090688 peak=6836589056 reserved=847249408 cum_alloc_bytes=47986643456 cum_freed_bytes=47155552768 segments=0 blocks=-1
+  0%|          | 0/25 [00:00<?, ?it/s][memstats] t=18:53:40 allocated=7292852224 peak=7292852224 reserved=7358906368 cum_alloc_bytes=66412251648 cum_freed_bytes=59119399424 segments=0 blocks=-1
+[memstats] t=18:53:50 allocated=7302846976 peak=7309107712 reserved=7358906368 cum_alloc_bytes=90103599104 cum_freed_bytes=82800752128 segments=0 blocks=-1
+[memstats] t=18:54:00 allocated=7949081600 peak=7949081600 reserved=8155824128 cum_alloc_bytes=104872221184 cum_freed_bytes=96923139584 segments=0 blocks=-1
+[memstats] t=18:54:10 allocated=8376949760 peak=8426023936 reserved=9057599488 cum_alloc_bytes=111522107904 cum_freed_bytes=103145158144 segments=0 blocks=-1
+[memstats] t=18:54:20 allocated=7245079552 peak=8426023936 reserved=7438598144 cum_alloc_bytes=130109200896 cum_freed_bytes=122864121344 segments=0 blocks=-1
+[memstats] t=18:54:30 allocated=7245079552 peak=8426023936 reserved=7438598144 cum_alloc_bytes=163602766336 cum_freed_bytes=156357686784 segments=0 blocks=-1
+[memstats] t=18:54:40 allocated=7355438080 peak=8426023936 reserved=7564427264 cum_alloc_bytes=197206690304 cum_freed_bytes=189851252224 segments=0 blocks=-1
+[memstats] t=18:54:50 allocated=9058552832 peak=9058552832 reserved=9305063424 cum_alloc_bytes=205515025920 cum_freed_bytes=196456473088 segments=0 blocks=-1
+[memstats] t=18:55:01 allocated=7355438080 peak=9058552832 reserved=7438598144 cum_alloc_bytes=224470617600 cum_freed_bytes=217115179520 segments=0 blocks=-1
+[memstats] t=18:55:11 allocated=7355438080 peak=9058552832 reserved=7438598144 cum_alloc_bytes=279003746816 cum_freed_bytes=271648308736 segments=0 blocks=-1
+[memstats] t=18:55:21 allocated=7355438080 peak=9058552832 reserved=7438598144 cum_alloc_bytes=333426517504 cum_freed_bytes=326071079424 segments=0 blocks=-1
+Sampling 1/25 (4%)/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+  _warn_once(
+  4%|▍         | 1/25 [01:54<45:44, 114.35s/it][memstats] t=18:55:31 allocated=7471620096 peak=9058552832 reserved=7585398784 cum_alloc_bytes=400374332928 cum_freed_bytes=392902712832 segments=0 blocks=-1
+[memstats] t=18:55:41 allocated=7471620096 peak=9058552832 reserved=7564427264 cum_alloc_bytes=509224476160 cum_freed_bytes=501752856064 segments=0 blocks=-1
+[memstats] t=18:55:51 allocated=7471620096 peak=9058552832 reserved=7543455744 cum_alloc_bytes=618070017536 cum_freed_bytes=610598397440 segments=0 blocks=-1
+Sampling 2/25 (8%)
+=== profile: sampling step 2 ===
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                                  Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    aten::scaled_dot_product_attention         0.01%       1.354ms         0.15%      31.980ms     257.906us       0.000us         0.00%       18.985s     153.108ms           124  
+                                                    PythonDispatchMode         1.69%     354.392ms         5.78%        1.216s     226.771us       0.000us         0.00%       10.534s       1.965ms          5362  
+                                                        _PackedW4A16Fn         0.28%      57.824ms         1.32%     278.216ms     593.211us       10.054s        48.33%       10.054s      21.436ms           469  
+                                                    _w4a16_gemm_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       10.053s        48.33%       10.053s      22.047ms           456  
+                             aten::_scaled_dot_product_flash_attention         0.00%     742.526us         0.06%      11.663ms     194.380us       0.000us         0.00%        9.492s     158.200ms            60  
+                                        aten::_flash_attention_forward         0.03%       7.253ms         0.05%      10.485ms     174.749us        9.492s        45.63%        9.492s     158.200ms            60  
+void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 1...         0.00%       0.000us         0.00%       0.000us       0.000us        9.492s        45.63%        9.492s     158.200ms            60  
+                                                             aten::add         1.57%     330.407ms         3.42%     719.469ms     528.633us     461.032ms         2.22%     922.065ms     677.491us          1361  
+                                                             aten::cat         0.86%     180.133ms         1.89%     396.903ms     618.228us     313.931ms         1.51%     627.585ms     977.547us           642  
+void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_...         0.00%       0.000us         0.00%       0.000us       0.000us     382.614ms         1.84%     382.614ms     763.701us           501  
+                                                            aten::gelu         0.04%       7.953ms         0.11%      22.906ms     143.165us     159.018ms         0.76%     318.036ms       1.988ms           160  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectori...         0.00%       0.000us         0.00%       0.000us       0.000us     174.590ms         0.84%     174.590ms     668.928us           261  
+void at::native::vectorized_elementwise_kernel<4, at::native::GeluC...         0.00%       0.000us         0.00%       0.000us       0.000us     159.018ms         0.76%     159.018ms       1.988ms            80  
+                                                             aten::mul         0.13%      26.381ms         0.32%      68.184ms     168.771us      74.244ms         0.36%     148.445ms     367.439us           404  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectori...         0.00%       0.000us         0.00%       0.000us       0.000us     133.828ms         0.64%     133.828ms       3.346ms            40  
+                                                 cudaStreamSynchronize        93.28%       19.611s        93.28%       19.611s      72.632ms     128.163ms         0.62%     128.163ms     474.679us           270  
+                                            Torch-Compiled Region: 2/1         0.02%       4.002ms         0.06%      13.271ms     110.595us       0.000us         0.00%      84.151ms     701.256us           120  
+## Call CompiledFxGraph fs4if7azt54kwieailqxmn4mskozb5dfwce3cpevz7y...         0.02%       4.714ms         0.04%       7.811ms      65.089us       0.000us         0.00%      84.151ms     701.256us           120  
+triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_...         0.01%       1.833ms         0.01%       3.096ms      25.802us      84.151ms         0.40%      84.151ms     701.256us           120  
+triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_...         0.00%       0.000us         0.00%       0.000us       0.000us      84.151ms         0.40%      84.151ms     701.256us           120  
+void at::native::vectorized_elementwise_kernel<4, at::native::CUDAF...         0.00%       0.000us         0.00%       0.000us       0.000us      80.977ms         0.39%      80.977ms     570.261us           142  
+                                            Torch-Compiled Region: 1/1         0.03%       6.678ms         0.10%      20.463ms     127.896us       0.000us         0.00%      79.675ms     497.971us           160  
+## Call CompiledFxGraph fg3xvkm5fy73z7zmuzzuf7zrxa2bytpnc3uwsijlwpq...         0.03%       7.099ms         0.06%      11.616ms      72.598us       0.000us         0.00%      79.675ms     497.971us           160  
+                    triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0         0.01%       2.732ms         0.02%       4.517ms      28.231us      79.675ms         0.38%      79.675ms     497.971us           160  
+                    triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0         0.00%       0.000us         0.00%       0.000us       0.000us      79.675ms         0.38%      79.675ms     497.971us           160  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 21.023s
+Self CUDA time total: 20.803s
+
+  8%|▊         | 2/25 [02:19<23:49, 62.17s/it] [memstats] t=18:56:02 allocated=7485408768 peak=9058552832 reserved=7606370304 cum_alloc_bytes=703954411520 cum_freed_bytes=696469002752 segments=0 blocks=-1
+[memstats] t=18:56:12 allocated=7485408768 peak=9058552832 reserved=7606370304 cum_alloc_bytes=812800610304 cum_freed_bytes=805315201536 segments=0 blocks=-1
+Sampling 3/25 (12%) 12%|█▏        | 3/25 [02:43<16:21, 44.62s/it]Sampling 4/25 (16%) 16%|█▌        | 4/25 [02:43<09:28, 27.07s/it][memstats] t=18:56:22 allocated=7492302336 peak=9058552832 reserved=7648313344 cum_alloc_bytes=921683329024 cum_freed_bytes=914191026688 segments=0 blocks=-1
+[memstats] t=18:56:32 allocated=7492302336 peak=9058552832 reserved=7627341824 cum_alloc_bytes=1030532486144 cum_freed_bytes=1023040183808 segments=0 blocks=-1
+Sampling 5/25 (20%) 20%|██        | 5/25 [03:07<08:35, 25.79s/it]Sampling 6/25 (24%) 24%|██▍       | 6/25 [03:07<05:24, 17.07s/it][memstats] t=18:56:42 allocated=7280233472 peak=9058552832 reserved=7820279808 cum_alloc_bytes=1138762764800 cum_freed_bytes=1131482531328 segments=0 blocks=-1
+Sampling 7/25 (28%) 28%|██▊       | 7/25 [03:07<03:27, 11.52s/it][memstats] t=18:56:52 allocated=7492302336 peak=9058552832 reserved=7606370304 cum_alloc_bytes=1250316566528 cum_freed_bytes=1242824264192 segments=0 blocks=-1
+[memstats] t=18:57:02 allocated=7492302336 peak=9058552832 reserved=7606370304 cum_alloc_bytes=1359162107904 cum_freed_bytes=1351669805568 segments=0 blocks=-1
+Sampling 8/25 (32%) 32%|███▏      | 8/25 [03:31<04:20, 15.34s/it]Sampling 9/25 (36%) 36%|███▌      | 9/25 [03:31<02:49, 10.59s/it]Sampling 10/25 (40%) 40%|████      | 10/25 [03:31<01:50,  7.36s/it][memstats] t=18:57:12 allocated=7492302336 peak=9058552832 reserved=7606370304 cum_alloc_bytes=1470099660800 cum_freed_bytes=1462607358464 segments=0 blocks=-1
+[memstats] t=18:57:23 allocated=7492302336 peak=9058552832 reserved=7585398784 cum_alloc_bytes=1578946188288 cum_freed_bytes=1571453885952 segments=0 blocks=-1
+Sampling 11/25 (44%) 44%|████▍     | 11/25 [03:54<02:52, 12.31s/it]Sampling 12/25 (48%) 48%|████▊     | 12/25 [03:55<01:51,  8.61s/it]Sampling 13/25 (52%) 52%|█████▏    | 13/25 [03:55<01:12,  6.04s/it][memstats] t=18:57:33 allocated=7492302336 peak=9058552832 reserved=7627341824 cum_alloc_bytes=1689880782848 cum_freed_bytes=1682388480512 segments=0 blocks=-1
+[memstats] t=18:57:43 allocated=7492302336 peak=9058552832 reserved=7627341824 cum_alloc_bytes=1798730268672 cum_freed_bytes=1791237966336 segments=0 blocks=-1
+[memstats] t=18:57:53 allocated=7492302336 peak=9058552832 reserved=7648313344 cum_alloc_bytes=1907575810048 cum_freed_bytes=1900083507712 segments=0 blocks=-1
+Sampling 14/25 (56%) 56%|█████▌    | 14/25 [04:18<02:04, 11.30s/it]Sampling 15/25 (60%) 60%|██████    | 15/25 [04:18<01:19,  7.93s/it]Sampling 16/25 (64%) 64%|██████▍   | 16/25 [04:18<00:50,  5.59s/it][memstats] t=18:58:03 allocated=7492302336 peak=9058552832 reserved=7585398784 cum_alloc_bytes=2018514349056 cum_freed_bytes=2011022046720 segments=0 blocks=-1
+[memstats] t=18:58:13 allocated=7492302336 peak=9058552832 reserved=7585398784 cum_alloc_bytes=2127359890432 cum_freed_bytes=2119867588096 segments=0 blocks=-1
+Sampling 17/25 (68%) 68%|██████▊   | 17/25 [04:42<01:27, 10.97s/it]Sampling 18/25 (72%) 72%|███████▏  | 18/25 [04:42<00:54,  7.72s/it][memstats] t=18:58:24 allocated=7492302336 peak=9058552832 reserved=7627341824 cum_alloc_bytes=2240428158976 cum_freed_bytes=2232935856640 segments=0 blocks=-1
+[memstats] t=18:58:34 allocated=7492302336 peak=9058552832 reserved=7606370304 cum_alloc_bytes=2349274686464 cum_freed_bytes=2341782384128 segments=0 blocks=-1
+Sampling 19/25 (76%) 76%|███████▌  | 19/25 [05:06<01:14, 12.45s/it]Sampling 20/25 (80%) 80%|████████  | 20/25 [05:06<00:43,  8.74s/it][memstats] t=18:58:44 allocated=8136439296 peak=9058552832 reserved=8738832384 cum_alloc_bytes=2460997935104 cum_freed_bytes=2452861495808 segments=0 blocks=-1
+[memstats] t=18:58:54 allocated=7492302336 peak=9058552832 reserved=7627341824 cum_alloc_bytes=2567003115520 cum_freed_bytes=2559510813184 segments=0 blocks=-1
+[memstats] t=18:59:04 allocated=7492302336 peak=9058552832 reserved=7585398784 cum_alloc_bytes=2675848656896 cum_freed_bytes=2668356354560 segments=0 blocks=-1
+Sampling 21/25 (84%) 84%|████████▍ | 21/25 [05:29<00:52, 13.17s/it][memstats] t=18:59:14 allocated=7492302336 peak=9058552832 reserved=7585398784 cum_alloc_bytes=2786862260224 cum_freed_bytes=2779369957888 segments=0 blocks=-1
+[memstats] t=18:59:24 allocated=7492302336 peak=9058552832 reserved=7585398784 cum_alloc_bytes=2895707801600 cum_freed_bytes=2888215499264 segments=0 blocks=-1
+Sampling 22/25 (88%) 88%|████████▊ | 22/25 [05:53<00:48, 16.28s/it][memstats] t=18:59:35 allocated=7492302336 peak=9058552832 reserved=7648313344 cum_alloc_bytes=3006720747520 cum_freed_bytes=2999228445184 segments=0 blocks=-1
+[memstats] t=18:59:45 allocated=7492302336 peak=9058552832 reserved=7627341824 cum_alloc_bytes=3115566946304 cum_freed_bytes=3108074643968 segments=0 blocks=-1
+Sampling 23/25 (92%) 92%|█████████▏| 23/25 [06:16<00:36, 18.48s/it]Sampling 24/25 (96%) 96%|█████████▌| 24/25 [06:16<00:12, 12.97s/it][memstats] t=18:59:55 allocated=7492302336 peak=9058552832 reserved=7627341824 cum_alloc_bytes=3224128701952 cum_freed_bytes=3216636399616 segments=0 blocks=-1
+[memstats] t=19:00:05 allocated=7492302336 peak=9058552832 reserved=7606370304 cum_alloc_bytes=3332977859072 cum_freed_bytes=3325485556736 segments=0 blocks=-1
+Sampling 25/25 (100%)100%|██████████| 25/25 [06:40<00:00, 16.14s/it]100%|██████████| 25/25 [06:40<00:00, 16.02s/it]
+
+Offloading DynamicSwap_HunyuanVideoTransformer3DModelPacked from cuda:0 to preserve memory: 8 GB
+[memstats] t=19:00:15 allocated=7110406144 peak=9058552832 reserved=7711227904 cum_alloc_bytes=3438114004480 cum_freed_bytes=3431003598336 segments=0 blocks=-1
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+[memstats] t=19:00:25 allocated=923332096 peak=9058552832 reserved=8617197568 cum_alloc_bytes=3657958446592 cum_freed_bytes=3657035114496 segments=0 blocks=-1
+[memstats] t=19:00:35 allocated=877672960 peak=9058552832 reserved=8617197568 cum_alloc_bytes=3921153868800 cum_freed_bytes=3920276195840 segments=0 blocks=-1
+[memstats] t=19:00:45 allocated=864966656 peak=9058552832 reserved=8625586176 cum_alloc_bytes=4114165487616 cum_freed_bytes=4113300520960 segments=0 blocks=-1
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Saved /work/logs/perf/trials/longtier-fullprof-detail-rtx3060-int4packed/wedge-test.mp4 (latent frames: 9)
+Generation checkpoint saved: 1/4 sections.
+latent_padding_size = 18, is_last_section = False
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 0.0 GB
+  0%|          | 0/25 [00:00<?, ?it/s][memstats] t=19:00:55 allocated=7358884864 peak=9058552832 reserved=7438598144 cum_alloc_bytes=4193722299904 cum_freed_bytes=4186363415040 segments=0 blocks=-1
+[memstats] t=19:01:05 allocated=7358884864 peak=9058552832 reserved=7438598144 cum_alloc_bytes=4302568827392 cum_freed_bytes=4295209942528 segments=0 blocks=-1
+Sampling 1/25 (4%)  4%|▍         | 1/25 [00:23<09:26, 23.60s/it][memstats] t=19:01:15 allocated=7475066880 peak=9058552832 reserved=7564427264 cum_alloc_bytes=4409343844864 cum_freed_bytes=4401868777984 segments=0 blocks=-1
+[memstats] t=19:01:26 allocated=7475066880 peak=9058552832 reserved=7564427264 cum_alloc_bytes=4518193330688 cum_freed_bytes=4510718263808 segments=0 blocks=-1
+[memstats] t=19:01:36 allocated=7475066880 peak=9058552832 reserved=7543455744 cum_alloc_bytes=4627038872064 cum_freed_bytes=4619563805184 segments=0 blocks=-1
+Sampling 2/25 (8%)
+=== profile: sampling step 2 ===
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                                  Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    aten::scaled_dot_product_attention         0.01%       1.383ms         0.18%      38.676ms     311.906us       0.000us         0.00%       19.130s     154.275ms           124  
+                                                    PythonDispatchMode         1.72%     362.423ms         5.67%        1.197s     223.309us       0.000us         0.00%       10.606s       1.978ms          5362  
+                                                        _PackedW4A16Fn         0.28%      58.499ms         1.36%     286.230ms     610.299us       10.104s        48.28%       10.104s      21.543ms           469  
+                                                    _w4a16_gemm_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       10.103s        48.28%       10.103s      22.156ms           456  
+                             aten::_scaled_dot_product_flash_attention         0.00%     472.860us         0.07%      15.059ms     250.982us       0.000us         0.00%        9.564s     159.405ms            60  
+                                        aten::_flash_attention_forward         0.03%       7.060ms         0.07%      14.149ms     235.814us        9.564s        45.70%        9.564s     159.405ms            60  
+void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 1...         0.00%       0.000us         0.00%       0.000us       0.000us        9.564s        45.70%        9.564s     159.405ms            60  
+                                                             aten::add         1.57%     331.723ms         3.42%     723.050ms     531.264us     462.595ms         2.21%     925.189ms     679.786us          1361  
+                                                             aten::cat         0.85%     179.267ms         1.87%     395.308ms     615.744us     314.081ms         1.50%     627.885ms     978.014us           642  
+void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_...         0.00%       0.000us         0.00%       0.000us       0.000us     384.167ms         1.84%     384.167ms     766.801us           501  
+                                                            aten::gelu         0.04%       7.829ms         0.11%      22.679ms     141.745us     159.018ms         0.76%     318.037ms       1.988ms           160  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectori...         0.00%       0.000us         0.00%       0.000us       0.000us     174.609ms         0.83%     174.609ms     669.001us           261  
+void at::native::vectorized_elementwise_kernel<4, at::native::GeluC...         0.00%       0.000us         0.00%       0.000us       0.000us     159.018ms         0.76%     159.018ms       1.988ms            80  
+                                                             aten::mul         0.12%      26.276ms         0.32%      67.935ms     168.156us      74.511ms         0.36%     148.976ms     368.752us           404  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectori...         0.00%       0.000us         0.00%       0.000us       0.000us     133.941ms         0.64%     133.941ms       3.349ms            40  
+                                            Torch-Compiled Region: 2/1         0.02%       4.046ms         0.06%      13.461ms     112.177us       0.000us         0.00%      84.175ms     701.457us           120  
+## Call CompiledFxGraph fs4if7azt54kwieailqxmn4mskozb5dfwce3cpevz7y...         0.02%       4.797ms         0.04%       7.955ms      66.293us       0.000us         0.00%      84.175ms     701.457us           120  
+triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_...         0.01%       1.862ms         0.01%       3.158ms      26.319us      84.175ms         0.40%      84.175ms     701.457us           120  
+triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_...         0.00%       0.000us         0.00%       0.000us       0.000us      84.175ms         0.40%      84.175ms     701.457us           120  
+void at::native::vectorized_elementwise_kernel<4, at::native::CUDAF...         0.00%       0.000us         0.00%       0.000us       0.000us      80.966ms         0.39%      80.966ms     570.180us           142  
+                                            Torch-Compiled Region: 1/1         0.03%       6.830ms         0.10%      21.008ms     131.299us       0.000us         0.00%      79.675ms     497.968us           160  
+## Call CompiledFxGraph fg3xvkm5fy73z7zmuzzuf7zrxa2bytpnc3uwsijlwpq...         0.03%       7.271ms         0.06%      11.990ms      74.938us       0.000us         0.00%      79.675ms     497.968us           160  
+                    triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0         0.01%       2.846ms         0.02%       4.719ms      29.496us      79.675ms         0.38%      79.675ms     497.968us           160  
+                    triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0         0.00%       0.000us         0.00%       0.000us       0.000us      79.675ms         0.38%      79.675ms     497.968us           160  
+void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_...         0.00%       0.000us         0.00%       0.000us       0.000us      74.254ms         0.35%      74.254ms     450.023us           165  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 21.113s
+Self CUDA time total: 20.928s
+
+  8%|▊         | 2/25 [00:49<09:36, 25.06s/it][memstats] t=19:01:46 allocated=7488855552 peak=9058552832 reserved=7606370304 cum_alloc_bytes=4712923923456 cum_freed_bytes=4705435067904 segments=0 blocks=-1
+[memstats] t=19:01:56 allocated=7488855552 peak=9058552832 reserved=7585398784 cum_alloc_bytes=4821769464832 cum_freed_bytes=4814280609280 segments=0 blocks=-1
+Sampling 3/25 (12%) 12%|█▏        | 3/25 [01:13<08:55, 24.34s/it]Sampling 4/25 (16%) 16%|█▌        | 4/25 [01:13<05:10, 14.79s/it][memstats] t=19:02:06 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=4930652840960 cum_freed_bytes=4923157091840 segments=0 blocks=-1
+[memstats] t=19:02:17 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=5039501340672 cum_freed_bytes=5032005591552 segments=0 blocks=-1
+Sampling 5/25 (20%) 20%|██        | 5/25 [01:36<05:59, 18.00s/it]Sampling 6/25 (24%) 24%|██▍       | 6/25 [01:37<03:46, 11.92s/it]Sampling 7/25 (28%) 28%|██▊       | 7/25 [01:37<02:25,  8.07s/it][memstats] t=19:02:27 allocated=7495749120 peak=9058552832 reserved=7564427264 cum_alloc_bytes=5150433963008 cum_freed_bytes=5142938213888 segments=0 blocks=-1
+[memstats] t=19:02:37 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=5259285421056 cum_freed_bytes=5251789671936 segments=0 blocks=-1
+[memstats] t=19:02:47 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=5368130962432 cum_freed_bytes=5360635213312 segments=0 blocks=-1
+Sampling 8/25 (32%) 32%|███▏      | 8/25 [02:00<03:41, 13.03s/it]Sampling 9/25 (36%) 36%|███▌      | 9/25 [02:01<02:24,  9.00s/it]Sampling 10/25 (40%) 40%|████      | 10/25 [02:01<01:33,  6.27s/it][memstats] t=19:02:57 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=5479069172736 cum_freed_bytes=5471573423616 segments=0 blocks=-1
+[memstats] t=19:03:07 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=5587915042816 cum_freed_bytes=5580419293696 segments=0 blocks=-1
+Sampling 11/25 (44%) 44%|████▍     | 11/25 [02:24<02:41, 11.54s/it]Sampling 12/25 (48%) 48%|████▊     | 12/25 [02:24<01:44,  8.07s/it]Sampling 13/25 (52%) 52%|█████▏    | 13/25 [02:24<01:08,  5.67s/it][memstats] t=19:03:18 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=5698850294784 cum_freed_bytes=5691354545664 segments=0 blocks=-1
+[memstats] t=19:03:28 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=5807699123200 cum_freed_bytes=5800203374080 segments=0 blocks=-1
+Sampling 14/25 (56%) 56%|█████▌    | 14/25 [02:48<02:01, 11.08s/it]Sampling 15/25 (60%) 60%|██████    | 15/25 [02:48<01:17,  7.78s/it]Sampling 16/25 (64%) 64%|██████▍   | 16/25 [02:48<00:49,  5.47s/it][memstats] t=19:03:38 allocated=7498851840 peak=9058552832 reserved=7606370304 cum_alloc_bytes=5918631416832 cum_freed_bytes=5911132564992 segments=0 blocks=-1
+[memstats] t=19:03:48 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=6027483203584 cum_freed_bytes=6019987454464 segments=0 blocks=-1
+[memstats] t=19:03:58 allocated=7495749120 peak=9058552832 reserved=7627341824 cum_alloc_bytes=6136328744960 cum_freed_bytes=6128832995840 segments=0 blocks=-1
+Sampling 17/25 (68%) 68%|██████▊   | 17/25 [03:12<01:27, 10.92s/it]Sampling 18/25 (72%) 72%|███████▏  | 18/25 [03:12<00:53,  7.68s/it][memstats] t=19:04:08 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=6245210975232 cum_freed_bytes=6237715226112 segments=0 blocks=-1
+[memstats] t=19:04:18 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=6354057174016 cum_freed_bytes=6346561424896 segments=0 blocks=-1
+Sampling 19/25 (76%) 76%|███████▌  | 19/25 [03:36<01:14, 12.45s/it]Sampling 20/25 (80%) 80%|████████  | 20/25 [03:36<00:43,  8.76s/it][memstats] t=19:04:28 allocated=7495749120 peak=9058552832 reserved=7627341824 cum_alloc_bytes=6462936445952 cum_freed_bytes=6455440696832 segments=0 blocks=-1
+[memstats] t=19:04:39 allocated=7495749120 peak=9058552832 reserved=7564427264 cum_alloc_bytes=6571785603072 cum_freed_bytes=6564289853952 segments=0 blocks=-1
+Sampling 21/25 (84%) 84%|████████▍ | 21/25 [03:59<00:52, 13.17s/it][memstats] t=19:04:49 allocated=7498851840 peak=9058552832 reserved=7564427264 cum_alloc_bytes=6682792961024 cum_freed_bytes=6675294109184 segments=0 blocks=-1
+[memstats] t=19:04:59 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=6791644747776 cum_freed_bytes=6784148998656 segments=0 blocks=-1
+[memstats] t=19:05:09 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=6900490289152 cum_freed_bytes=6892994540032 segments=0 blocks=-1
+Sampling 22/25 (88%) 88%|████████▊ | 22/25 [04:23<00:48, 16.29s/it][memstats] t=19:05:19 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=7011503563776 cum_freed_bytes=7004007814656 segments=0 blocks=-1
+[memstats] t=19:05:30 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=7120349433856 cum_freed_bytes=7112853684736 segments=0 blocks=-1
+Sampling 23/25 (92%) 92%|█████████▏| 23/25 [04:46<00:36, 18.47s/it]Sampling 24/25 (96%) 96%|█████████▌| 24/25 [04:46<00:12, 12.97s/it][memstats] t=19:05:40 allocated=7813332480 peak=9058552832 reserved=7879000064 cum_alloc_bytes=7229445456384 cum_freed_bytes=7221632123904 segments=0 blocks=-1
+[memstats] t=19:05:50 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=7337760346624 cum_freed_bytes=7330264597504 segments=0 blocks=-1
+Sampling 25/25 (100%)100%|██████████| 25/25 [05:10<00:00, 16.15s/it]100%|██████████| 25/25 [05:10<00:00, 12.42s/it]
+
+Offloading DynamicSwap_HunyuanVideoTransformer3DModelPacked from cuda:0 to preserve memory: 8 GB
+[memstats] t=19:06:00 allocated=7110375424 peak=9058552832 reserved=7711227904 cum_alloc_bytes=7438710125056 cum_freed_bytes=7431599749632 segments=0 blocks=-1
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+[memstats] t=19:06:10 allocated=812498432 peak=9058552832 reserved=8638169088 cum_alloc_bytes=7693710143488 cum_freed_bytes=7692897645056 segments=0 blocks=-1
+[memstats] t=19:06:20 allocated=883574272 peak=9058552832 reserved=8638169088 cum_alloc_bytes=7939772000256 cum_freed_bytes=7938888425984 segments=0 blocks=-1
+[memstats] t=19:06:30 allocated=909964800 peak=9058552832 reserved=8638169088 cum_alloc_bytes=8186059918848 cum_freed_bytes=8185149954048 segments=0 blocks=-1
+[memstats] t=19:06:40 allocated=942473728 peak=9058552832 reserved=8638169088 cum_alloc_bytes=8448983695360 cum_freed_bytes=8448041221632 segments=0 blocks=-1
+[memstats] t=19:06:50 allocated=963961344 peak=9058552832 reserved=8638169088 cum_alloc_bytes=8712321250816 cum_freed_bytes=8711357289472 segments=0 blocks=-1
+[memstats] t=19:07:00 allocated=983889408 peak=9058552832 reserved=8646557696 cum_alloc_bytes=8905554319360 cum_freed_bytes=8904570429952 segments=0 blocks=-1
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Saved /work/logs/perf/trials/longtier-fullprof-detail-rtx3060-int4packed/wedge-test.mp4 (latent frames: 18)
+Generation checkpoint saved: 2/4 sections.
+latent_padding_size = 9, is_last_section = False
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 0.0 GB
+  0%|          | 0/25 [00:00<?, ?it/s][memstats] t=19:07:10 allocated=7358884864 peak=9058552832 reserved=7480541184 cum_alloc_bytes=8968537628672 cum_freed_bytes=8961178743808 segments=0 blocks=-1
+[memstats] t=19:07:20 allocated=7358884864 peak=9058552832 reserved=7438598144 cum_alloc_bytes=9077385470976 cum_freed_bytes=9070026586112 segments=0 blocks=-1
+Sampling 1/25 (4%)  4%|▍         | 1/25 [00:23<09:29, 23.73s/it][memstats] t=19:07:30 allocated=7475066880 peak=9058552832 reserved=7564427264 cum_alloc_bytes=9184159173632 cum_freed_bytes=9176684106752 segments=0 blocks=-1
+[memstats] t=19:07:40 allocated=7475066880 peak=9058552832 reserved=7585398784 cum_alloc_bytes=9288823607296 cum_freed_bytes=9281348540416 segments=0 blocks=-1
+[memstats] t=19:07:50 allocated=7475066880 peak=9058552832 reserved=7585398784 cum_alloc_bytes=9397669148672 cum_freed_bytes=9390194081792 segments=0 blocks=-1
+Sampling 2/25 (8%)
+=== profile: sampling step 2 ===
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                                  Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    aten::scaled_dot_product_attention         0.01%       1.411ms         0.15%      32.526ms     262.305us       0.000us         0.00%       19.534s     157.536ms           124  
+                                                    PythonDispatchMode         1.67%     359.028ms         5.62%        1.209s     225.498us       0.000us         0.00%       10.816s       2.017ms          5362  
+                                                        _PackedW4A16Fn         0.28%      59.979ms         1.27%     274.238ms     584.729us       10.275s        48.22%       10.275s      21.909ms           469  
+                                                    _w4a16_gemm_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       10.275s        48.21%       10.275s      22.532ms           456  
+                             aten::_scaled_dot_product_flash_attention         0.00%     474.452us         0.06%      11.894ms     198.234us       0.000us         0.00%        9.767s     162.775ms            60  
+                                        aten::_flash_attention_forward         0.03%       6.978ms         0.05%      10.970ms     182.832us        9.767s        45.83%        9.767s     162.775ms            60  
+void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 1...         0.00%       0.000us         0.00%       0.000us       0.000us        9.767s        45.83%        9.767s     162.775ms            60  
+                                                             aten::add         1.56%     335.580ms         3.40%     731.717ms     537.632us     469.612ms         2.20%     939.225ms     690.099us          1361  
+                                                             aten::cat         0.87%     187.374ms         1.92%     412.557ms     642.612us     314.177ms         1.47%     628.077ms     978.313us           642  
+void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_...         0.00%       0.000us         0.00%       0.000us       0.000us     391.192ms         1.84%     391.192ms     780.823us           501  
+                                                            aten::gelu         0.04%       8.134ms         0.11%      23.378ms     146.112us     159.176ms         0.75%     318.351ms       1.990ms           160  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectori...         0.00%       0.000us         0.00%       0.000us       0.000us     174.710ms         0.82%     174.710ms     669.388us           261  
+void at::native::vectorized_elementwise_kernel<4, at::native::GeluC...         0.00%       0.000us         0.00%       0.000us       0.000us     159.176ms         0.75%     159.176ms       1.990ms            80  
+                                                             aten::mul         0.14%      31.104ms         0.36%      77.596ms     192.070us      74.550ms         0.35%     149.054ms     368.945us           404  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectori...         0.00%       0.000us         0.00%       0.000us       0.000us     133.947ms         0.63%     133.947ms       3.349ms            40  
+                                            Torch-Compiled Region: 2/1         0.02%       4.067ms         0.06%      13.595ms     113.288us       0.000us         0.00%      85.448ms     712.068us           120  
+## Call CompiledFxGraph fs4if7azt54kwieailqxmn4mskozb5dfwce3cpevz7y...         0.02%       4.821ms         0.04%       8.050ms      67.083us       0.000us         0.00%      85.448ms     712.068us           120  
+triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_...         0.01%       1.927ms         0.02%       3.229ms      26.908us      85.448ms         0.40%      85.448ms     712.068us           120  
+triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_...         0.00%       0.000us         0.00%       0.000us       0.000us      85.448ms         0.40%      85.448ms     712.068us           120  
+void at::native::vectorized_elementwise_kernel<4, at::native::CUDAF...         0.00%       0.000us         0.00%       0.000us       0.000us      80.989ms         0.38%      80.989ms     570.346us           142  
+                                            Torch-Compiled Region: 1/1         0.03%       6.889ms         0.10%      21.078ms     131.739us       0.000us         0.00%      79.785ms     498.659us           160  
+## Call CompiledFxGraph fg3xvkm5fy73z7zmuzzuf7zrxa2bytpnc3uwsijlwpq...         0.03%       7.279ms         0.06%      11.957ms      74.734us       0.000us         0.00%      79.785ms     498.659us           160  
+                    triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0         0.01%       2.832ms         0.02%       4.678ms      29.240us      79.785ms         0.37%      79.785ms     498.659us           160  
+                    triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0         0.00%       0.000us         0.00%       0.000us       0.000us      79.785ms         0.37%      79.785ms     498.659us           160  
+void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_...         0.00%       0.000us         0.00%       0.000us       0.000us      74.292ms         0.35%      74.292ms     450.257us           165  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 21.510s
+Self CUDA time total: 21.310s
+
+  8%|▊         | 2/25 [00:49<09:40, 25.22s/it][memstats] t=19:08:01 allocated=7488855552 peak=9058552832 reserved=7564427264 cum_alloc_bytes=9483552556544 cum_freed_bytes=9476063700992 segments=0 blocks=-1
+[memstats] t=19:08:11 allocated=7488855552 peak=9058552832 reserved=7585398784 cum_alloc_bytes=9592399741440 cum_freed_bytes=9584910885888 segments=0 blocks=-1
+Sampling 3/25 (12%) 12%|█▏        | 3/25 [01:13<09:00, 24.55s/it]Sampling 4/25 (16%) 16%|█▌        | 4/25 [01:13<05:13, 14.92s/it][memstats] t=19:08:21 allocated=7495749120 peak=9058552832 reserved=7669284864 cum_alloc_bytes=9701281474048 cum_freed_bytes=9693785724928 segments=0 blocks=-1
+[memstats] t=19:08:31 allocated=7495749120 peak=9058552832 reserved=7648313344 cum_alloc_bytes=9810131617280 cum_freed_bytes=9802635868160 segments=0 blocks=-1
+[memstats] t=19:08:41 allocated=7495749120 peak=9058552832 reserved=7648313344 cum_alloc_bytes=9918977158656 cum_freed_bytes=9911481409536 segments=0 blocks=-1
+Sampling 5/25 (20%) 20%|██        | 5/25 [01:37<06:02, 18.10s/it]Sampling 6/25 (24%) 24%|██▍       | 6/25 [01:37<03:47, 12.00s/it]Sampling 7/25 (28%) 28%|██▊       | 7/25 [01:37<02:26,  8.11s/it][memstats] t=19:08:52 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=10029915697664 cum_freed_bytes=10022419948544 segments=0 blocks=-1
+[memstats] t=19:09:02 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=10138761239040 cum_freed_bytes=10131265489920 segments=0 blocks=-1
+Sampling 8/25 (32%) 32%|███▏      | 8/25 [02:01<03:42, 13.11s/it]Sampling 9/25 (36%) 36%|███▌      | 9/25 [02:01<02:24,  9.06s/it]Sampling 10/25 (40%) 40%|████      | 10/25 [02:01<01:34,  6.30s/it][memstats] t=19:09:12 allocated=7495749120 peak=9058552832 reserved=7627341824 cum_alloc_bytes=10249697805824 cum_freed_bytes=10242202056704 segments=0 blocks=-1
+[memstats] t=19:09:22 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=10358545319424 cum_freed_bytes=10351049570304 segments=0 blocks=-1
+Sampling 11/25 (44%) 44%|████▍     | 11/25 [02:25<02:42, 11.62s/it]Sampling 12/25 (48%) 48%|████▊     | 12/25 [02:25<01:45,  8.13s/it]Sampling 13/25 (52%) 52%|█████▏    | 13/25 [02:25<01:08,  5.70s/it][memstats] t=19:09:33 allocated=7495749120 peak=9058552832 reserved=7648313344 cum_alloc_bytes=10469478927872 cum_freed_bytes=10461983178752 segments=0 blocks=-1
+[memstats] t=19:09:43 allocated=7495749120 peak=9058552832 reserved=7648313344 cum_alloc_bytes=10578329399808 cum_freed_bytes=10570833650688 segments=0 blocks=-1
+[memstats] t=19:09:53 allocated=7495749120 peak=9058552832 reserved=7648313344 cum_alloc_bytes=10687174941184 cum_freed_bytes=10679679192064 segments=0 blocks=-1
+Sampling 14/25 (56%) 56%|█████▌    | 14/25 [02:49<02:02, 11.15s/it]Sampling 15/25 (60%) 60%|██████    | 15/25 [02:49<01:18,  7.83s/it]Sampling 16/25 (64%) 64%|██████▍   | 16/25 [02:49<00:49,  5.51s/it][memstats] t=19:10:03 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=10798113480192 cum_freed_bytes=10790617731072 segments=0 blocks=-1
+[memstats] t=19:10:13 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=10906959021568 cum_freed_bytes=10899463272448 segments=0 blocks=-1
+Sampling 17/25 (68%) 68%|██████▊   | 17/25 [03:13<01:27, 10.96s/it]Sampling 18/25 (72%) 72%|███████▏  | 18/25 [03:13<00:53,  7.71s/it][memstats] t=19:10:23 allocated=7495749120 peak=9058552832 reserved=7627341824 cum_alloc_bytes=11015839608320 cum_freed_bytes=11008343859200 segments=0 blocks=-1
+[memstats] t=19:10:34 allocated=7495749120 peak=9058552832 reserved=7564427264 cum_alloc_bytes=11124687450624 cum_freed_bytes=11117191701504 segments=0 blocks=-1
+Sampling 19/25 (76%) 76%|███████▌  | 19/25 [03:37<01:14, 12.48s/it]Sampling 20/25 (80%) 80%|████████  | 20/25 [03:37<00:43,  8.78s/it][memstats] t=19:10:44 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=11233565079040 cum_freed_bytes=11226069329920 segments=0 blocks=-1
+[memstats] t=19:10:54 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=11342415879680 cum_freed_bytes=11334920130560 segments=0 blocks=-1
+[memstats] t=19:11:04 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=11451261421056 cum_freed_bytes=11443765671936 segments=0 blocks=-1
+Sampling 21/25 (84%) 84%|████████▍ | 21/25 [04:01<00:53, 13.25s/it][memstats] t=19:11:15 allocated=7495749120 peak=9058552832 reserved=7627341824 cum_alloc_bytes=11562275024384 cum_freed_bytes=11554779275264 segments=0 blocks=-1
+[memstats] t=19:11:25 allocated=7495749120 peak=9058552832 reserved=7627341824 cum_alloc_bytes=11671120565760 cum_freed_bytes=11663624816640 segments=0 blocks=-1
+Sampling 22/25 (88%) 88%|████████▊ | 22/25 [04:24<00:49, 16.39s/it][memstats] t=19:11:35 allocated=7826898432 peak=9058552832 reserved=8046772224 cum_alloc_bytes=11779132546560 cum_freed_bytes=11771305648128 segments=0 blocks=-1
+[memstats] t=19:11:45 allocated=7495749120 peak=9058552832 reserved=7648313344 cum_alloc_bytes=11886793343488 cum_freed_bytes=11879297594368 segments=0 blocks=-1
+Sampling 23/25 (92%) 92%|█████████▏| 23/25 [04:48<00:37, 18.60s/it]Sampling 24/25 (96%) 96%|█████████▌| 24/25 [04:48<00:13, 13.06s/it][memstats] t=19:11:55 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=11995353455616 cum_freed_bytes=11987857706496 segments=0 blocks=-1
+[memstats] t=19:12:05 allocated=7495749120 peak=9058552832 reserved=7564427264 cum_alloc_bytes=12104204256256 cum_freed_bytes=12096708507136 segments=0 blocks=-1
+[memstats] t=19:12:16 allocated=7495749120 peak=9058552832 reserved=7564427264 cum_alloc_bytes=12213049797632 cum_freed_bytes=12205554048512 segments=0 blocks=-1
+Sampling 25/25 (100%)100%|██████████| 25/25 [05:12<00:00, 16.26s/it]100%|██████████| 25/25 [05:12<00:00, 12.50s/it]
+
+Offloading DynamicSwap_HunyuanVideoTransformer3DModelPacked from cuda:0 to preserve memory: 8 GB
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+[memstats] t=19:12:26 allocated=814551552 peak=9058552832 reserved=8638169088 cum_alloc_bytes=12432667618304 cum_freed_bytes=12431853066752 segments=0 blocks=-1
+[memstats] t=19:12:36 allocated=853620224 peak=9058552832 reserved=8638169088 cum_alloc_bytes=12695445743104 cum_freed_bytes=12694592122880 segments=0 blocks=-1
+[memstats] t=19:12:46 allocated=876299776 peak=9058552832 reserved=8638169088 cum_alloc_bytes=12958667142144 cum_freed_bytes=12957790842368 segments=0 blocks=-1
+[memstats] t=19:12:56 allocated=944109056 peak=9058552832 reserved=8638169088 cum_alloc_bytes=13208604433920 cum_freed_bytes=13207660324864 segments=0 blocks=-1
+[memstats] t=19:13:06 allocated=962201088 peak=9058552832 reserved=8638169088 cum_alloc_bytes=13471636834816 cum_freed_bytes=13470674633728 segments=0 blocks=-1
+[memstats] t=19:13:16 allocated=1043948544 peak=9058552832 reserved=8638169088 cum_alloc_bytes=13682300859392 cum_freed_bytes=13681256910848 segments=0 blocks=-1
+Unloaded AutoencoderKLHunyuanVideo as complete.
+Saved /work/logs/perf/trials/longtier-fullprof-detail-rtx3060-int4packed/wedge-test.mp4 (latent frames: 27)
+Generation checkpoint saved: 3/4 sections.
+latent_padding_size = 0, is_last_section = True
+Moving DynamicSwap_HunyuanVideoTransformer3DModelPacked to cuda:0 with preserved memory: 0.0 GB
+  0%|          | 0/25 [00:00<?, ?it/s][memstats] t=19:13:26 allocated=7358884864 peak=9058552832 reserved=7480541184 cum_alloc_bytes=13734979566080 cum_freed_bytes=13727620681216 segments=0 blocks=-1
+[memstats] t=19:13:36 allocated=7358884864 peak=9058552832 reserved=7480541184 cum_alloc_bytes=13843829380608 cum_freed_bytes=13836470495744 segments=0 blocks=-1
+[memstats] t=19:13:46 allocated=7358884864 peak=9058552832 reserved=7480541184 cum_alloc_bytes=13948488555008 cum_freed_bytes=13941129670144 segments=0 blocks=-1
+Sampling 1/25 (4%)  4%|▍         | 1/25 [00:23<09:35, 23.99s/it][memstats] t=19:13:56 allocated=7475066880 peak=9058552832 reserved=7627341824 cum_alloc_bytes=14055267516928 cum_freed_bytes=14047792450048 segments=0 blocks=-1
+[memstats] t=19:14:06 allocated=8468312064 peak=9058552832 reserved=8592031744 cum_alloc_bytes=14161030338048 cum_freed_bytes=14152562025984 segments=0 blocks=-1
+Sampling 2/25 (8%)
+=== profile: sampling step 2 ===
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                                  Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                    aten::scaled_dot_product_attention         0.01%       1.351ms         0.17%      36.141ms     291.461us       0.000us         0.00%       19.427s     156.672ms           124  
+                                                    PythonDispatchMode         1.65%     353.757ms         5.60%        1.204s     224.454us       0.000us         0.00%       10.764s       2.007ms          5362  
+                                                        _PackedW4A16Fn         0.27%      58.835ms         1.30%     279.942ms     596.891us       10.316s        48.43%       10.316s      21.995ms           469  
+                                                    _w4a16_gemm_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       10.315s        48.43%       10.315s      22.621ms           456  
+                             aten::_scaled_dot_product_flash_attention         0.00%     476.482us         0.06%      13.770ms     229.501us       0.000us         0.00%        9.713s     161.883ms            60  
+                                        aten::_flash_attention_forward         0.03%       6.887ms         0.06%      12.859ms     214.311us        9.713s        45.60%        9.713s     161.883ms            60  
+void pytorch_flash::flash_fwd_kernel<Flash_fwd_kernel_traits<128, 1...         0.00%       0.000us         0.00%       0.000us       0.000us        9.713s        45.60%        9.713s     161.883ms            60  
+                                                             aten::add         1.55%     333.880ms         3.39%     727.857ms     534.796us     470.434ms         2.21%     940.868ms     691.306us          1361  
+                                                             aten::cat         0.84%     180.253ms         1.84%     396.314ms     617.311us     314.213ms         1.48%     628.147ms     978.423us           642  
+void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_...         0.00%       0.000us         0.00%       0.000us       0.000us     392.007ms         1.84%     392.007ms     782.449us           501  
+                                                            aten::gelu         0.04%       8.111ms         0.11%      23.331ms     145.818us     159.316ms         0.75%     318.632ms       1.991ms           160  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectori...         0.00%       0.000us         0.00%       0.000us       0.000us     174.831ms         0.82%     174.831ms     669.850us           261  
+void at::native::vectorized_elementwise_kernel<4, at::native::GeluC...         0.00%       0.000us         0.00%       0.000us       0.000us     159.316ms         0.75%     159.316ms       1.991ms            80  
+                                                             aten::mul         0.12%      25.800ms         0.31%      66.649ms     164.972us      75.044ms         0.35%     150.041ms     371.388us           404  
+void at::native::(anonymous namespace)::CatArrayBatchedCopy_vectori...         0.00%       0.000us         0.00%       0.000us       0.000us     133.878ms         0.63%     133.878ms       3.347ms            40  
+                                            Torch-Compiled Region: 2/1         0.02%       4.058ms         0.06%      13.513ms     112.610us       0.000us         0.00%      85.351ms     711.255us           120  
+## Call CompiledFxGraph fs4if7azt54kwieailqxmn4mskozb5dfwce3cpevz7y...         0.02%       4.811ms         0.04%       7.989ms      66.576us       0.000us         0.00%      85.351ms     711.255us           120  
+triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_...         0.01%       1.898ms         0.01%       3.178ms      26.482us      85.351ms         0.40%      85.351ms     711.255us           120  
+triton_poi_fused__to_copy_add_mul_neg_split_stack_unbind_unsqueeze_...         0.00%       0.000us         0.00%       0.000us       0.000us      85.351ms         0.40%      85.351ms     711.255us           120  
+void at::native::vectorized_elementwise_kernel<4, at::native::CUDAF...         0.00%       0.000us         0.00%       0.000us       0.000us      80.994ms         0.38%      80.994ms     570.381us           142  
+                                            Torch-Compiled Region: 1/1         0.03%       6.722ms         0.10%      20.698ms     129.364us       0.000us         0.00%      79.719ms     498.242us           160  
+## Call CompiledFxGraph fg3xvkm5fy73z7zmuzzuf7zrxa2bytpnc3uwsijlwpq...         0.03%       7.136ms         0.05%      11.770ms      73.562us       0.000us         0.00%      79.719ms     498.242us           160  
+                    triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0         0.01%       2.801ms         0.02%       4.634ms      28.963us      79.719ms         0.37%      79.719ms     498.242us           160  
+                    triton_per_fused__to_copy_add_mean_mul_pow_rsqrt_0         0.00%       0.000us         0.00%       0.000us       0.000us      79.719ms         0.37%      79.719ms     498.242us           160  
+void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_...         0.00%       0.000us         0.00%       0.000us       0.000us      74.786ms         0.35%      74.786ms     453.248us           165  
+----------------------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 21.493s
+Self CUDA time total: 21.299s
+
+  8%|▊         | 2/25 [00:50<09:42, 25.31s/it][memstats] t=19:14:16 allocated=7488855552 peak=9058552832 reserved=7606370304 cum_alloc_bytes=14245807798272 cum_freed_bytes=14238318942720 segments=0 blocks=-1
+[memstats] t=19:14:27 allocated=7488855552 peak=9058552832 reserved=7585398784 cum_alloc_bytes=14354657284096 cum_freed_bytes=14347168428544 segments=0 blocks=-1
+[memstats] t=19:14:37 allocated=7488855552 peak=9058552832 reserved=7606370304 cum_alloc_bytes=14463502825472 cum_freed_bytes=14456013969920 segments=0 blocks=-1
+Sampling 3/25 (12%) 12%|█▏        | 3/25 [01:13<09:01, 24.60s/it]Sampling 4/25 (16%) 16%|█▌        | 4/25 [01:14<05:13, 14.94s/it][memstats] t=19:14:47 allocated=7495749120 peak=9058552832 reserved=7564427264 cum_alloc_bytes=14572389159936 cum_freed_bytes=14564893410816 segments=0 blocks=-1
+[memstats] t=19:14:57 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=14681234701312 cum_freed_bytes=14673738952192 segments=0 blocks=-1
+Sampling 5/25 (20%) 20%|██        | 5/25 [01:38<06:04, 18.21s/it]Sampling 6/25 (24%) 24%|██▍       | 6/25 [01:38<03:49, 12.07s/it]Sampling 7/25 (28%) 28%|██▊       | 7/25 [01:38<02:27,  8.17s/it][memstats] t=19:15:08 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=14792171925504 cum_freed_bytes=14784676176384 segments=0 blocks=-1
+[memstats] t=19:15:18 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=14901018781696 cum_freed_bytes=14893523032576 segments=0 blocks=-1
+Sampling 8/25 (32%) 32%|███▏      | 8/25 [02:02<03:44, 13.21s/it]Sampling 9/25 (36%) 36%|███▌      | 9/25 [02:02<02:25,  9.12s/it]Sampling 10/25 (40%) 40%|████      | 10/25 [02:02<01:35,  6.35s/it][memstats] t=19:15:28 allocated=7495749120 peak=9058552832 reserved=7648313344 cum_alloc_bytes=15011953047552 cum_freed_bytes=15004457298432 segments=0 blocks=-1
+[memstats] t=19:15:39 allocated=7495749120 peak=9058552832 reserved=7669284864 cum_alloc_bytes=15120802862080 cum_freed_bytes=15113307112960 segments=0 blocks=-1
+[memstats] t=19:15:49 allocated=7495749120 peak=9058552832 reserved=7669284864 cum_alloc_bytes=15229648403456 cum_freed_bytes=15222152654336 segments=0 blocks=-1
+Sampling 11/25 (44%) 44%|████▍     | 11/25 [02:26<02:43, 11.68s/it]Sampling 12/25 (48%) 48%|████▊     | 12/25 [02:26<01:46,  8.18s/it]Sampling 13/25 (52%) 52%|█████▏    | 13/25 [02:26<01:08,  5.73s/it][memstats] t=19:15:59 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=15340586942464 cum_freed_bytes=15333091193344 segments=0 blocks=-1
+[memstats] t=19:16:09 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=15449432483840 cum_freed_bytes=15441936734720 segments=0 blocks=-1
+Sampling 14/25 (56%) 56%|█████▌    | 14/25 [02:50<02:03, 11.19s/it]Sampling 15/25 (60%) 60%|██████    | 15/25 [02:50<01:18,  7.86s/it]Sampling 16/25 (64%) 64%|██████▍   | 16/25 [02:50<00:49,  5.53s/it][memstats] t=19:16:19 allocated=7495749120 peak=9058552832 reserved=7564427264 cum_alloc_bytes=15556182683648 cum_freed_bytes=15548686934528 segments=0 blocks=-1
+[memstats] t=19:16:30 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=15665030197248 cum_freed_bytes=15657534448128 segments=0 blocks=-1
+Sampling 17/25 (68%) 68%|██████▊   | 17/25 [03:14<01:28, 11.04s/it]Sampling 18/25 (72%) 72%|███████▏  | 18/25 [03:14<00:54,  7.77s/it][memstats] t=19:16:40 allocated=7495749120 peak=9058552832 reserved=7648313344 cum_alloc_bytes=15773908154368 cum_freed_bytes=15766412405248 segments=0 blocks=-1
+[memstats] t=19:16:50 allocated=7495749120 peak=9058552832 reserved=7627341824 cum_alloc_bytes=15882758626304 cum_freed_bytes=15875262877184 segments=0 blocks=-1
+[memstats] t=19:17:00 allocated=7495749120 peak=9058552832 reserved=7648313344 cum_alloc_bytes=15991604167680 cum_freed_bytes=15984108418560 segments=0 blocks=-1
+Sampling 19/25 (76%) 76%|███████▌  | 19/25 [03:38<01:15, 12.55s/it]Sampling 20/25 (80%) 80%|████████  | 20/25 [03:38<00:44,  8.82s/it][memstats] t=19:17:10 allocated=7495749120 peak=9058552832 reserved=7627341824 cum_alloc_bytes=16100487055360 cum_freed_bytes=16092991306240 segments=0 blocks=-1
+[memstats] t=19:17:20 allocated=8820069888 peak=9058552832 reserved=9158262784 cum_alloc_bytes=16208891162624 cum_freed_bytes=16200071092736 segments=0 blocks=-1
+Sampling 21/25 (84%) 84%|████████▍ | 21/25 [04:02<00:53, 13.34s/it][memstats] t=19:17:30 allocated=7495749120 peak=9058552832 reserved=7627341824 cum_alloc_bytes=16316157532160 cum_freed_bytes=16308661783040 segments=0 blocks=-1
+[memstats] t=19:17:41 allocated=7495749120 peak=9058552832 reserved=7627341824 cum_alloc_bytes=16425005374464 cum_freed_bytes=16417509625344 segments=0 blocks=-1
+Sampling 22/25 (88%) 88%|████████▊ | 22/25 [04:26<00:49, 16.43s/it][memstats] t=19:17:51 allocated=7495749120 peak=9058552832 reserved=7585398784 cum_alloc_bytes=16536014047232 cum_freed_bytes=16528518298112 segments=0 blocks=-1
+[memstats] t=19:18:01 allocated=7495749120 peak=9058552832 reserved=7564427264 cum_alloc_bytes=16644864519168 cum_freed_bytes=16637368770048 segments=0 blocks=-1
+[memstats] t=19:18:11 allocated=7495749120 peak=9058552832 reserved=7564427264 cum_alloc_bytes=16753710060544 cum_freed_bytes=16746214311424 segments=0 blocks=-1
+Sampling 23/25 (92%) 92%|█████████▏| 23/25 [04:49<00:37, 18.62s/it]Sampling 24/25 (96%) 96%|█████████▌| 24/25 [04:50<00:13, 13.08s/it][memstats] t=19:18:22 allocated=7495749120 peak=9058552832 reserved=7606370304 cum_alloc_bytes=16862275431936 cum_freed_bytes=16854779682816 segments=0 blocks=-1
+[memstats] t=19:18:32 allocated=7495749120 peak=9058552832 reserved=7669284864 cum_alloc_bytes=16971120973312 cum_freed_bytes=16963625224192 segments=0 blocks=-1
+Sampling 25/25 (100%)100%|██████████| 25/25 [05:13<00:00, 16.26s/it]100%|██████████| 25/25 [05:13<00:00, 12.55s/it]
+
+Offloading DynamicSwap_HunyuanVideoTransformer3DModelPacked from cuda:0 to preserve memory: 8 GB
+Loaded AutoencoderKLHunyuanVideo to cuda:0 as complete.
+[memstats] t=19:18:42 allocated=814205440 peak=9058552832 reserved=6268387328 cum_alloc_bytes=17152109301248 cum_freed_bytes=17151295095808 segments=0 blocks=-1
+[memstats] t=19:18:52 allocated=863025152 peak=9058552832 reserved=8638169088 cum_alloc_bytes=17414731766784 cum_freed_bytes=17413868741632 segments=0 blocks=-1
+[memstats] t=19:19:02 allocated=937842176 peak=9058552832 reserved=8638169088 cum_alloc_bytes=17651223855104 cum_freed_bytes=17650286012928 segments=0 blocks=-1
+[memstats] t=19:19:12 allocated=1095688704 peak=9058552832 reserved=8638169088 cum_alloc_bytes=17914324437504 cum_freed_bytes=17913228748800 segments=0 blocks=-1
+[memstats] t=19:19:22 allocated=973531136 peak=9058552832 reserved=8638169088 cum_alloc_bytes=18176967875584 cum_freed_bytes=18175994344448 segments=0 blocks=-1
+[memstats] t=19:19:32 allocated=1036408832 peak=9058552832 reserved=8638169088 cum_alloc_bytes=18408186877952 cum_freed_bytes=18407150469120 segments=0 blocks=-1
+Unloaded AutoencoderKLHunyuanVideo as complete.
+[memstats] t=19:19:42 allocated=245409280 peak=9058552832 reserved=406847488 cum_alloc_bytes=18578795778048 cum_freed_bytes=18578550368768 segments=0 blocks=-1
+Saved /work/logs/perf/trials/longtier-fullprof-detail-rtx3060-int4packed/wedge-test.mp4 (latent frames: 37)
+Generation checkpoint saved: 4/4 sections.
+FramePack: generation OK; skipped exit-time unload (FRAMEPACK_EOR_SKIP_UNLOAD, end-of-run HSA hang mitigation)
+Done: /work/logs/perf/trials/longtier-fullprof-detail-rtx3060-int4packed/wedge-test.mp4

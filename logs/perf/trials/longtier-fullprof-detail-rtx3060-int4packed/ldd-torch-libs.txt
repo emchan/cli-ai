@@ -1,0 +1,60 @@
+	linux-vdso.so.1 (0x00007957030ca000)
+	libtorch_nvshmem.so => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/libtorch_nvshmem.so (0x00007956ccc00000)
+	libc10_cuda.so => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/libc10_cuda.so (0x0000795703029000)
+	libcudart.so.12 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cuda_runtime/lib/libcudart.so.12 (0x00007956cc800000)
+	libcusparse.so.12 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cusparse/lib/libcusparse.so.12 (0x00007956b5200000)
+	libcufft.so.11 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cufft/lib/libcufft.so.11 (0x00007956a3e00000)
+	libcufile.so.0 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cufile/lib/libcufile.so.0 (0x00007956a3a00000)
+	libcusparseLt.so.0 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cusparselt/lib/libcusparseLt.so.0 (0x0000795688800000)
+	libnccl.so.2 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/nccl/lib/libnccl.so.2 (0x0000795671e00000)
+	libcurand.so.10 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/curand/lib/libcurand.so.10 (0x0000795669200000)
+	libcublas.so.12 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cublas/lib/libcublas.so.12 (0x0000795662000000)
+	libcublasLt.so.12 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cublas/lib/libcublasLt.so.12 (0x000079562fc00000)
+	libcudnn.so.9 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cudnn/lib/libcudnn.so.9 (0x000079562f800000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x000079570301a000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x0000795703015000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x0000795703010000)
+	libc10.so => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/libc10.so (0x00007956cd4d4000)
+	libtorch_cpu.so => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so (0x000079561a000000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000795702f25000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000795619d82000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007956cd4a6000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000795619b70000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007957030cc000)
+	libnvshmem_host.so.3 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/nvshmem/lib/libnvshmem_host.so.3 (0x0000795610000000)
+	libgomp.so.1 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1 (0x000079560fc00000)
+	libnvJitLink.so.12 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cusparse/lib/../../nvjitlink/lib/libnvJitLink.so.12 (0x000079560a000000)
+	libcupti.so.12 => /work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/../../nvidia/cuda_cupti/lib/libcupti.so.12 (0x0000795609800000)
+	libutil.so.1 => /lib/x86_64-linux-gnu/libutil.so.1 (0x00007956cd49f000)
+---
+/work/build-cuda/torch-venv/lib/python3.12/site-packages/nvidia/cuda_runtime/lib/:
+__init__.py
+__pycache__
+libcudart.so.12
+
+/work/build-cuda/torch-venv/lib/python3.12/site-packages/torch/lib/:
+libc10.so
+libc10_cuda.so
+libcaffe2_nvrtc.so
+libgomp.so.1
+libshm
+libshm.so
+libshm_windows
+libtorch.so
+libtorch_cpu.so
+libtorch_cuda.so
+libtorch_cuda_linalg.so
+libtorch_global_deps.so
+libtorch_nvshmem.so
+libtorch_python.so
+---
+NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  620.73.04  Release Build  (dvs-builder@U22-I3-C08-04-1)  Sat Nov 14 00:32:02 UTC 2026
+GCC version:  gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.2) 
+crw-rw-rw- 1 nobody nogroup 195, 254 Dec 21 07:14 /dev/nvidia-modeset
+crw-rw-rw- 1 nobody nogroup 509,   0 Dec 21 07:14 /dev/nvidia-uvm
+crw-rw-rw- 1 nobody nogroup 509,   1 Dec 21 07:14 /dev/nvidia-uvm-tools
+crw-rw-rw- 1 nobody nogroup 195,   0 Dec 21 07:14 /dev/nvidia0
+crw-rw-rw- 1 nobody nogroup 195, 255 Dec 21 07:14 /dev/nvidiactl
+
+/dev/nvidia-caps:
+total 0

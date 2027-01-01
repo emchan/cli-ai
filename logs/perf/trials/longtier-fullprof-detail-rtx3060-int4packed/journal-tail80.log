@@ -1,0 +1,80 @@
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:27:16 popsycl kernel: NVRM: API mismatch: the client 'python' (pid 2153269)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:27:16 popsycl kernel: NVRM: API mismatch: the client 'python' (pid 2153269)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:27:16 popsycl kernel: NVRM: API mismatch: the client 'python' (pid 2153269)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:27:16 popsycl kernel: NVRM: API mismatch: the client 'python' (pid 2153269)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:27:16 popsycl kernel: NVRM: API mismatch: the client 'python' (pid 2153269)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:27:17 popsycl kernel: NVRM: API mismatch: the client 'python' (pid 2153269)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:38:19 popsycl kernel: NVRM: API mismatch: the client 'nvidia-smi' (pid 2157665)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:38:19 popsycl kernel: NVRM: API mismatch: the client 'nvidia-smi' (pid 2157682)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:38:21 popsycl kernel: NVRM: API mismatch: the client 'nvidia-smi' (pid 2157841)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:39:49 popsycl kernel: NVRM: API mismatch: the client 'nvidia-smi' (pid 2157625)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:39:55 popsycl kernel: NVRM: API mismatch: the client 'nvidia-smi' (pid 2158271)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:39:55 popsycl kernel: NVRM: API mismatch: the client 'nvidia-smi' (pid 2158274)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:40:08 popsycl kernel: NVRM: API mismatch: the client 'nvidia-smi' (pid 2158659)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:40:08 popsycl kernel: NVRM: API mismatch: the client 'nvidia-smi' (pid 2158661)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 10:40:09 popsycl kernel: NVRM: API mismatch: the client 'nvidia-smi' (pid 2158711)
+                                NVRM: has the version 620.85.02, but this kernel module has
+                                NVRM: the version 620.73.04.  Please make sure that this
+                                NVRM: kernel module and all NVIDIA driver components
+                                NVRM: have the same version.
+Jan 01 11:19:25 popsycl kernel: overlayfs: fs on '/home/opencode/.local/share/containers/storage/overlay/l/AL4JL4ZKER5ZXAMDYQFIIDPEYA' does not support file handles, falling back to xino=off.

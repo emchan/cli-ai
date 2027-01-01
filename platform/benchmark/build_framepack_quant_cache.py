@@ -57,7 +57,7 @@ def main():
         # Quantization is deliberately CPU-only, same as the CLI.
         pass
 
-    cache_path = cli._quant_cache_path(torch.bfloat16, args.mode)
+    cache_path = cli._quant_cache_path(torch.bfloat16, "int4packed" if args.mode == "packed" else args.mode)
     os.makedirs(os.path.dirname(cache_path), exist_ok=True)
     log(f"cache target: {cache_path}")
 
