@@ -255,6 +255,70 @@ regression — same ~20 s kernels, 87% active util, min MemAvailable 0.5 GB.)
   **silicon/bandwidth limit** (89.6 vs 360 GB/s), not fixable in code. Perf/W is close (RTX ~1.34×
   better) because low APU wattage is offset by proportionally longer runtime.
 
+### Why Apple's unified memory is not our APU's "unified" (2027-01-02, concept note — no local Apple measurements; specs public)
+
+Same *idea* (one physical pool for CPU+GPU), three different execution stories:
+
+| | Apple Silicon | Radeon 780M (this box) | RTX 3060 (discrete) |
+|---|---|---|---|
+| Physical pool | one LPDDR5X, on-die fabric, **~68–800 GB/s** across lineup (M4 Max 546 > 3060's 360) | one DDR5-5600, **89.6 GB/s shared with CPU** | dedicated GDDR6 **360 GB/s** |
+| Caching/translation | GPU shares a **System Level Cache** (tens of MB) + large TLBs over system page tables; reads of "host" memory cache normally | GPU caches GTT-backed "device" allocs; **mapped host pages pay IOMMU/fabric translation per miss** (measured +38 ms/GEMM → zero-copy 1.59× slower, dead end) | device memory only; host maps VRAM via Resizable BAR (reverse direction, PCIe latency) |
+| Coherency/API | Metal `storageModeShared` is the **default**: same pointer CPU+GPU, no flush (no `didModifyRange` equivalent needed), zero-copy is the normal path, not an experiment | coherent in principle, but the stack is **discrete-first**: GTT carve-out plays "device VRAM", DynamicSwap plays "PCIe", pageable staging **bounces within the same DRAM** (cap 36.5 GB/s = 41% of peak) | CUDA two-pool model: `cudaMalloc` vs pinned host + `cudaMemcpy`; async overlap hides the bus (849 GB H2D ≈ 3% of link over the run) |
+| Capacity | VM-managed (swap/compression), no device aperture | GTT **VA aperture lottery** (23.4 GiB → 56), transient **double residency** during moves | 12 GiB wall → DynamicSwap paging |
+
+Key points:
+
+- **The penalties we measured are software-stack artifacts, not inherent to unified memory.**
+  Pageable-path cap, bounce copies, double residency, the VA aperture, and the 1.59× zero-copy
+  regression all come from running a *discrete-GPU programming model* (ROCm/CUDA heritage: two pools,
+  staging, page migration) on unified hardware. Apple's stack was designed unified-first since M1:
+  Metal's default shared mode removes the copy by construction, and the hardware (SLC + coherent
+  interconnect + wide bus) makes the zero-copy read fast instead of fabric-latency-bound.
+- **Apple does not escape the roofline, it just starts higher**: bandwidth is still shared with the
+  CPU cores (contention applies), capacity is still installed RAM (memory pressure/swap under load),
+  and Metal still needs hazard/sync tracking. Unified ≠ free bandwidth — it removes the *copy pipeline*
+  and the *double residency*, not the contention.
+- **Discrete-world approximations of UMA** (Resizable BAR, CUDA/ROCm managed memory) only move the
+  same cost: per-access PCIe latency or page-fault migration — the same failure class as our
+  mapped-zero-copy result (fine for streaming, bad for per-access random reads like GEMM weights).
+- Implication for our comparison table: the 780M↔3060 gap (3.33× wall) is *not* "unified vs discrete"
+  as such — it is bandwidth (4.02×) + kernel maturity + the discrete-model-on-unified-hardware copy
+  overhead; a true unified design (Apple class) shows the copy overhead term can be ~0.
+
+### Fraction-of-peak bandwidth: derived estimates + queued measurement (2027-01-02)
+
+Derived from existing runs (no DRAM counters yet — see the queued test below):
+
+- **780M copy path**: pageable H2D probe 36.5 GB/s = **41% of 89.6** payload
+  (~81% bus-inclusive: a copy reads *and* writes). Production is far worse —
+  the per-call pipeline (0.76 ms × 293 linears ≈ 0.22 s raw) stretches to
+  1.8–2.3 s/step of `copy_`, so weight streaming delivers ≈5 GB/s during copy
+  windows (**~6% of peak**) and ~0.2% step-averaged. DRAM is idle; the
+  copy pipeline/CPU serialization is the constraint, not bandwidth.
+- **3060**: H2D 849 GB / 1675 s ≈ 0.5 GB/s ≈ **3% of the PCIe link** (async,
+  far from saturated); analytic prod-GEMM traffic 230 MB / 12.16 ms ≈
+  **18.9 GB/s = 5.2% of 360** — but that GEMM is *compute*-bound (26.7 TFLOPS,
+  AI 1416 ≫ ridge 142), so low % is by design, not inefficiency.
+- **Roofline cross-check**: bandwidth-bound phases at equal efficiency should
+  scale at the BW ratio 4.02×; observed VAE 2.76 / sampling 3.53 / attention
+  3.9–5.3 / GEMM 5.6 / wall 3.33 → NVIDIA converts **~1.0–1.4× more of its own
+  peak** where bandwidth binds (attention/GEMM >4.02 also carries kernel-maturity).
+  Production % of peak is single digits on the APU (pageable path cap 41% →
+  latency-bound streaming) vs likely 60–80% of practical peak for the 3060's
+  memory-bound kernels (expected, **not yet measured**).
+
+**Queued test (2027-01-02)**: `platform/benchmark/bench_mem_bandwidth.py` +
+`logs/perf/bwtest_run_cuda.sh <label>` — DRAM memset/copy/triad sweep
+1 MiB–1 GiB (L2→DRAM crossover + derived read/write split), PCIe H2D/D2H
+pageable vs pinned vs detected link peak (runner wakes the link first — idle
+nvidia-smi reports Gen1), prod-GEMM achieved GB/s + TFLOPS, and best-effort
+**ncu `dram__throughput.avg.pct_of_peak_sustained_elapsed`** on the GEMM for
+the authoritative hardware-counter fraction. ~1 min GPU, no model load,
+GPU-exclusivity pre-flight. Pushed to `origin/gfx1103` for popsycl; run there
+with `bash logs/perf/bwtest_run_cuda.sh bwtest1` → `logs/perf/trials/bwtest-bwtest1/`.
+Sanity guard: large pinned H2D must land in 55–105% of assumed link peak or
+the script warns that gen/width detection is wrong.
+
 ## 8. Cross-hardware comparison (2026-12-28): GEMM shapes + full demo
 
 Sources: `test_operators.py` GEMM rows (dummy resident weights, math only);
